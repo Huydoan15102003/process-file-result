@@ -1,0 +1,472 @@
+{
+  "master": "products",
+  "version": "v3.2",
+  "valid_from": "2026-10-01",
+  "currency": "JPY",
+  "tax_included": false,
+  "categories": [
+    {
+      "name": "顔認証",
+      "products": [
+        {
+          "code": "FG-500",
+          "name": "顔認証端末（屋内標準）",
+          "spec": "5インチ／登録1万人／PoE(802.3af)",
+          "list_price": 198000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "FG-500T",
+          "name": "顔認証端末（検温機能付）",
+          "spec": "5インチ／検温／PoE+",
+          "list_price": 248000,
+          "unit": "台",
+          "note": "販売終了（2026/3末）→後継FG-700　※在庫限り特価 ¥198,000"
+        },
+        {
+          "code": "FG-700",
+          "name": "顔認証端末（マスク対応）",
+          "spec": "7インチ／登録3万人／PoE+(802.3at)",
+          "list_price": 268000,
+          "unit": "台",
+          "note": "★秋の導入応援キャンペーン ¥228,000 ※3"
+        },
+        {
+          "code": "FG-700W",
+          "name": "顔認証端末（屋外防滴）",
+          "spec": "7インチ／IP65／PoE+(802.3at)",
+          "list_price": 328000,
+          "unit": "台",
+          "note": "屋外設置は防雨ハウジング工事別途 ※2"
+        },
+        {
+          "code": "EL-CTRL2",
+          "name": "電気錠制御ユニット",
+          "spec": "最大2扉制御／DC12V",
+          "list_price": 58000,
+          "unit": "台",
+          "note": "※1"
+        },
+        {
+          "code": "EL-ML300",
+          "name": "電磁ロック（片開き扉用）",
+          "spec": "吸着力300kgf",
+          "list_price": 42000,
+          "unit": "扉",
+          "note": "両開き扉はEL-ML300Dを使用"
+        },
+        {
+          "code": "EL-ML300D",
+          "name": "電磁ロック（両開き扉用）",
+          "spec": "吸着力300kgf×2",
+          "list_price": 78000,
+          "unit": "扉",
+          "note": ""
+        },
+        {
+          "code": "EX-BTN",
+          "name": "退室ボタン（非接触）",
+          "spec": "赤外線センサー式",
+          "list_price": 6800,
+          "unit": "個",
+          "note": ""
+        },
+        {
+          "code": "ICR-01",
+          "name": "ICカードリーダー併用オプション",
+          "spec": "FeliCa／MIFARE",
+          "list_price": 32000,
+          "unit": "台",
+          "note": "※4"
+        },
+        {
+          "code": "FMP-BASE",
+          "name": "FaceManager Pro 基本ライセンス",
+          "spec": "端末10台まで",
+          "list_price": 380000,
+          "unit": "式",
+          "note": "サーバーPCはお客様手配 or FMP-SRV"
+        },
+        {
+          "code": "FMP-ADD",
+          "name": "FaceManager Pro 追加端末ライセンス",
+          "spec": "1台分",
+          "list_price": 18000,
+          "unit": "台",
+          "note": "11台目から必要。1サーバー最大50台"
+        },
+        {
+          "code": "FMP-SRV",
+          "name": "管理サーバーPC（設定済）",
+          "spec": "Win11 Pro／SSD512GB",
+          "list_price": 180000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "FG-700",
+          "name": "顔認証端末",
+          "spec": "",
+          "list_price": 268000,
+          "unit": "",
+          "note": 268000
+        },
+        {
+          "code": "EL-CTRL2",
+          "name": "電気錠制御ユニット",
+          "spec": "",
+          "list_price": 58000,
+          "unit": "",
+          "note": 58000
+        },
+        {
+          "code": "EL-ML300",
+          "name": "電磁ロック",
+          "spec": "",
+          "list_price": 42000,
+          "unit": "",
+          "note": 42000
+        },
+        {
+          "code": "EX-BTN",
+          "name": "退室ボタン",
+          "spec": "",
+          "list_price": 6800,
+          "unit": "",
+          "note": 6800
+        },
+        {
+          "code": "K-020",
+          "name": "端末設置費",
+          "spec": "",
+          "list_price": 38000,
+          "unit": "",
+          "note": 38000
+        },
+        {
+          "code": "K-021",
+          "name": "電気錠工事",
+          "spec": "",
+          "list_price": 60000,
+          "unit": "",
+          "note": 60000
+        }
+      ]
+    },
+    {
+      "name": "IP-PBX",
+      "products": [
+        {
+          "code": "PBX-S",
+          "name": "MS-PBX CloudLink 主装置S",
+          "spec": "最大24内線／外線8ch",
+          "list_price": 480000,
+          "unit": "台",
+          "note": "通話録音非対応"
+        },
+        {
+          "code": "PBX-M",
+          "name": "MS-PBX CloudLink 主装置M",
+          "spec": "最大80内線／外線24ch",
+          "list_price": 880000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "PBX-L",
+          "name": "MS-PBX CloudLink 主装置L",
+          "spec": "最大200内線／外線60ch",
+          "list_price": "1,200,000～",
+          "unit": "台",
+          "note": "要相談（構成により変動）※4"
+        },
+        {
+          "code": "IPT-24",
+          "name": "IP多機能電話機 24ボタン",
+          "spec": "PoE(802.3af)／カラー液晶",
+          "list_price": 38000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "IPT-12",
+          "name": "IP多機能電話機 12ボタン",
+          "spec": "PoE(802.3af)",
+          "list_price": 28000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "IPT-12A",
+          "name": "IP電話機 12ボタン（旧型）",
+          "spec": "PoE(802.3af)",
+          "list_price": 26000,
+          "unit": "台",
+          "note": "販売終了（2026/3）→IPT-12"
+        },
+        {
+          "code": "DCT-10",
+          "name": "DECTコードレス子機",
+          "spec": "1.9GHz帯",
+          "list_price": 32000,
+          "unit": "台",
+          "note": "DECTアンテナ別途必要 ※1"
+        },
+        {
+          "code": "DCT-ANT",
+          "name": "DECTアンテナ（基地局）",
+          "spec": "子機8台まで",
+          "list_price": 65000,
+          "unit": "台",
+          "note": "※1"
+        },
+        {
+          "code": "CNF-01",
+          "name": "会議用スピーカーホン",
+          "spec": "USB／IP",
+          "list_price": 45000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "GW-HK4",
+          "name": "ひかり電話外線ユニット 4ch",
+          "spec": "",
+          "list_price": 95000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "GW-BR",
+          "name": "拠点用VPNルーター（設定済）",
+          "spec": "",
+          "list_price": 58000,
+          "unit": "台",
+          "note": "拠点ごとに1台 ※2"
+        },
+        {
+          "code": "LIC-VM",
+          "name": "ボイスメールライセンス",
+          "spec": "",
+          "list_price": 48000,
+          "unit": "式",
+          "note": ""
+        },
+        {
+          "code": "LIC-SP",
+          "name": "スマホ内線化ライセンス",
+          "spec": "iOS／Android",
+          "list_price": 4500,
+          "unit": "ID",
+          "note": "最低10IDから ※3"
+        },
+        {
+          "code": "LIC-REC",
+          "name": "通話録音ライセンス",
+          "spec": "",
+          "list_price": 120000,
+          "unit": "式",
+          "note": "主装置Sは非対応"
+        },
+        {
+          "code": "PBX-S",
+          "name": "主装置S",
+          "spec": "",
+          "list_price": 480000,
+          "unit": 1,
+          "note": 480000
+        },
+        {
+          "code": "IPT-12",
+          "name": "電話機12ボタン",
+          "spec": "",
+          "list_price": 28000,
+          "unit": 8,
+          "note": 224000
+        },
+        {
+          "code": "IPT-24",
+          "name": "電話機24ボタン",
+          "spec": "",
+          "list_price": 38000,
+          "unit": 2,
+          "note": 76000
+        },
+        {
+          "code": "GW-HK4",
+          "name": "ひかり電話外線ユニット",
+          "spec": "",
+          "list_price": 95000,
+          "unit": 1,
+          "note": 95000
+        },
+        {
+          "code": "K-030",
+          "name": "主装置設置設定費",
+          "spec": "",
+          "list_price": 120000,
+          "unit": 1,
+          "note": 120000
+        },
+        {
+          "code": "K-031",
+          "name": "電話機設定費",
+          "spec": "",
+          "list_price": 3000,
+          "unit": 10,
+          "note": 30000
+        }
+      ]
+    },
+    {
+      "name": "防犯カメラ",
+      "products": [
+        {
+          "code": "CM-D130",
+          "name": "ドーム型カメラ（屋内）",
+          "spec": "130万画素",
+          "list_price": 32000,
+          "unit": "台",
+          "note": "販売終了（在庫なし）→CM-D200"
+        },
+        {
+          "code": "CM-D200",
+          "name": "ドーム型カメラ（屋内）",
+          "spec": "200万画素",
+          "list_price": 45000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "CM-D400",
+          "name": "ドーム型カメラ（屋内）",
+          "spec": "400万画素",
+          "list_price": 62000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "CM-B400",
+          "name": "バレット型カメラ（屋外 IP66）",
+          "spec": "400万画素／赤外線30m",
+          "list_price": 68000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "CM-F500",
+          "name": "全方位（魚眼）カメラ",
+          "spec": "500万画素／360°",
+          "list_price": 98000,
+          "unit": "台",
+          "note": "天井設置のみ"
+        },
+        {
+          "code": "CM-PTZ20",
+          "name": "PTZカメラ（屋外）",
+          "spec": "200万画素／光学20倍",
+          "list_price": "220,000",
+          "unit": "台",
+          "note": "※1"
+        },
+        {
+          "code": "NVR-08",
+          "name": "ネットワークレコーダー 8ch",
+          "spec": "HDD 2TB内蔵",
+          "list_price": 148000,
+          "unit": "台",
+          "note": "HDD増設不可 ※2"
+        },
+        {
+          "code": "NVR-16",
+          "name": "ネットワークレコーダー 16ch",
+          "spec": "HDD 4TB内蔵（2ベイ）",
+          "list_price": 248000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "NVR-32",
+          "name": "ネットワークレコーダー 32ch",
+          "spec": "HDD 8TB内蔵（4ベイ）",
+          "list_price": 398000,
+          "unit": "台",
+          "note": "v3.1追加"
+        },
+        {
+          "code": "HDD-4T",
+          "name": "増設HDD 4TB",
+          "spec": "NVR-16／32用",
+          "list_price": 38000,
+          "unit": "台",
+          "note": "※2"
+        },
+        {
+          "code": "PSW-08P",
+          "name": "PoEスイッチ 8ポート",
+          "spec": "802.3at／給電合計120W",
+          "list_price": 36000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "PSW-16P",
+          "name": "PoEスイッチ 16ポート",
+          "spec": "802.3at／給電合計240W",
+          "list_price": 72000,
+          "unit": "台",
+          "note": "価格誤記修正（v3.2a）"
+        },
+        {
+          "code": "PWR-PTZ",
+          "name": "PTZ用電源アダプタ",
+          "spec": "AC100V→DC24V",
+          "list_price": 8000,
+          "unit": "個",
+          "note": ""
+        },
+        {
+          "code": "CM-D200",
+          "name": "ドーム型200万画素",
+          "spec": "",
+          "list_price": 45000,
+          "unit": 4,
+          "note": 180000
+        },
+        {
+          "code": "NVR-08",
+          "name": "NVR 8ch",
+          "spec": "",
+          "list_price": 148000,
+          "unit": 1,
+          "note": 148000
+        },
+        {
+          "code": "PSW-08P",
+          "name": "PoEスイッチ8P",
+          "spec": "",
+          "list_price": 36000,
+          "unit": 1,
+          "note": 36000
+        },
+        {
+          "code": "K-040",
+          "name": "カメラ設置工事",
+          "spec": "",
+          "list_price": 25000,
+          "unit": 4,
+          "note": 100000
+        },
+        {
+          "code": "K-041",
+          "name": "NVR設定・調整費",
+          "spec": "",
+          "list_price": 40000,
+          "unit": 1,
+          "note": 40000
+        }
+      ]
+    }
+  ]
+}

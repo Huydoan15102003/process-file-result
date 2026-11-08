@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc file PDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Same tokens as the Excel screen (index.html), so the two read as one tool. */
+:root {
+  --desk: #e6eaf0; --paper: #ffffff; --ink: #1c2433; --soft-ink: #5d6878; --rule: #d9dee6; --tint: #f3f5f8;
+  --blue: #2346a0; --blue-tint: #e7ecf8; --mark: #ffe45c; --mark-soft: #fff6c2; --mark-ink: #5b4a00; --ok: #2e7d4f; --ok-tint: #e3f2e8;
+  --bad: #b3261e; --bad-tint: #fbe7e5; --shadow: 0 1px 2px rgba(28,36,51,.08), 0 8px 24px rgba(28,36,51,.08);
+  --font: "Be Vietnam Pro", "Noto Sans JP", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #12161d; --paper: #1b212b; --ink: #e4e8ee; --soft-ink: #9aa4b2; --rule: #2c3440; --tint: #222a35;
+    --blue: #8fa8f0; --blue-tint: #243052; --mark: rgba(255, 214, 0, .30); --mark-soft: rgba(255, 214, 0, .14); --mark-ink: #ffe68a; --ok: #6fcf97; --ok-tint: #173323;
+    --bad: #ff8a80; --bad-tint: #3b1b18; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.6 var(--font); }
+button, input { font: inherit; color: inherit; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 80px; }
+.wrap.wide { max-width: 1440px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.brand { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.brand small { display: block; font-size: 14px; font-weight: 400; color: var(--soft-ink); letter-spacing: 0; }
+.nav { font-size: 15px; font-weight: 600; text-decoration: none; }
+.back { background: none; border: none; color: var(--blue); cursor: pointer; padding: 6px 0; font-weight: 600; }
+.paper { background: var(--paper); border-radius: 6px; box-shadow: var(--shadow); padding: 28px 32px; margin-bottom: 22px; }
+h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h3 { font-size: 17px; margin: 0 0 10px; }
+.lead { color: var(--soft-ink); margin: 0 0 20px; }
+.muted { color: var(--soft-ink); font-size: 14px; }
+.err { color: var(--bad); margin-top: 10px; font-weight: 500; }
+/* home */
+.drop { border: 2px dashed var(--rule); border-radius: 10px; padding: 30px 22px; text-align: center; cursor: pointer; background: var(--tint); transition: background .15s, border-color .15s; }
+.drop:hover, .drop.over { border-color: var(--blue); background: var(--blue-tint); }
+.drop strong { display: block; font-size: 18px; }
+.drop span { color: var(--soft-ink); font-size: 14px; }
+.files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.file { display: inline-flex; align-items: center; gap: 6px; background: var(--tint); border: 1px solid var(--rule); border-radius: 99px; padding: 3px 6px 3px 12px; font-size: 14px; }
+.file button { border: none; background: none; cursor: pointer; color: var(--soft-ink); font-size: 16px; line-height: 1; padding: 2px 6px; border-radius: 50%; }
+.file button:hover { background: var(--rule); }
+.actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+.go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 17px; padding: 14px 26px; cursor: pointer; }
+.go:disabled { opacity: .45; cursor: not-allowed; }
+.runs { list-style: none; margin: 0; padding: 0; }
+.runs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 4px; border-top: 1px solid var(--rule); cursor: pointer; }
+.runs li:first-child { border-top: none; }
+.runs li:hover .r-name { color: var(--blue); }
+.r-name { font-weight: 600; overflow-wrap: anywhere; }
+.r-sub { color: var(--soft-ink); font-size: 14px; }
+.state { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; justify-self: end; white-space: nowrap; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.s-ok { color: var(--ok); } .s-check { color: var(--mark-ink); } .s-bad { color: var(--bad); } .s-wait { color: var(--soft-ink); }
+.s-check .dot { background: #e0b400; }
+/* progress */
+.progress { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 14px; }
+.progress li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; }
+.step-n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--blue-tint); color: var(--blue); }
+.progress .done .step-n { background: var(--ok-tint); color: var(--ok); }
+.progress .now .step-n { background: var(--blue); color: #fff; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px var(--blue-tint); } }
+/* one file */
+.title { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
+.facts { color: var(--soft-ink); margin-top: 4px; }
+.verdict { border-radius: 4px; padding: 16px 22px; margin: 18px 0 22px; }
+.verdict.ok { background: var(--ok-tint); color: var(--ok); }
+.verdict.ok b { display: block; font-size: 17px; }
+.verdict.ok span { color: var(--ink); font-size: 15px; }
+.verdict.check { background: var(--mark); color: var(--ink); }
+.verdict.check > b { display: block; font-size: 17px; }
+.verdict.check > p { margin: 2px 0 10px; font-size: 15px; }
+.verdict.bad { background: var(--bad-tint); color: var(--bad); font-weight: 600; }
+.points { list-style: none; margin: 0; padding: 0; }
+.points li { border-top: 1px solid rgba(91,74,0,.25); padding: 9px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: baseline; font-size: 15px; }
+.points .where { font-size: 13px; color: var(--mark-ink); }
+.see { border: 1px solid var(--mark-ink); background: transparent; color: var(--mark-ink); border-radius: 99px; padding: 0 10px; font-size: 13px; cursor: pointer; font-weight: 600; white-space: nowrap; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 22px; align-items: start; }
+.sheet { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; background: var(--paper); border-radius: 6px; box-shadow: var(--shadow); padding: 14px; }
+.sheet-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 10px; }
+.sheet-h b { font-size: 15px; }
+.zoom { border: 1.5px solid var(--rule); background: var(--paper); border-radius: 8px; padding: 3px 10px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--soft-ink); }
+.pg { margin: 0 0 14px; }
+.pg img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+.sheet.big .pg img { width: 180%; max-width: none; }
+.pg figcaption { font-size: 13px; color: var(--soft-ink); margin-top: 4px; }
+.result { min-width: 0; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; border-bottom: 1px solid var(--rule); }
+.tabs button { border: none; background: none; padding: 8px 12px; cursor: pointer; font-size: 15px; color: var(--soft-ink); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--blue); }
+.tabs button { position: relative; }
+.tabs button:has(.badge) { padding-right: 24px; }
+.badge { position: absolute; top: 1px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #e41e3f; color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 0 0 2px var(--paper, #fff); }
+button.link { border: none; background: none; padding: 0; color: var(--blue); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+button.link:hover { text-decoration: underline; }
+div.box { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; }
+[data-nk] { cursor: pointer; } [data-nk]:hover { outline: 1px dashed var(--blue); outline-offset: -1px; }
+.noted { box-shadow: inset 3px 0 0 var(--n-c, #c0392b); } .n-wrong { --n-c: #c0392b; } .n-missing { --n-c: #1f6fb2; } .n-extra { --n-c: #7d3c98; } .n-note { --n-c: #6b6b6b; }
+td.noted, th.noted, dd.noted, dt.noted, li.noted, p.noted, div.noted { background: color-mix(in srgb, var(--n-c) 12%, transparent); }
+.note { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 500; color: var(--n-c); white-space: normal; text-align: left; }
+#notebox { position: absolute; z-index: 50; width: min(420px, calc(100vw - 24px)); background: var(--paper, #fff); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.18); padding: 12px 14px; font-size: 14px; }
+#notebox .nb-val { background: var(--tint, #f3f3f3); padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; word-break: break-all; }
+#notebox .nb-others { margin-bottom: 8px; } .gn-other { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 14px; white-space: normal; }
+#notebox .nb-kinds { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+#notebox .nb-l { display: block; margin-bottom: 8px; font-size: 13px; } #notebox input:not([type]), #notebox textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 3px; font: inherit; padding: 5px 7px; border: 1px solid var(--rule); border-radius: 6px; }
+.gnote { margin: 0 0 16px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--tint, #f6f6f2); } .gnote textarea { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 8px; font: inherit; line-height: 1.5; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; resize: none; overflow: hidden; min-height: 4.8em; }
+.gnote .nb-act, #notebox .nb-act { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } #notebox .nb-act button { padding: 6px 12px; cursor: pointer; }
+.vs { min-width: 640px; } .vs td:first-child { min-width: 130px; } .vs td:nth-child(6) { min-width: 120px; }
+.q { border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 18px; overflow: hidden; }
+.q-h { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--tint); flex-wrap: wrap; }
+.q-h b { font-size: 16px; overflow-wrap: anywhere; }
+.q-h .n { margin-left: auto; font-size: 13px; color: var(--soft-ink); }
+.scroll { overflow-x: auto; }
+.grid { border-collapse: collapse; font-size: 14px; width: 100%; }
+.grid th, .grid td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.grid th { font-size: 13px; font-weight: 600; background: var(--paper); border-bottom: 2px solid var(--ink); white-space: nowrap; }
+.grid th.flag { background: var(--mark); }
+.grid td.num, .grid th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grid td.rn { color: var(--soft-ink); font-size: 12px; text-align: right; width: 1%; }
+.q .grid { min-width: 560px; }
+
+.grid tr.flag td { background: var(--mark); }
+.grid tr.flag td.num.hit { font-weight: 700; }
+.sums { padding: 6px 14px 12px; border-top: 2px solid var(--ink); font-size: 15px; }
+.sr { display: grid; grid-template-columns: 1fr auto 11em; gap: 16px; align-items: baseline; padding: 5px 8px; margin: 0 -8px; border-bottom: 1px solid var(--rule); }
+.sr .k { color: var(--soft-ink); }
+.sr .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.sr .t { text-align: right; font-size: 13px; color: var(--soft-ink); }
+.sr .t.good { color: var(--ok); }
+.sr.flag { background: var(--mark); }
+.sr.flag .k, .sr.flag .t { color: var(--mark-ink); font-weight: 600; }
+.sr.total .v { font-size: 17px; }
+.empty { padding: 14px; color: var(--soft-ink); }
+.block { margin: 0 0 18px; }
+.block h3, h3.sec { font-size: 16px; margin: 0 0 8px; }
+h2.pgh { font-size: 18px; margin: 22px 0 12px; padding-top: 14px; border-top: 2px solid var(--ink); }
+h2.pgh:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+.fields { display: grid; grid-template-columns: minmax(8em, max-content) 1fr; gap: 0; margin: 0; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; font-size: 15px; }
+.fields dt, .fields dd { margin: 0; padding: 6px 12px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+.fields dt { color: var(--soft-ink); background: var(--tint); }
+.fields dt:nth-last-of-type(1), .fields dd:last-of-type { border-bottom: none; }
+.grid td.flag { background: var(--mark); font-weight: 600; }
+.grid tr.tot td { font-weight: 600; background: var(--tint); }
+.grid tr.tot td.flag { background: var(--mark); }
+.grid tr.flagrow td { background: var(--mark-soft); }
+.grid tr.flagrow td.flag { background: var(--mark); }
+.other { display: block; font-size: 12px; font-weight: 500; color: var(--mark-ink); white-space: normal; }
+.texts { margin: 0; padding-left: 20px; font-size: 15px; }
+.texts li { margin: 4px 0; overflow-wrap: anywhere; }
+.per { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 12.5px; font-weight: 600; white-space: nowrap; background: var(--tint); color: var(--soft-ink); border: 1px solid var(--rule); }
+.per.monthly, .per.yearly { background: var(--blue-tint); color: var(--blue); border-color: transparent; }
+.roll { padding: 8px 14px; font-size: 14px; color: var(--blue); background: var(--blue-tint); }
+.overview { border: 1px solid var(--rule); border-radius: 8px; margin: 0 0 18px; }
+.overview h3 { font-size: 15px; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+.ov { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: baseline; padding: 8px 14px; border-bottom: 1px solid var(--rule); font-size: 15px; cursor: pointer; background: none; border-left: none; border-right: none; border-top: none; width: 100%; text-align: left; }
+.ov:last-child { border-bottom: none; }
+.ov:hover .ov-l { color: var(--blue); }
+.ov .ov-n { color: var(--soft-ink); font-size: 13px; }
+.ov .ov-l { overflow-wrap: anywhere; }
+.ov .ov-v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.ov.flag { background: var(--mark-soft); }
+/* blocks: what the model cut the page into, in reading order, its own name for each at the left */
+.blk { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
+.blk:first-of-type { border-top: none; }
+.b-kind { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 9px; border-radius: 99px; background: var(--blue-tint); color: var(--blue); overflow-wrap: anywhere; }
+.b-kind .muted { font-size: 12.5px; }
+.b-title { font-weight: 700; margin: 0 0 6px; overflow-wrap: anywhere; }
+.b-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.b-text.head { font-size: 18px; font-weight: 700; }
+mark.d { background: #f0a400; color: #1c2433; border-radius: 2px; padding: 0 1px; }
+.b-text.flag, .b-title.flag, .texts li.flag, .fields .flag { background: var(--mark); border-radius: 3px; }
+.blk .grid { min-width: 520px; }
+.blk.focus, .texts li.focus, .fields dt.focus { outline: 3px solid var(--blue); outline-offset: 2px; }
+/* transcript */
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--soft-ink); margin: 0 0 12px; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid var(--rule); }
+.tx { font-size: 14.5px; line-height: 1.75; }
+.tx p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.tx h4 { margin: 14px 0 6px; font-size: 16px; }
+.tx .scroll { margin: 6px 0 12px; }
+mark.use { background: var(--blue-tint); color: inherit; border-radius: 3px; padding: 0 2px; }
+mark.bad { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; font-weight: 700; }
+/* runs */
+.cmp { margin-bottom: 14px; }
+.cmp td.pick { color: var(--ok); font-weight: 600; }
+.why { font-size: 15px; margin: 0 0 14px; }
+details.box { border-top: 1px solid var(--rule); margin-top: 26px; padding-top: 14px; }
+details.box > summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+details.box > summary .muted { font-weight: 400; }
+pre.log { white-space: pre-wrap; font-size: 12px; background: var(--tint); padding: 12px; border-radius: 6px; max-height: 420px; overflow: auto; }
+.focus { outline: 3px solid var(--blue); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .progress .now .step-n { animation: none; } * { transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; }
+  .sheet { position: static; max-height: none; }
+}
+@media (max-width: 700px) {
+  .paper { padding: 20px 16px; }
+  .title { font-size: 22px; }
+  .sr { grid-template-columns: 1fr auto; gap: 0 12px; }
+  .sr .t { grid-column: 1 / -1; text-align: left; }
+  .ov { grid-template-columns: auto 1fr auto; }
+  .ov .per { grid-column: 2 / -1; justify-self: start; }
+  .blk { grid-template-columns: 1fr; gap: 6px; }
+  .b-kind { flex-direction: row; gap: 8px; align-items: baseline; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Amounts as a Japanese quote prints them (1,174,883), so the page and the result read the same.
+const num = v => { if (v === null || v === undefined || v === "") return null; const s = String(v).replace(/[,¥￥円\s]/g, "").replace(/[−▲△]/, "-");
+  return /^-?\d+(\.\d+)?$/.test(s) ? s : null; };
+const money = v => { const s = num(v); if (s === null) return v === null || v === undefined || v === "" ? "—" : esc(v);
+  let [i, d] = s.split("."); const neg = i.startsWith("-"); if (neg) i = i.slice(1);
+  return (neg ? "-" : "") + i.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (d && !/^0+$/.test(d) ? "." + d : ""); };
+const absKey = v => { const s = num(v); return s === null ? null : String(Math.abs(Number(s))); };
+const mins = s => s < 90 ? `${Math.max(1, Math.round(s))} giây` : `${Math.round(s / 60)} phút`;
+
+let list = [], current = null, data = null, tab = "data", big = false, picked = [];
+
+// ---------- routing ----------
+function go(id) { location.hash = id ? `run=${encodeURIComponent(id)}` : ""; }
+window.onhashchange = route;
+async function route() {
+  const h = new URLSearchParams(location.hash.slice(1)), id = h.get("run");
+  if (data && id !== current && gnDraft[data.meta.file] !== undefined) { clearTimeout(gnTimer); await saveGeneral(true); }  // leaving a file: its typed note first
+  if (id !== current) { current = id; data = null; tab = "data"; }
+  if (/^(data|runs|cmp|r:[\w-]+)$/.test(h.get("tab") || "")) tab = h.get("tab");  // a tab not on this file falls back to data
+  if (id) data = await (await fetch("/api/pdf/runs/" + encodeURIComponent(id))).json();
+  render(); scrollTo(0, 0);
+}
+setInterval(async () => {
+  list = await (await fetch("/api/pdf/runs")).json();
+  if (!current) return drawList();
+  const m = list.find(x => x.id === current);
+  if (m && data && (m.status !== data.meta.status || m.status === "running")) {
+    data = await (await fetch("/api/pdf/runs/" + encodeURIComponent(current))).json(); render(true);
+  }
+}, 4000);
+function render(keep) {
+  const y = scrollY;
+  const done = current && data?.meta.status === "done";
+  $("#app").className = "wrap" + (done ? " wide" : "");
+  $("#app").innerHTML = current && data ? viewRun() : viewHome();
+  bind();
+  if (keep) scrollTo(0, y);
+}
+
+// ---------- home ----------
+function viewHome() {
+  return `<div class="top"><h1 class="brand">Đọc báo giá PDF<small>Tải báo giá, đơn đặt hàng dạng PDF lên, xem hệ thống đọc ra những gì</small></h1>
+    <a class="nav" href="/">Đọc hồ sơ Excel</a></div>
+  <section class="paper">
+    <h2>Đọc file mới</h2>
+    <p class="lead">PDF xuất từ Excel, bản scan, FAX hay ảnh chụp đều được. Trang có lớp chữ đọc trong vài giây; trang scan mất khoảng 10–30 giây.</p>
+    <div class="drop" id="drop" tabindex="0" role="button"><strong>Kéo file PDF vào đây</strong><span>hoặc bấm để chọn file</span></div>
+    <input type="file" id="pick" accept=".pdf,application/pdf" multiple hidden>
+    <div class="files" id="files"></div>
+    <div class="actions"><button class="go" id="goBtn" disabled>Đọc file</button><span class="muted" id="goHint">Chưa có file nào.</span></div>
+    <div class="err" id="err"></div>
+  </section>
+  <section class="paper"><h2>File đã đọc</h2><ul class="runs" id="list"></ul></section>`;
+}
+function drawPicked() {
+  $("#files").innerHTML = picked.map((f, i) => `<span class="file">${esc(f.name)}<button aria-label="Bỏ file ${esc(f.name)}" data-x="${i}">×</button></span>`).join("");
+  $("#files").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { picked.splice(+b.dataset.x, 1); drawPicked(); });
+  $("#goBtn").disabled = !picked.length;
+  $("#goHint").textContent = picked.length ? `${picked.length} file PDF, mỗi file đọc riêng` : "Chưa có file nào.";
+}
+function addFiles(fs) {
+  let skipped = 0;
+  for (const f of fs) { if (/\.pdf$/i.test(f.name)) { if (!picked.some(p => p.name === f.name)) picked.push(f); } else skipped++; }
+  drawPicked();
+  $("#err").textContent = skipped ? `Bỏ qua ${skipped} file không phải PDF.` : "";
+}
+const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
+async function submit() {
+  $("#err").textContent = "";
+  const btn = $("#goBtn"); btn.disabled = true; btn.textContent = "Đang gửi…";
+  try {
+    const files = await Promise.all(picked.map(async f => ({name: f.name, data: await b64(f)})));
+    const r = await fetch("/api/pdf/runs", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({files})});
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText);
+    picked = []; go(j[0].id);
+  } catch (e) { $("#err").textContent = "Không gửi được: " + e.message; btn.disabled = false; btn.textContent = "Đọc file"; }
+}
+function runState(m) {
+  if (m.status === "queued") return `<span class="state s-wait"><span class="dot"></span>Đang chờ${m.queue_pos ? ` (thứ ${m.queue_pos})` : ""}</span>`;
+  if (m.status === "running") return `<span class="state s-wait"><span class="dot"></span>Đang đọc…</span>`;
+  const s = m.summary;
+  if (m.status === "error" || !s || s.error) return `<span class="state s-bad"><span class="dot"></span>Không đọc được</span>`;
+  return s.flagged ? `<span class="state s-check"><span class="dot"></span>Cần xem lại</span>` : `<span class="state s-ok"><span class="dot"></span>Đọc xong</span>`;
+}
+function drawList() {
+  const ul = $("#list"); if (!ul) return;
+  ul.innerHTML = list.map(m => {
+    const s = m.summary, when = new Date(m.created * 1000).toLocaleString("vi-VN", {dateStyle: "short", timeStyle: "short"});
+    const what = s && !s.error ? (s.old ? `${s.pages} trang, đọc theo cách cũ, ` : `${s.pages} trang, ${s.blocks} mục, ${s.tables} bảng, `) : "";
+    return `<li data-id="${esc(m.id)}" tabindex="0"><span class="r-name">${esc(m.file)}</span>${runState(m)}<span class="r-sub">${what}${when}</span></li>`;
+  }).join("") || `<li class="muted" style="cursor:default">Chưa có file nào. Bắt đầu ở phần trên.</li>`;
+  ul.querySelectorAll("li[data-id]").forEach(li => { li.onclick = () => go(li.dataset.id); li.onkeydown = e => { if (e.key === "Enter") go(li.dataset.id); }; });
+}
+
+// ---------- one file ----------
+const isNum = v => /^[¥￥]?\s*[-−▲△]?[¥￥]?\s*\d[\d,]*(\.\d+)?\s*\S{0,3}$/.test(String(v ?? "").trim());
+const pagesOf = r => r.page_reads || [];
+const dataOf = pg => pg.runs[pg.chosen].data || {blocks: []};
+// The model names each block in a word of English; shown in Vietnamese when it is a common kind, else as written.
+const KINDS = {heading: "Tiêu đề", title: "Tiêu đề", text: "Đoạn chữ", paragraph: "Đoạn chữ", key_value: "Thông tin", fields: "Thông tin",
+  table: "Bảng", list: "Danh sách", note: "Ghi chú", notes: "Ghi chú", remarks: "Ghi chú", stamp: "Con dấu", seal: "Con dấu",
+  watermark: "Watermark", signature: "Chữ ký", logo: "Logo", address: "Địa chỉ", header: "Đầu trang", footer: "Chân trang", date: "Ngày"};
+const kind = b => KINDS[String(b?.type || "").toLowerCase()] || b?.type || "Mục";
+const bName = (b, bi) => `mục ${bi + 1} (${esc(kind(b))}${b?.title ? ` “${esc(b.title)}”` : ""})`;
+const rowName = (b, ri) => { const r = b?.rows?.[ri] || []; const lab = r.find(c => c && !isNum(c)); return `dòng ${ri + 1}${lab ? ` (${esc(lab)})` : ""}`; };
+const rowId = (pg, x) => x.part === "rows" ? `b${pg}_${x.block}_r${x.row}` : x.part === "pairs" ? `b${pg}_${x.block}_p${x.row}` : x.part === "items" ? `b${pg}_${x.block}_i${x.row}` : `b${pg}_${x.block}`;
+// Which letters of x the other read y does not have, compared as the checks do (letters and digits after
+// NFKC; spaces, punctuation and full-width forms are how it was written, not what was read).
+const isLetter = c => /[\p{L}\p{N}]/u.test(c);
+function diffMarks(x, y) {
+  const kx = [], ky = [];
+  [...x].forEach((c, i) => { const n = c.normalize("NFKC").toLowerCase(); if (isLetter(n)) kx.push([n, i]); });
+  [...y].forEach(c => { const n = c.normalize("NFKC").toLowerCase(); if (isLetter(n)) ky.push(n); });
+  const out = Array([...x].length).fill(false), n = kx.length, m = ky.length;
+  if (!m) { kx.forEach(([, i]) => out[i] = true); return out; }
+  if (n * m > 4e6) { kx.forEach(([, i]) => out[i] = true); return out; }  // too long to line up here: all marked
+  const L = Array.from({length: n + 1}, () => new Uint16Array(m + 1));  // longest common letters
+  for (let a = n - 1; a >= 0; a--) for (let b = m - 1; b >= 0; b--) L[a][b] = kx[a][0] === ky[b] ? L[a + 1][b + 1] + 1 : Math.max(L[a + 1][b], L[a][b + 1]);
+  let a = 0, b = 0;
+  while (a < n && b < m) { if (kx[a][0] === ky[b]) { a++; b++; } else if (L[a + 1][b] >= L[a][b + 1]) out[kx[a++][1]] = true; else b++; }
+  while (a < n) out[kx[a++][1]] = true;
+  return out;
+}
+const marked = (chars, marks, from = 0, to = chars.length) => { let h = "", on = false;
+  for (let i = from; i < to; i++) { if (marks[i] !== on) { h += marks[i] ? `<mark class="d">` : "</mark>"; on = marks[i]; } h += esc(chars[i]); }
+  return h + (on ? "</mark>" : ""); };
+// x with the letters that differ from y marked, so one changed letter in a long text shows.
+const diffHtml = (x, y) => { x = String(x ?? ""); return marked([...x], diffMarks(x, String(y ?? ""))); };
+// The same, cut to the differing parts and a few letters around each, for the list of points.
+const snip = (x, y, around = 10) => { x = String(x ?? ""); const ch = [...x], mk = diffMarks(x, String(y ?? ""));
+  if (ch.length <= 40) return marked(ch, mk);
+  const wins = []; mk.forEach((on, i) => { if (!on) return; const w = wins[wins.length - 1];
+    if (w && i - around <= w[1]) w[1] = Math.min(ch.length, i + around + 1); else wins.push([Math.max(0, i - around), Math.min(ch.length, i + around + 1)]); });
+  if (!wins.length) return marked(ch, mk, 0, 40) + "…";
+  return wins.map(([a, b]) => (a > 0 ? "…" : "") + marked(ch, mk, a, b)).join("") + (wins[wins.length - 1][1] < ch.length ? "…" : ""); };
+const countKinds = bs => { const c = {}; for (const b of bs) c[kind(b)] = (c[kind(b)] || 0) + 1; return Object.entries(c).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", "); };
+// Reads by source (ingest/pdf_pages: text layer / page image) or, in older results, the same model read twice.
+let bySource = false;
+const OTHER = () => bySource ? "nguồn kia" : "lần kia";
+const runName = (x, i) => x.source || `Lần ${i + 1}`;
+const ROUTES = {text: "lớp chữ", image: "ảnh", both: "cả lớp chữ lẫn ảnh"};
+const routeFacts = r => { const c = {}; for (const x of r.routes || []) c[x.route] = (c[x.route] || 0) + 1;
+  return Object.entries(c).map(([k, n]) => `${n} trang đọc từ ${ROUTES[k] || k}`).join(", "); };
+
+function viewRun() {
+  const m = data.meta, r = data.result;
+  const head = `<div class="top"><button class="back" id="back">← Các file đã đọc</button><a class="nav" href="/">Đọc hồ sơ Excel</a></div>`;
+  if (m.status === "queued" || m.status === "running") return head + viewProgress(m);
+  if (!r || r.status !== "done")
+    return head + `<section class="paper"><h1 class="title">${esc(m.file)}</h1>
+      <div class="verdict bad">${esc(r?.error || "Không đọc được file này.")}</div>
+      ${!r?.error?.includes("mật khẩu") ? `<p class="muted">Nếu lỗi do máy chủ đọc (mất kết nối, hết thời gian chờ), tải file lên lại để đọc lần nữa.</p>` : ""}</section>`;
+  if (r.format !== "page_blocks")
+    return head + `<section class="paper"><h1 class="title">${esc(m.file)}</h1>
+      <div class="verdict check"><b>Kết quả này được đọc theo cách cũ</b><p>Cách cũ ép trang vào một khuôn định sẵn. Tải file lên lại để đọc mọi thứ trên trang như nó được viết.</p></div></section>`;
+  bySource = r.reader === "pages";
+  const pgs = pagesOf(r), secs = bySource ? (r.finished - r.started) || 0 : Math.max(0, ...pgs.flatMap(pg => pg.runs.map(x => x.sec || 0)));
+  const all = pgs.flatMap(pg => dataOf(pg).blocks || []);
+  // The other readers tried on this file (bench.collect_readers): one tab each, and a tab comparing them.
+  const R = data.readers?.readers || [];
+  const tabs = [["data", bySource ? "Hệ thống hiện tại (Camelot + MinerU)" : "Dữ liệu trên trang"], ...(R.length ? [["cmp", "Tổng hợp so sánh"]] : []),
+    ...R.map(x => [`r:${x.id}`, x.name]), ["runs", bySource ? "Nguồn đọc" : `Các lần đọc (${r.runs_asked})`]];
+  if (!tabs.some(([k]) => k === tab)) tab = "data";
+  const reader = tab.startsWith("r:") ? R.find(x => `r:${x.id}` === tab) : null;
+  noteReader = reader ? reader.id : "system";
+  const own = tab === "data" || tab === "runs";
+  return head + `<h1 class="title">${esc(r.file)}</h1>
+    <div class="facts">${r.pages} trang, ${all.length} mục (${countKinds(all)}), ${bySource ? routeFacts(r) : `mỗi trang đọc ${r.runs_asked} lần`}, mất ${mins(secs)}</div>
+    ${own ? viewPoints(r) : ""}
+    <div class="split">
+      <aside class="sheet ${big ? "big" : ""}" aria-label="Trang gốc"><div class="sheet-h"><b>Trang gốc</b><button class="zoom" id="zoom">${big ? "Thu nhỏ" : "Phóng to"}</button></div>
+        ${Array.from({length: r.pages}, (_, i) => `<figure class="pg"><img src="/api/pdf/runs/${encodeURIComponent(m.id)}/p${i + 1}.png" alt="Trang ${i + 1}" loading="lazy"><figcaption>Trang ${i + 1}</figcaption></figure>`).join("")}
+      </aside>
+      <section class="paper result">
+        ${viewGeneralNote()}
+        <div class="tabs" role="tablist">${tabs
+          .map(([k, t]) => { const n = tabNotes(k);  // the person's notes in that tab, as a red badge
+            return `<button role="tab" data-tab="${k}" class="${tab === k ? "on" : ""}" aria-selected="${tab === k}">${esc(t)}${n ? `<span class="badge" aria-label="${n} ghi chú">${n > 99 ? "99+" : n}</span>` : ""}</button>`; }).join("")}</div>
+        ${tab === "runs" ? viewReads(r) : tab === "cmp" ? viewCompare(r, R) : reader ? viewReader(reader)
+          : viewNotes("system") + (bySource ? viewSystem(r) : `<p class="muted" style="margin-top:0">Hệ thống tự chia trang thành từng mục theo thứ tự đọc và tự đặt tên loại cho mỗi mục (cột bên trái).</p>`) + pgs.map(pg => viewPage(pg, r.pages > 1)).join("")}
+        ${own ? techBox(r) : ""}
+      </section>
+    </div>`;
+}
+// ---------- the person's notes (out/ui/notes/<file>.json): on a cell, a text, a pair, per reader tab ----------
+let noteReader = "system";  // whose read the shown data is: "system" or a reader id
+const NOTE_KINDS = {wrong: "Sai", missing: "Thiếu", extra: "Thừa", note: "Ghi chú"};
+const noteKey = (page, bi, part, row = "", col = "") => [noteReader, page, bi, part, row, col].join("|");
+const notesAt = nk => (data?.notes || []).filter(n => n.key === nk);
+const noteHtml = n => `<span class="note n-${esc(n.kind)}">✎ ${n.mine ? "" : `<b>${esc(n.author || "?")}</b>: `}${esc(NOTE_KINDS[n.kind] || n.kind)}${n.quote ? ` 「${esc(n.quote)}」` : ""}${n.text ? `: ${esc(n.text)}` : ""}${n.right ? ` → đúng phải là: <b>${esc(n.right)}</b>` : ""}</span>`;
+const noteGoto = n => { const [, page, bi, part, row] = n.key.split("|"); return part === "rows" ? `b${page}_${bi}_r${row}` : part === "pairs" ? `b${page}_${bi}_p${row}` : part === "items" ? `b${page}_${bi}_i${row}` : `b${page}_${bi}`; };
+function viewNotes(rid) {
+  const ns = (data?.notes || []).filter(n => n.key.split("|")[0] === rid);
+  return `<div class="box notes-box" style="margin-top:0"><b>Ghi chú trong tab này (${ns.length})</b>
+    <p class="muted" style="margin:4px 0 6px">Bấm vào một ô, một đoạn chữ hay một cặp nhãn–giá trị để ghi chú (sai, thiếu, thừa, hay ghi chú khác). Muốn trích một phần chữ thì bôi đen phần đó trước rồi mới thả chuột. Ghi chú của người khác (kéo về bằng git pull) hiện kèm tên, chỉ xem.</p>
+    ${ns.length ? `<ul class="points">${ns.map(n => `<li><span>${noteHtml(n)}<span class="where"><br>${esc(n.where || "")}${n.value ? ` · giá trị đọc ra: “${esc(n.value.slice(0, 80))}”` : ""}</span></span><button class="see" data-goto="${noteGoto(n)}">Xem</button></li>`).join("")}</ul>` : ""}</div>`;
+}
+async function saveNote(action, note, quiet = false) {  // quiet: keep the page as it is (typing goes on)
+  const r = await fetch("/api/pdf/notes/" + encodeURIComponent(data.meta.file), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({action, note})});
+  const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText);
+  data.notes = j; if (!quiet) render(true);
+}
+function openNote(el, quote) {
+  const nk = el.dataset.nk, old = notesAt(nk).find(n => n.mine), others = notesAt(nk).filter(n => !n.mine), [rid, page, bi, part, row, col] = nk.split("|");
+  const value = el.cloneNode(true); value.querySelectorAll(".note, .other").forEach(x => x.remove());
+  const B = rid === "system" ? dataOf(pagesOf(data.result).find(p => String(p.page) === page) || {runs: [{}], chosen: 0}).blocks || []
+    : ((data.readers?.readers || []).find(x => x.id === rid)?.page_reads || []).find(p => String(p.page) === page)?.runs[0].data.blocks || [];
+  const b = B[+bi], where = `${rid === "system" ? "Hệ thống hiện tại" : (data.readers?.readers || []).find(x => x.id === rid)?.name || rid}, trang ${page}, ${bName(b, +bi)}${part === "rows" ? `, ${rowName(b, +row)}, cột ${+col + 1}` : part === "pairs" ? `, cặp ${+row + 1}` : ""}`;
+  closeNote();
+  const box = document.createElement("div"); box.id = "notebox"; box.setAttribute("role", "dialog");
+  box.innerHTML = `<b>Ghi chú của bạn</b><div class="muted" style="margin:2px 0 8px">${esc(where)}</div>
+    <div class="nb-val">Đọc ra: “${esc(value.textContent.trim().slice(0, 200))}”</div>
+    ${others.length ? `<div class="nb-others">${others.map(noteHtml).join("")}</div>` : ""}
+    <div class="nb-kinds">${Object.entries(NOTE_KINDS).map(([k, t]) => `<label><input type="radio" name="nk" value="${k}" ${(old?.kind || "wrong") === k ? "checked" : ""}> ${t}</label>`).join("")}</div>
+    <label class="nb-l">Trích (phần chữ bị sai, để trống nếu là cả ô)<input id="nbQuote" value="${esc(quote ?? old?.quote ?? "")}"></label>
+    <label class="nb-l">Ghi chú<textarea id="nbText" rows="3">${esc(old?.text || "")}</textarea></label>
+    <label class="nb-l">Đúng phải là (nếu biết)<input id="nbRight" value="${esc(old?.right || "")}"></label>
+    <div class="nb-act"><button class="go" id="nbSave">Lưu</button>${old ? `<button id="nbDel">Xoá ghi chú</button>` : ""}<button id="nbClose">Đóng</button><span class="err" id="nbErr"></span></div>`;
+  document.body.appendChild(box);
+  const rc = el.getBoundingClientRect(); box.style.top = `${Math.min(innerHeight - box.offsetHeight - 12, rc.bottom + 6) + scrollY}px`; box.style.left = `${Math.max(12, Math.min(innerWidth - box.offsetWidth - 12, rc.left))}px`;
+  box.querySelector("#nbText").focus();
+  box.querySelector("#nbClose").onclick = closeNote;
+  box.querySelector("#nbSave").onclick = async () => {
+    const note = {id: old?.id, key: nk, where, value: value.textContent.trim(), kind: box.querySelector("input[name=nk]:checked").value,
+      quote: box.querySelector("#nbQuote").value.trim(), text: box.querySelector("#nbText").value.trim(), right: box.querySelector("#nbRight").value.trim()};
+    try { await saveNote("set", note); closeNote(); } catch (e) { box.querySelector("#nbErr").textContent = "Không lưu được: " + e.message; }
+  };
+  if (old) box.querySelector("#nbDel").onclick = async () => { try { await saveNote("delete", {id: old.id}); closeNote(); } catch (e) { box.querySelector("#nbErr").textContent = e.message; } };
+  box.onkeydown = e => { if (e.key === "Escape") closeNote(); };
+}
+function closeNote() { document.getElementById("notebox")?.remove(); }
+// One note for the whole file, whatever the tab (key "general").
+// What is typed is kept per file while the page draws again (a tab change, a refresh of the list) and saved by
+// itself a moment after typing stops, so nothing typed is lost.
+const gnDraft = {};
+let gnTimer = null;
+const gnWhen = n => n ? new Date((n.changed || n.created) * 1000).toLocaleString("vi-VN", {dateStyle: "short", timeStyle: "short"}) : "";
+async function saveGeneral(quiet) {
+  const file = data.meta.file, text = (gnDraft[file] ?? $("#gnText")?.value ?? "").trim(), old = (data.notes || []).find(x => x.key === "general" && x.mine);
+  if ((old?.text || "") === text) { delete gnDraft[file]; return; }
+  $("#gnState") && ($("#gnState").textContent = "Đang lưu…");
+  try {
+    await saveNote(old && !text ? "delete" : "set", {id: old?.id, key: "general", kind: "note", where: "Ghi chú tổng hợp cho file", text}, quiet);
+    if ((gnDraft[file] ?? "").trim() === text) delete gnDraft[file];
+    const n = (data.notes || []).find(x => x.key === "general" && x.mine);
+    $("#gnState") && ($("#gnState").textContent = n ? `Đã tự lưu lúc ${gnWhen(n)}` : "Đã xoá ghi chú");
+  } catch (e) { $("#gnState") && ($("#gnState").textContent = "Chưa lưu được (" + e.message + "), chữ vẫn được giữ"); }
+}
+addEventListener("pagehide", () => {  // the tab closed with a note typed and not yet saved
+  const file = data?.meta?.file, text = file && gnDraft[file];
+  if (text === undefined || text === null) return;
+  const old = (data.notes || []).find(x => x.key === "general" && x.mine);
+  fetch("/api/pdf/notes/" + encodeURIComponent(file), {method: "POST", keepalive: true, headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({action: old && !text.trim() ? "delete" : "set", note: {id: old?.id, key: "general", kind: "note", where: "Ghi chú tổng hợp cho file", text: text.trim()}})});
+});
+function viewGeneralNote() {
+  const n = (data?.notes || []).find(x => x.key === "general" && x.mine), draft = gnDraft[data.meta.file];
+  const others = (data?.notes || []).filter(x => x.key === "general" && !x.mine && x.text);
+  return `<div class="gnote"><label for="gnText"><b>Ghi chú tổng hợp của bạn cho file này</b> <span class="muted">(sau khi xem các công nghệ; không thuộc tab nào, đổi tab vẫn thấy)</span></label>
+    <textarea id="gnText" rows="3" placeholder="Nhận xét chung về file này: công nghệ nào đọc tốt, sai ở đâu, nên dùng gì…">${esc(draft ?? n?.text ?? "")}</textarea>
+    <div class="nb-act"><button class="go" id="gnSave">Lưu ghi chú tổng hợp</button><span class="muted" id="gnState">${draft !== undefined ? "Đang chờ lưu…" : n ? `Đã lưu lúc ${gnWhen(n)}` : ""}</span></div>
+    ${others.map(o => `<div class="gn-other"><b>${esc(o.author || "?")}</b> <span class="muted">(${gnWhen(o)})</span><div>${esc(o.text).replace(/\n/g, "<br>")}</div></div>`).join("")}</div>`;
+}
+// A click on a noted place opens the note box; text selected inside it at that moment becomes the quote.
+document.addEventListener("mouseup", e => {
+  const el = e.target.closest?.("[data-nk]"); if (!el || e.target.closest("#notebox, button, a")) return;
+  const sel = getSelection(), q = sel && !sel.isCollapsed && el.contains(sel.anchorNode) ? sel.toString().trim() : null;
+  openNote(el, q || null);
+});
+// What the current system is (ingest/pdf_pages.py), and how it read each page of this file.
+function viewSystem(r) {
+  const how = {text: "lớp chữ: Camelot + pdfplumber", image: "ảnh: MinerU", both: "cả hai (Camelot + pdfplumber và MinerU), rồi so"};
+  return `<div class="box" style="margin-top:0"><b>Hệ thống hiện tại là gì</b>
+    <p style="margin:6px 0 4px">Cách đọc PDF đang dùng (<code>ingest/pdf_pages.py</code>), ghép các công cụ tốt nhất đã thử. Mỗi trang được xem trước, rồi đọc theo loại trang:</p>
+    <ul class="texts" style="margin:0 0 6px">
+      <li><b>Trang có lớp chữ</b> (PDF xuất từ Excel, Word…): <b>Camelot</b> tìm bảng, <b>pdfplumber</b> đọc chữ ngoài bảng. Không cần GPU, khoảng 1 giây.</li>
+      <li><b>Trang scan, FAX, ảnh chụp</b> (không có lớp chữ, hoặc lớp chữ hỏng): <b>MinerU</b> đọc ảnh trên máy này. Khoảng 3 GB GPU, 10–15 giây.</li>
+      <li><b>Trang có lớp chữ nằm trên ảnh scan, hoặc có hình</b> (ô tích, con dấu, logo): đọc <b>cả hai cách rồi so</b>; chỗ hai cách khác nhau được tô vàng. Bảng bên dưới hiện cách có ít điểm sai hơn.</li>
+    </ul>
+    <p style="margin:0 0 4px">Sau đó code kiểm phép nhân trong từng dòng, cộng các dòng tổng, và ô chứa hai số tiền; chỗ không khớp được tô vàng. Chưa có bước LLM gắn nghĩa (loại khối, vai trò cột, kỳ tính tiền).</p>
+    <p class="muted" style="margin:0"><b>File này:</b> ${(r.routes || []).map(x => `trang ${x.page} đọc từ ${esc(how[x.route] || x.route)} (${esc(x.why)})`).join("; ")}.</p></div>`;
+}
+// ---------- other readers ----------
+const tabNotes = k => { const rid = k === "data" ? "system" : k.startsWith("r:") ? k.slice(2) : null; return rid ? (data?.notes || []).filter(n => n.key.split("|")[0] === rid).length : 0; };
+const noteCount = rid => (data?.notes || []).filter(n => n.key.split("|")[0] === rid).length || "–";
+const flagsOf = reads => (reads || []).reduce((n, pg) => n + pg.checks.length, 0);
+const scoreCell = (s, k) => s?.[k] ? esc(s[k]) : `<span class="muted">–</span>`;
+function viewCompare(r, R) {
+  return `<p class="muted" style="margin-top:0">Cùng một file, đọc bằng từng giải pháp đã thử. <b>Số đúng</b>, <b>dòng bảng</b> và <b>nhóm tổng</b> là điểm so với đáp án của file (lớp chữ của chính PDF, hoặc đáp án viết tay); đây là số dev vì các file này đã được soi. <b>Cờ</b> là số chỗ các phép kiểm (phép nhân, cộng tổng, ô chứa hai số) thấy không khớp. Bấm tên giải pháp để xem dữ liệu nó đọc ra.</p>
+    <div class="scroll"><table class="grid cmp vs"><thead><tr><th>Giải pháp</th><th class="num">Số đúng</th><th class="num">Dòng bảng</th><th class="num">Nhóm tổng</th><th class="num">Cờ</th><th class="num">Ghi chú</th><th>Chi phí</th><th>Đánh giá</th></tr></thead><tbody>
+    <tr><td><button class="link" data-tab="data">Hệ thống hiện tại (Camelot + MinerU)</button><div class="muted">${esc(routeFacts(r) || "–")}</div></td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">${flagsOf(r.page_reads)}</td><td class="num">${noteCount("system")}</td><td>0 GB với lớp chữ, khoảng 3 GB với trang scan</td><td>Camelot cho trang có lớp chữ, MinerU cho trang scan</td></tr>
+    ${R.map(x => `<tr><td><button class="link" data-tab="r:${esc(x.id)}">${esc(x.name)}</button><div class="muted">đọc từ ${esc(x.kind)}</div></td>
+      <td class="num">${scoreCell(x.score, "numbers")}</td><td class="num">${scoreCell(x.score, "rows")}</td><td class="num">${scoreCell(x.score, "groups_in_one_row")}</td>
+      <td class="num">${x.page_reads ? flagsOf(x.page_reads) : "–"}</td><td class="num">${noteCount(x.id)}</td><td>GPU ${esc(x.gpu)}<div class="muted">${esc(x.speed)}</div></td>
+      <td>${esc(x.verdict)}<div class="muted">license: ${esc(x.license)}</div>${x.note ? `<div class="muted">${esc(x.note)}</div>` : ""}</td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+function viewReader(x) {
+  const rr = {pages: data.readers.pages, page_reads: x.page_reads || []}, pts = x.page_reads ? points(rr) : [];
+  const s = x.score ? [["numbers", "số đúng"], ["rows", "dòng bảng"], ["groups_in_one_row", "nhóm tổng"]].filter(([k]) => x.score[k]).map(([k, t]) => `${t} ${esc(x.score[k])}`).join(", ") : "";
+  return `<div class="box" style="margin-top:0"><b>${esc(x.name)}</b> <span class="muted">(${esc(x.kind)})</span>
+      <p class="muted" style="margin:4px 0 0">${esc(x.model)}. GPU ${esc(x.gpu)}, ${esc(x.speed)}, license ${esc(x.license)}.${s ? ` Điểm trên file này: ${s}.` : ""}</p>
+      <p style="margin:4px 0 0">${esc(x.verdict)}</p>${x.note ? `<p class="muted" style="margin:4px 0 0">${esc(x.note)}</p>` : ""}</div>
+    ${!x.page_reads ? "" : pts.length ? `<div class="verdict check"><b>Phép kiểm thấy ${pts.length} điểm không khớp</b>
+      <ul class="points">${pts.map(p => `<li><span>${p.text}<span class="where"><br>${p.where}</span></span>${p.goto ? `<button class="see" data-goto="${p.goto}">Xem</button>` : ""}</li>`).join("")}</ul></div>`
+      : `<div class="verdict ok"><b>Phép kiểm không thấy điểm nào không khớp</b><span>Không có nghĩa là đọc đúng hết: so với trang gốc bên trái.</span></div>`}
+    ${x.page_reads ? viewNotes(x.id) : ""}${(x.page_reads || []).map(pg => viewPage(pg, rr.pages > 1)).join("")}`;
+}
+function viewProgress(m) {
+  const p = data.progress || {}, wait = m.status === "queued" || /chờ/.test(m.stage || "");
+  const el = m.started ? Date.now() / 1000 - m.started : 0;
+  const at = wait ? -1 : p.stage === "check" ? 2 : p.stage === "read" ? 1 : 0;
+  const rows = [["Xem cấu trúc từng trang", "trang có lớp chữ, hay là ảnh scan, hay lớp chữ nằm trên ảnh"],
+    ["Đọc từng trang", "lớp chữ: Camelot tìm bảng, pdfplumber đọc chữ ngoài bảng; ảnh: MinerU đọc trên máy này"],
+    ["Kiểm dữ liệu", "cộng lại các dòng tổng, kiểm phép nhân trong bảng, so lớp chữ với ảnh khi có cả hai"]];
+  return `<section class="paper"><h1 class="title">${esc(m.file)}</h1>
+    <p class="lead" style="margin-top:6px">${wait ? "Hệ thống đọc từng file một. File này sẽ bắt đầu ngay khi file trước xong." : `Đã đọc ${mins(el)}. Trang scan mất khoảng 10–30 giây; bạn có thể đóng trang và quay lại sau.`}</p>
+    <ol class="progress">${rows.map(([t, s], i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><div class="step-n">${i < at ? "✓" : i + 1}</div><div><b>${t}</b>${s ? `<div class="muted">${s}</div>` : ""}</div></li>`).join("")}</ol></section>`;
+}
+
+// What a check found, in plain words, and where it is.
+function points(r) {
+  const out = [];
+  for (const pg of pagesOf(r)) {
+    const B = dataOf(pg).blocks || [], at = r.pages > 1 ? `Trang ${pg.page}, ` : "";
+    for (const it of pg.checks) {
+      const b = B[it.block];
+      if (it.kind === "row_math") out.push({goto: `b${pg.page}_${it.block}_r${it.row}`,
+        text: `${money(it.a)} × ${money(it.b)} không ra ${money(it.c)}.`, where: `${at}${bName(b, it.block)}, ${rowName(b, it.row)}`});
+      else if (it.kind === "total_sum") out.push({goto: `b${pg.page}_${it.block}_r${it.row}`,
+        text: `Dòng tổng ghi ${money(it.printed)}, nhưng cộng các dòng phía trên được ${money(it.sum)}.`, where: `${at}${bName(b, it.block)}, ${rowName(b, it.row)}`});
+      else if (it.kind === "two_amounts") out.push({goto: `b${pg.page}_${it.block}_r${it.row}`,
+        text: `Một ô chứa ${it.values.length} số tiền (${it.values.map(money).join(", ")}): có thể hai ô hoặc hai dòng bị đọc gộp làm một.`, where: `${at}${bName(b, it.block)}, ${rowName(b, it.row)}`});
+      else if (it.kind === "no_json") out.push({text: "Lần đọc này không trả về đúng định dạng.", where: `${at}cả trang`});
+    }
+    const cells = pg.diffs.filter(x => x.kind === "diff");
+    for (const bi of [...new Set(cells.map(x => x.block))]) {
+      const c = cells.filter(x => x.block === bi);
+      out.push({goto: rowId(pg.page, c[0]), text: `${bySource ? "Lớp chữ và ảnh đọc ra" : "Hai lần đọc ra"} khác nhau ở ${c.length} chỗ: ${c.slice(0, 3).map(x => x.b ? `“${snip(x.a, x.b)}” / “${snip(x.b, x.a)}”` : `“${snip(x.a, "")}” (${OTHER()} không có)`).join(", ")}${c.length > 3 ? "…" : ""}`,
+        where: `${at}${bName(B[bi], bi)}`});
+    }
+    for (const x of pg.diffs) {
+      if (x.kind === "only_other") out.push({text: `${bySource ? "Nguồn kia" : "Lần đọc kia"} còn đọc ra: ${x.values.slice(0, 4).map(v => `“${esc(v)}”`).join(", ")}${x.values.length > 4 ? "…" : ""}. Có thể kết quả đang hiện bỏ sót.`, where: `${at}cả trang`});
+      if (x.kind === "numbers_differ" && x.only_b.length) out.push({text: `${bySource ? "Nguồn kia" : "Lần đọc kia"} có các số mà kết quả đang hiện không có: ${x.only_b.slice(0, 8).map(money).join(", ")}${x.only_b.length > 8 ? "…" : ""}.`, where: `${at}cả trang`});
+    }
+  }
+  return out;
+}
+function viewPoints(r) {
+  const pts = points(r);
+  if (!pts.length) return `<div class="verdict ok"><b>Không có điểm cần xem lại</b><span>${bySource ? "Các dòng tổng cộng lại khớp, phép nhân trong bảng khớp." : "Hai lần đọc ra giống nhau ở mọi chữ, và các dòng tổng cộng lại khớp."}</span></div>`;
+  return `<div class="verdict check"><b>Cần xem lại ${pts.length} điểm</b><p>Các chỗ liên quan được tô vàng bên dưới. Đối chiếu với trang gốc bên trái.</p>
+    <ul class="points">${pts.map(p => `<li><span>${p.text}<span class="where"><br>${p.where}</span></span>${p.goto ? `<button class="see" data-goto="${p.goto}">Xem</button>` : ""}</li>`).join("")}</ul></div>`;
+}
+function viewPage(pg, many) {
+  const B = dataOf(pg).blocks || [];
+  const flag = new Set(), flagRow = new Set(), other = new Map();
+  for (const it of pg.checks) {
+    if (it.kind === "row_math") { flagRow.add(`${it.block}:${it.row}`); for (const c of it.cols) flag.add([it.block, "rows", it.row, c].join(":")); }
+    if (it.kind === "total_sum" || it.kind === "two_amounts") flag.add([it.block, "rows", it.row, it.col].join(":"));
+  }
+  for (const x of pg.diffs) if (x.kind === "diff") { const k = [x.block, x.part, x.row ?? "", x.col ?? ""].join(":"); flag.add(k); other.set(k, x.b); }
+  const mark = (bi, part, row = "", col = "") => { const k = [bi, part, row, col].join(":");
+    const o = other.get(k);  // the value and, when the other read differs, what it read, the differing part marked in both
+    const nk = noteKey(pg.page, bi, part, row, col), ns = notesAt(nk);  // the person's own notes on this place
+    return {cls: (flag.has(k) ? "flag" : "") + (ns.length ? ` noted n-${ns[0].kind}` : ""), attr: `data-nk="${esc(nk)}"`,
+      show: v => (o ? diffHtml(v, o) : esc(v))
+      + (other.has(k) ? `<span class="other">${o ? `${OTHER()}: ${diffHtml(o, v)}` : `${OTHER()} không có`}</span>` : "") + ns.map(noteHtml).join("")}; };
+  const blocks = B.map((b, bi) => {
+    const id = `b${pg.page}_${bi}`, t = mark(bi, "title");
+    const title = b.title ? `<div class="b-title ${t.cls}" ${t.attr}>${t.show(b.title)}</div>` : "";
+    let body = "";
+    if (b.text) { const x = mark(bi, "text"); body += `<p class="b-text ${/^(heading|title)$/i.test(b.type) ? "head" : ""} ${x.cls}" ${x.attr}>${x.show(b.text)}</p>`; }
+    if (b.pairs?.length) body += `<dl class="fields">${b.pairs.map((f, i) => { const l = mark(bi, "pairs", i, 0), v = mark(bi, "pairs", i, 1);
+      return `<dt id="${id}_p${i}" class="${l.cls}" ${l.attr}>${l.show(f.label)}</dt><dd class="${v.cls}" ${v.attr}>${v.show(f.value)}</dd>`; }).join("")}</dl>`;
+    if (b.items?.length) body += `<ul class="texts">${b.items.map((x, i) => { const c = mark(bi, "items", i); return `<li id="${id}_i${i}" class="${c.cls}" ${c.attr}>${c.show(x)}</li>`; }).join("")}</ul>`;
+    if (b.rows?.length || b.header?.length) {
+      const width = Math.max(1, ...(b.header || []).map(r => r.length), ...(b.rows || []).map(r => r.length));
+      const pad = r => [...r, ...Array(Math.max(0, width - r.length)).fill("")];
+      const totals = new Set(b.total_rows || []);
+      body += `<div class="scroll"><table class="grid">${(b.header || []).length ? `<thead>${b.header.map((h, hi) => `<tr>${pad(h).map((c, ci) => { const x = mark(bi, "header", hi, ci); return `<th class="${x.cls}" ${x.attr}>${x.show(c)}</th>`; }).join("")}</tr>`).join("")}</thead>` : ""}
+      <tbody>${(b.rows || []).map((row, ri) => `<tr id="${id}_r${ri}" class="${totals.has(ri) ? "tot" : ""} ${flagRow.has(`${bi}:${ri}`) ? "flagrow" : ""}">${pad(row).map((c, ci) => {
+        const x = mark(bi, "rows", ri, ci); return `<td class="${isNum(c) ? "num" : ""} ${x.cls}" ${x.attr}>${x.show(c)}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+    const n = b.rows?.length ? `${b.rows.length} dòng` : "";
+    return `<article class="blk" id="${id}"><div class="b-kind"><span class="tag">${esc(kind(b))}</span>${n ? `<span class="muted">${n}</span>` : ""}</div><div class="b-body">${title}${body || `<span class="muted">(trống)</span>`}</div></article>`;
+  }).join("");
+  return `${many ? `<h2 class="pgh">Trang ${pg.page}</h2>` : ""}${blocks || `<p class="empty">Trang này không có nội dung đọc được.</p>`}`;
+}
+function viewReads(r) {
+  return `<p class="why">${bySource ? "Mỗi trang được xem trước: trang có lớp chữ thì đọc lớp chữ (Camelot tìm bảng, pdfplumber đọc chữ ngoài bảng); trang scan thì đọc ảnh bằng MinerU; lớp chữ nằm trên ảnh scan thì đọc cả hai rồi so, vì lớp chữ có thể không khớp với ảnh. Khi có hai nguồn, tab Dữ liệu trên trang hiện nguồn có ít điểm sai nhất (bằng nhau thì nguồn đọc ra nhiều hơn)." : `Mỗi trang được đọc ${r.runs_asked} lần độc lập. Mỗi lần, hệ thống tự chia trang theo cách riêng, nên số mục có thể khác nhau; phần so sánh chỉ xét chữ và số đọc ra. Tab Dữ liệu trên trang hiện lần có ít điểm sai nhất (bằng nhau thì lần đọc ra nhiều hơn).`}</p>
+    ${pagesOf(r).map(pg => `${r.pages > 1 ? `<h3>Trang ${pg.page}</h3>` : ""}<div class="scroll"><table class="grid cmp"><thead><tr><th>${bySource ? "Nguồn" : "Lần đọc"}</th><th class="num">Số mục</th><th>Các loại mục</th><th>Phép kiểm</th><th class="num">Thời gian</th></tr></thead><tbody>
+    ${pg.runs.map((x, i) => { const bs = x.data?.blocks || [];
+      return `<tr><td class="${i === pg.chosen ? "pick" : ""}">${esc(runName(x, i))}${i === pg.chosen ? " (đang hiện)" : ""}</td><td class="num">${bs.length}</td>
+      <td>${esc(countKinds(bs)) || "—"}</td>
+      <td>${x.checks.length ? `<span class="s-check">${x.checks.length} điểm không khớp</span>` : `<span class="s-ok">Khớp hết</span>`}</td><td class="num">${mins(x.sec || 0)}</td></tr>`; }).join("")}
+    </tbody></table></div>
+    <p class="muted">${bySource ? `${esc((r.routes || []).find(x => x.page === pg.page)?.why || "")}. ` : ""}${pg.runs.length < 2 ? "" : pg.diffs.filter(x => x.kind === "diff").length ? `${bySource ? "Lớp chữ và ảnh" : "Hai lần đọc"} khác nhau ở ${pg.diffs.filter(x => x.kind === "diff").length} chỗ.` : `${bySource ? "Lớp chữ và ảnh" : "Hai lần đọc"} ra giống nhau ở mọi chữ so được.`}
+      ${(pg.diffs.find(x => x.kind === "numbers_differ")?.only_a || []).length ? ` ${bySource ? "Nguồn kia" : "Lần đọc kia"} thiếu các số: ${pg.diffs.find(x => x.kind === "numbers_differ").only_a.slice(0, 12).map(money).join(", ")} (kết quả đang hiện có các số này).` : ""}</p>`).join("")}`;
+}
+function techBox(r) {
+  return `<details class="box"><summary>Chi tiết kỹ thuật <span class="muted">(dành cho người kiểm tra hệ thống)</span></summary>
+    <p class="muted">${bySource ? "Cách đọc" : "Mô hình"} ${esc(r.model)}, ảnh ${r.dpi} dpi.</p>
+    ${pagesOf(r).map(pg => pg.runs.map((x, i) => `<p class="muted" style="margin-bottom:4px">Trang ${pg.page}, ${bySource ? esc(runName(x, i)) : `lần đọc ${i + 1}`} (${mins(x.sec || 0)}), ${bySource ? "dữ liệu gốc" : "câu trả lời gốc"}:</p><pre class="log">${esc(x.answer)}</pre>`).join("")).join("")}</details>`;
+}
+// ---------- events ----------
+function bind() {
+  $("#back") && ($("#back").onclick = () => go(null));
+  $("#zoom") && ($("#zoom").onclick = () => { big = !big; render(true); });
+  $("#gnSave") && ($("#gnSave").onclick = () => { clearTimeout(gnTimer); gnDraft[data.meta.file] = $("#gnText").value; saveGeneral(true); });
+  const grow = el => { el.style.height = "auto"; el.style.height = `${el.scrollHeight + 2}px`; };  // the whole note shows, no inner scroll
+  $("#gnText") && grow($("#gnText"));
+  $("#gnText") && ($("#gnText").oninput = () => {
+    grow($("#gnText"));
+    gnDraft[data.meta.file] = $("#gnText").value; $("#gnState").textContent = "Đang chờ lưu…";
+    clearTimeout(gnTimer); gnTimer = setTimeout(() => saveGeneral(true), 1000);
+  });
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(true); });
+  document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => {
+    if (tab === "runs" || tab === "cmp") { tab = "data"; render(true); }
+    const id = b.dataset.goto, el = document.getElementById(id) || document.getElementById(id.split("_").slice(0, 2).join("_")); if (!el) return;
+    document.querySelectorAll(".focus").forEach(x => x.classList.remove("focus"));
+    el.classList.add("focus"); el.scrollIntoView({block: "center", behavior: "smooth"});
+  });
+  const drop = $("#drop"); if (!drop) return;
+  const pick = $("#pick");
+  drop.onclick = () => pick.click(); drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick.click(); } };
+  pick.onchange = () => addFiles(pick.files);
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); };
+  $("#goBtn").onclick = submit;
+  drawPicked(); drawList();
+}
+(async () => { list = await (await fetch("/api/pdf/runs")).json(); route(); })();
+</script>
+</body>
+</html>

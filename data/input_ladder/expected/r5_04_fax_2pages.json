@@ -1,0 +1,4 @@
+{
+ "page1": "expected/quote_daiwa.cells.json",
+ "page2": "expected/price_face.cells.json"
+}

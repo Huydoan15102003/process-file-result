@@ -1,0 +1,47 @@
+
+Bổ sung định hướng nghiên cứu 
+Về phần Input, muốn bổ sung và làm rõ thêm hướng nghiên cứu.
+Hiện tại, Local AI (sản phẩm của mình. sẽ phát triển các tính năng agent mở rộng trên sản phẩm này) đã xử lý được các tài liệu thông thường như Word, Manual, PowerPoint và một số dạng Document RAG.
+Tuy nhiên, khi mở rộng sang các bài toán nghiệp vụ như Sales Estimate hoặc các nghiệp vụ khác, dữ liệu đầu vào sẽ đa dạng và phức tạp hơn nhiều.
+Vì vậy, lần này không cần tập trung làm lại các chức năng Document Processing đã có, mà cần nghiên cứu cách mở rộng khả năng tiếp nhận, phân tích và chuẩn hóa những loại dữ liệu phức tạp để AI có thể sử dụng cho cả RAG và xử lý nghiệp vụ.
+1. Các loại dữ liệu cần ưu tiên nghiên cứu
+
+- Complex Excel: Excel nhiều Sheet, nhiều bảng trong một Sheet, merge cell, công thức, bảng giá, dữ liệu có quan hệ giữa các Sheet.
+- Structured Data: CSV, Excel dạng bảng, JSON, dữ liệu từ Database.
+- Semi-structured Data: Các bảng biểu không theo cấu trúc cố định, biểu mẫu, tài liệu có nhiều định dạng kết hợp.
+- Unstructured Data: Nội dung tự do, tài liệu có kết hợp text, bảng và hình ảnh.
+- Image: Ảnh thiết bị, bản vẽ, sơ đồ kết nối, hình ảnh có chứa thông tin cần trích xuất.
+- Scanned PDF: Tài liệu scan, bảng biểu dạng ảnh, tài liệu cần OCR và phân tích layout.
+Ngoài khả năng đọc file, cần nghiên cứu cách AI hiểu được cấu trúc, mối quan hệ giữa các dữ liệu và trích xuất chính xác thông tin cần thiết.
+2. Input không chỉ phục vụ User Request
+Cần xem xét cả các nguồn dữ liệu:
+
+- Knowledge Input: Tài liệu dùng để xây dựng RAG và Knowledge Base.
+- Business Data Input: Product Master, Price List, Configuration, Business Rules và dữ liệu phục vụ tính toán.
+- User Input: Yêu cầu người dùng qua Chat hoặc các file khách hàng cung cấp.
+Nghiên cứu cách phân loại và chuyển đổi dữ liệu vào hình thức lưu trữ phù hợp. Không nhất thiết tất cả dữ liệu đều phải đưa vào RAG.(ví dụ  như những phần cần làm master thì build thành một bảng master )
+3. Mini PoC — Sales Estimate
+Tiếp tục sử dụng bài toán AI hỗ trợ tạo yêu cầu báo giá đã giao.
+Member tự tạo Fake Data gồm các file Excel phức tạp, bảng giá, danh sách sản phẩm, tài liệu cấu hình, Scanned PDF hoặc hình ảnh.
+Nghiên cứu và thử nghiệm cách để AI:
+
+- Đọc và hiểu được các loại dữ liệu khác nhau.
+- Nhận biết các bảng, cột, hàng và quan hệ dữ liệu trong Excel.
+- Trích xuất thông tin sản phẩm, số lượng, đơn giá và các điều kiện liên quan.
+- Kết hợp thông tin từ nhiều file.
+- Chuẩn hóa dữ liệu để phục vụ Search, Validation và Calculation ở các bước tiếp theo.
+- Giữ được nguồn dữ liệu gốc để kiểm tra lại khi cần.
+Ví dụ, khi có một bảng giá Excel nhiều Sheet cùng với tài liệu cấu hình sản phẩm, AI cần chuẩn bị được dữ liệu để sau này có thể xác định sản phẩm, kiểm tra điều kiện và tính Estimate chính xác.
+4. Yêu cầu nghiên cứu
+Không chỉ đánh giá AI có đọc được file hay không, mà cần xem xét:
+
+- Có giữ được cấu trúc và quan hệ dữ liệu không?
+- Có hiểu đúng bảng biểu phức tạp không?
+- Có bị mất thông tin hoặc đọc sai dữ liệu không?
+- Dữ liệu sau xử lý có thể sử dụng cho RAG, Search hoặc Calculation không?
+- Phần nào cần AI, phần nào nên xử lý bằng Parser, Database hoặc logic thông thường?
+- Có thể tái sử dụng phương án xử lý cho các nghiệp vụ khác không?
+Member chủ động nghiên cứu xem localai đang xử lý như thế nào, so sánh các giải pháp và đề xuất Architecture phù hợp. 
+Trước mắt ưu tiên nghiên cứu Advanced Input Processing, đặc biệt là Complex Excel, Structured / Semi-structured Data, Image và Scanned PDF.
+
+

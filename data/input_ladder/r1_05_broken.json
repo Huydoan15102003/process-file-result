@@ -1,0 +1,37 @@
+{
+  "master": "products",
+  "version": "v3.2",
+  "valid_from": "2026-10-01",
+  "currency": "JPY",
+  "tax_included": false,
+  "categories": [
+    {
+      "name": "顔認証",
+      "products": [
+        {
+          "code": "FG-500",
+          "name": "顔認証端末（屋内標準）",
+          "spec": "5インチ／登録1万人／PoE(802.3af)",
+          "list_price": 198000,
+          "unit": "台",
+          "note": ""
+        },
+        {
+          "code": "FG-500T",
+          "name": "顔認証端末（検温機能付）",
+          "spec": "5インチ／検温／PoE+",
+          "list_price": 248000,
+          "unit": "台",
+          "note": "販売終了（2026/3末）→後継FG-700　※在庫限り特価 ¥198,000"
+        },
+        {
+          "code": "FG-700",
+          "name": "顔認証端末（マスク対応）",
+          "spec": "7インチ／登録3万人／PoE+(802.3at)",
+          "list_price": 268000,
+          "unit": "台",
+          "note": "★秋の導入応援キャンペーン ¥228,000 ※3"
+        },
+        {
+          "code": "FG-700W",
+       

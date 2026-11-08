@@ -1,0 +1,15 @@
+[
+ {
+  "id": "n1794122757629",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "Nhin chung, tat ca OCR deu khong xu ly duoc. VLM xu ly tot.\n- cac tool ngoai VLM deu khong nhan ra duoc cau truc bang, vi cau truc cua file la bieu mau. Dieu do the hien trong chinh cau truc ma PDF da trich xuat ra (khong ton tai table)\n\n=> Hien tai ko xu ly duoc",
+  "right": "",
+  "created": 1794122757.629038,
+  "changed": 1794122952.871372,
+  "author": "Huy Doan"
+ }
+]

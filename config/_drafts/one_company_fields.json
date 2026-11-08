@@ -1,0 +1,242 @@
+{
+ "datasets": [
+  {
+   "name": "product_price",
+   "label": "製品価格マスタ",
+   "role": "master",
+   "description": "One row per product code in the price list. A new price list version closes the old rows.",
+   "versioned": true,
+   "fields": [
+    {
+     "name": "code",
+     "label": "品番",
+     "type": "code",
+     "business_key": true,
+     "required": true,
+     "unique": true
+    },
+    {
+     "name": "name",
+     "label": "品名",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "spec",
+     "label": "仕様",
+     "type": "text"
+    },
+    {
+     "name": "category",
+     "label": "区分",
+     "type": "text",
+     "description": "Sheet or section the product sits in"
+    },
+    {
+     "name": "list_price",
+     "label": "標準価格（税抜）",
+     "type": "money",
+     "required": true,
+     "unit": "JPY",
+     "min_value": "0"
+    },
+    {
+     "name": "list_price_tax_incl",
+     "label": "標準価格（税込）",
+     "type": "money",
+     "unit": "JPY",
+     "min_value": "0"
+    },
+    {
+     "name": "unit",
+     "label": "単位",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "status",
+     "label": "販売状況",
+     "type": "enum",
+     "allowed_values": [
+      "販売中",
+      "販売終了"
+     ]
+    },
+    {
+     "name": "remarks",
+     "label": "備考",
+     "type": "text"
+    },
+    {
+     "name": "cost_price",
+     "label": "仕入原価",
+     "type": "money",
+     "sensitive": true,
+     "unit": "JPY",
+     "min_value": "0"
+    }
+   ]
+  },
+  {
+   "name": "estimate_request",
+   "label": "見積依頼書",
+   "role": "record",
+   "description": "Sheet 1 of the estimate request in task_require.",
+   "fields": [
+    {
+     "name": "case_no",
+     "label": "案件番号",
+     "type": "code",
+     "business_key": true,
+     "auto": true
+    },
+    {
+     "name": "customer_name",
+     "label": "顧客名",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "sales_rep",
+     "label": "営業担当者",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "request_date",
+     "label": "依頼日",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "quote_due_date",
+     "label": "見積希望日",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "install_date",
+     "label": "導入希望日",
+     "type": "date",
+     "required": true
+    },
+    {
+     "name": "product_category",
+     "label": "商品カテゴリ",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "plan",
+     "label": "希望プラン",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "site_count",
+     "label": "導入拠点数",
+     "type": "integer",
+     "required": true,
+     "min_value": "1"
+    },
+    {
+     "name": "installation_work",
+     "label": "設置作業",
+     "type": "enum",
+     "required": true,
+     "allowed_values": [
+      "あり",
+      "なし"
+     ]
+    },
+    {
+     "name": "remarks",
+     "label": "特記事項",
+     "type": "text"
+    },
+    {
+     "name": "status",
+     "label": "ステータス",
+     "type": "enum",
+     "auto": true,
+     "allowed_values": [
+      "確認中",
+      "確認済み"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "estimate_site",
+   "label": "拠点別構成",
+   "role": "record",
+   "description": "Sheet 2: one row per site of an estimate request.",
+   "parent": "estimate_request",
+   "fields": [
+    {
+     "name": "case_no",
+     "label": "案件番号",
+     "type": "code",
+     "business_key": true,
+     "required": true
+    },
+    {
+     "name": "site_name",
+     "label": "拠点名",
+     "type": "text",
+     "business_key": true,
+     "required": true
+    },
+    {
+     "name": "address",
+     "label": "住所",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "plan",
+     "label": "プラン",
+     "type": "text",
+     "required": true
+    },
+    {
+     "name": "terminal_count",
+     "label": "端末台数",
+     "type": "integer",
+     "required": true,
+     "min_value": "1"
+    },
+    {
+     "name": "lan",
+     "label": "LAN",
+     "type": "enum",
+     "required": true,
+     "allowed_values": [
+      "あり",
+      "なし"
+     ]
+    },
+    {
+     "name": "poe",
+     "label": "PoE",
+     "type": "enum",
+     "required": true,
+     "allowed_values": [
+      "あり",
+      "なし"
+     ]
+    },
+    {
+     "name": "installation",
+     "label": "設置",
+     "type": "enum",
+     "required": true,
+     "allowed_values": [
+      "必要",
+      "不要"
+     ]
+    }
+   ]
+  }
+ ]
+}

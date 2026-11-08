@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+# outputs stay local, except what the /pdf screen shows, so that teammates who pull see the same reads
+# (and can put notes on them: notes/pdf/)
+out/*
+!out/ui/
+out/ui/*
+!out/ui/pdf_runs/
+!out/ui/readers/
+out/ui/pdf_runs/*/log.txt
+out/ui/pdf_runs/*/progress.json
+llm.env

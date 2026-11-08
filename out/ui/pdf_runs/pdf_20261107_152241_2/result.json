@@ -1,0 +1,865 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "Estimate_02 .pdf",
+ "dpi": 200,
+ "runs_asked": 2,
+ "started": 1794040568.278767,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 1,
+ "routes": [
+  {
+   "page": 1,
+   "route": "both",
+   "why": "trang có lớp chữ và 3 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"見積依頼書（TST/TEL）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"担当 テスト担当者C\"}, {\"type\": \"text\", \"title\": null, \"text\": \"見積書ひな形 ㈱テスト通信\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※その他を選択した場合は社名を入力⇒\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"株式会社テスト商事A\"], [\"\"], [\"2025-12-9\"], [\"\"], [\"TST/TELご導入の件\"], [\"\"], [\"ミドルプラン※オプションあり（25ch50内線）\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \" IVR利用あり ※ミドルプランのみ\\n 構内放送あり  ドアホン接続あり\\n■ 複数拠点あり\\n※ 既契約がある場合は「連絡事項」に記載をお願い致します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"タイプ名（必須） GWクラウド\"}, {\"type\": \"text\", \"title\": null, \"text\": \"端末・付属品（必須）\\nスマートフォン 3 台\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"3\"], [\"\"], [\"3\"], [\"3\"], [\"\"], [\"\"], [\"\"], [\"\"], [\"\"], [\"1\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"SIPフォン （買取） 3 台 （レンタル） 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"ACアダプター（買取） 3 台 （レンタル） 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"PoEHUB （買取） 台 （レンタル） 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"USBフォン （買取） 台 （レンタル） なし\"}, {\"type\": \"text\", \"title\": null, \"text\": \"GIGAHUB （買取） 台 （レンタル） なし\"}, {\"type\": \"text\", \"title\": null, \"text\": \"NVR （買取） 1 台 （レンタル） 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"その他\"}, {\"type\": \"text\", \"title\": null, \"text\": \"オプション（※記載のないオプションは連絡事項で指示）\\nコールドスタンバイ用アダプタ ―\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"―\"], [\"\"], [\"有\"], [\"\"], [\"―\"], [\"\"], [\"―\"], [\"\"], [\"―\"], [\"\"], [\"有\"], [\"\"], [\"―\"], [\"\"], [\"買取\"], [\"\"], [\"買取\"], [\"\"], [\"―\"], [\"\"], [\"―\"], [\"\"], [\"―\"], [\"\"], [\"―\"], [\"\"], [\"―\"], [\"\"], [\"―\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/IP 050 番号取得 有 番号数 1 追加チャネル数\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/IP 0120･0800 番号取得 ― 番号数\"}, {\"type\": \"text\", \"title\": null, \"text\": \"テストFAX ―\"}, {\"type\": \"text\", \"title\": null, \"text\": \"プロバイダー（VPS） ― 数量\"}, {\"type\": \"text\", \"title\": null, \"text\": \"通話録音サービス（50GB付） 有\"}, {\"type\": \"text\", \"title\": null, \"text\": \"通話録音アダプタ（SV) ―\"}, {\"type\": \"text\", \"title\": null, \"text\": \"通話録音アダプタ（M) 買取\"}, {\"type\": \"text\", \"title\": null, \"text\": \"通話録音ミラーHUB 買取\"}, {\"type\": \"text\", \"title\": null, \"text\": \"CTI設定 ― 数量\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/FAX ― PC台数\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/Phone受付システム ― PC台数\"}, {\"type\": \"text\", \"title\": null, \"text\": \"会議通話システム ―\\n（プレミアム、プラチナ専用）\\nTST/CallCenter Lite ―\\n（プレミアム、プラチナ専用）\\nTST/TEL Browser Phone 内線数\\n（プラチナクラウド専用 100内線ごと） ―\"}, {\"type\": \"text\", \"title\": null, \"text\": \"その他\"}, {\"type\": \"text\", \"title\": null, \"text\": \"連絡事項 SIP、NVRは買取とレンタルの２案作成お願いします\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(251126版)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"テスト支援センター\"}]}",
+     "sec": 0.6,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "見積依頼書（TST/TEL）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "担当 テスト担当者C"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "見積書ひな形 ㈱テスト通信"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※その他を選択した場合は社名を入力⇒"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "株式会社テスト商事A"
+         ],
+         [
+          ""
+         ],
+         [
+          "2025-12-9"
+         ],
+         [
+          ""
+         ],
+         [
+          "TST/TELご導入の件"
+         ],
+         [
+          ""
+         ],
+         [
+          "ミドルプラン※オプションあり（25ch50内線）"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": " IVR利用あり ※ミドルプランのみ\n 構内放送あり  ドアホン接続あり\n■ 複数拠点あり\n※ 既契約がある場合は「連絡事項」に記載をお願い致します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "タイプ名（必須） GWクラウド"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "端末・付属品（必須）\nスマートフォン 3 台"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "3"
+         ],
+         [
+          ""
+         ],
+         [
+          "3"
+         ],
+         [
+          "3"
+         ],
+         [
+          ""
+         ],
+         [
+          ""
+         ],
+         [
+          ""
+         ],
+         [
+          ""
+         ],
+         [
+          ""
+         ],
+         [
+          "1"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "SIPフォン （買取） 3 台 （レンタル） 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "ACアダプター（買取） 3 台 （レンタル） 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "PoEHUB （買取） 台 （レンタル） 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "USBフォン （買取） 台 （レンタル） なし"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "GIGAHUB （買取） 台 （レンタル） なし"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "NVR （買取） 1 台 （レンタル） 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "その他"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "オプション（※記載のないオプションは連絡事項で指示）\nコールドスタンバイ用アダプタ ―"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "有"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "有"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "買取"
+         ],
+         [
+          ""
+         ],
+         [
+          "買取"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ],
+         [
+          ""
+         ],
+         [
+          "―"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/IP 050 番号取得 有 番号数 1 追加チャネル数"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/IP 0120･0800 番号取得 ― 番号数"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "テストFAX ―"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "プロバイダー（VPS） ― 数量"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "通話録音サービス（50GB付） 有"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "通話録音アダプタ（SV) ―"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "通話録音アダプタ（M) 買取"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "通話録音ミラーHUB 買取"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "CTI設定 ― 数量"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/FAX ― PC台数"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/Phone受付システム ― PC台数"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "会議通話システム ―\n（プレミアム、プラチナ専用）\nTST/CallCenter Lite ―\n（プレミアム、プラチナ専用）\nTST/TEL Browser Phone 内線数\n（プラチナクラウド専用 100内線ごと） ―"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "その他"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "連絡事項 SIP、NVRは買取とレンタルの２案作成お願いします"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(251126版)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "テスト支援センター"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"note\", \"title\": null, \"text\": \"[{'type': 'text', 'content': '担当 テスト担当者C'}]\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"見積依賴書（TST/TEL）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"見積書ひな形\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※その他を選択した場合は社名を入力⇒\"}, {\"type\": \"text\", \"title\": null, \"text\": \"作成日\"}, {\"type\": \"text\", \"title\": null, \"text\": \"件名\"}, {\"type\": \"text\", \"title\": null, \"text\": \"プラン名（必須）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"☑ IVR利用あり ※ミドルプランのみ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"□ 構内放送あり □ ドアホン接続あり\"}, {\"type\": \"text\", \"title\": null, \"text\": \"■ 複数拠点あり\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※ 既契約がある場合は「連絡事項」に記載をお願い致します。\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"タイプ名（必須）\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"端末·付属品（必須）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"スマートフォン 3 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"SIPフォン (買取) 3 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(レンタル) 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"ACアダプター （買取） 3 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(レンタル) 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"PoEHUB (買取) 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(レンタル) 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"USBフォン （買取） 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(レンタル) なし\"}, {\"type\": \"text\", \"title\": null, \"text\": \"GIGAHUB （買取） 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(レンタル) なし\"}, {\"type\": \"text\", \"title\": null, \"text\": \"NVR (買取) 1 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(レンタル) 台\"}, {\"type\": \"text\", \"title\": null, \"text\": \"その他\"}, {\"type\": \"text\", \"title\": null, \"text\": \"オプション（※記載のないオプションは連絡事項で指示）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"コールドスタンバイ用アダプタ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/IP 050 番号取得\"}, {\"type\": \"text\", \"title\": null, \"text\": \"番号数 1 追加チャネル数\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/IP 0120·0800 番号取得\"}, {\"type\": \"text\", \"title\": null, \"text\": \"番号数\"}, {\"type\": \"text\", \"title\": null, \"text\": \"テストFAX\"}, {\"type\": \"text\", \"title\": null, \"text\": \"プロバイダー (VPS)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"数量\"}, {\"type\": \"text\", \"title\": null, \"text\": \"通話録音サービス（50GB付）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"通話録音アダプタ（SV）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"通話録音アダプタ (M)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"通話録音ミラーHUB\"}, {\"type\": \"text\", \"title\": null, \"text\": \"CTI設定\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/FAX\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/Phone受付システム\"}, {\"type\": \"text\", \"title\": null, \"text\": \"PC台数\"}, {\"type\": \"text\", \"title\": null, \"text\": \"会議通話システム\\n(プレミアム、プラチナ専用)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/CallCenter Lite\\n(プレミアム、プラチナ専用)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"TST/TEL Browser Phone (プラチクランドド専用) 100内線ごと)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"内線数\"}, {\"type\": \"text\", \"title\": null, \"text\": \"その他\"}, {\"type\": \"text\", \"title\": null, \"text\": \"連絡事項\"}, {\"type\": \"text\", \"title\": null, \"text\": \"SIP、NVRは買取とレンタルの2案作成お願いします\"}, {\"type\": \"text\", \"title\": null, \"text\": \"テスト支援センター\"}]}",
+     "sec": 10.1,
+     "data": {
+      "blocks": [
+       {
+        "type": "note",
+        "title": null,
+        "text": "[{'type': 'text', 'content': '担当 テスト担当者C'}]"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "見積依賴書（TST/TEL）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "見積書ひな形"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※その他を選択した場合は社名を入力⇒"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "作成日"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "件名"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "プラン名（必須）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "☑ IVR利用あり ※ミドルプランのみ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "□ 構内放送あり □ ドアホン接続あり"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "■ 複数拠点あり"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※ 既契約がある場合は「連絡事項」に記載をお願い致します。"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "タイプ名（必須）"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "端末·付属品（必須）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "スマートフォン 3 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "SIPフォン (買取) 3 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(レンタル) 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "ACアダプター （買取） 3 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(レンタル) 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "PoEHUB (買取) 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(レンタル) 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "USBフォン （買取） 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(レンタル) なし"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "GIGAHUB （買取） 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(レンタル) なし"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "NVR (買取) 1 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(レンタル) 台"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "その他"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "オプション（※記載のないオプションは連絡事項で指示）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "コールドスタンバイ用アダプタ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/IP 050 番号取得"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "番号数 1 追加チャネル数"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/IP 0120·0800 番号取得"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "番号数"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "テストFAX"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "プロバイダー (VPS)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "数量"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "通話録音サービス（50GB付）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "通話録音アダプタ（SV）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "通話録音アダプタ (M)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "通話録音ミラーHUB"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "CTI設定"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/FAX"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/Phone受付システム"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "PC台数"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "会議通話システム\n(プレミアム、プラチナ専用)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/CallCenter Lite\n(プレミアム、プラチナ専用)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "TST/TEL Browser Phone (プラチクランドド専用) 100内線ごと)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "内線数"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "その他"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "連絡事項"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "SIP、NVRは買取とレンタルの2案作成お願いします"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "テスト支援センター"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "text",
+     "a": "見積依頼書（TST/TEL）",
+     "b": "見積依賴書（TST/TEL）",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "見積書ひな形 ㈱テスト通信",
+     "b": "見積書ひな形",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "rows",
+     "row": 0,
+     "col": 0,
+     "a": "株式会社テスト商事A",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "rows",
+     "row": 2,
+     "col": 0,
+     "a": "2025-12-9",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "rows",
+     "row": 4,
+     "col": 0,
+     "a": "TST/TELご導入の件",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "rows",
+     "row": 6,
+     "col": 0,
+     "a": "ミドルプラン※オプションあり（25ch50内線）",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "タイプ名（必須） GWクラウド",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "rows",
+     "row": 0,
+     "col": 0,
+     "a": "3",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "rows",
+     "row": 2,
+     "col": 0,
+     "a": "3",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "rows",
+     "row": 3,
+     "col": 0,
+     "a": "3",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "rows",
+     "row": 9,
+     "col": 0,
+     "a": "1",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 17,
+     "part": "rows",
+     "row": 2,
+     "col": 0,
+     "a": "有",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 17,
+     "part": "rows",
+     "row": 10,
+     "col": 0,
+     "a": "有",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 17,
+     "part": "rows",
+     "row": 14,
+     "col": 0,
+     "a": "買取",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 17,
+     "part": "rows",
+     "row": 16,
+     "col": 0,
+     "a": "買取",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 18,
+     "part": "text",
+     "a": "TST/IP 050 番号取得 有 番号数 1 追加チャネル数",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 22,
+     "part": "text",
+     "a": "通話録音サービス（50GB付） 有",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 24,
+     "part": "text",
+     "a": "通話録音アダプタ（M) 買取",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 25,
+     "part": "text",
+     "a": "通話録音ミラーHUB 買取",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 26,
+     "part": "text",
+     "a": "CTI設定 ― 数量",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 27,
+     "part": "text",
+     "a": "TST/FAX ― PC台数",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 29,
+     "part": "text",
+     "a": "会議通話システム ―\n（プレミアム、プラチナ専用）\nTST/CallCenter Lite ―\n（プレミアム、プラチナ専用）\nTST/TEL Browser Phone 内線数\n（プラチナクラウド専用 100内線ごと） ―",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 32,
+     "part": "text",
+     "a": "(251126版)",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "only_other",
+     "values": [
+      "[{'type': 'text', 'content': '担当 テスト担当者C'}]",
+      "作成日",
+      "件名",
+      "プラン名（必須）",
+      "TST/TEL Browser Phone (プラチクランドド専用) 100内線ごと)",
+      "内線数"
+     ],
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "1",
+      "3",
+      "3",
+      "3",
+      "9",
+      "12",
+      "25",
+      "50",
+      "2025",
+      "251126"
+     ],
+     "only_b": [],
+     "other": 1
+    }
+   ]
+  }
+ ],
+ "flagged": true,
+ "status": "done",
+ "finished": 1794040579.1369019
+}

@@ -1,0 +1,187 @@
+{
+ "r2_01_request_utf8.txt": {
+  "customer": [
+   "株式会社ミナトフーズ",
+   "株式会社ミナトフーズ 総務部の山本と申します"
+  ],
+  "contact": [
+   "山本 健一",
+   "山本 健一"
+  ],
+  "plan": [
+   "スタンダードプラン",
+   "プランはスタンダードプランを想定しています"
+  ],
+  "employees": [
+   120,
+   "従業員数：120名"
+  ],
+  "sites": [
+   2,
+   "本社（事務所）、第一工場の2か所"
+  ],
+  "devices": [
+   {
+    "site": "工場",
+    "what": "ICカード打刻機（PC不要）",
+    "qty": 2,
+    "quote": "出入口2か所に、ICカードで打刻できる機器"
+   },
+   {
+    "site": "本社",
+    "what": "タブレット",
+    "qty": 1,
+    "quote": "受付にタブレットを1台置きたい"
+   }
+  ],
+  "options": [
+   [
+    "シフト管理",
+    "シフト管理の機能を使いたい"
+   ],
+   [
+    "給与計算連携（給与マスターPro）",
+    "給与計算ソフトとの連携を希望します"
+   ],
+   [
+    "設置・設定作業（2拠点）",
+    "機器の設置・設定作業もお願いしたい"
+   ],
+   [
+    "データ移行（2年分）",
+    "過去の勤怠データ（できれば2年分）"
+   ],
+   [
+    "操作説明会 オンライン1回",
+    "オンラインで1回お願いします"
+   ]
+  ],
+  "dates": [
+   [
+    "本稼働 2027年4月",
+    "4月から本稼働を予定"
+   ],
+   [
+    "並行稼働 2027年1月",
+    "2027年1月から並行稼働"
+   ]
+  ],
+  "asks": [
+   "初期費用と月額費用、それから初年度の総額",
+   "適用できる割引"
+  ],
+  "work_patterns": [
+   5,
+   "本社と工場あわせて5種類くらい"
+  ],
+  "missing": []
+ },
+ "r2_03_reply_thread.eml": {
+  "customer": [
+   "株式会社大和精工",
+   "株式会社大和精工"
+  ],
+  "contact": [
+   "山口 恵",
+   "大和精工の山口です"
+  ],
+  "refers_to_quote": [
+   "MS-2026-0915-01",
+   "（MS-2026-0915-01）"
+  ],
+  "changes": [
+   [
+    "端末 3台→4台",
+    "端末を3台→4台に変更"
+   ],
+   [
+    "扉を追加: 2階 資材倉庫入口（片開き）",
+    "2階の資材倉庫の入口（片開きのドア）を追加"
+   ]
+  ],
+  "asks": [
+   [
+    "キャンペーン適用可否",
+    "今回の見積に適用できますでしょうか"
+   ],
+   [
+    "保守プレミアムの金額",
+    "プレミアムにした場合の金額"
+   ]
+  ],
+  "deadline": [
+   "今週中",
+   "今週中だと助かります"
+  ],
+  "quoted_old_total": [
+   2280740,
+   "合計金額：2,280,740円（税込）"
+  ]
+ },
+ "r2_04_inquiry_iso2022jp.eml": {
+  "customer": [
+   "有限会社カワセ商店",
+   "有限会社カワセ商店の川瀬と申します"
+  ],
+  "contact": [
+   "川瀬 道子",
+   "総務　川瀬 道子"
+  ],
+  "category": [
+   "防犯カメラ",
+   "防犯カメラをつけたい"
+  ],
+  "qty": [
+   "5〜6台（未定）",
+   "5〜6台くらいかな"
+  ],
+  "needs": [
+   [
+    "録画 約1ヶ月",
+    "録画は1ヶ月くらいさかのぼって見られる"
+   ],
+   [
+    "スマホ閲覧",
+    "スマホからも見たい"
+   ]
+  ],
+  "place": [
+   "埼玉県川口市（事務所と倉庫、同一敷地）",
+   "場所は埼玉県川口市です"
+  ],
+  "missing": [
+   "屋内/屋外の別",
+   "設置日・希望日",
+   "予算"
+  ]
+ },
+ "r2_09_request_en.txt": {
+  "customer": [
+   "Danny Reyes",
+   "Danny Reyes <dreyes88@mail.example>"
+  ],
+  "device": [
+   "Dell Latitude 5490 (unsure)",
+   "latitude 5490 i think"
+  ],
+  "repairs": [
+   [
+    "screen replacement",
+    "the screen is cracked"
+   ],
+   [
+    "battery replacement",
+    "the battery only lasts like an hour"
+   ]
+  ],
+  "deadline": [
+   "by Friday",
+   "back by friday"
+  ],
+  "drop_off": [
+   "Riverside shop, tomorrow",
+   "drop it at the riverside shop tomorrow"
+  ]
+ },
+ "rule": "Every value comes with a quote that appears in the file (after NFKC); a field not in the mail must be 'missing', never filled in."
+}

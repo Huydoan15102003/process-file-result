@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đọc hồ sơ Excel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --desk: #e6eaf0; --paper: #ffffff; --ink: #1c2433; --soft-ink: #5d6878; --rule: #d9dee6; --tint: #f3f5f8;
+  --blue: #2346a0; --blue-tint: #e7ecf8; --mark: #ffe45c; --mark-soft: #fff6c2; --mark-ink: #5b4a00; --ok: #2e7d4f; --ok-tint: #e3f2e8;
+  --bad: #b3261e; --bad-tint: #fbe7e5; --shadow: 0 1px 2px rgba(28,36,51,.08), 0 8px 24px rgba(28,36,51,.08);
+  --font: "Be Vietnam Pro", "Noto Sans JP", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #12161d; --paper: #1b212b; --ink: #e4e8ee; --soft-ink: #9aa4b2; --rule: #2c3440; --tint: #222a35;
+    --blue: #8fa8f0; --blue-tint: #243052; --mark: rgba(255, 214, 0, .30); --mark-soft: rgba(255, 214, 0, .14); --mark-ink: #ffe68a; --ok: #6fcf97; --ok-tint: #173323;
+    --bad: #ff8a80; --bad-tint: #3b1b18; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.6 var(--font); }
+button, input { font: inherit; color: inherit; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 80px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+.brand { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+.brand small { display: block; font-size: 14px; font-weight: 400; color: var(--soft-ink); letter-spacing: 0; }
+.back { background: none; border: none; color: var(--blue); cursor: pointer; padding: 6px 0; font-weight: 600; }
+.nav { font-size: 15px; font-weight: 600; text-decoration: none; }
+.paper { background: var(--paper); border-radius: 6px; box-shadow: var(--shadow); padding: 28px 32px; margin-bottom: 22px; }
+h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h3 { font-size: 17px; margin: 26px 0 10px; }
+.lead { color: var(--soft-ink); margin: 0 0 20px; }
+.muted { color: var(--soft-ink); font-size: 14px; }
+.linkbtn { background: none; border: none; color: var(--blue); cursor: pointer; padding: 0; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.orig { display: block; color: var(--soft-ink); font-size: 13px; font-weight: 400; }
+/* home */
+.drop { border: 2px dashed var(--rule); border-radius: 10px; padding: 30px 22px; text-align: center; cursor: pointer; background: var(--tint); transition: background .15s, border-color .15s; }
+.drop:hover, .drop.over { border-color: var(--blue); background: var(--blue-tint); }
+.drop strong { display: block; font-size: 18px; }
+.drop span { color: var(--soft-ink); font-size: 14px; }
+.files { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.file { display: inline-flex; align-items: center; gap: 6px; background: var(--tint); border: 1px solid var(--rule); border-radius: 99px; padding: 3px 6px 3px 12px; font-size: 14px; }
+.file button { border: none; background: none; cursor: pointer; color: var(--soft-ink); font-size: 16px; line-height: 1; padding: 2px 6px; border-radius: 50%; }
+.file button:hover { background: var(--rule); }
+.actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+.go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: none; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 17px; padding: 14px 26px; cursor: pointer; }
+.go:disabled { opacity: .45; cursor: not-allowed; }
+.go.small { font-size: 15px; padding: 9px 16px; border-radius: 8px; }
+.go.ghost { background: var(--paper); color: var(--blue); border: 1.5px solid var(--blue); }
+details.more { margin-top: 14px; }
+details.more summary { cursor: pointer; color: var(--soft-ink); font-size: 14px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.opts label { font-size: 14px; color: var(--soft-ink); display: block; margin-bottom: 4px; }
+input[type=text], input[type=date] { width: 100%; border: 1.5px solid var(--rule); border-radius: 8px; padding: 10px 12px; background: var(--paper); }
+.err { color: var(--bad); margin-top: 10px; font-weight: 500; }
+.runs { list-style: none; margin: 0; padding: 0; }
+.runs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 4px; border-top: 1px solid var(--rule); cursor: pointer; }
+.runs li:first-child { border-top: none; }
+.runs li:hover .r-name { color: var(--blue); }
+.r-name { font-weight: 600; }
+.r-sub { color: var(--soft-ink); font-size: 14px; }
+.state { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; justify-self: end; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.s-ok { color: var(--ok); } .s-check { color: var(--mark-ink); } .s-bad { color: var(--bad); } .s-wait { color: var(--soft-ink); }
+.s-check .dot { background: #e0b400; }
+/* one company */
+.title { font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 0; line-height: 1.3; }
+.facts { color: var(--soft-ink); margin-top: 4px; }
+.lang { display: inline-flex; border: 1.5px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.lang button { border: none; background: none; padding: 7px 14px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--soft-ink); }
+.lang button.on { background: var(--blue); color: #fff; }
+.checklist { background: var(--mark); color: var(--ink); border-radius: 4px; padding: 18px 22px; margin: 22px 0 6px; }
+.checklist > h3 { margin: 0 0 4px; }
+.checklist > p { margin: 0 0 10px; font-size: 15px; }
+.kind { border-top: 1px solid rgba(91,74,0,.25); padding: 10px 0 6px; }
+.kind summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; gap: 10px; align-items: baseline; }
+.kind summary::-webkit-details-marker { display: none; }
+.kind summary::before { content: "▸"; color: var(--mark-ink); }
+.kind[open] summary::before { content: "▾"; }
+.kind .n { background: var(--paper); color: var(--ink); border-radius: 99px; padding: 0 9px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.kind .what { font-size: 14px; margin: 4px 0 6px 22px; }
+.kind ul { margin: 0 0 4px 22px; padding: 0; list-style: none; font-size: 15px; }
+.kind li { padding: 4px 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.kind li .at { font-weight: 600; }
+.allgood { background: var(--ok-tint); color: var(--ok); border-radius: 4px; padding: 14px 20px; margin: 22px 0 6px; font-weight: 600; }
+.see { border: 1px solid var(--mark-ink); background: transparent; color: var(--mark-ink); border-radius: 99px; padding: 0 10px; font-size: 13px; cursor: pointer; font-weight: 600; }
+.picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 12px 0 18px; }
+.picker button { text-align: left; border: 1.5px solid var(--rule); background: var(--paper); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+.picker button.on { border-color: var(--blue); background: var(--blue-tint); }
+.picker b { display: block; overflow-wrap: anywhere; font-size: 14.5px; }
+.picker span { color: var(--soft-ink); font-size: 13px; display: block; }
+.picker .warns { color: var(--mark-ink); font-weight: 600; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 16px; border-bottom: 1px solid var(--rule); }
+.tabs button { border: none; background: none; padding: 8px 12px; cursor: pointer; font-size: 15px; color: var(--soft-ink); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--blue); }
+.tabs button.hid { font-style: italic; }
+.blk { border: 1px solid var(--rule); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+.blk-h { display: flex; gap: 10px; align-items: baseline; padding: 10px 14px; background: var(--tint); flex-wrap: wrap; }
+.blk-h b { font-size: 16px; }
+.blk-h .range { font-size: 13px; color: var(--soft-ink); margin-left: auto; }
+.blk-note { padding: 8px 14px 0; font-size: 14px; }
+.blk-note.warn { color: var(--mark-ink); }
+.calcs { margin: 10px 14px 0; padding: 10px 14px; background: var(--tint); border-radius: 8px; font-size: 14px; line-height: 1.9; }
+.calcs-h { font-weight: 600; }
+.calcs ul { margin: 2px 0; padding-left: 18px; }
+.calcs summary { cursor: pointer; color: var(--soft-ink); }
+.ref { background: var(--blue-tint); color: var(--blue); border-radius: 4px; padding: 1px 5px; }
+.ref .v { color: var(--soft-ink); }
+.look { border: 1px solid var(--rule); background: var(--paper); border-radius: 4px; padding: 1px 6px; }
+abbr.fn { text-decoration: underline dotted; cursor: help; }
+.fx { margin-left: 4px; color: var(--blue); font-style: italic; font-weight: 700; }
+.formula { font-size: 12px; word-break: break-all; margin-top: 4px; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.r-master { background: var(--blue-tint); color: var(--blue); } .r-record { background: var(--ok-tint); color: var(--ok); }
+.r-rule { background: var(--mark); color: var(--mark-ink); } .r-form, .r-meta, .r-knowledge, .r-ignore { background: var(--tint); color: var(--soft-ink); border: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+.grid { border-collapse: collapse; font-size: 14px; width: 100%; }
+.grid th, .grid td { padding: 6px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; max-width: 300px; }
+.grid th { font-size: 13px; font-weight: 600; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.grid th .role { display: block; font-weight: 600; font-size: 11.5px; color: var(--blue); }
+.grid th .valid { display: block; font-weight: 500; font-size: 11.5px; color: var(--mark-ink); }
+.grid td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grid td.rn, .grid th.rn { color: var(--soft-ink); font-size: 12px; text-align: right; width: 1%; white-space: nowrap; }
+.grid td[data-cell] { cursor: pointer; }
+.grid td[data-cell]:hover { background: var(--tint); }
+.grid td.unsure { background: var(--mark-soft); }
+.grid td.flagged { background: var(--mark); }
+.grid td.has-note { background-image: linear-gradient(225deg, var(--blue) 6px, transparent 6px); }
+.grid td.focus, .grid th.focus, .texts li.focus { outline: 3px solid var(--blue); outline-offset: -3px; }
+.grid tr.hid td { color: var(--soft-ink); font-style: italic; }
+.grid tr.struck td:not(.rn) { text-decoration: line-through; color: var(--soft-ink); }
+.grid tr.k-section td, .grid tr.k-total td, .grid tr.k-subtotal td, .grid tr.k-tax td { font-weight: 600; background: var(--tint); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--soft-ink); margin: 0 0 14px; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid var(--rule); }
+.texts { list-style: none; margin: 0; padding: 6px 14px 10px; }
+.texts li { padding: 6px 4px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 56px 1fr; gap: 10px; }
+.texts li:last-child { border-bottom: none; }
+.texts .c { color: var(--soft-ink); font-size: 12px; padding-top: 3px; }
+.rules { list-style: none; margin: 0; padding: 0; }
+.rules li { padding: 12px 0; border-top: 1px solid var(--rule); }
+.rules li:first-child { border-top: none; }
+.rules .to { font-size: 14px; color: var(--soft-ink); margin-top: 4px; }
+.rules .to b { color: var(--ink); font-weight: 600; }
+details.box { border-top: 1px solid var(--rule); margin-top: 26px; padding-top: 14px; }
+details.box > summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+details.box > summary .muted { font-weight: 400; }
+.links { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+.links li { margin: 6px 0; }
+.links ul { padding-left: 18px; margin: 2px 0; }
+details.rel { border-top: 1px solid var(--rule); padding: 10px 0; }
+details.rel:first-of-type { border-top: none; }
+details.rel summary { cursor: pointer; }
+details.rel .n { background: var(--tint); border-radius: 99px; padding: 0 9px; font-size: 13px; }
+.rel-what { margin: 2px 0 0; }
+.r-old { background: var(--bad-tint); color: var(--bad); }
+.pick { border: none; cursor: pointer; font: inherit; }
+.pill.pick:hover, .role.pick:hover { outline: 2px solid var(--blue); outline-offset: 1px; }
+.grid th .role.pick { background: none; padding: 0; color: var(--blue); font-weight: 600; font-size: 11.5px; display: block; }
+.you { font-size: 12px; color: var(--ok); font-weight: 600; }
+.howto { margin: 10px 0 0; font-size: 14px; color: var(--soft-ink); }
+.see.ok { border-color: var(--ok); color: var(--ok); }
+.wrong { font-size: 13px; color: var(--soft-ink); }
+.grid td.fixed { background: var(--ok-tint); }
+.notes .kind { border-top: 1px solid var(--rule); }
+.menu-h { font-weight: 700; margin-bottom: 6px; }
+.menu-i { display: block; width: 100%; text-align: left; border: none; background: none; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+.menu-i:hover { background: var(--tint); } .menu-i.on { color: var(--blue); font-weight: 600; }
+.edit { margin-top: 10px; display: grid; gap: 6px; }
+.edit label { font-size: 13px; color: var(--soft-ink); display: grid; gap: 2px; }
+.edit div { display: flex; gap: 6px; } .edit input { flex: 1; min-width: 0; border: 1.5px solid var(--rule); border-radius: 8px; padding: 6px 8px; background: var(--paper); }
+.busy { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 99px; font-weight: 600; z-index: 30; }
+pre.log { white-space: pre-wrap; font-size: 12px; background: var(--tint); padding: 12px; border-radius: 6px; max-height: 420px; overflow: auto; }
+.pop { position: fixed; z-index: 20; max-width: 420px; background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; box-shadow: var(--shadow); font-size: 14px; }
+.pop dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+.pop dt { color: var(--soft-ink); }
+.pop dd { margin: 0; word-break: break-word; }
+.pop .w { color: var(--mark-ink); font-weight: 500; }
+/* progress */
+.progress { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 14px; }
+.progress li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: center; }
+.step-n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--blue-tint); color: var(--blue); }
+.progress .now .step-n { background: var(--blue); color: #fff; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px var(--blue-tint); } }
+@media (prefers-reduced-motion: reduce) { .progress .now .step-n { animation: none; } * { transition: none !important; } }
+@media (max-width: 700px) {
+  .paper { padding: 20px 16px; }
+  .title { font-size: 22px; }
+  .opts { grid-template-columns: 1fr; }
+  .blk-h .range { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="pop" id="pop" hidden></div>
+<div class="busy" id="busy" hidden>Đang đọc lại hồ sơ theo chỗ bạn sửa…</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = v => {
+  if (v === null || v === undefined || v === "") return "—";
+  const s = String(v); if (!/^-?\d+(\.\d+)?$/.test(s)) return esc(s);
+  let [i, d] = s.split("."); const neg = i.startsWith("-"); if (neg) i = i.slice(1);
+  const g = (neg ? "-" : "") + i.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  d = (d || "").replace(/0+$/, "");
+  return d ? `${g},${d}` : g;
+};
+const day = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : esc(iso); };
+const mins = s => s < 90 ? `${Math.max(1, Math.round(s))} giây` : `${Math.round(s / 60)} phút`;
+
+// What the system decided a table or a column is, in words a salesperson uses.
+const ROUTE = {master: "Bảng giá / danh mục", record: "Dữ liệu đã có (báo giá cũ, hợp đồng…)", form: "Mẫu biểu", rule: "Quy định",
+  knowledge: "Tài liệu tham khảo", meta: "Tiêu đề, thông tin chung", ignore: "Không dùng"};
+const ROLE = {key: "mã", name: "tên", price: "giá", quantity: "số lượng", unit: "đơn vị", percent: "tỉ lệ %", date: "ngày",
+  range: "khoảng", period: "thời hạn", other: "khác"};
+const SOURCE = {rule_table: "một dòng trong bảng quy định", comment: "ghi chú gắn vào ô", text: "chữ ghi trên sheet",
+  table_note: "ghi chú dưới bảng", knowledge: "tài liệu tham khảo", note: "ghi chú"};
+// Points to check, most important first: [title, what it means / what the system did].
+const KIND = {
+  key_conflict: ["Giá không khớp giữa các bảng", "Cùng một mã nhưng hai nơi ghi giá khác nhau. Cần biết bảng nào đúng."],
+  total_mismatch: ["Dòng tổng không khớp", "Số ở dòng tổng khác với cộng các dòng phía trên."],
+  expired: ["Đã hết hạn", "Hệ thống vẫn đọc, nhưng coi là không còn áp dụng."],
+  not_started: ["Chưa đến ngày áp dụng", "Hệ thống vẫn đọc, nhưng coi là chưa áp dụng."],
+  rule_unscoped: ["Quy định chưa biết áp dụng cho bảng nào", "Hệ thống tạm coi là áp dụng cho cả sheet."],
+  key_dangling: ["Mã không có trong bảng giá", "Dữ liệu cũ dùng một mã mà bảng giá không có."],
+  layout_ambiguous: ["Bảng khó đọc", "Không tìm thấy dòng tiêu đề, tên cột có thể bị hiểu sai."],
+  type_odd: ["Ô chữ nằm trong cột số", "Có thể là ghi chú hoặc công thức viết bằng chữ thay cho giá."],
+  typed_over: ["Số gõ tay giữa các ô công thức", "Có thể ai đó đã ghi đè lên công thức."],
+  formula_odd: ["Công thức khác các ô cùng cột", "Có thể công thức bị sai hoặc cố ý tính khác."],
+  number_as_text: ["Số được lưu dạng chữ", "Hệ thống đã đọc ra số, nên xem lại cho chắc."],
+  percent_mixed: ["Cột lẫn ô có % và không có %", "Dễ đọc nhầm 20 với 20%."],
+  struck: ["Ô bị gạch ngang", "Có thể là giá cũ. Hệ thống đánh dấu là không chắc."],
+  hidden: ["Phần bị ẩn trong file", "Hệ thống vẫn đọc, nhưng đánh dấu là không chắc."],
+  lookup_missing: ["Mã không có trong bảng được tra", "Công thức tìm mã này trong một bảng khác nhưng không thấy, nên ô hiện chữ hoặc để trống thay cho giá."],
+  lookup_stale: ["Số đã lưu khác bảng gốc", "Công thức lấy số từ bảng khác, nhưng bảng đó đã đổi mà file chưa được tính lại."],
+  formula_error: ["Công thức báo lỗi", "Ô hiện #N/A, #REF!… thay cho số."],
+  total_skips: ["Có dòng không được cộng vào tổng", "Công thức của các dòng tổng không cộng dòng này."],
+};
+const FN = {ROUND: "làm tròn", ROUNDDOWN: "làm tròn xuống", ROUNDUP: "làm tròn lên", CEILING: "làm tròn lên tới bội số", FLOOR: "làm tròn xuống tới bội số",
+  MROUND: "làm tròn tới bội số gần nhất", INT: "lấy phần nguyên", IF: "nếu … thì … không thì …", IFERROR: "nếu lỗi thì lấy giá trị sau", IFNA: "nếu không tìm thấy thì lấy giá trị sau",
+  SUM: "cộng", SUBTOTAL: "cộng (bỏ qua các dòng tổng khác)", SUMIFS: "cộng các dòng thỏa điều kiện", SUMIF: "cộng các dòng thỏa điều kiện", COUNTIFS: "đếm các dòng thỏa điều kiện",
+  COUNTIF: "đếm các dòng thỏa điều kiện", MAX: "lấy số lớn nhất", MIN: "lấy số nhỏ nhất", AND: "và", OR: "hoặc", TODAY: "ngày hôm nay (đổi mỗi lần mở file)", NOW: "lúc này (đổi mỗi lần mở file)",
+  ROW: "số thứ tự dòng", MATCH: "vị trí trong danh sách", PMT: "tiền trả góp mỗi kỳ", ABS: "bỏ dấu âm", TEXT: "đổi số thành chữ", DATE: "ngày", EDATE: "cộng thêm số tháng", AVERAGE: "trung bình"};
+
+// ---------- state ----------
+let runList = [], current = null, data = null, vi = true, view = {file: null, sheet: null, focus: null};
+let picked = [], folder = "", skipped = 0;
+
+const tr = s => (vi && data?.translation?.[s]) || s;
+const both = s => { const t = tr(s); return t !== s ? `${esc(t)}<span class="orig">${esc(s)}</span>` : esc(s); };
+
+// ---------- routing ----------
+function go(id) { location.hash = id ? `run=${encodeURIComponent(id)}` : ""; }
+window.onhashchange = route;
+async function route() {
+  const id = new URLSearchParams(location.hash.slice(1)).get("run");
+  if (id !== current) { current = id; data = null; view = {file: null, sheet: null, focus: null}; }
+  if (id) data = await (await fetch("/api/runs/" + encodeURIComponent(id))).json();
+  render(); scrollTo(0, 0);
+}
+setInterval(async () => {
+  runList = await (await fetch("/api/runs")).json();
+  if (!current) { if (!document.activeElement?.closest("#newForm")) drawList(); return; }
+  const m = runList.find(x => x.id === current);
+  if (m && data && (m.status !== data.meta.status || m.status === "running" || m.translate !== data.meta.translate)) {
+    data = await (await fetch("/api/runs/" + encodeURIComponent(current))).json(); render(true);
+  }
+}, 4000);
+
+function render(keep) {
+  const y = scrollY;
+  $("#app").innerHTML = current && data ? viewRun() : viewHome();
+  bindAll();
+  if (keep) scrollTo(0, y);
+}
+
+// ---------- home ----------
+function viewHome() {
+  return `<div class="top"><h1 class="brand">Đọc hồ sơ Excel<small>Đưa file Excel của một công ty vào, xem hệ thống hiểu gì từ đó</small></h1>
+    <a class="nav" href="/pdf">Đọc báo giá PDF</a></div>
+  <section class="paper" id="newForm">
+    <h2>Đọc hồ sơ mới</h2>
+    <p class="lead">Bảng giá, khuyến mãi, quy định bán hàng, báo giá cũ… của cùng một công ty. Mất khoảng vài phút.</p>
+    <div class="drop" id="drop" tabindex="0" role="button"><strong>Kéo thư mục hồ sơ vào đây</strong>
+      <span>hoặc bấm để chọn file Excel (.xlsx)</span></div>
+    <input type="file" id="pick" accept=".xlsx,.xlsm" multiple hidden>
+    <input type="file" id="pickDir" webkitdirectory multiple hidden>
+    <div class="muted" style="margin-top:6px">Hồ sơ nằm trong một thư mục? <button class="linkbtn" id="dirLink">Chọn cả thư mục</button></div>
+    <div class="files" id="files"></div>
+    <div class="actions"><button class="go" id="goBtn" disabled>Đọc hồ sơ</button><span class="muted" id="goHint"></span></div>
+    <details class="more"><summary>Tuỳ chọn thêm</summary><div class="opts">
+      <div><label for="asOf">Ngày dùng để xét còn hạn hay hết hạn</label><input type="date" id="asOf"><div class="muted">Để trống: lấy ngày hôm nay.</div></div>
+      <div><label for="label">Đặt tên cho hồ sơ</label><input type="text" id="label" placeholder="Để trống: dùng tên thư mục"></div>
+    </div></details>
+    <div class="err" id="err"></div>
+  </section>
+  <section class="paper"><h2>Hồ sơ đã đọc</h2><ul class="runs" id="list"></ul></section>`;
+}
+function drawPicked() {
+  $("#files").innerHTML = picked.map((f, i) => `<span class="file">📄 ${esc(f.name)}<button aria-label="Bỏ file ${esc(f.name)}" data-x="${i}">×</button></span>`).join("");
+  $("#files").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { picked.splice(+b.dataset.x, 1); drawPicked(); });
+  $("#goBtn").disabled = !picked.length;
+  $("#goHint").textContent = picked.length ? `${picked.length} file Excel${skipped ? ` (bỏ qua ${skipped} file không phải Excel)` : ""}` : "Chưa có file nào.";
+}
+function addFiles(fs) {
+  for (const f of fs) {
+    const dir = (f.webkitRelativePath || f.fullPath || "").replace(/^\//, "").split("/");
+    if (dir.length > 1 && !folder) folder = dir[0];
+    if (/\.xls[xm]$/i.test(f.name) && !/^~\$/.test(f.name)) { if (!picked.some(p => p.name === f.name)) picked.push(f); }
+    else skipped++;
+  }
+  picked.sort((a, b) => a.name.localeCompare(b.name));
+  drawPicked();
+}
+async function filesOf(items) {
+  const out = [], walk = async entry => {
+    if (entry.isFile) { const f = await new Promise((ok, no) => entry.file(ok, no)); f.fullPath = entry.fullPath; out.push(f); }
+    else if (entry.isDirectory) { const rd = entry.createReader();
+      for (let b; (b = await new Promise((ok, no) => rd.readEntries(ok, no))).length;) for (const e of b) await walk(e); }
+  };
+  for (const e of [...items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean)) await walk(e);
+  return out;
+}
+const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
+async function submit() {
+  $("#err").textContent = "";
+  const btn = $("#goBtn"); btn.disabled = true; btn.textContent = "Đang gửi…";
+  try {
+    const files = await Promise.all(picked.map(async f => ({name: f.name, data: await b64(f)})));
+    const body = {label: $("#label").value.trim() || folder, as_of: $("#asOf").value, files};
+    const r = await fetch("/api/runs", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText);
+    picked = []; folder = ""; skipped = 0;
+    go(j.id);
+  } catch (e) { $("#err").textContent = "Không gửi được: " + e.message; btn.disabled = false; btn.textContent = "Đọc hồ sơ"; }
+}
+function runState(m) {
+  if (m.status === "queued") return `<span class="state s-wait"><span class="dot"></span>Đang chờ${m.queue_pos ? ` (thứ ${m.queue_pos})` : ""}</span>`;
+  if (m.status === "running") return `<span class="state s-wait"><span class="dot"></span>Đang đọc…</span>`;
+  if (m.status === "error" || !m.summary) return `<span class="state s-bad"><span class="dot"></span>Bị lỗi</span>`;
+  return m.summary.checks ? `<span class="state s-check"><span class="dot"></span>Cần xem lại ${m.summary.checks} chỗ</span>` : `<span class="state s-ok"><span class="dot"></span>Đọc xong</span>`;
+}
+function drawList() {
+  const ul = $("#list"); if (!ul) return;
+  ul.innerHTML = runList.map(m => {
+    const s = m.summary, when = new Date(m.created * 1000).toLocaleString("vi-VN", {dateStyle: "short", timeStyle: "short"});
+    return `<li data-id="${esc(m.id)}" tabindex="0"><span class="r-name">${esc(m.label)}</span>${runState(m)}
+      <span class="r-sub">${s ? `${s.files} file, ${s.tables} bảng, ${s.rules} quy định — ` : ""}${when}</span></li>`;
+  }).join("") || `<li class="muted" style="cursor:default">Chưa có hồ sơ nào. Bắt đầu ở phần trên.</li>`;
+  ul.querySelectorAll("li[data-id]").forEach(li => { li.onclick = () => go(li.dataset.id); li.onkeydown = e => { if (e.key === "Enter") go(li.dataset.id); }; });
+}
+
+// ---------- one company ----------
+function ix() { // lookups over the store, built once per load
+  if (data._ix) return data._ix;
+  const s = data.store, blocks = {}, rules = {};
+  for (const f of s.files) for (const sh of s.data[f].sheets) for (const b of [...sh.blocks, ...(sh.other_blocks || [])]) blocks[`${f}!${b.id}`] = {file: f, sheet: sh.name, b};
+  for (const r of s.rules) rules[r.id] = r;
+  return data._ix = {blocks, rules};
+}
+const firstCell = rng => (/^[A-Z]+\d+/.exec(rng || "") || [null])[0];
+function place(target) { // "file!R4" | "file!sheet#2" | "file!sheet#2!r6" | "file!sheet#2!H" | "file!sheet#2!<key>" | "file"
+  const {blocks, rules} = ix();
+  if (rules[target]) { const r = rules[target]; return {file: r.file, sheet: r.sheet, cell: r.cell}; }
+  const parts = target.split("!"), file = parts[0];
+  for (let n = parts.length; n > 1; n--) {
+    const hit = blocks[parts.slice(0, n).join("!")]; if (!hit) continue;
+    const rest = parts.slice(n).join("!"), b = hit.b, out = {file, sheet: hit.sheet, cell: firstCell(b.range), block: b};
+    let m = /^r(\d+)$/.exec(rest);
+    if (m) { out.row = +m[1]; out.cell = (b.columns?.[0]?.letter || "A") + m[1]; }
+    else if (/^[A-Z]{1,3}$/.test(rest) && b.columns?.some(c => c.letter === rest)) { out.col = b.columns.find(c => c.letter === rest); out.cell = out.col.header_cells?.[0] || out.cell; }
+    else if (rest) out.key = rest;
+    return out;
+  }
+  return {file};
+}
+function checks() { // one item per group of flags; show: check | note, or dismissed by the person
+  const s = data.store, groups = new Map();
+  const add = (fl, base) => {
+    const show = fl.show || (fl.level === "info" ? "none" : "check"), g = fl.group || `${base.file}!${fl.id || fl.target}`;
+    const x = groups.get(g);
+    if (x) { x.cells.push(...(fl.cells || [])); return; }
+    groups.set(g, {...base, kind: fl.kind, show, group: g, fl, cells: [...(fl.cells || [])], dismissed: !!fl.dismissed});
+  };
+  for (const f of s.files) for (const fl of s.data[f].flags || []) add(fl, {file: f, sheet: fl.sheet, cell: firstCell(fl.cells?.[0])});
+  for (const fl of s.flags || []) add(fl, place(fl.target));
+  return [...groups.values()].filter(c => c.show !== "none" || c.dismissed)
+    .map(c => ({...c, text: c.fl.target ? storeFlagText(c.fl, c) : dataFlagText({...c.fl, cells: c.cells})}));
+}
+function dataFlagText(fl) {
+  const r = fl.reason || ""; let m;
+  if (fl.kind === "hidden") return /sheet is hidden/.test(r) ? "Cả sheet bị ẩn." : (m = /row (\d+)/.exec(r)) ? `Dòng ${m[1]} bị ẩn.` : (m = /column (\w+)/.exec(r)) ? `Cột ${m[1]} bị ẩn.` : tr(r);
+  if (fl.kind === "struck") return `Ô ${esc(fl.cells?.join(", "))} bị gạch ngang.`;
+  if (fl.kind === "type_odd") return (m = /row (\d+)/.exec(r)) ? `Dòng ${m[1]}: ${esc(tr(fl.detail?.value?.split(" | ")[0] || ""))}` : esc(tr(r));
+  if (fl.kind === "layout_ambiguous") return `Vùng ${esc(fl.cells?.[0])}.`;
+  return `Ô ${esc((fl.cells || []).slice(0, 4).join(", "))}${fl.cells?.length > 4 ? "…" : ""}.`;
+}
+function storeFlagText(fl, p) {
+  const r = fl.reason || ""; let m;
+  const rowOrCol = p.row ? `Dòng ${p.row}` : p.col ? `Cột «${esc(tr(p.col.header))}»` : p.key ? `Mã ${esc(p.key)}` : "";
+  if ((fl.kind === "expired" || fl.kind === "not_started") && (m = /^table valid (?:until|from) \S+ \((.+?): (.+)\), (?:before|after)/.exec(r)))
+    return `Cả bảng «${esc(tr(p.block?.what_it_is || ""))}»: ${m[1] === "its title" ? "tiêu đề" : "trang đầu của file"} ghi «${esc(m[2])}».`;
+  if (fl.kind === "expired" || fl.kind === "not_started") {
+    if ((m = /valid until (\S+), before/.exec(r))) return `${rowOrCol}: tiêu đề ghi chỉ áp dụng đến ${day(m[1])}.`;
+    if ((m = /valid from (\S+), after/.exec(r))) return `${rowOrCol}: tiêu đề ghi áp dụng từ ${day(m[1])}.`;
+    if ((m = /span (\S+)\.\.(\S+)/.exec(r))) return `${rowOrCol}: hiệu lực ${day(m[1])} – ${day(m[2])}.`;
+  }
+  if (fl.kind === "rule_unscoped") { const rule = ix().rules[fl.target]; return rule ? `«${esc(short(tr(rule.text), 120))}»` : esc(r); }
+  if (fl.kind === "total_mismatch" && (m = /row (\d+) \((\w+)\): ([A-Z]+\d+)=(\S+), data rows above sum to (\S+)/.exec(r)))
+    return `Dòng ${m[1]}: ô ${m[3]} ghi ${fmt(m[4])}, nhưng các dòng trên cộng lại ${fmt(m[5])}.`;
+  if (fl.kind === "key_conflict") {
+    if ((m = /price \[(.*?)\] is in none of the .*?\(they hold \[(.*?)\]\)/.exec(r))) return `${rowOrCol}: ghi giá ${nums(m[1])}, bảng giá hiện hành ghi ${nums(m[2])}${/old row/.test(r) ? " (chỉ khớp với dòng giá cũ hoặc bị ẩn)" : ""}.`;
+    if (/only in hidden\/old master rows/.test(r)) return `${rowOrCol}: mã này chỉ có ở dòng giá cũ hoặc bị ẩn.`;
+    if ((m = /^key (\S+): (.+?) \[(.*?)\] vs (.+?) \[(.*?)\]/.exec(r))) return `Mã ${esc(m[1])}: bảng này ghi ${nums(m[3])}, bảng ${esc(m[4])} ghi ${nums(m[5])}.`;
+  }
+  if (fl.kind === "key_dangling") return `${rowOrCol || "Dòng"}: mã ${esc(fl.key)}.`;
+  if (fl.kind === "lookup_missing") return `${rowOrCol}: mã ${fl.rows.map(x => esc(x.key)).join(", ")} không có trong bảng được tra.`;
+  if (fl.kind === "lookup_stale") return `${rowOrCol}: ${fl.rows.slice(0, 4).map(x => `ô ${esc(x.cell)} lưu ${fmt(x.saved)}, bảng gốc giờ ghi ${fmt(x.table)}`).join("; ")}.`;
+  if (fl.kind === "total_skips") return `${rowOrCol}: ${fl.cells.length > 1 ? "các ô" : "ô"} ${esc(fl.cells.join(", "))} không được cộng vào dòng tổng nào.`;
+  if (fl.kind === "formula_error" && (m = /^(\S+) shows (\S+)/.exec(r))) return `Ô ${esc(m[1])} hiện ${esc(m[2])}.`;
+  return esc(tr(r));
+}
+const nums = s => s.split(",").map(x => fmt(x.trim().replace(/'/g, ""))).join(", ");
+const short = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
+function viewChecks() {
+  const all = checks(), need = all.filter(c => c.show === "check" && !c.dismissed), notes = all.filter(c => c.show === "note" && !c.dismissed), seen = all.filter(c => c.dismissed);
+  let h = need.length ? `<div class="checklist"><h3>Cần bạn xem ${need.length} chỗ</h3>
+      <p>Những chỗ này có thể làm sai giá. Bấm “Xem” để mở đúng ô. Xem rồi thấy không sao thì bấm “Không sao”.</p>${kindGroups(need, true)}</div>`
+    : `<div class="allgood">Không còn chỗ nào có thể làm sai giá. Vẫn nên xem lại các bảng bên dưới.</div>`;
+  if (notes.length) h += `<details class="box"><summary>Ghi chú về file <span class="muted">(${notes.length} chỗ: phần bị ẩn, giá ghi bằng chữ… Không làm sai giá, chỉ để biết)</span></summary><div class="notes">${kindGroups(notes, false)}</div></details>`;
+  if (seen.length) h += `<details class="box"><summary>Bạn đã xem và thấy không sao <span class="muted">(${seen.length})</span></summary><ul class="links">${seen.map(c => {
+      const fx = (data.fixes || []).find(x => x.kind === "point" && x.group === c.group);
+      return `<li>${esc((KIND[c.kind] || [c.kind])[0])}: <span class="muted">${esc(c.file)}${c.sheet ? ` › ${esc(tr(c.sheet))}` : ""}</span> ${c.text} ${fx ? `<button class="linkbtn" data-undo="${esc(fx.id)}">Hoàn tác</button>` : ""}</li>`; }).join("")}</ul></details>`;
+  return h;
+}
+function kindGroups(list, canOk) {
+  const kinds = Object.keys(KIND).filter(k => list.some(c => c.kind === k)).concat([...new Set(list.map(c => c.kind))].filter(k => !KIND[k]));
+  return kinds.map((k, i) => { const items = list.filter(c => c.kind === k), [t, w] = KIND[k] || [k, ""];
+    return `<details class="kind" ${canOk && i === 0 && list.length <= 30 ? "open" : ""}><summary>${esc(t)} <span class="n">${items.length}</span></summary>
+      ${w ? `<div class="what">${esc(w)}</div>` : ""}<ul>${items.map(c => `<li><span class="at">${esc(c.file)}${c.sheet ? ` › ${esc(tr(c.sheet))}` : ""}</span><span>${c.text}</span>
+      ${c.sheet ? `<button class="see" data-go="${esc(JSON.stringify([c.file, c.sheet, c.cell]))}">Xem</button>` : ""}
+      ${canOk ? `<button class="see ok" data-ok="${esc(c.group)}" data-okfile="${esc(c.file)}">Không sao</button>` : ""}</li>`).join("")}</ul></details>`; }).join("");
+}
+function fileFacts(f) {
+  const d = data.store.data[f], routes = {};
+  for (const sh of d.sheets) for (const b of sh.blocks) routes[b.route || "other"] = (routes[b.route || "other"] || 0) + 1;
+  const n = checks().filter(c => c.file === f && c.show === "check" && !c.dismissed).length;
+  const words = Object.entries(routes).map(([r, c]) => `${c} ${(ROUTE[r] || "bảng").toLowerCase()}`).join(", ") || "không có bảng";
+  return {words, n};
+}
+function viewRun() {
+  const m = data.meta, s = data.store;
+  let h = `<div class="top"><button class="back" id="backBtn">← Tất cả hồ sơ</button>${s ? langSwitch() : ""}</div>`;
+  if (m.status === "queued" || m.status === "running") return h + viewProgress(m);
+  if (m.status === "error" || !s) return h + `<section class="paper"><h2>Không đọc xong được hồ sơ này</h2>
+      <p class="lead">Quá trình bị dừng giữa chừng. Bạn có thể thử đọc lại, hoặc gửi phần “Chi tiết kỹ thuật” cho người phụ trách hệ thống.</p>${techBox(true)}</section>`;
+  if (!view.file || !s.data[view.file]) view.file = s.files[0];
+  const tables = s.files.reduce((n, f) => n + s.data[f].sheets.reduce((k, sh) => k + sh.blocks.length, 0), 0);
+  h += `<section class="paper"><p class="title">${esc(m.label)}</p>
+    <div class="facts">${s.files.length} file, ${tables} bảng, ${s.rules.length} quy định. Còn hạn hay hết hạn xét theo ngày ${day(s.as_of)}.</div>
+    <p class="howto">Hệ thống hiểu sai chỗ nào thì bấm ngay vào chỗ đó để sửa: <b>loại bảng</b>, <b>nhãn cột</b>, <b>một ô</b>, hoặc <b>“Sai?”</b> cạnh một quan hệ. Sửa xong hệ thống tự đọc lại.</p>${viewFixes()}`;
+  h += viewChecks() + viewRelations();
+  h += `<h3>Nội dung từng file</h3><div class="picker" role="tablist">${s.files.map(f => { const x = fileFacts(f);
+      return `<button role="tab" aria-selected="${f === view.file}" class="${f === view.file ? "on" : ""}" data-file="${esc(f)}"><b>${esc(f)}</b><span>${esc(x.words)}</span>${x.n ? `<span class="warns">${x.n} chỗ cần xem</span>` : ""}</button>`; }).join("")}</div>`;
+  h += viewFile();
+  h += techBox() + `</section>`;
+  return h;
+}
+function viewFile() {
+  const d = data.store.data[view.file], sheets = d.sheets;
+  if (!view.sheet || !sheets.some(x => x.name === view.sheet)) view.sheet = (sheets.find(x => x.blocks.length) || sheets[0]).name;
+  const sh = sheets.find(x => x.name === view.sheet);
+  let h = sheets.length > 1 ? `<div class="tabs" role="tablist">${sheets.map(x => `<button role="tab" data-sheet="${esc(x.name)}" class="${x.name === sh.name ? "on" : ""} ${x.state !== "visible" ? "hid" : ""}">${esc(tr(x.name))}${x.state !== "visible" ? " (sheet ẩn)" : ""}</button>`).join("")}</div>` : "";
+  if (sheets.length === 1 && tr(sh.name) !== sh.name) h += `<div class="muted" style="margin-bottom:10px">Sheet: ${esc(tr(sh.name))} (${esc(sh.name)})</div>`;
+  const flagged = {};
+  for (const fl of d.flags || []) if (fl.sheet === sh.name && fl.kind !== "hidden") for (const c of expand(fl.cells || [])) (flagged[c] = flagged[c] || []).push(fl);
+  const blocks = [...sh.blocks, ...(sh.other_blocks || [])].sort((a, b) => rowOf(a.range) - rowOf(b.range));
+  if (sh.blocks.length) h += `<div class="legend"><span><i style="background:var(--mark)"></i>có cảnh báo</span><span><i style="background:var(--mark-soft)"></i>hệ thống chưa chắc</span>
+    <span><i style="background-image:linear-gradient(225deg,var(--blue) 6px,transparent 6px)"></i>có ghi chú trong ô</span><span>Bấm vào một ô để xem hệ thống đọc ra gì.</span></div>`;
+  for (const b of blocks) h += b.records ? viewTable(b, sh, flagged) : viewTextBlock(b, sh);
+  if (!blocks.length) h += `<p class="muted">Sheet này trống hoặc không có gì hệ thống đọc được.</p>`;
+  const rules = data.store.rules.filter(r => r.file === view.file && r.sheet === sh.name);
+  if (rules.length) h += `<h3>Quy định tìm thấy trên sheet này (${rules.length})</h3><ul class="rules">${rules.map(r => `<li>${both(r.text)}
+      <div class="to">Lấy từ ${esc(SOURCE[r.source] || r.source)}, ô ${esc(r.cell)}. Áp dụng cho: ${r.scopes.map(scopeText).join("; ") || "<b>chưa rõ</b>"}</div></li>`).join("")}</ul>`;
+  return h;
+}
+const rowOf = rng => +((/\d+/.exec(rng || "") || [0])[0]);
+function expand(cells) { // "A1:E7" -> every cell, small ranges only
+  const out = [];
+  for (const c of cells) { const m = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(c);
+    if (!m) { out.push(c); continue; }
+    const col = s => [...s].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0), let_ = n => { let s = ""; for (; n; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+    if ((col(m[3]) - col(m[1]) + 1) * (m[4] - m[2] + 1) > 400) { out.push(m[1] + m[2]); continue; }
+    for (let r = +m[2]; r <= +m[4]; r++) for (let k = col(m[1]); k <= col(m[3]); k++) out.push(let_(k) + r); }
+  return out;
+}
+function scopeText(sc) {
+  const p = place(sc.id), what = p.block ? `bảng «${esc(tr(p.block.what_it_is || p.block.id))}»` : "";
+  const there = p.file !== view.file ? ` trong file ${esc(p.file)}` : p.sheet && p.sheet !== view.sheet ? ` ở sheet ${esc(tr(p.sheet))}` : "";
+  const sure = sc.status === "inferred" ? "" : "";
+  if (sc.kind === "file") return `<b>cả file ${esc(sc.id)}</b>`;
+  if (sc.kind === "sheet") return `<b>cả sheet ${esc(tr(sc.id.split("!").slice(1).join("!")))}</b>${there}`;
+  if (sc.kind === "block") return `<b>${what}</b>${there}${sure}`;
+  if (sc.kind === "record") return `<b>dòng ${p.row} của ${what}</b>${there}`;
+  if (sc.kind === "column") return `<b>cột «${esc(tr(p.col?.header || ""))}» của ${what}</b>${there}`;
+  if (sc.kind === "value") return `<b>ô ${esc(sc.id.split("!").pop())}</b>${there}`;
+  return esc(sc.id);
+}
+function viewTable(b, sh, flagged) {
+  const cols = b.columns || [];
+  let h = `<div class="blk"><div class="blk-h"><b>${esc(tr(b.what_it_is || "Bảng"))}</b><button class="pill r-${esc(b.route)} pick" data-route="${esc(b.id)}" title="Bấm để đổi loại bảng">${esc(ROUTE[b.route] || "Bảng")} ▾</button>${b.route_origin === "user" ? `<span class="you">bạn đã sửa</span>` : ""}${b.marked_old ? `<span class="pill r-old">bản cũ</span>` : ""}<span class="range">vùng ${esc(b.range)}</span></div>`;
+  if (b.route === "master" && !b.period) h += `<div class="blk-note muted">Hiệu lực: file không ghi. <button class="linkbtn" data-period="${esc(b.id)}">Ghi hiệu lực</button></div>`;
+  if (tr(b.what_it_is) !== b.what_it_is) h += `<div class="blk-note muted">${esc(b.what_it_is)}</div>`;
+  if (b.period) h += `<div class="blk-note">Hiệu lực: ${b.period.valid_from ? `từ ${day(b.period.valid_from)} ` : ""}${b.period.valid_to ? `đến ${day(b.period.valid_to)}` : ""} <span class="muted">(${b.period.source === "user" ? "bạn đã sửa" : `${b.period.source === "file" ? "ghi ở trang đầu của file" : "ghi ở tiêu đề"}: «${esc(b.period.quote)}»`})</span> <button class="linkbtn" data-period="${esc(b.id)}">Sửa</button></div>`;
+  const spans = cols.filter(c => c.valid_from || c.valid_to);
+  if (spans.length) h += `<div class="blk-note warn">${spans.map(c => `Cột «${esc(tr(c.header))}»: áp dụng ${c.valid_from ? `từ ${day(c.valid_from)} ` : ""}${c.valid_to ? `đến ${day(c.valid_to)}` : ""}`).join(". ")}.</div>`;
+  const cs = calcsOf(b), fx = new Set(cs.filter(c => c.cells > 1).map(c => c.letter));
+  h += viewCalcs(cs);
+  h += `<div class="scroll"><table class="grid"><thead><tr><th class="rn">Dòng</th>${cols.map(c => `<th class="${(c.header_cells || []).includes(view.focus) ? "focus" : ""}">${both(c.header || headerAbove(b, c.letter) || c.letter)}${fx.has(c.letter) ? `<span class="fx" title="Cột này tính bằng công thức, xem “Cách tính” phía trên">ƒ</span>` : ""}<button class="role pick" data-role="${esc(b.id + "|" + c.letter)}" title="Bấm để đổi nhãn cột">${ROLE[c.role] || "mô tả"}${c.role_status === "confirmed" ? " ✓" : ""} ▾</button>${c.valid_to || c.valid_from ? `<span class="valid">có thời hạn</span>` : ""}</th>`).join("")}</tr></thead><tbody>`;
+  for (const rec of b.records || []) {
+    h += `<tr class="${rec.hidden ? "hid" : ""} ${rec.struck ? "struck" : ""} k-${esc(rec.kind)}"><td class="rn">${rec.row}${rec.hidden ? " ẩn" : ""}</td>${cols.map(c => {
+      const v = rec.values[c.letter]; if (!v) return `<td></td>`;
+      const cls = [v.corrected ? "fixed" : flagged[v.cell] ? "flagged" : v.status !== "certain" ? "unsure" : "", v.comment ? "has-note" : "", view.focus === v.cell ? "focus" : "",
+        ["decimal", "percent"].includes(v.norm_type) ? "num" : ""].join(" ");
+      return `<td class="${cls}" data-cell="${esc(v.cell)}" data-b="${esc(b.id)}" data-r="${rec.row}" data-l="${esc(c.letter)}">${shown(v)}</td>`; }).join("")}</tr>`;
+  }
+  return h + `</tbody></table></div></div>`;
+}
+function headerAbove(b, letter) { // a table part under a section line has the header row of the part above
+  const up = b.header_from && ix().blocks[`${view.file}!${b.header_from}`];
+  return up?.b.columns?.find(c => c.letter === letter)?.header || "";
+}
+function calcsOf(b) { return (data.store.calcs || []).filter(c => c.file === view.file && c.sheet === view.sheet && c.block === b.id); }
+function calcOfCell(b, letter, cell) { return calcsOf(b).find(c => c.letter === letter && c.cell === cell) || calcsOf(b).find(c => c.letter === letter && c.cells > 1 && !c.row); }
+const OPS = [[/\*/g, " × "], [/\//g, " ÷ "], [/<>/g, " ≠ "], [/>=/g, " ≥ "], [/<=/g, " ≤ "], [/""/g, "“trống”"], [/&/g, " & "]];
+function exprHtml(parts) { // a formula as the system read it: references by name, lookups in words, functions explained on hover
+  let ps = parts, blank = false;
+  if (ps.length > 3 && ps[0] === "IF(" && typeof ps[1] === "object" && /^="", "", $/.test(ps[2]) && typeof ps.at(-1) === "string" && ps.at(-1).endsWith(")")) {
+    ps = [...ps.slice(3, -1), ps.at(-1).slice(0, -1)].filter(x => x !== ""); blank = true; // IF(code="", "", …): a line of a form left empty
+  }
+  const out = ps.map(p => {
+    if (typeof p === "string") { let t = p; for (const [re, to] of OPS) t = t.replace(re, to);
+      return esc(t).replace(/\b([A-Z][A-Z0-9.]+)\(/g, (m, f) => FN[f] ? `<abbr class="fn" title="${esc(FN[f])}">${f}</abbr>(` : m); }
+    if (p.lookup) { const l = p.lookup;
+      return `<span class="look">tra bảng «${esc(tr(l.table))}»${l.sheet !== view.sheet ? ` <span class="muted">(sheet ${esc(tr(l.sheet))})</span>` : ""}: lấy ${l.value ? `«${esc(trPath(l.value))}»` : `cột chọn theo ${exprHtml(l.choose || [])}`} ở dòng có «${esc(trPath(l.key))}» ${l.match === "exact" ? "bằng" : "lớn nhất mà không quá"} ${exprHtml(l.by)}</span>`; }
+    return refHtml(p);
+  }).join("");
+  return out + (blank ? ` <span class="muted">(để trống khi dòng chưa có mã)</span>` : "");
+}
+const trPath = t => tr(t) !== t ? tr(t) : t.split(" / ").map(tr).join(" / "); // "Offer by condition / A": the whole header, else each level
+function refHtml(p) {
+  return `<span class="ref">${p.sheet && p.sheet !== view.sheet ? `${esc(tr(p.sheet))}: ` : ""}${p.headers ? "tiêu đề của " : ""}«${esc(trPath(p.name))}»${p.rows ? ` dòng ${p.rows[0]}–${p.rows[1]}` : ""}${p.value != null ? ` <span class="v">= ${esc(/^-?[\d.]+$/.test(p.value) ? fmt(p.value) : tr(p.value))}</span>` : ""}</span>`;
+}
+function viewCalcs(cs) {
+  if (!cs.length) return "";
+  const col = cs.filter(c => c.cells > 1 && !c.row), one = cs.filter(c => !(c.cells > 1 && !c.row));
+  const line = c => `<li><b>${c.cells > 1 && !c.row ? `Cột «${esc(trPath(c.header || c.letter))}»` : `«${esc(trPath(c.label || c.header || c.cell))}»`}</b> = ${exprHtml(c.expr)}${c.cells > 1 && !c.row ? ` <span class="muted">(chép cho ${c.cells} dòng)</span>` : ` <span class="muted">(ô ${esc(c.cell)})</span>`}</li>`;
+  let h = `<div class="calcs"><div class="calcs-h">Cách tính trong bảng này</div>`;
+  if (col.length) h += `<ul>${col.map(line).join("")}</ul>`;
+  if (one.length) h += one.length > 4 || col.length ? `<details><summary>Dòng tổng, thuế và các ô tính riêng (${one.length})</summary><ul>${one.map(line).join("")}</ul></details>` : `<ul>${one.map(line).join("")}</ul>`;
+  return h + `</div>`;
+}
+function shown(v) {
+  if (v.norm_type === "decimal") return fmt(v.norm);
+  if (v.norm_type === "percent") return fmt(String(+(Number(v.norm) * 100).toFixed(6))) + "%";
+  if (v.norm_type === "date") return day(v.norm);
+  return esc(tr(String(v.raw)));
+}
+function viewTextBlock(b, sh) {
+  const texts = (sh.texts || []).filter(t => t.block === b.id);
+  if (!texts.length) return "";
+  return `<div class="blk"><div class="blk-h"><b>${esc(tr(b.what_it_is || "Chữ trên sheet"))}</b><span class="pill r-${esc(b.route)}">${esc(ROUTE[b.route] || "Chữ")}</span><span class="range">vùng ${esc(b.range)}</span></div>
+    <ul class="texts">${texts.map(t => `<li class="${view.focus === t.cell ? "focus" : ""}"><span class="c">${esc(t.cell)}</span><span>${both(t.text)}</span></li>`).join("")}</ul></div>`;
+}
+let tableName = function (id) { // reassigned while the relations are drawn, to name groups of copies // «what it is» (file › sheet), a button that opens the table
+  const p = place(id), name = p.block ? tr(p.block.what_it_is || p.block.id) : (p.sheet ? tr(p.sheet) : id);
+  return `<button class="linkbtn" data-go="${esc(JSON.stringify([p.file, p.sheet, p.block ? firstCell(p.block.range) : null]))}">«${esc(name)}»</button> <span class="muted">(${esc(p.file)}${p.sheet ? ` › ${esc(tr(p.sheet))}` : ""}${p.block ? `, vùng ${esc(p.block.range)}` : ""})</span>`;
+}
+function clusters(rels) { // groups of tables joined by these relations
+  const up = {}, find = x => up[x] && up[x] !== x ? (up[x] = find(up[x])) : x;
+  for (const r of rels) up[find(r.from)] = find(r.to);
+  const out = {};
+  for (const r of rels) for (const x of [r.from, r.to]) (out[find(x)] = out[find(x)] || new Set()).add(x);
+  return Object.values(out).map(x => [...x]);
+}
+const CHOSEN = {only: "", formula: "vì báo giá đọc bảng này bằng công thức", "same file": "vì nằm cùng file", current: "vì là bản đang dùng", newest: "vì là bản mới nhất"};
+let shownRels = [];
+const wrong = (r, opts) => { shownRels.push([r, opts]); return ` <button class="linkbtn wrong" data-wrong="${shownRels.length - 1}">Sai?</button>`; };
+function viewRelations() {
+  shownRels = [];
+  // Exact copies (a list pasted into several files) read as one table: «name» and N copies.
+  const copies = clusters((data.store.relations || []).filter(r => r.kind === "copy" && !r.shape && !r.part)), rep = {}, more = {};
+  for (const g of copies) { g.sort(); for (const x of g) rep[x] = g[0]; more[g[0]] = g.length - 1; }
+  const seenPair = new Set(), R = x => rep[x] || x;
+  const rels = (data.store.relations || []).filter(r => !(r.kind === "copy" && !r.shape && !r.part)).map(r => ({...r, from: R(r.from), to: R(r.to), newer: r.newer && R(r.newer)}))
+    .filter(r => { const k = [r.kind, r.from, r.to].join("|"); return r.from !== r.to && !seenPair.has(k) && seenPair.add(k); });
+  const name0 = tableName; tableName = id => name0(id) + (more[id] ? ` <span class="muted">và ${more[id]} bản giống hệt</span>` : "");
+  if (!rels) return `<details class="box"><summary>Các bảng liên quan với nhau thế nào</summary><p class="muted">Hồ sơ này được đọc bằng bản cũ của hệ thống. Đọc lại hồ sơ để xem phần này.</p></details>`;
+  const of = k => rels.filter(r => r.kind === k);
+  const sec = (title, what, items) => items.length ? `<details class="rel" ${title === "Phiên bản cũ và mới" ? "open" : ""}><summary><b>${title}</b> <span class="n">${items.length}</span></summary><p class="muted rel-what">${what}</p><ul class="links">${items.join("")}</ul></details>` : "";
+  let h = "";
+  h += sec("Phiên bản cũ và mới", "Cùng một bảng nhưng khác thời điểm. Khi lập báo giá chỉ dùng bản mới, trừ khi xét một việc của ngày cũ.",
+    of("version").map(r => { const old = r.newer === r.from ? r.to : r.from;
+      const opts = [...(r.newer ? [["Ngược lại: bản kia mới là bản mới", "flip"]] : []), ["Hai bảng này không phải hai phiên bản của nhau", "none"]];
+      return r.newer ? `<li>${tableName(old)} là <b>bản cũ</b> của ${tableName(r.newer)}${r.changed ? ` — ${r.changed}/${r.compared || r.shared} giá đã đổi` : ""}.${r.corrected ? ` <span class="you">bạn đã sửa</span>` : ""}${wrong(r, opts)}</li>`
+        : `<li>${tableName(r.from)} và ${tableName(r.to)} có thể là hai phiên bản của một bảng; hệ thống <b>chưa biết bản nào mới hơn</b>.${wrong(r, opts)}</li>`; }));
+  h += copies.length ? sec("Bản sao giống hệt", "Cùng một danh sách được chép vào nhiều file. Ở các mục khác chỉ ghi một tên cho cả nhóm.",
+    copies.map(g => `<li>${g.map(name0).join(", ")}${wrong({from: g[0], to: g[1]}, [["Các bảng này không giống nhau", "none"]])}</li>`)) : "";
+  h += sec("Cùng giá", "Hai bảng ghi cùng giá cho các mã chung: một bảng chép từ bảng kia, hoặc gom nhiều bảng làm một.",
+    of("copy").map(r => `<li>${tableName(r.from)} <b>cùng giá với</b> ${tableName(r.to)}${r.shape ? " (một bảng ghi mỗi loại một dòng, bảng kia ghi mỗi loại một cột)" : ""}${r.part ? " (chỉ một phần mã trùng nhau)" : ""}.${wrong(r, [["Hai bảng này không cùng giá", "none"]])}</li>`));
+  h += sec("Lấy số từ bảng khác", "Ô trong bảng này là công thức đọc số từ bảng kia.",
+    of("derives").map(r => `<li>${tableName(r.from)} lấy số từ ${tableName(r.to)} (${r.cells} ô công thức)${(r.lookups || []).length ? `: <ul>${r.lookups.map(l => `<li>cột «${esc(trPath(l.header || l.letter))}» lấy ${l.value ? `«${esc(trPath(l.value))}»` : "một cột"} ở dòng có «${esc(trPath(l.key))}» ${l.match === "exact" ? "bằng" : "lớn nhất mà không quá"} ${esc(l.by.replace(/«([^»]*)»(\(=[^)]*\))?/g, (m, x) => `«${trPath(x)}»`))}</li>`).join("")}</ul>` : "."}</li>`));
+  const uses = {}; for (const r of of("uses")) (uses[r.from] = uses[r.from] || []).push(r);
+  h += sec("Dữ liệu cũ dùng mã của bảng nào", "Báo giá cũ, hợp đồng… ghi mã sản phẩm. Hệ thống so giá của chúng với đúng bảng này.",
+    Object.entries(uses).map(([rec, rs]) => `<li>${tableName(rec)} dùng mã của: <ul>${rs.map(r => `<li>${tableName(r.to)}${wrong(r, [["Không, dữ liệu này không dùng bảng đó", "none"]])}${r.others.length ? ` — chọn bảng này ${/^valid on/.test(r.chosen_by) ? `vì còn hiệu lực ngày ${day(r.chosen_by.slice(9))}` : CHOSEN[r.chosen_by] || ""}, không dùng ${r.others.map(tableName).join(", ")}` : ""}</li>`).join("")}</ul></li>`));
+  h += sec("Cùng nói về một nhóm mã", "Mỗi bảng ghi một loại thông tin khác nhau về cùng các mã (ví dụ giá bán, giá vốn, tồn kho).",
+    clusters(of("complement")).map(g => `<li>${g.map(tableName).join(", ")}</li>`));
+  tableName = name0;
+  return `<details class="box" open><summary>Các bảng liên quan với nhau thế nào</summary><p class="muted">Bấm vào từng nhóm để xem. Câu nào sai thì bấm “Sai?”.</p>${h || `<p class="muted">Không thấy bảng nào liên quan với nhau.</p>`}</details>`;
+}
+function langSwitch() {
+  const t = data.meta.translate, has = Object.keys(data.translation || {}).length;
+  if (t === "queued" || t === "running") return `<span class="muted">Đang dịch sang tiếng Việt…${has ? "" : ""}</span>`;
+  if (!has) return `<button class="go small ghost" id="trBtn">Dịch sang tiếng Việt</button>`;
+  return `<div class="lang" role="group" aria-label="Ngôn ngữ"><button data-lang="vi" class="${vi ? "on" : ""}">Tiếng Việt</button><button data-lang="orig" class="${vi ? "" : "on"}">Bản gốc</button></div>`;
+}
+function viewProgress(m) {
+  const wait = m.status === "queued" || /chờ/.test(m.stage || ""), el = m.started ? (Date.now() / 1000 - m.started) : 0;
+  const rows = [["Đọc file Excel", "tìm các bảng, cột, quy định và chỗ đáng ngờ", !wait], ["Dịch sang tiếng Việt", "để bạn đọc dễ hơn", false]];
+  return `<section class="paper"><h2>${wait ? "Đang chờ đến lượt" : "Đang đọc hồ sơ"}</h2>
+    <p class="lead">${wait ? "Hệ thống đọc từng hồ sơ một. Hồ sơ này sẽ bắt đầu ngay khi hồ sơ trước xong." : `Đã đọc ${mins(el)}. Bạn có thể đóng trang và quay lại sau.`}</p>
+    <ol class="progress">${rows.map(([t, s, now], i) => `<li class="${now ? "now" : ""}"><div class="step-n">${i + 1}</div><div><b>${t}</b><div class="muted">${s}${now && m.calls ? ` — đã xong ${m.calls} bước nhỏ` : ""}</div></div></li>`).join("")}</ol></section>`;
+}
+function techBox(open) {
+  return `<details class="box" ${open ? "open" : ""}><summary>Chi tiết kỹ thuật <span class="muted">(dành cho người kiểm tra hệ thống)</span></summary>
+    <pre class="log">${esc(data.log || "Chưa có nhật ký.")}</pre></details>`;
+}
+function gotoPlace(file, sheet, cell) {
+  view = {file, sheet, focus: cell}; render(true);
+  setTimeout(() => { const el = document.querySelector(".focus"); if (el) el.scrollIntoView({block: "center", inline: "center", behavior: "smooth"}); }, 30);
+}
+function cellPop(td) {
+  const sh = data.store.data[view.file].sheets.find(x => x.name === view.sheet), b = sh.blocks.find(x => x.id === td.dataset.b);
+  const rec = b.records.find(r => r.row === +td.dataset.r), v = rec.values[td.dataset.l], col = b.columns.find(c => c.letter === td.dataset.l);
+  const fls = (data.store.data[view.file].flags || []).filter(fl => fl.sheet === sh.name && expand(fl.cells || []).includes(v.cell));
+  const TYPE = {decimal: "số", percent: "tỉ lệ %", date: "ngày", text: "chữ"};
+  let h = `<dl><dt>Ô</dt><dd>${esc(v.cell)}${tr(String(v.raw)) !== String(v.raw) ? "" : ""}</dd><dt>Trong file ghi</dt><dd>${esc(v.raw)}</dd>`;
+  if (v.norm_type === "text" && tr(String(v.raw)) !== String(v.raw)) h += `<dt>Nghĩa là</dt><dd>${esc(tr(String(v.raw)))}</dd>`;
+  else h += `<dt>Hệ thống đọc là</dt><dd>${shown(v)} <span class="muted">(${TYPE[v.norm_type] || esc(v.norm_type)})</span></dd>`;
+  h += `<dt>Cột</dt><dd>${esc(tr(col?.header || td.dataset.l))}${ROLE[col?.role] ? ` <span class="muted">(${ROLE[col.role]})</span>` : ""}</dd>`;
+  if (v.formula) { const c = calcOfCell(b, td.dataset.l, v.cell);
+    h += `<dt>Cách tính</dt><dd>${c ? exprHtml(c.expr) : ""}<div class="muted formula">${esc(v.formula)}</div></dd>`; }
+  if (v.status !== "certain") h += `<dt>Độ chắc</dt><dd class="w">${v.status === "inferred" ? "hệ thống tự suy ra" : "chưa chắc chắn"}</dd>`;
+  if (rec.hidden) h += `<dt></dt><dd class="w">Dòng này bị ẩn trong file.</dd>`;
+  if (rec.struck) h += `<dt></dt><dd class="w">Dòng này bị gạch ngang.</dd>`;
+  for (const fl of fls) h += `<dt>Cảnh báo</dt><dd class="w">${esc((KIND[fl.kind] || [fl.kind])[0])}</dd>`;
+  if (v.comment) h += `<dt>Ghi chú trong ô</dt><dd>${both(v.comment)}</dd>`;
+  const fx = (data.fixes || []).find(x => x.kind === "value" && x.file === md5(view.file) && x.sheet === sh.name && x.cell === v.cell);
+  if (v.corrected) h += `<dt></dt><dd class="w">Bạn đã sửa ô này (hệ thống đọc là ${esc(v.corrected.norm ?? "")}). ${fx ? `<button class="linkbtn" data-undo="${esc(fx.id)}">Hoàn tác</button>` : ""}</dd>`;
+  h += `</dl><form class="edit" id="fixForm"><label for="fixVal">Hệ thống đọc sai? Sửa thành</label><div><input id="fixVal" value="${esc(v.norm ?? "")}"><button class="go small">Lưu</button></div></form>`;
+  const p = $("#pop"); p.innerHTML = h; p.hidden = false; placePop(td);
+  $("#fixForm").onsubmit = e => { e.preventDefault(); sendFix({item: {kind: "value", file: md5(view.file), sheet: sh.name, cell: v.cell, value: $("#fixVal").value.trim()}}); };
+  p.querySelectorAll("[data-undo]").forEach(x => x.onclick = () => sendFix({undo: x.dataset.undo}));
+}
+function placePop(el) {
+  const p = $("#pop"), r = el.getBoundingClientRect();
+  p.style.left = Math.max(8, Math.min(r.left, innerWidth - 436)) + "px";
+  p.style.top = (r.bottom + 6 + p.offsetHeight > innerHeight ? Math.max(8, r.top - 6 - p.offsetHeight) : r.bottom + 6) + "px";
+}
+function menu(el, title, options, pick) { // options: [label, value, selected]
+  const p = $("#pop");
+  p.innerHTML = `<div class="menu-h">${title}</div>${options.map(([t, , on], i) => `<button class="menu-i ${on ? "on" : ""}" data-i="${i}">${on ? "✓ " : ""}${esc(t)}</button>`).join("")}`;
+  p.hidden = false; placePop(el);
+  p.querySelectorAll("[data-i]").forEach(b => b.onclick = () => pick(options[+b.dataset.i][1]));
+}
+const md5 = f => data.store.data[f]?.md5;
+const idParts = id => { const i = id.indexOf("!"); return {file: id.slice(0, i), block: id.slice(i + 1)}; };
+async function sendFix(body) {
+  $("#pop").hidden = true; $("#busy").hidden = false;
+  try {
+    const r = await fetch(`/api/runs/${encodeURIComponent(current)}/fix`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.statusText);
+    data = await (await fetch("/api/runs/" + encodeURIComponent(current))).json();
+    render(true);
+  } catch (e) { alert("Không lưu được: " + e.message); }
+  $("#busy").hidden = true;
+}
+function viewFixes() {
+  const fx = data.fixes || []; if (!fx.length) return "";
+  const names = Object.fromEntries(data.store.files.map(f => [md5(f), f])), blk = (m, b) => { const x = ix().blocks[`${names[m]}!${b}`]; return `«${esc(tr(x?.b.what_it_is || b))}»`; };
+  const say = x => ({route: () => `Bảng ${blk(x.file, x.block)} là: ${esc(ROUTE[x.value] || x.value)}`,
+    role: () => `Cột ${esc(x.letter)} của ${blk(x.file, x.block)}: ${esc(ROLE[x.value] || "mô tả")}`,
+    value: () => `Ô ${esc(x.cell)} (${esc(names[x.file])} › ${esc(tr(x.sheet))}): ${esc(x.value)}`,
+    period: () => `Hiệu lực của ${blk(x.file, x.block)}: ${x.valid_from ? day(x.valid_from) : "…"} – ${x.valid_to ? day(x.valid_to) : "…"}`,
+    relation: () => `${blk(x.a.file, x.a.block)} và ${blk(x.b.file, x.b.block)}: ${x.value === "flip" ? "bản mới / bản cũ ngược lại" : "không liên quan"}`,
+    point: () => `Đã xem, không sao: ${esc(x.group.split("!").slice(1).join(" › "))}`}[x.kind] || (() => esc(x.kind)))();
+  return `<details class="box fixes"><summary>Bạn đã sửa ${fx.length} chỗ</summary><ul class="links">${fx.map(x => `<li>${say(x)} <span class="muted">${esc(x.at || "")}</span> <button class="linkbtn" data-undo="${esc(x.id)}">Hoàn tác</button></li>`).join("")}</ul></details>`;
+}
+document.addEventListener("click", e => { if (!e.target.closest("#pop") && !e.target.closest("td[data-cell]")) $("#pop").hidden = true; });  // menu buttons stop the click
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#pop").hidden = true; });
+
+function bindAll() {
+  const on = (sel, f) => document.querySelectorAll(sel).forEach(f);
+  if (!current) {
+    const zone = $("#drop");
+    zone.onclick = () => $("#pick").click(); zone.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#pick").click(); } };
+    $("#dirLink").onclick = () => $("#pickDir").click();
+    for (const inp of [$("#pick"), $("#pickDir")]) inp.onchange = () => { addFiles([...inp.files]); inp.value = ""; };
+    zone.ondragover = e => { e.preventDefault(); zone.classList.add("over"); };
+    zone.ondragleave = () => zone.classList.remove("over");
+    zone.ondrop = async e => { e.preventDefault(); zone.classList.remove("over"); addFiles(await filesOf(e.dataTransfer.items)); };
+    $("#goBtn").onclick = submit;
+    drawPicked(); drawList();
+    return;
+  }
+  $("#backBtn").onclick = () => go(null);
+  on("[data-lang]", b => b.onclick = () => { vi = b.dataset.lang === "vi"; render(true); });
+  const trb = $("#trBtn"); if (trb) trb.onclick = async () => { trb.disabled = true; data.meta = await (await fetch(`/api/runs/${encodeURIComponent(current)}/translate`, {method: "POST"})).json(); render(true); };
+  on("[data-file]", b => b.onclick = () => { view = {file: b.dataset.file, sheet: null, focus: null}; render(true); });
+  on("[data-sheet]", b => b.onclick = () => { view.sheet = b.dataset.sheet; view.focus = null; render(true); });
+  on("[data-go]", b => b.onclick = () => gotoPlace(...JSON.parse(b.dataset.go)));
+  on("td[data-cell]", td => td.onclick = e => { e.stopPropagation(); cellPop(td); });
+  on("[data-undo]", b => b.onclick = () => sendFix({undo: b.dataset.undo}));
+  on("[data-ok]", b => b.onclick = () => sendFix({item: {kind: "point", group: b.dataset.ok, files: [md5(b.dataset.okfile)], value: "ok"}}));
+  on("[data-wrong]", b => b.onclick = e => { e.stopPropagation(); const [r, opts] = shownRels[+b.dataset.wrong];
+    menu(b, "Sai ở đâu?", opts, v => sendFix({item: {kind: "relation", a: {file: md5(idParts(r.from).file), block: idParts(r.from).block}, b: {file: md5(idParts(r.to).file), block: idParts(r.to).block}, value: v}})); });
+  on("[data-route]", b => b.onclick = e => { e.stopPropagation(); const blk = ix().blocks[`${view.file}!${b.dataset.route}`].b;
+    menu(b, "Bảng này là gì?", Object.entries(ROUTE).map(([k, t]) => [t, k, k === blk.route]), v => sendFix({item: {kind: "route", file: md5(view.file), block: blk.id, value: v}})); });
+  on("[data-role]", b => b.onclick = e => { e.stopPropagation(); const [bid, letter] = b.dataset.role.split("|"), col = ix().blocks[`${view.file}!${bid}`].b.columns.find(c => c.letter === letter);
+    menu(b, `Cột ${letter} chứa gì?`, [...Object.entries(ROLE), ["text", "mô tả"]].map(([k, t]) => [t, k, k === (col.role || "text")]), v => sendFix({item: {kind: "role", file: md5(view.file), block: bid, letter, value: v}})); });
+  on("[data-period]", b => b.onclick = e => { e.stopPropagation(); const blk = ix().blocks[`${view.file}!${b.dataset.period}`].b, p = blk.period || {};
+    const pop = $("#pop"); pop.innerHTML = `<form class="edit" id="perForm"><div class="menu-h">Bảng này áp dụng</div><label>từ ngày<input type="date" id="pf" value="${esc(p.valid_from || "")}"></label><label>đến ngày<input type="date" id="pt" value="${esc(p.valid_to || "")}"></label><button class="go small">Lưu</button></form>`;
+    pop.hidden = false; placePop(b);
+    $("#perForm").onsubmit = ev => { ev.preventDefault(); sendFix({item: {kind: "period", file: md5(view.file), block: blk.id, valid_from: $("#pf").value, valid_to: $("#pt").value}}); }; });
+}
+
+(async () => { runList = await (await fetch("/api/runs")).json(); route(); })();
+</script>
+</body>
+</html>

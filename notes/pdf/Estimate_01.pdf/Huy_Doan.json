@@ -1,0 +1,27 @@
+[
+ {
+  "id": "n1794122610580",
+  "key": "hunyuan|1|17|rows|3|0",
+  "where": "HunyuanOCR, trang 1, mục 18 (Bảng), dòng 4 (¥5,9801¥5,980), cột 1",
+  "value": "¥5,9801¥5,980",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lech bang",
+  "right": "",
+  "created": 1794122610.5808036,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794122630448",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "File nay kha de\n- PDF plumber doc bang te\n- Camelot va Miner U doc cau truc tot, ket qua dung\n- Ho nha PaddleOCR xu ly tot\n- Hunyuan xu ly sai\n\n=> Chi can xu ly qua cong cu trich xuat PDF (camelot da du tot). OCR lam cung tot\n\nGiai phap tot nhat: Camelot + Miner U",
+  "right": "",
+  "created": 1794122630.4485457,
+  "changed": 1794123257.205126,
+  "author": "Huy Doan"
+ }
+]

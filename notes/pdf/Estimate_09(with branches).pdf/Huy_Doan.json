@@ -1,0 +1,53 @@
+[
+ {
+  "id": "n1794127570604",
+  "key": "system|1|7|rows|6|1",
+  "where": "Hệ thống hiện tại, trang 1, mục 8 (Bảng), dòng 7, cột 2",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Thieu text (do camelot)",
+  "right": "合計",
+  "created": 1794127570.6045103,
+  "changed": 1794127591.8915956,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127642819",
+  "key": "hunyuan|2|0|text||",
+  "where": "HunyuanOCR, trang 2, mục 1 (Đoạn chữ)",
+  "value": "The author's signature is here.",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Bia chu",
+  "right": "",
+  "created": 1794127642.8195817,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127658475",
+  "key": "hunyuan|1|23|rows|23|6",
+  "where": "HunyuanOCR, trang 1, mục 24 (Bảng), dòng 24 (機器代金 小計), cột 7",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Thieu mat 1 bang o cuoi cung. Thieu ca doan text cuoi trang",
+  "right": "",
+  "created": 1794127658.4751806,
+  "changed": 1794127687.8830726,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127783032",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "Cac cong cu OCR va pdf extractor deu ghep bang. Hunyuan va Paddle ocr vl sai nghiem trong khi thieu bang va data. Chi co gemma tach duoc bang.",
+  "right": "",
+  "created": 1794127783.0325816,
+  "changed": 1794127808.8105915,
+  "author": "Huy Doan"
+ }
+]

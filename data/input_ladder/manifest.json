@@ -1,0 +1,290 @@
+[
+ {
+  "file": "r1_01_products_utf8bom.csv",
+  "level": "R1",
+  "purpose": "Business Data",
+  "made": "price list v3.2 product rows, UTF-8 with BOM (Excel 'CSV UTF-8')",
+  "check": "All rows and columns, BOM not inside the first header, numbers as numbers",
+  "expected": "expected/r1_products.json"
+ },
+ {
+  "file": "r1_02_products_cp932.csv",
+  "level": "R1",
+  "purpose": "Business Data",
+  "made": "same rows saved as Shift-JIS (cp932) with ① ㈱ 髙 and half-width kana",
+  "check": "Encoding found as cp932, ①㈱髙ｶﾞ read exactly (shift_jis fails on them)",
+  "expected": "expected/r1_02_products_cp932.json"
+ },
+ {
+  "file": "r1_03_tricky.csv",
+  "level": "R1",
+  "purpose": "Business Data",
+  "made": "hand-made: comma and newline inside quotes, leading zero, ¥ and 〜 in price, blank line, duplicate code, empty price",
+  "check": "6 data rows (blank line skipped and reported), '00123' kept as text, duplicate FG-700 and empty price flagged, '1,200,000～' not turned into a number silently",
+  "expected": "expected/r1_03_tricky.json"
+ },
+ {
+  "file": "r1_04_products.json",
+  "level": "R1",
+  "purpose": "Business Data",
+  "made": "nested JSON of the same products (category → products) with version and valid_from",
+  "check": "Nested lists flattened to rows, version/valid_from kept as attributes of every row",
+  "expected": "expected/r1_products.json"
+ },
+ {
+  "file": "r1_05_broken.json",
+  "level": "R1",
+  "purpose": "Business Data",
+  "made": "the JSON above cut after 900 characters",
+  "check": "Rejected with a reason and a position, nothing half-loaded",
+  "expected": null
+ },
+ {
+  "file": "r1_06_master.sqlite",
+  "level": "R1",
+  "purpose": "Business Data",
+  "made": "SQLite: product + price with valid_from/valid_to (v3.1 and v3.2)",
+  "check": "Join product↔price, price on 2026-09-15 comes from v3.1 and on 2026-10-20 from v3.2",
+  "expected": null
+ },
+ {
+  "file": "r2_01_request_utf8.txt",
+  "level": "R2",
+  "purpose": "User Input",
+  "made": "copy of kintai_ja request_01 (mail pasted as text)",
+  "check": "0 characters lost; From/To/Date/Subject found",
+  "expected": "expected/r2_01_request_utf8.ref.txt"
+ },
+ {
+  "file": "r2_02_request_cp932.txt",
+  "level": "R2",
+  "purpose": "User Input",
+  "made": "the same mail saved as Shift-JIS with CRLF",
+  "check": "Read as cp932 (LocalAI's strict UTF-8 page check is expected to reject it)",
+  "expected": "expected/r2_01_request_utf8.ref.txt"
+ },
+ {
+  "file": "r2_03_reply_thread.eml",
+  "level": "R2",
+  "purpose": "User Input",
+  "made": "copy of sales mail: reply with the quoted earlier mail (MS-2026-0915-01)",
+  "check": "Headers as fields, new message separated from the quoted mail, In-Reply-To kept",
+  "expected": "expected/r2_03_reply_thread.ref.txt"
+ },
+ {
+  "file": "r2_04_inquiry_iso2022jp.eml",
+  "level": "R2",
+  "purpose": "User Input",
+  "made": "copy of sales mail in ISO-2022-JP with a ―― signature",
+  "check": "Decoded without mojibake, signature separated",
+  "expected": "expected/r2_04_inquiry_iso2022jp.ref.txt"
+ },
+ {
+  "file": "r2_05_guide.docx",
+  "level": "R2",
+  "purpose": "Knowledge",
+  "made": "copy of sales configuration guide (第4版), 11 tables",
+  "check": "Paragraphs and tables in document order, tables as rows/columns, heading levels kept",
+  "expected": "expected/r2_05_guide.json"
+ },
+ {
+  "file": "r2_06_proposal.pptx",
+  "level": "R2",
+  "purpose": "Knowledge",
+  "made": "generated 3-slide proposal: title, bullets, table, speaker note",
+  "check": "Slide order, the table as rows/columns, the note kept (EL-ML300D rule)",
+  "expected": "expected/r2_06_proposal.json"
+ },
+ {
+  "file": "r2_07_product_page.html",
+  "level": "R2",
+  "purpose": "Knowledge",
+  "made": "generated product page with nav, script and footer noise",
+  "check": "Main text and the spec table kept as rows/columns; nav/script/footer marked as page furniture, not mixed into the body",
+  "expected": "expected/r2_07_product_page.json"
+ },
+ {
+  "file": "r2_08_faq.md",
+  "level": "R2",
+  "purpose": "Knowledge",
+  "made": "generated FAQ in Markdown with headings, a table and a list",
+  "check": "Headings as sections, table as rows/columns, rule '101名以上は1名あたり 300円' kept with its section",
+  "expected": null
+ },
+ {
+  "file": "r2_09_request_en.txt",
+  "level": "R2",
+  "purpose": "User Input",
+  "made": "copy of usedpc_en request_02 (informal English, no product code)",
+  "check": "0 characters lost",
+  "expected": "expected/r2_09_request_en.ref.txt"
+ },
+ {
+  "file": "r3_01_price_list_v3.2.xlsx",
+  "level": "R3",
+  "purpose": "Business Data",
+  "made": "copy of dev file: 7 sheets, group rows, tax-in/out columns, notes, revision history, old prices sheet",
+  "check": "Tables found, column roles, formulas, relations between sheets/files (see docs/tieu_chuan_input.md R3)",
+  "expected": null
+ },
+ {
+  "file": "r3_02_price_list_v3.1.xlsx",
+  "level": "R3",
+  "purpose": "Business Data",
+  "made": "copy of dev file: previous edition of the same price list",
+  "check": "Tables found, column roles, formulas, relations between sheets/files (see docs/tieu_chuan_input.md R3)",
+  "expected": null
+ },
+ {
+  "file": "r3_03_quote_daiwa.xlsx",
+  "level": "R3",
+  "purpose": "Business Data",
+  "made": "copy of dev file: quote form: 184 merged cells, formulas, subtotal/discount/tax/total",
+  "check": "Tables found, column roles, formulas, relations between sheets/files (see docs/tieu_chuan_input.md R3)",
+  "expected": null
+ },
+ {
+  "file": "r3_04_quote_hartwell.xlsx",
+  "level": "R3",
+  "purpose": "Business Data",
+  "made": "copy of dev file: English quote + copied price data sheet + older revision sheet + margin sheet",
+  "check": "Tables found, column roles, formulas, relations between sheets/files (see docs/tieu_chuan_input.md R3)",
+  "expected": null
+ },
+ {
+  "file": "r3_05_stock_master.xlsx",
+  "level": "R3",
+  "purpose": "Business Data",
+  "made": "copy of dev file: stock list whose prices are lookups into another sheet; one code is missing (IFERROR hides it)",
+  "check": "Tables found, column roles, formulas, relations between sheets/files (see docs/tieu_chuan_input.md R3)",
+  "expected": null
+ },
+ {
+  "file": "r4_01_rules_ruled_tables.pdf",
+  "level": "R4",
+  "purpose": "Knowledge",
+  "made": "copy of hr rules PDF: TOC, running header/footer, ruled tables in 別表",
+  "check": "Text equals the text layer (CER ≤ 0.5%), page numbers kept, header with the edition date kept, tables as rows/columns",
+  "expected": "expected/r4_01_rules_ruled_tables.ref.txt"
+ },
+ {
+  "file": "r4_02_quote_borderless.pdf",
+  "level": "R4",
+  "purpose": "User Input",
+  "made": "quote sheet of r3_03 printed to PDF (text layer, no ruling lines, red seal)",
+  "check": "Every non-empty cell found once with the right row/column (TEDS ≥ 0.90), totals and 備考 kept",
+  "expected": "expected/quote_daiwa.cells.json"
+ },
+ {
+  "file": "r4_03_price_ruled.pdf",
+  "level": "R4",
+  "purpose": "Business Data",
+  "made": "顔認証 sheet of r3_01 printed to PDF with ruling lines",
+  "check": "Table with the two-row header (標準価格 → 税抜/税込) and group rows (■) kept (TEDS ≥ 0.95)",
+  "expected": "expected/price_face.cells.json"
+ },
+ {
+  "file": "r4_04_two_column.pdf",
+  "level": "R4",
+  "purpose": "Knowledge",
+  "made": "generated 2-column PDF (lines taken from r4_01)",
+  "check": "Reading order: whole left column, then right column, not line-by-line across",
+  "expected": "expected/r4_04_two_column.ref.txt"
+ },
+ {
+  "file": "r5_01_fax_order_original.pdf",
+  "level": "R5",
+  "purpose": "User Input",
+  "made": "copy of the real-looking FAX order (image only, no text layer)",
+  "check": "Needs OCR; no expected file (check by eye)",
+  "expected": null
+ },
+ {
+  "file": "r5_02_leave_form_scan.pdf",
+  "level": "R5",
+  "purpose": "User Input",
+  "made": "copy of a scanned leave form (image only)",
+  "check": "Needs OCR; must NOT be called a duplicate of r5_01",
+  "expected": null
+ },
+ {
+  "file": "r5_03_quote_scan.pdf",
+  "level": "R5",
+  "purpose": "User Input",
+  "made": "r4_02 as an image-only PDF: 300 dpi grey, 0.7° skew, noise",
+  "check": "Cells as in the expected file; every money/quantity cell right or flagged (check unit×qty, subtotal, tax 10%, total)",
+  "expected": "expected/quote_daiwa.cells.json"
+ },
+ {
+  "file": "r5_04_fax_2pages.tif",
+  "level": "R5",
+  "purpose": "User Input",
+  "made": "2-page fax TIFF (G4, 200×100 dpi look): page 1 quote, page 2 price table",
+  "check": "BOTH pages read (LocalAI keeps only the first frame); page 2 matches the price cells",
+  "expected": "expected/r5_04_fax_2pages.json"
+ },
+ {
+  "file": "r5_05_quote_en_scan.png",
+  "level": "R5",
+  "purpose": "User Input",
+  "made": "English quote (r3_04 Quote sheet) scanned at 200 dpi grey",
+  "check": "Cells as expected; codes like D-7420 / H-450G7 exact",
+  "expected": "expected/quote_hartwell.cells.json"
+ },
+ {
+  "file": "r6_01_quote_photo.jpg",
+  "level": "R6",
+  "purpose": "User Input",
+  "made": "r4_02 as a phone photo: perspective, uneven light, blur, JPEG q58",
+  "check": "Never used for calculation directly: every value 'cần xác nhận' with its image crop; measure share of key cells found",
+  "expected": "expected/quote_daiwa.cells.json"
+ },
+ {
+  "file": "r6_02_annotated_screenshot.png",
+  "level": "R6",
+  "purpose": "User Input",
+  "made": "the quote inside a browser frame with red notes and boxes drawn over it (like a web tutorial screenshot)",
+  "check": "Browser bar, page title and red notes NOT taken as quote content; the red 印 seal kept as a seal; cells as expected",
+  "expected": "expected/quote_daiwa.cells.json"
+ },
+ {
+  "file": "r6_03_rotated90.png",
+  "level": "R6",
+  "purpose": "Business Data",
+  "made": "price table page rotated 90°",
+  "check": "Rotation detected and fixed before reading; cells as expected",
+  "expected": "expected/price_face.cells.json"
+ },
+ {
+  "file": "r6_04_lowres.png",
+  "level": "R6",
+  "purpose": "User Input",
+  "made": "the quote shrunk to 600 px wide (digits unreadable)",
+  "check": "Rejected or every number flagged: 'ảnh quá nhỏ, xin ảnh rõ hơn' — no guessed prices",
+  "expected": null
+ },
+ {
+  "file": "r7_01_network_diagram.png",
+  "level": "R7",
+  "purpose": "User Input",
+  "made": "generated wiring diagram for 2 sites",
+  "check": "Devices per site with model numbers, which door gets which lock, the shared server note",
+  "expected": "expected/r7_01_network_diagram.json"
+ },
+ {
+  "file": "r7_02_device_label.jpg",
+  "level": "R7",
+  "purpose": "User Input",
+  "made": "generated device nameplate photo (slightly rotated, blurred)",
+  "check": "Model FG-700W, rating, IP65, serial read exactly; position of each value on the image",
+  "expected": "expected/r7_02_device_label.json"
+ },
+ {
+  "file": "r7_03_floor_plan.png",
+  "level": "R7",
+  "purpose": "User Input",
+  "made": "generated floor plan: 3 doors (2 single, 1 double), 2 cameras, ceiling height",
+  "check": "3 doors with their type (→ EL-ML300 ×2, EL-ML300D ×1), 2 cameras, 天井高 2.7m (no 高所作業加算)",
+  "expected": "expected/r7_03_floor_plan.json"
+ }
+]

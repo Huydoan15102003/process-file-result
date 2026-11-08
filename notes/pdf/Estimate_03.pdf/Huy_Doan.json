@@ -1,0 +1,99 @@
+[
+ {
+  "id": "n1794122986490",
+  "key": "hunyuan|1|18|rows|17|4",
+  "where": "HunyuanOCR, trang 1, mục 19 (Bảng), dòng 18, cột 5",
+  "value": "¥40,000",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lech o",
+  "right": "",
+  "created": 1794122986.490342,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794122993906",
+  "key": "hunyuan|1|18|rows|17|3",
+  "where": "HunyuanOCR, trang 1, mục 19 (Bảng), dòng 18, cột 4",
+  "value": "1",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lech o",
+  "right": "",
+  "created": 1794122993.9061584,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794123040081",
+  "key": "plumber|1|0|rows|0|0",
+  "where": "pdfplumber, trang 1, mục 1 (Bảng), dòng 1 (見積番号： No. TEST-0002\n御見積書\n作 成 日 ： 2025-11-17\n株式会社テスト商事B 御中\n御照会賜りました件、下記の通り御見積申し上げます。\n何卒、御用命下さいますようお願い致します。 TEST\nTEST／見本\n見本\nTEST\n件 名 : テスト通信サービス ご導入の件\n納 品 場 所 : 貴社指定の場所 東京都テスト区サンプル町４－５－６テストタワー３Ｆ\n支 払 条 件 : 現金・月額利用料 TEL：03-XXXX-0003\n有 効 期 間 : 本書作成日より1ヵ月 所属 テスト営業部D\n担当 テスト担当者E), cột 1",
+  "value": "見積番号： No. TEST-0002\n御見積書\n作 成 日 ： 2025-11-17\n株式会社テスト商事B 御中\n御照会賜りました件、下記の通り御見積申し上げます。\n何卒、御用命下さいますようお願い致します。 TEST\nTEST／見本\n見本\nTEST\n件 名 : テスト通信サービス ご導入の件\n納 品 場 所 : 貴社指定の場所 東京都テスト区サンプル町４－５－６テストタワー３Ｆ\n支 払 条 件 : 現金・月額利用料 TEL：03-XXXX-0003\n有 効 期 間 : 本書作成日より1ヵ月 所属 テスト営業部D\n担当 テスト担当者E",
+  "kind": "note",
+  "quote": "",
+  "text": "PDF plumber kem xu ly table",
+  "right": "",
+  "created": 1794123040.0817628,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794123054398",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "Nhin chung, file ko kho de xu ly.\n- pdf plumber von kem cau truc bang\n- Hunyuan doc lech table\n- Qwen doc lech, mat chu\n\n=> Giai phap tot nhat: Camelot/Miner U",
+  "right": "",
+  "created": 1794123054.398147,
+  "changed": 1794123182.2578838,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794123077849",
+  "key": "qwen27b|1|5|rows|1|0",
+  "where": "Qwen 27B, trang 1, mục 6 (Bảng), dòng 2 (御見積金額初期費用), cột 1",
+  "value": "御見積金額初期費用",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Bi thieu chu",
+  "right": "",
+  "created": 1794123077.849799,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794123094785",
+  "key": "qwen27b|1|5|rows|1|5",
+  "where": "Qwen 27B, trang 1, mục 6 (Bảng), dòng 2 (御見積金額初期費用), cột 6",
+  "value": "¥500,500",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Thieu chu, lech o",
+  "right": "",
+  "created": 1794123094.785753,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794123145913",
+  "key": "docling|1|0|text||",
+  "where": "Docling, trang 1, mục 1 (Tiêu đề)",
+  "value": "御見積書",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Xu ly nhom ko tot",
+  "right": "",
+  "created": 1794123145.9135365,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794123230032",
+  "key": "ppst|1|11|text||",
+  "where": "PP-Structure, trang 1, mục 12 (Đoạn chữ)",
+  "value": "<img src=\"imgs/img_in_image_box_703_143_1164_386.jpg\" alt=\"Image\" width=\"38%\" />",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Khong nhan dien duoc",
+  "right": "",
+  "created": 1794123230.0328817,
+  "author": "Huy Doan"
+ }
+]

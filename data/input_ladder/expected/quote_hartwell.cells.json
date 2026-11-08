@@ -1,0 +1,457 @@
+[
+ {
+  "sheet": "Quote",
+  "cell": "A1",
+  "text": "ReBoot Tech Co., Ltd."
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E1",
+  "text": "Shop 1: 14 Canal Road  |  Shop 2: 88 Riverside Avenue"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E2",
+  "text": "Warehouse: Unit 5, Eastgate Industrial Park"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E3",
+  "text": "sales@reboot-tech.example  |  Tel. 0123 456 789"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A5",
+  "text": "QUOTATION"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A7",
+  "text": "Quote no.:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B7",
+  "text": "QT-26-0174"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F7",
+  "text": "Date:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "G7",
+  "text": "2026/10/12"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A8",
+  "text": "Customer:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B8",
+  "text": "Hartwell Logistics Ltd."
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F8",
+  "text": "Valid until:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "G8",
+  "text": "2026/10/26"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A9",
+  "text": "Contact:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B9",
+  "text": "Ben Hartwell (IT) – ben.h@hartwell-logistics.example"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F9",
+  "text": "Prepared by:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "G9",
+  "text": "Tom"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A10",
+  "text": "Address:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B10",
+  "text": "Hartwell Logistics, Depot 3, Northgate Road (Zone 2)"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F10",
+  "text": "Payment:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "G10",
+  "text": "50% deposit"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A13",
+  "text": "No."
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B13",
+  "text": "Code"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "C13",
+  "text": "Grade"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D13",
+  "text": "Description"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E13",
+  "text": "Qty"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F13",
+  "text": "Unit price"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "G13",
+  "text": "Disc."
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H13",
+  "text": "Amount"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A14",
+  "text": "1"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B14",
+  "text": "D-7420"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "C14",
+  "text": "B"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D14",
+  "text": "Dell Latitude 7420 (i5-1145G7, 16GB, 256GB SSD) – Grade B"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E14",
+  "text": "10"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F14",
+  "text": "489"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H14",
+  "text": "4,890"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A15",
+  "text": "2"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B15",
+  "text": "H-450G7"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "C15",
+  "text": "B"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D15",
+  "text": "HP ProBook 450 G7 (i5-10210U, 8GB, 256GB SSD) – Grade B"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E15",
+  "text": "6"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F15",
+  "text": "319"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H15",
+  "text": "1,914"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D16",
+  "text": "Options & services:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A17",
+  "text": "4"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B17",
+  "text": "UP-RAM8-16"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "C17",
+  "text": "L"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D17",
+  "text": "RAM upgrade 8 → 16GB (for the 6 x HP 450 G7)"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E17",
+  "text": "6"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F17",
+  "text": "45"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H17",
+  "text": "270"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A18",
+  "text": "5"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B18",
+  "text": "SV-IMG"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "C18",
+  "text": "-"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D18",
+  "text": "Corporate image deployment"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E18",
+  "text": "16"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F18",
+  "text": "15"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H18",
+  "text": "240"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A19",
+  "text": "6"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B19",
+  "text": "SV-LBL"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "C19",
+  "text": "-"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D19",
+  "text": "Asset tag label"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E19",
+  "text": "16"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F19",
+  "text": "2"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H19",
+  "text": "32"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A20",
+  "text": "7"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B20",
+  "text": "DEL-Z2"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "C20",
+  "text": "5+"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D20",
+  "text": "Delivery Zone 2 – FREE (order > $3,000)"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E20",
+  "text": "1"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F20",
+  "text": "0"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H20",
+  "text": "0"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A21",
+  "text": "8"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B21",
+  "text": "DISC"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "C21",
+  "text": "-"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D21",
+  "text": "Volume discount 5% on devices (16 units)"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "E21",
+  "text": "1"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F21",
+  "text": "-340.20"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H21",
+  "text": "-340.20"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F35",
+  "text": "Subtotal (excl. VAT)"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H35",
+  "text": "7,005.80"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F36",
+  "text": "VAT 10%"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H36",
+  "text": "700.58"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "F37",
+  "text": "TOTAL incl. VAT"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "H37",
+  "text": "7,706.38"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "D38",
+  "text": "rev2 – 16 units instead of 12 (customer call 11/10)"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "A40",
+  "text": "Notes / terms:"
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B41",
+  "text": "1. Prices in USD. Laptops and desktops are refurbished, Windows 11 Pro installed."
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B42",
+  "text": "2. Warranty: Grade A/B 6 months, Grade C 30 days (return to shop)."
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B43",
+  "text": "3. Quotation valid 14 days, subject to stock."
+ },
+ {
+  "sheet": "Quote",
+  "cell": "B44",
+  "text": "4. Business orders > $2,000: 50% deposit, balance on delivery. Individuals: payment on pickup."
+ }
+]

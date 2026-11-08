@@ -1,0 +1,104 @@
+# Nguyên tắc làm việc trong repo này
+
+Đọc trước khi đề xuất giải pháp, sửa code, sửa prompt hoặc báo số đo.
+
+- Quy trình đầy đủ: `docs/quy_trinh_chong_overfit.md`.
+- Sổ theo dõi dev / holdout: `data/_usage.md`.
+
+## 1. Mục tiêu
+
+Hệ thống phải xử lý được file của **một công ty, một ngành chưa từng thấy**, không cần ai viết cấu hình riêng.
+
+Số báo cho PM phải đo trên dữ liệu **chưa từng dùng để sửa**. Điểm cao trên file đã soi không chứng minh gì.
+
+## 2. Trước khi đề xuất một cách sửa: 5 câu hỏi
+
+Một câu trả lời "không" thì không sửa: gắn cờ và ghi vào danh sách chờ.
+
+1. **Mô tả được mà không cần tên file, tên công ty, mã hàng, số tiền hay câu chữ của file nào?**
+2. **Loại lỗi đã gặp ở ≥ 2 file thuộc ≥ 2 nguồn khác nhau** (công ty hoặc bộ dữ liệu), hoặc là lỗi thiết kế rõ ràng?
+3. **Vẫn đúng với công ty ngành khác không?**
+   - Ví dụ: "phí hàng tháng / phí ban đầu" chỉ là một trường hợp của khái niệm chung "khối giá có kỳ tính tiền".
+   - Giải pháp phải dựa vào khái niệm chung, không dựa vào trường hợp cụ thể.
+4. **Có ngưỡng hoặc hằng số mới không?**
+   - Đặt trước, kèm lý do không dựa vào dữ liệu đang đo.
+   - Không đổi ngưỡng để một case đạt.
+5. **Có che lỗi khác không?** Nếu có thì phải đi kèm cờ hoặc ghi chú hạn chế.
+
+## 3. Prompt và schema
+
+- **Không đưa vào prompt** tên, số, bố cục, câu chữ lấy từ file dev hoặc test.
+  - Few-shot nếu cần thì tự tạo ví dụ giả, ở ngành khác.
+- **Khái niệm ngành nằm trong `config/<domain>/`.**
+  - Chỉ thêm khi đã gặp ở ≥ 2 công ty.
+  - Prompt đọc khái niệm từ config, không viết cứng.
+- **Schema mô tả cấu trúc chung**: khối, dòng, ô tổng, kỳ tính tiền, nguồn của từng số. Không mô tả mẫu báo giá của một công ty.
+- **Không chỉnh prompt để một file cụ thể ra đúng.**
+
+## 4. Kiểm trước, chỉnh model sau
+
+Model đọc file (OCR, VLM, LLM) có thể sai, không ổn định giữa các lần chạy, và không tự biết khi mình sai. Ở phần PDF, chỉ 1/33 file có model tự ghi [?].
+
+**Ưu tiên phép kiểm tất định trước khi chỉnh prompt hay đổi model:**
+- **Phép tính:**
+  - số lượng × đơn giá = thành tiền;
+  - cộng dòng = tiểu kế;
+  - thuế tính theo thuế suất in trên trang, không cố định 10%.
+- **Nguồn gốc:** mọi số tổng, thuế, tiểu kế trích ra phải có trong file gốc (lớp chữ, OCR, hoặc một lần đọc ảnh độc lập).
+  - Phép này bắt được lỗi gộp khối: số bịa ra nhưng vẫn khớp phép tính.
+- **Độ phủ:** mọi ô tổng in trên trang phải thuộc một khối đã trích. Phép này bắt được lỗi bỏ sót khối.
+- **Hai nguồn:** lớp chữ so với ảnh, hoặc 2 lần chạy so với nhau. Chỗ lệch là chỗ cần người kiểm.
+
+**Khi một phép kiểm báo sai:**
+- Gắn cờ cho người kiểm.
+- Không tự sửa số.
+- Không chọn bên "đúng hơn" bằng luật riêng.
+- Không dựa vào việc model tự báo nghi ngờ.
+
+**Lỗi ở bước chuẩn bị file** (thiếu font, trang xoay, PDF có mật khẩu, lớp chữ ẩn bị sai) thì sửa bằng tiền xử lý chung, không bằng prompt.
+
+## 5. Đo và báo số
+
+- **Dữ liệu đã soi là dev.** Hiện các bộ PDF sau là dev; số đo trên chúng chỉ là số dev, và phải ghi rõ như vậy khi báo:
+  - 23 file trong `~/Downloads/data_test_doc_file/02_PDF` và `data/input_ladder/pdf_hard`;
+  - 10 file Estimate của anh Tuấn: nguồn ở `~/Downloads/estimate10_src`, kết quả ở `out/est10`.
+- **Kết quả cuối đo trên holdout mới**:
+  - file chưa ai mở, tốt nhất của công ty và ngành khác;
+  - chạy 1 lần, với code và prompt đã khoá (ghi commit hash);
+  - rubric viết trước khi chạy, do agent khác chấm.
+- **LLM không xác định.** Mỗi cấu hình chạy ≥ 3 lần. Cải thiện nhỏ hơn mức dao động giữa các lần thì không tính.
+- **So trong cùng điều kiện.**
+  - Khi so nguồn đầu vào (ảnh, OCR, lớp chữ) thì bước LLM dùng cùng một model.
+  - Giữ cùng prompt và cùng số lần chạy.
+- **Mỗi lần đo chỉ một thay đổi.** Thay đổi nào không cải thiện thì bỏ.
+- **Báo trung thực:**
+  - báo cả số tốt lên lẫn số xấu đi;
+  - không bỏ file khó khỏi bộ đo;
+  - không thêm chỉ số mới chỉ để một thay đổi trông tốt hơn.
+- **Trước khi kết luận "đã hết cách"**, tách bạch giới hạn của model với giới hạn của cách mình hỏi và kiểm.
+  - Ví dụ: file sai ở lần chạy này nhưng đúng ở lần khác nghĩa là model làm được; giới hạn nằm ở bước chọn và kiểm.
+
+## 6. Ràng buộc chung
+
+**Dữ liệu và đáp án**
+- Không mở `data/_answer_key/`, `bench/rubrics/`, hay các bộ holdout chưa mở trong `data/_usage.md`. Chỉ agent chấm riêng mới được đọc.
+- Không có luật riêng cho từng file. Từ nghiệp vụ chỉ nằm trong `config/<domain>/`.
+- Trước khi commit, chạy `.venv/bin/python -m bench.check_no_overfit`.
+  - Công cụ này mới quét chuỗi của `data/raw/`; chuỗi trong các bộ PDF và Estimate phải tự kiểm.
+
+**Code**
+- Tiền dùng `Decimal`, không dùng float.
+- Không thêm phụ thuộc GPL / AGPL / NC. Không dùng PyMuPDF.
+- Không sửa code LocalAI (`~/LocalAI`), chỉ đọc và chạy để đo.
+
+**Bảo mật**
+- Không in token hay API key (`llm.env`, `~/.config/vastai/vast_api_key`).
+- Không đoán mật khẩu của file.
+
+**Vast**
+- Tắt máy khi không dùng. Destroy thì phải hỏi trước.
+- Kiểm đúng tên model trên server trước khi gửi file, vì IP và cổng có thể đã thuộc máy khác.
+
+**Git**
+- Chỉ commit khi được yêu cầu.
+- Commit local, không push.

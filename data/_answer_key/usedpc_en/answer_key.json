@@ -1,0 +1,2981 @@
+{
+ "company": "ReBoot Tech Co., Ltd. (fictional)",
+ "reference_date": "2026-10-29",
+ "files": [
+  {
+   "file": "ReBoot_Sales_Price_List_2026_v3.xlsx",
+   "purpose": "Sales price list v3 (master of selling prices, options, services, discounts, promos).",
+   "defined_names": [
+    {
+     "name": "VAT",
+     "refers_to": "='Read me'!$C$8",
+     "note": "VAT rate 10%, used by Desktops!F5:F22"
+    }
+   ],
+   "sheets": [
+    {
+     "name": "Read me",
+     "purpose": "cover page: version, VAT rate, grade definitions, general rules, revision log",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "B11:D14",
+       "header_rows": "11",
+       "one_row_is": "one condition grade",
+       "key_column": "B (Grade)",
+       "title_cell": "B10"
+      },
+      {
+       "range": "B21:E25",
+       "header_rows": "21",
+       "one_row_is": "one version of the price list",
+       "key_column": "B (Ver.)",
+       "title_cell": "B20"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A1:H1",
+       "value": "ReBoot Tech Co., Ltd. – SALES PRICE LIST",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "A2",
+       "text": "Version 3  |  effective 01/09/2026  |  valid until 31/12/2026 or until next version"
+      },
+      {
+       "cell": "B5",
+       "text": "All prices in USD and EXCLUDE VAT unless the column says otherwise."
+      },
+      {
+       "cell": "B6",
+       "text": "Price incl. VAT = price x (1 + VAT).  VAT rate below is used by formulas (name: VAT)."
+      },
+      {
+       "cell": "B16",
+       "text": "All laptops and desktops are delivered with Windows 11 Pro (refurbished licence) clean-installed at no charge. Apple: latest macOS."
+      },
+      {
+       "cell": "B17",
+       "text": "Stock availability: check the STOCK file (Stock_Master). A price in this list does not mean the item is in stock."
+      },
+      {
+       "cell": "B18",
+       "text": "Quotes are valid 14 days. Orders over 50 units: ask Tom."
+      }
+     ],
+     "traps": [
+      {
+       "where": "C24",
+       "text": "date typed as text '12/06/26' while other dates in C22:C25 are real dates"
+      },
+      {
+       "where": "Read me sheet",
+       "text": "two tables on one sheet (grades B11:D14, revision log B21:E25) plus free-text rules in column B"
+      }
+     ],
+     "comments": [
+      {
+       "cell": "C8",
+       "author": "Tom",
+       "text": "VAT changed from 8% to 10% in 2025 – Tom"
+      }
+     ]
+    },
+    {
+     "name": "Laptops",
+     "purpose": "laptop selling prices by grade, grouped by brand",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "B4:L26",
+       "header_rows": "4-5 (two-row header; H4:J4 merged over A/B/C)",
+       "one_row_is": "one laptop model with base spec and price per grade (A/B/C)",
+       "key_column": "B (Code)",
+       "title_cell": "A1",
+       "sections": "section rows 6 LENOVO, 14 DELL, 20 HP, 25 APPLE (merged B:L)"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A1:L1",
+       "value": "LAPTOPS – price per unit, USD excl. VAT",
+       "note": ""
+      },
+      {
+       "range": "B4:B5",
+       "value": "Code",
+       "note": ""
+      },
+      {
+       "range": "C4:C5",
+       "value": "Model",
+       "note": ""
+      },
+      {
+       "range": "D4:F4",
+       "value": "Base spec",
+       "note": ""
+      },
+      {
+       "range": "G4:G5",
+       "value": "Screen",
+       "note": ""
+      },
+      {
+       "range": "H4:J4",
+       "value": "Price by grade (excl. VAT)",
+       "note": ""
+      },
+      {
+       "range": "K4:K5",
+       "value": "Prev. price A (v2)",
+       "note": ""
+      },
+      {
+       "range": "L4:L5",
+       "value": "Remarks",
+       "note": ""
+      },
+      {
+       "range": "B6:L6",
+       "value": "LENOVO",
+       "note": ""
+      },
+      {
+       "range": "B14:L14",
+       "value": "DELL",
+       "note": ""
+      },
+      {
+       "range": "B20:L20",
+       "value": "HP",
+       "note": ""
+      },
+      {
+       "range": "B25:L25",
+       "value": "APPLE",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [
+      {
+       "row": 11,
+       "why": "discontinued ThinkPad T470 (still has prices)"
+      }
+     ],
+     "hidden_cols": [
+      {
+       "cols": "K:K",
+       "why": "previous (v2) Grade A price kept in a hidden column"
+      }
+     ],
+     "grouped_rows": [
+      {
+       "rows": "7-12",
+       "label": "LENOVO model rows (outline level 1)"
+      },
+      {
+       "rows": "15-18",
+       "label": "DELL model rows (outline level 1)"
+      },
+      {
+       "rows": "21-23",
+       "label": "HP model rows (outline level 1)"
+      },
+      {
+       "rows": "26-26",
+       "label": "APPLE model rows (outline level 1)"
+      }
+     ],
+     "rules": [
+      {
+       "cell": "A2",
+       "text": "eff. 01/09/2026 (v3)"
+      },
+      {
+       "cell": "B29",
+       "text": "1) Grade C = 30 days warranty only, NO extended warranty, NO volume discount."
+      },
+      {
+       "cell": "B30",
+       "text": "2) Upgrades (RAM/SSD): see sheet 'Options & Services'. Price = laptop price + upgrade."
+      },
+      {
+       "cell": "B31",
+       "text": "3) Promo prices Oct–Nov: see 'Promo Oct-Nov' (grade A only)."
+      },
+      {
+       "cell": "B32",
+       "text": "4) Old T470 / E480 removed from list 09/2026 – if any left sell at Grade C price of T480 (ask Tom)."
+      }
+     ],
+     "traps": [
+      {
+       "where": "J18",
+       "text": "price stored as TEXT '369' (number-as-text)"
+      },
+      {
+       "where": "I22",
+       "text": "Grade B price is a typed value (409) inside a column where neighbours are formulas (formula would give 399)"
+      },
+      {
+       "where": "row 11",
+       "text": "hidden row with discontinued model L-T470 still priced 249/219/189"
+      },
+      {
+       "where": "B13, B19, B24, B27",
+       "text": "blank spacer rows between brand sections; section title rows 6,14,20,25 are merged B:L"
+      },
+      {
+       "where": "E15:E18 vs E7:E12, F21:F23",
+       "text": "units written differently: '8 GB' (Dell) vs '8GB' (Lenovo); HP SSD as '256' with no unit"
+      },
+      {
+       "where": "I/J columns",
+       "text": "Grade B/C are formulas =ROUND(H*0.9/10,0)*10-1 and =ROUND(H*0.76/10,0)*10-1 for Lenovo/HP, but typed numbers for Dell, Apple, T470"
+      }
+     ],
+     "comments": [
+      {
+       "cell": "I22",
+       "author": "Tom",
+       "text": "manual price, formula would give 399. Keep 409 – Tom 01/09"
+      }
+     ]
+    },
+    {
+     "name": "Desktops",
+     "purpose": "desktop selling prices, one row per model x grade, model cells merged vertically",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A4:H22",
+       "header_rows": "4",
+       "one_row_is": "one model x grade; model/code/spec/form factor/remarks merged over 3 rows (A,B,C)",
+       "key_column": "B (Code, merged – only first row of each block holds it) + D (Grade)",
+       "title_cell": "A1"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A5:A7",
+       "value": "Dell OptiPlex 7060 Micro",
+       "note": ""
+      },
+      {
+       "range": "B5:B7",
+       "value": "D-7060M",
+       "note": ""
+      },
+      {
+       "range": "C5:C7",
+       "value": "i5-8500T / 8GB / 256GB",
+       "note": ""
+      },
+      {
+       "range": "G5:G7",
+       "value": "Micro",
+       "note": ""
+      },
+      {
+       "range": "H5:H7",
+       "value": "",
+       "note": ""
+      },
+      {
+       "range": "A8:A10",
+       "value": "Dell OptiPlex 7070 SFF",
+       "note": ""
+      },
+      {
+       "range": "B8:B10",
+       "value": "D-7070S",
+       "note": ""
+      },
+      {
+       "range": "C8:C10",
+       "value": "i5-9500 / 8GB / 256GB",
+       "note": ""
+      },
+      {
+       "range": "G8:G10",
+       "value": "SFF",
+       "note": ""
+      },
+      {
+       "range": "H8:H10",
+       "value": "",
+       "note": ""
+      },
+      {
+       "range": "A11:A13",
+       "value": "HP EliteDesk 800 G4 Mini",
+       "note": ""
+      },
+      {
+       "range": "B11:B13",
+       "value": "H-800G4M",
+       "note": ""
+      },
+      {
+       "range": "C11:C13",
+       "value": "i5-8500T / 8GB / 256GB",
+       "note": ""
+      },
+      {
+       "range": "G11:G13",
+       "value": "Mini",
+       "note": ""
+      },
+      {
+       "range": "H11:H13",
+       "value": "Promo Oct-Nov (grade A)",
+       "note": ""
+      },
+      {
+       "range": "A14:A16",
+       "value": "HP EliteDesk 800 G5 SFF",
+       "note": ""
+      },
+      {
+       "range": "B14:B16",
+       "value": "H-800G5S",
+       "note": ""
+      },
+      {
+       "range": "C14:C16",
+       "value": "i5-9500 / 16GB / 512GB",
+       "note": ""
+      },
+      {
+       "range": "G14:G16",
+       "value": "SFF",
+       "note": ""
+      },
+      {
+       "range": "H14:H16",
+       "value": "",
+       "note": ""
+      },
+      {
+       "range": "A17:A19",
+       "value": "Lenovo ThinkCentre M720q Tiny",
+       "note": ""
+      },
+      {
+       "range": "B17:B19",
+       "value": "L-M720q",
+       "note": ""
+      },
+      {
+       "range": "C17:C19",
+       "value": "i5-8400T / 8GB / 256GB",
+       "note": ""
+      },
+      {
+       "range": "G17:G19",
+       "value": "Tiny",
+       "note": ""
+      },
+      {
+       "range": "H17:H19",
+       "value": "",
+       "note": ""
+      },
+      {
+       "range": "A20:A22",
+       "value": "Lenovo ThinkCentre M920t Tower",
+       "note": ""
+      },
+      {
+       "range": "B20:B22",
+       "value": "L-M920t",
+       "note": ""
+      },
+      {
+       "range": "C20:C22",
+       "value": "i7-8700 / 16GB / 512GB",
+       "note": ""
+      },
+      {
+       "range": "G20:G22",
+       "value": "Tower",
+       "note": ""
+      },
+      {
+       "range": "H20:H22",
+       "value": "i7 – good for CAD",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "A24",
+       "text": "Monitor not included – see 'Options & Services' (Monitors & accessories)."
+      },
+      {
+       "cell": "A25",
+       "text": "OptiPlex 7040 / 6th gen: buyback only, NOT for resale (sell as parts)."
+      }
+     ],
+     "traps": [
+      {
+       "where": "A5:C22, G5:H22",
+       "text": "vertically merged cells: code only in rows 5,8,11,14,17,20; rows below are empty inside the merge"
+      },
+      {
+       "where": "F5:F22",
+       "text": "incl.-VAT price uses defined name VAT (='Read me'!$C$8)"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Options & Services",
+     "purpose": "four tables: upgrades, services, monitors & accessories, delivery",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "B4:F11",
+       "header_rows": "4",
+       "one_row_is": "one upgrade, price for laptop and for desktop",
+       "key_column": "B (Code)",
+       "title_cell": "B3"
+      },
+      {
+       "range": "H4:L11",
+       "header_rows": "4",
+       "one_row_is": "one service",
+       "key_column": "H (Code)",
+       "title_cell": "H3"
+      },
+      {
+       "range": "B16:F22",
+       "header_rows": "16",
+       "one_row_is": "one accessory / monitor",
+       "key_column": "B (Code)",
+       "title_cell": "B15",
+       "note": "column E is an empty column with blank header"
+      },
+      {
+       "range": "H16:L19",
+       "header_rows": "16",
+       "one_row_is": "one delivery zone",
+       "key_column": "H (Zone)",
+       "title_cell": "H15"
+      }
+     ],
+     "merged": [
+      {
+       "range": "B3:F3",
+       "value": "UPGRADES (part + fitting, per unit)",
+       "note": ""
+      },
+      {
+       "range": "H3:L3",
+       "value": "SERVICES",
+       "note": ""
+      },
+      {
+       "range": "B15:F15",
+       "value": "MONITORS & ACCESSORIES",
+       "note": ""
+      },
+      {
+       "range": "H15:L15",
+       "value": "DELIVERY",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [
+      {
+       "row": 6,
+       "why": "old RAM 8→16 price (49/45) valid until 31/08/2026; same code as row 5"
+      }
+     ],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "B12",
+       "text": "Upgrade price is per unit, added on top of device price. Old part is kept by ReBoot."
+      },
+      {
+       "cell": "L5",
+       "text": "min. $20 per unit; Grade A/B only"
+      },
+      {
+       "cell": "L6",
+       "text": "min. $35 per unit; Grade A/B only"
+      },
+      {
+       "cell": "L7",
+       "text": "Win 11 Pro clean install itself is FREE (see Read me)"
+      },
+      {
+       "cell": "L8",
+       "text": "up to 500 GB; +$10 per extra 100 GB"
+      },
+      {
+       "cell": "L9",
+       "text": "min. 5 devices; customer supplies image"
+      },
+      {
+       "cell": "L11",
+       "text": "wiping itself is free"
+      },
+      {
+       "cell": "H13",
+       "text": "Warranty % is calculated on the device unit price BEFORE any discount; upgrades not included."
+      },
+      {
+       "cell": "H20",
+       "text": "Free delivery for orders > $3,000 (excl. VAT) in Z1 and Z2."
+      },
+      {
+       "cell": "H21",
+       "text": "Shop pickup free. Collection of trade-in devices is free when we deliver an order."
+      }
+     ],
+     "traps": [
+      {
+       "where": "row 6",
+       "text": "hidden row with the OLD price of the same code UP-RAM8-16 (49 laptop / 45 desktop) – a lookup by code may hit either row"
+      },
+      {
+       "where": "J5:J11",
+       "text": "mixed units in one Price column: J5:J6 are percentages (8%, 14%), J7:J11 are dollar amounts"
+      },
+      {
+       "where": "J17:K19",
+       "text": "mixed types: numbers (15, 25, 45), text 'free', text '12/unit' and '10/unit'"
+      },
+      {
+       "where": "Options & Services sheet",
+       "text": "four tables on one sheet: B3:F12, H3:L13, B15:F22, H15:L21 (two side by side, two stacked)"
+      }
+     ],
+     "comments": [
+      {
+       "cell": "J5",
+       "author": "Tom",
+       "text": "8%?? it was 10% last year – Tom"
+      }
+     ]
+    },
+    {
+     "name": "Bulk discount",
+     "purpose": "volume discount tiers and their rules",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "B5:D10",
+       "header_rows": "5",
+       "one_row_is": "one quantity tier",
+       "key_column": "B (Min qty)",
+       "title_cell": "B2"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "B3",
+       "text": "valid for orders placed 01/09/2026 – 31/12/2026"
+      },
+      {
+       "cell": "F6",
+       "text": "1. Discount is on the DEVICE price only (laptops + desktops). Not on upgrades, services, monitors, accessories, delivery."
+      },
+      {
+       "cell": "F7",
+       "text": "2. Qty = total laptops + desktops in ONE order (models can be mixed)."
+      },
+      {
+       "cell": "F8",
+       "text": "3. Grade C devices: no discount, and they do not count in qty."
+      },
+      {
+       "cell": "F9",
+       "text": "4. Promo-priced items: no discount, and they do not count in qty."
+      },
+      {
+       "cell": "F10",
+       "text": "5. Not valid together with other special prices agreed by a manager."
+      }
+     ],
+     "traps": [
+      {
+       "where": "C14:C15",
+       "text": "a tiny input/formula block below the tier table (LOOKUP); C14 is an example input, not data"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Promo Oct-Nov",
+     "purpose": "current promo (01/10–30/11/2026) and an ENDED older promo below it",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A4:H8",
+       "header_rows": "4",
+       "one_row_is": "one promo item (model + grade)",
+       "key_column": "A (Code)",
+       "title_cell": "A1"
+      },
+      {
+       "range": "A14:H17",
+       "header_rows": "14",
+       "one_row_is": "one promo item of the ENDED back-to-school promo",
+       "key_column": "A (Code)",
+       "title_cell": "A13",
+       "status": "expired 31/08/2026"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A1:H1",
+       "value": "AUTUMN UPGRADE PROMO",
+       "note": ""
+      },
+      {
+       "range": "A2:H2",
+       "value": "01 Oct 2026 – 30 Nov 2026 (while stock lasts)",
+       "note": ""
+      },
+      {
+       "range": "A10:H11",
+       "value": "Promo price = Grade A only. Includes free Setup service (SV-OS). Cannot be combined with volume discount. Extended warranty can be added (calculated on promo price).",
+       "note": ""
+      },
+      {
+       "range": "A13:H13",
+       "value": "BACK TO SCHOOL 2026 – 01/08/2026 to 31/08/2026 – ENDED",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "A2",
+       "text": "01 Oct 2026 – 30 Nov 2026 (while stock lasts)"
+      },
+      {
+       "cell": "A10",
+       "text": "Promo price = Grade A only. Includes free Setup service (SV-OS). Cannot be combined with volume discount. Extended warranty can be added (calculated on promo price)."
+      },
+      {
+       "cell": "A13",
+       "text": "BACK TO SCHOOL 2026 – 01/08/2026 to 31/08/2026 – ENDED"
+      }
+     ],
+     "traps": [
+      {
+       "where": "A13:H17",
+       "text": "an expired promo table under the current one, same column layout – must not be used for current quotes"
+      },
+      {
+       "where": "D5:D7",
+       "text": "Normal price is a VLOOKUP into Laptops!$B$7:$J$26 column 7 (=H, Grade A); D8 is a direct link =Desktops!E11"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Price changes",
+     "purpose": "log of price changes",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:H16",
+       "header_rows": "3",
+       "one_row_is": "one price change event",
+       "key_column": "A+B (Date + Item)",
+       "title_cell": "A1"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "A5, A16",
+       "text": "dates typed as text ('12/06/26', '14 Oct' with no year) among real dates"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Laptops v2 (old)",
+     "purpose": "previous laptop price list v2 (01/04/2026–31/08/2026)",
+     "hidden": true,
+     "tables": [
+      {
+       "range": "A3:F17",
+       "header_rows": "3",
+       "one_row_is": "one laptop model, v2 prices by grade",
+       "key_column": "A (Code)",
+       "title_cell": "A1",
+       "status": "superseded by v3 on 01/09/2026"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "whole sheet",
+       "text": "HIDDEN sheet with superseded v2 prices, different column layout (Grade A/B/C in C:E)"
+      }
+     ],
+     "comments": [],
+     "hidden_why": "kept for reference by Linh; prices valid 01/04/2026–31/08/2026"
+    },
+    {
+     "name": "lists",
+     "purpose": "dropdown lists",
+     "hidden": true,
+     "tables": [
+      {
+       "range": "A1:A3",
+       "header_rows": "none",
+       "one_row_is": "one grade code",
+       "key_column": "A"
+      },
+      {
+       "range": "B1:B4",
+       "header_rows": "none",
+       "one_row_is": "one delivery zone code",
+       "key_column": "B"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [],
+     "comments": [],
+     "hidden_why": "data validation source lists"
+    }
+   ]
+  },
+  {
+   "file": "Stock_Master_2026.xlsx",
+   "purpose": "Inventory master: one row per device (or per batch), model master, pasted price reference, summary.",
+   "defined_names": [],
+   "sheets": [
+    {
+     "name": "Stock",
+     "purpose": "device-level stock list (plus a few batch rows with Qty > 1)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A4:Q50",
+       "header_rows": "4-5 (E4:H4 \"Specs\" and I4:J4 \"Condition\" merged over sub-headers)",
+       "one_row_is": "one physical device, OR one batch when Qty > 1 (rows with Stock ID starting B-)",
+       "key_column": "A (Stock ID)",
+       "title_cell": "A1"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A4:A5",
+       "value": "Stock ID",
+       "note": ""
+      },
+      {
+       "range": "B4:B5",
+       "value": "Model code",
+       "note": ""
+      },
+      {
+       "range": "C4:C5",
+       "value": "Model (auto)",
+       "note": ""
+      },
+      {
+       "range": "D4:D5",
+       "value": "Serial no.",
+       "note": ""
+      },
+      {
+       "range": "K4:K5",
+       "value": "Qty",
+       "note": ""
+      },
+      {
+       "range": "L4:L5",
+       "value": "Location",
+       "note": ""
+      },
+      {
+       "range": "M4:M5",
+       "value": "Status",
+       "note": ""
+      },
+      {
+       "range": "N4:N5",
+       "value": "Cost (USD)",
+       "note": ""
+      },
+      {
+       "range": "O4:O5",
+       "value": "List price",
+       "note": ""
+      },
+      {
+       "range": "P4:P5",
+       "value": "In date",
+       "note": ""
+      },
+      {
+       "range": "Q4:Q5",
+       "value": "Notes",
+       "note": ""
+      },
+      {
+       "range": "E4:H4",
+       "value": "Specs",
+       "note": ""
+      },
+      {
+       "range": "I4:J4",
+       "value": "Condition",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [
+      {
+       "row": 6,
+       "why": "RB-0960 status Sold – row hidden instead of deleted"
+      },
+      {
+       "row": 25,
+       "why": "RB-0975 status Sold – row hidden instead of deleted"
+      },
+      {
+       "row": 35,
+       "why": "RB-1101 status Sold – row hidden instead of deleted"
+      }
+     ],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "A2",
+       "text": "Updated: 27/10/2026 by Minh.  Status: In stock / Reserved / Repair / QC / Sold / Parts.  Qty empty = 1"
+      }
+     ],
+     "traps": [
+      {
+       "where": "K column",
+       "text": "Qty is blank for most single devices (blank = 1, see A2), 1 for some, and 5/6/8/10/12 on batch rows"
+      },
+      {
+       "where": "L column",
+       "text": "location written inconsistently: 'Shop 1'/'Shop1', 'Shop 2'/'S2', 'Warehouse'/'WH'"
+      },
+      {
+       "where": "M column",
+       "text": "status case differs ('In stock' vs 'in stock'); statuses Reserved/Repair/Sold/Parts"
+      },
+      {
+       "where": "J column",
+       "text": "battery health mixed: text '88%', numbers 0.83/0.78 formatted as %, ranges '75-90%', 'n/a', '-'"
+      },
+      {
+       "where": "F,G columns",
+       "text": "RAM '8GB'/'8 GB'/'8G'/'16 GB'; storage '256GB SSD'/'512 SSD'/'256GB'/'500GB HDD'"
+      },
+      {
+       "where": "I15",
+       "text": "grade 'B+' is not a valid grade (validation list A/B/C) – List price O15 returns empty"
+      },
+      {
+       "where": "O column",
+       "text": "header says 'List price' but it is INDEX/MATCH into PriceRef = OLD v2 prices, not current v3"
+      },
+      {
+       "where": "P column",
+       "text": "same dates shown in two number formats (dd/mm/yyyy and d-mmm-yy)"
+      },
+      {
+       "where": "C column",
+       "text": "model name is a formula (VLOOKUP into Models!$A$4:$C$25), not typed"
+      }
+     ],
+     "comments": [
+      {
+       "cell": "O4",
+       "author": "Minh",
+       "text": "from PriceRef sheet"
+      }
+     ]
+    },
+    {
+     "name": "Models",
+     "purpose": "model master (codes used by Stock, price list, buyback, quotes)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:J24",
+       "header_rows": "3",
+       "one_row_is": "one product model",
+       "key_column": "A (Code)",
+       "title_cell": "A1",
+       "note": "row 25 is blank; row 26 (H-640G8) was added later below the gap and is OUTSIDE the lookup range used by Stock!C"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "A25:A26",
+       "text": "blank row then a late-added model H-640G8, outside Stock!C VLOOKUP range Models!$A$4:$C$25"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "PriceRef",
+     "purpose": "price reference pasted from price list v2 (stale)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:D23",
+       "header_rows": "3",
+       "one_row_is": "one model, v2 selling price per grade",
+       "key_column": "A (Code)",
+       "title_cell": "A1",
+       "status": "STALE: v2 prices, current list is v3"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "A1",
+       "text": "Prices pasted from Price List v2 (01/04/2026) – TODO update to v3 !!"
+      }
+     ],
+     "traps": [
+      {
+       "where": "whole sheet",
+       "text": "stale copy of the v2 price list; Stock!O (List price) looks up here, so it shows v2 not v3 prices"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Summary",
+     "purpose": "counts by location and grade (COUNTIFS on Stock)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A4:B8",
+       "header_rows": "4 (title A3:B3 merged)",
+       "one_row_is": "one location",
+       "key_column": "A (Location)",
+       "title_cell": "A3"
+      },
+      {
+       "range": "D4:F8",
+       "header_rows": "4 (title D3:F3 merged)",
+       "one_row_is": "one grade",
+       "key_column": "D (Grade)",
+       "title_cell": "D3"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A3:B3",
+       "value": "Units by location (In stock)",
+       "note": ""
+      },
+      {
+       "range": "D3:F3",
+       "value": "By grade (all locations, In stock)",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "A11",
+       "text": "NB: counts ROWS – batch rows count as 1, check Qty col! Also Shop1 / S2 / WH not counted (spelling). – Linh"
+      }
+     ],
+     "traps": [
+      {
+       "where": "B5:B8, E5:F8",
+       "text": "COUNTIFS counts rows, not Qty, and misses the spellings Shop1/S2/WH; F (cost) ignores Qty too – totals are wrong vs reality"
+      },
+      {
+       "where": "Summary sheet",
+       "text": "two small tables side by side (A3:B8 and D3:F8)"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "dropdowns",
+     "purpose": "validation lists",
+     "hidden": true,
+     "tables": [
+      {
+       "range": "A1:C6",
+       "header_rows": "none",
+       "one_row_is": "list values (A grades, B locations, C statuses)",
+       "key_column": "-"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [],
+     "comments": [],
+     "hidden_why": "validation lists for Stock!I and Stock!L"
+    }
+   ]
+  },
+  {
+   "file": "Buyback_TradeIn_Prices_Sep2026.xlsx",
+   "purpose": "Buy-back / trade-in offer table (what ReBoot pays customers for used PCs).",
+   "defined_names": [],
+   "sheets": [
+    {
+     "name": "Laptops",
+     "purpose": "laptop buyback offers by condition, grouped by CPU generation; deductions table on the right",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A4:H25",
+       "header_rows": "4-5 (D4:G4 \"Offer by condition\" merged over A/B/C/Not working)",
+       "one_row_is": "one laptop model (or generic group) with max buyback per condition",
+       "key_column": "A (Code)",
+       "title_cell": "A1",
+       "sections": "section rows 6, 14, 20, 22 merged A:H"
+      },
+      {
+       "range": "J4:M12",
+       "header_rows": "4",
+       "one_row_is": "one defect / missing item and its deduction",
+       "key_column": "J (Issue)",
+       "title_cell": "J3"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A1:H1",
+       "value": "BUY-BACK / TRADE-IN PRICE TABLE – LAPTOPS",
+       "note": ""
+      },
+      {
+       "range": "A4:A5",
+       "value": "Code",
+       "note": ""
+      },
+      {
+       "range": "B4:B5",
+       "value": "Model",
+       "note": ""
+      },
+      {
+       "range": "C4:C5",
+       "value": "Config assumed",
+       "note": ""
+      },
+      {
+       "range": "D4:G4",
+       "value": "Offer by condition",
+       "note": ""
+      },
+      {
+       "range": "H4:H5",
+       "value": "Comment",
+       "note": ""
+      },
+      {
+       "range": "A6:H6",
+       "value": "Intel 8th gen",
+       "note": ""
+      },
+      {
+       "range": "A14:H14",
+       "value": "Intel 10th / 11th gen",
+       "note": ""
+      },
+      {
+       "range": "A20:H20",
+       "value": "Apple",
+       "note": ""
+      },
+      {
+       "range": "A22:H22",
+       "value": "Other / older",
+       "note": ""
+      },
+      {
+       "range": "J3:M3",
+       "value": "DEDUCTIONS (subtract from offer)",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [
+      {
+       "rows": "7-13",
+       "label": "Intel 8th gen rows"
+      },
+      {
+       "rows": "15-19",
+       "label": "Intel 10th / 11th gen rows"
+      },
+      {
+       "rows": "21-21",
+       "label": "Apple rows"
+      },
+      {
+       "rows": "23-25",
+       "label": "Other / older rows"
+      }
+     ],
+     "rules": [
+      {
+       "cell": "A2",
+       "text": "valid from 15/09/2026 – review every month!!  Prices = MAX we pay (USD, no VAT)"
+      },
+      {
+       "cell": "J14",
+       "text": "Total deductions cannot bring the price below the parts value (column G) – then pay the parts value."
+      }
+     ],
+     "traps": [
+      {
+       "where": "E7:F21",
+       "text": "B and C offers are formulas =MROUND(D*0.8,5) and =MROUND(D*0.55,5); D (A price) and G are typed"
+      },
+      {
+       "where": "D25:G25",
+       "text": "text 'ask' instead of numbers"
+      },
+      {
+       "where": "Laptops sheet",
+       "text": "two tables side by side: price table A4:H25 and deductions J3:M12 (+ rule J14)"
+      },
+      {
+       "where": "K5:L12",
+       "text": "deductions are negative numbers mixed with text 'n/a' and 'DO NOT BUY'"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Desktops",
+     "purpose": "desktop buyback offers (different layout and column names than Laptops)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:G11",
+       "header_rows": "3",
+       "one_row_is": "one desktop model with max buyback per condition",
+       "key_column": "B (Code) – note Model is in column A here, Code in B",
+       "title_cell": "A1"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "A13",
+       "text": "Monitors: we do not buy monitors < 22\". 22-24\" FHD: $10-20 depending on condition."
+      },
+      {
+       "cell": "A14",
+       "text": "Prices are for the PC only (no monitor / keyboard / mouse)."
+      }
+     ],
+     "traps": [
+      {
+       "where": "A3:G3",
+       "text": "column names differ from Laptops sheet: 'Cond. A' / 'Dead' instead of 'A' / 'Not working / parts'; Model before Code"
+      },
+      {
+       "where": "A2",
+       "text": "date written as text '15.09.26'"
+      },
+      {
+       "where": "B11",
+       "text": "code is an em dash '—' for the generic row"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Calculator",
+     "purpose": "single-offer calculator for laptops (inputs + formulas)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "B3:D15",
+       "header_rows": "none (label/value form)",
+       "one_row_is": "label in B, input or result in C, deduction amount in D",
+       "key_column": "B (label)",
+       "title_cell": "A1",
+       "note": "example filled with H-840G5, grade B, no charger, trade-in = Y"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "B17",
+       "text": "only for laptops – desktops see sheet Desktops"
+      }
+     ],
+     "traps": [
+      {
+       "where": "C3:C13",
+       "text": "yellow cells are example inputs, not master data"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Rules",
+     "purpose": "buyback / trade-in rules as numbered text",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:B10",
+       "header_rows": "none",
+       "one_row_is": "one numbered rule",
+       "key_column": "A (rule no.)",
+       "title_cell": "B1"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "B3",
+       "text": "Grades: A = fully working, light wear. B = working, visible wear. C = working, heavy wear or small defect. Not working = does not power on / no display / board fault."
+      },
+      {
+       "cell": "B4",
+       "text": "Offers are MAXIMUM prices. Staff may offer less (heavy dirt, missing screws, stickers)."
+      },
+      {
+       "cell": "B5",
+       "text": "TRADE-IN BONUS: +10% on the total buyback value when the customer buys at least one device from us in the same transaction. Bonus is store credit only (not cash). Max bonus $100 per transaction."
+      },
+      {
+       "cell": "B6",
+       "text": "Buyback amounts have no VAT. On a trade-in, the credit is deducted from the invoice total INCLUDING VAT."
+      },
+      {
+       "cell": "B7",
+       "text": "We do not buy: BIOS / iCloud locked, reported stolen, seller without ID. Minimum $5 per device."
+      },
+      {
+       "cell": "B8",
+       "text": "Business sellers: 5+ devices in one lot = +5% on the lot (manager OK). Invoice from seller needed."
+      },
+      {
+       "cell": "B9",
+       "text": "Data wiping is free. Erasure certificate: $5 per device (price list code SV-WIPE)."
+      },
+      {
+       "cell": "B10",
+       "text": "Collection of trade-in devices is free if we deliver an order to the same address; otherwise customer brings them in."
+      }
+     ],
+     "traps": [],
+     "comments": []
+    },
+    {
+     "name": "Jun26 (old)",
+     "purpose": "previous buyback prices (June 2026)",
+     "hidden": true,
+     "tables": [
+      {
+       "range": "A2:D15",
+       "header_rows": "2",
+       "one_row_is": "one laptop model, OLD June buyback prices",
+       "key_column": "A (Code)",
+       "title_cell": "A1",
+       "status": "superseded"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "whole sheet",
+       "text": "HIDDEN sheet with older, higher buyback prices (values typed, no formulas)"
+      }
+     ],
+     "comments": [],
+     "hidden_why": "superseded by the 15/09/2026 table"
+    }
+   ]
+  },
+  {
+   "file": "Repair_Price_Table_2026.xlsx",
+   "purpose": "Repair price table: labour rates, parts list with stock, common repair menu (all prices incl. VAT).",
+   "defined_names": [],
+   "sheets": [
+    {
+     "name": "Labour",
+     "purpose": "labour rates by job level for laptop / desktop + surcharges & rules",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A4:F9",
+       "header_rows": "4",
+       "one_row_is": "one labour level with laptop and desktop rate",
+       "key_column": "A (Code)",
+       "title_cell": "A1"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A13:F13",
+       "value": "SURCHARGES & RULES",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "A2",
+       "text": "All repair prices INCLUDE VAT (10%). Business customers: we can invoice ex VAT (price / 1.1)."
+      },
+      {
+       "cell": "A14",
+       "text": "Diagnosis fee is waived if the customer goes ahead with the repair."
+      },
+      {
+       "cell": "A15",
+       "text": "2+ jobs on the same device: labour of the 2nd and further jobs at 50% (the job with the highest labour is charged in full)."
+      },
+      {
+       "cell": "A16",
+       "text": "Express (same or next working day): +50% on labour."
+      },
+      {
+       "cell": "A17",
+       "text": "Standard turnaround: 3–5 working days if parts are in stock; parts on order: + supplier ETA."
+      },
+      {
+       "cell": "A18",
+       "text": "On-site visit (business, Zone 1 only): $35 per visit + labour."
+      },
+      {
+       "cell": "A19",
+       "text": "Data backup before repair: $20 (optional)."
+      },
+      {
+       "cell": "A20",
+       "text": "Warranty on repairs: 90 days parts & labour (not for liquid damage)."
+      }
+     ],
+     "traps": [
+      {
+       "where": "D9:E9",
+       "text": "text 'from 90' / 'from 70' instead of numbers"
+      },
+      {
+       "where": "Labour sheet",
+       "text": "rate table A4:F9, a single value row 11, then free-text rules A14:A20 under a merged title A13:F13"
+      }
+     ],
+     "comments": [
+      {
+       "cell": "D7",
+       "author": "Tom",
+       "text": "Laptop L2 was 35 until July – Tom"
+      }
+     ]
+    },
+    {
+     "name": "Parts",
+     "purpose": "parts price list and stock, grouped by category with SUBTOTAL rows",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A4:K36",
+       "header_rows": "4",
+       "one_row_is": "one part (rows between category title rows); category title rows and \"Subtotal\" rows are not parts",
+       "key_column": "A (Part code)",
+       "title_cell": "A1",
+       "sections": "SCREENS: title row 5, parts 6-10, subtotal row 11; BATTERIES: title row 12, parts 13-18, subtotal row 19; KEYBOARDS: title row 20, parts 21-23, subtotal row 24; OTHER: title row 25, parts 26-33, subtotal row 34",
+       "total_row": 36
+      }
+     ],
+     "merged": [
+      {
+       "range": "A5:K5",
+       "value": "SCREENS",
+       "note": ""
+      },
+      {
+       "range": "A12:K12",
+       "value": "BATTERIES",
+       "note": ""
+      },
+      {
+       "range": "A20:K20",
+       "value": "KEYBOARDS",
+       "note": ""
+      },
+      {
+       "range": "A25:K25",
+       "value": "OTHER",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [
+      {
+       "cols": "E:F",
+       "why": "purchase cost and markup hidden (sheet is shown to customers at the counter)"
+      }
+     ],
+     "grouped_rows": [
+      {
+       "rows": "6-10",
+       "label": "SCREENS part rows"
+      },
+      {
+       "rows": "13-18",
+       "label": "BATTERIES part rows"
+      },
+      {
+       "rows": "21-23",
+       "label": "KEYBOARDS part rows"
+      },
+      {
+       "rows": "26-33",
+       "label": "OTHER part rows"
+      }
+     ],
+     "rules": [
+      {
+       "cell": "A2",
+       "text": "Sell price = cost + markup, rounded up to …9 (formula). Sell prices incl. VAT. Stock value at cost."
+      }
+     ],
+     "traps": [
+      {
+       "where": "G18",
+       "text": "sell price typed (59) over the formula column; formula would give 64"
+      },
+      {
+       "where": "E:F",
+       "text": "hidden columns Cost and Markup; Sell price G is a formula on them =CEILING(E*(1+F),5)-1"
+      },
+      {
+       "where": "H11..I36",
+       "text": "SUBTOTAL(9,...) rows inside the table, grand total uses SUBTOTAL over the whole range (ignores subtotal rows)"
+      }
+     ],
+     "comments": [
+      {
+       "cell": "G18",
+       "author": "Linh",
+       "text": "fixed price agreed with customer group – do not use formula (Linh 09/26)"
+      }
+     ]
+    },
+    {
+     "name": "Repair menu",
+     "purpose": "common repair jobs priced as part + labour via lookups",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A4:H25",
+       "header_rows": "4",
+       "one_row_is": "one standard repair job (one part + one labour level)",
+       "key_column": "A (Job) / C (Part code)",
+       "title_cell": "A1",
+       "sections": "category title rows SCREEN/BATTERY/KEYBOARD/OTHER merged A:H"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A5:H5",
+       "value": "SCREEN",
+       "note": ""
+      },
+      {
+       "range": "A10:H10",
+       "value": "BATTERY",
+       "note": ""
+      },
+      {
+       "range": "A16:H16",
+       "value": "KEYBOARD",
+       "note": ""
+      },
+      {
+       "range": "A19:H19",
+       "value": "OTHER",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [
+      {
+       "rows": "6-9",
+       "label": "SCREEN jobs"
+      },
+      {
+       "rows": "11-15",
+       "label": "BATTERY jobs"
+      },
+      {
+       "rows": "17-18",
+       "label": "KEYBOARD jobs"
+      },
+      {
+       "rows": "20-25",
+       "label": "OTHER jobs"
+      }
+     ],
+     "rules": [
+      {
+       "cell": "A2",
+       "text": "Labour = laptop rate unless noted. 2 jobs on the same device: see Labour!A15"
+      },
+      {
+       "cell": "A27",
+       "text": "Prices in this sheet are calculated from Parts + Labour. Do not overwrite! (Linh)"
+      }
+     ],
+     "traps": [
+      {
+       "where": "D, F columns",
+       "text": "part price and labour are VLOOKUPs into Parts!A:G and Labour!A:D (desktop row uses Labour column E)"
+      },
+      {
+       "where": "C23, C24",
+       "text": "part code '-' rows with typed 0 part price"
+      }
+     ],
+     "comments": []
+    }
+   ]
+  },
+  {
+   "file": "Quotation_Template_v4.xlsx",
+   "purpose": "Blank quotation template with lookup data and terms.",
+   "defined_names": [],
+   "sheets": [
+    {
+     "name": "Quote",
+     "purpose": "blank quotation form (formulas pre-filled in 20 item rows)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A13:H33",
+       "header_rows": "13",
+       "one_row_is": "one quotation line (rows with empty Code are unused or text-only)",
+       "key_column": "A (No., formula =ROW()-13) / B (Code)",
+       "title_cell": "A5",
+       "totals": "Subtotal H35, VAT H36, Total H37 (labels merged F:G)"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A1:C3",
+       "value": "ReBoot Tech Co., Ltd.",
+       "note": ""
+      },
+      {
+       "range": "E1:H1",
+       "value": "Shop 1: 14 Canal Road  |  Shop 2: 88 Riverside Avenue",
+       "note": ""
+      },
+      {
+       "range": "E2:H2",
+       "value": "Warehouse: Unit 5, Eastgate Industrial Park",
+       "note": ""
+      },
+      {
+       "range": "E3:H3",
+       "value": "sales@reboot-tech.example  |  Tel. 0123 456 789",
+       "note": ""
+      },
+      {
+       "range": "A5:H5",
+       "value": "QUOTATION",
+       "note": ""
+      },
+      {
+       "range": "B7:C7",
+       "value": "QT-26-____",
+       "note": ""
+      },
+      {
+       "range": "B8:D8",
+       "value": "",
+       "note": ""
+      },
+      {
+       "range": "B9:D9",
+       "value": "",
+       "note": ""
+      },
+      {
+       "range": "B10:D11",
+       "value": "",
+       "note": ""
+      },
+      {
+       "range": "F35:G35",
+       "value": "Subtotal (excl. VAT)",
+       "note": ""
+      },
+      {
+       "range": "F36:G36",
+       "value": "VAT 10%",
+       "note": ""
+      },
+      {
+       "range": "F37:G37",
+       "value": "TOTAL incl. VAT",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "B41",
+       "text": "1. Prices in USD. Laptops and desktops are refurbished, Windows 11 Pro installed."
+      },
+      {
+       "cell": "B42",
+       "text": "2. Warranty: Grade A/B 6 months, Grade C 30 days (return to shop)."
+      },
+      {
+       "cell": "B43",
+       "text": "3. Quotation valid 14 days, subject to stock."
+      },
+      {
+       "cell": "B44",
+       "text": "4. Business orders > $2,000: 50% deposit, balance on delivery. Individuals: payment on pickup."
+      },
+      {
+       "cell": "D34",
+       "text": "Volume discount: enter as separate line (devices only) – see price list."
+      }
+     ],
+     "traps": [
+      {
+       "where": "G7",
+       "text": "=TODAY() – stored value is the date the file was last saved (02/09/2026)"
+      },
+      {
+       "where": "A14:H33",
+       "text": "unused item rows still contain formulas returning \"\" (empty text)"
+      },
+      {
+       "where": "D, F columns",
+       "text": "description and unit price are XLOOKUPs on Code|Grade into the Data sheet unless typed over"
+      },
+      {
+       "where": "A1:H11",
+       "text": "header block of merged cells: company A1:C3, address E1:H3, title A5:H5, customer B8:D8, address B10:D11"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Data",
+     "purpose": "lookup table for the Quote sheet (copied values of price list v3)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:F85",
+       "header_rows": "3",
+       "one_row_is": "one sellable item variant (model+grade, upgrade+L/D, service, accessory, delivery zone+qty band)",
+       "key_column": "A (Key = Code|Grade/Var, a formula)",
+       "title_cell": "A1",
+       "note": "copied from price list v3: Laptops/Desktops prices, Options & Services; warranty % lines and promo prices are NOT in this table"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "A column",
+       "text": "lookup key is a formula =B&\"|\"&C; upgrades use variant L/D, services \"-\", delivery \"1-4\"/\"5+\""
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Terms",
+     "purpose": "standard sales terms (long text)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:B9",
+       "header_rows": "none",
+       "one_row_is": "one numbered term",
+       "key_column": "A",
+       "title_cell": "B1"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "B3",
+       "text": "Prices: in USD, excl. VAT unless stated. VAT 10% added on invoice."
+      },
+      {
+       "cell": "B4",
+       "text": "Warranty: Grade A/B 6 months, Grade C 30 days, return-to-shop. Extended warranty only for Grade A/B (+6 or +12 months)."
+      },
+      {
+       "cell": "B5",
+       "text": "Warranty does not cover: physical damage, liquid damage, batteries after 3 months (wear part), software."
+      },
+      {
+       "cell": "B6",
+       "text": "Returns: individuals 7 days change-of-mind (unused, all accessories). Not for business orders or upgraded units."
+      },
+      {
+       "cell": "B7",
+       "text": "Payment: business orders above $2,000 – 50% deposit, balance on delivery; net 14 days for approved accounts."
+      },
+      {
+       "cell": "B8",
+       "text": "Delivery: see price list zones. Risk passes on delivery."
+      },
+      {
+       "cell": "B9",
+       "text": "Trade-in: credit from buyback is deducted from the invoice total incl. VAT (see buyback rules)."
+      }
+     ],
+     "traps": [],
+     "comments": []
+    },
+    {
+     "name": "Lists",
+     "purpose": "dropdown lists",
+     "hidden": true,
+     "tables": [
+      {
+       "range": "A1:A8",
+       "header_rows": "none",
+       "one_row_is": "allowed Grade/Var values",
+       "key_column": "A"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [],
+     "comments": [],
+     "hidden_why": "dropdown lists for Grade column"
+    }
+   ]
+  },
+  {
+   "file": "QT-26-0174 Hartwell Logistics.xlsx",
+   "purpose": "Filled quotation sent 12/10/2026 to Hartwell Logistics (bulk order).",
+   "defined_names": [],
+   "sheets": [
+    {
+     "name": "Quote",
+     "purpose": "quotation rev2 as sent",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A13:H33",
+       "header_rows": "13",
+       "one_row_is": "one quotation line (rows with empty Code are unused or text-only)",
+       "key_column": "A (No., formula =ROW()-13) / B (Code)",
+       "title_cell": "A5",
+       "totals": "Subtotal H35, VAT H36, Total H37 (labels merged F:G)"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A1:C3",
+       "value": "ReBoot Tech Co., Ltd.",
+       "note": ""
+      },
+      {
+       "range": "E1:H1",
+       "value": "Shop 1: 14 Canal Road  |  Shop 2: 88 Riverside Avenue",
+       "note": ""
+      },
+      {
+       "range": "E2:H2",
+       "value": "Warehouse: Unit 5, Eastgate Industrial Park",
+       "note": ""
+      },
+      {
+       "range": "E3:H3",
+       "value": "sales@reboot-tech.example  |  Tel. 0123 456 789",
+       "note": ""
+      },
+      {
+       "range": "A5:H5",
+       "value": "QUOTATION",
+       "note": ""
+      },
+      {
+       "range": "B7:C7",
+       "value": "QT-26-0174",
+       "note": ""
+      },
+      {
+       "range": "B8:D8",
+       "value": "Hartwell Logistics Ltd.",
+       "note": ""
+      },
+      {
+       "range": "B9:D9",
+       "value": "Ben Hartwell (IT) – ben.h@hartwell-logistics.example",
+       "note": ""
+      },
+      {
+       "range": "B10:D11",
+       "value": "Hartwell Logistics, Depot 3, Northgate Road (Zone 2)",
+       "note": ""
+      },
+      {
+       "range": "F35:G35",
+       "value": "Subtotal (excl. VAT)",
+       "note": ""
+      },
+      {
+       "range": "F36:G36",
+       "value": "VAT 10%",
+       "note": ""
+      },
+      {
+       "range": "F37:G37",
+       "value": "TOTAL incl. VAT",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "B41",
+       "text": "1. Prices in USD. Laptops and desktops are refurbished, Windows 11 Pro installed."
+      },
+      {
+       "cell": "B42",
+       "text": "2. Warranty: Grade A/B 6 months, Grade C 30 days (return to shop)."
+      },
+      {
+       "cell": "B43",
+       "text": "3. Quotation valid 14 days, subject to stock."
+      },
+      {
+       "cell": "B44",
+       "text": "4. Business orders > $2,000: 50% deposit, balance on delivery. Individuals: payment on pickup."
+      },
+      {
+       "cell": "D38",
+       "text": "rev2 – 16 units instead of 12 (customer call 11/10)"
+      }
+     ],
+     "traps": [
+      {
+       "where": "A14:H33",
+       "text": "unused item rows still contain formulas returning \"\" (empty text)"
+      },
+      {
+       "where": "D, F columns",
+       "text": "description and unit price are XLOOKUPs on Code|Grade into the Data sheet unless typed over"
+      },
+      {
+       "where": "A1:H11",
+       "text": "header block of merged cells: company A1:C3, address E1:H3, title A5:H5, customer B8:D8, address B10:D11"
+      },
+      {
+       "where": "A16:D16",
+       "text": "text-only line 'Options & services:' inside the item table; numbering in A jumps from 2 to 4"
+      },
+      {
+       "where": "F20",
+       "text": "unit price typed 0 over the lookup (Data price for DEL-Z2|5+ is 45) because order > $3,000"
+      },
+      {
+       "where": "F21",
+       "text": "discount line is a negative formula =-ROUND((H14+H15)*5%,2) – only device lines"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Data",
+     "purpose": "lookup table for the Quote sheet (copied values of price list v3)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:F85",
+       "header_rows": "3",
+       "one_row_is": "one sellable item variant (model+grade, upgrade+L/D, service, accessory, delivery zone+qty band)",
+       "key_column": "A (Key = Code|Grade/Var, a formula)",
+       "title_cell": "A1",
+       "note": "copied from price list v3: Laptops/Desktops prices, Options & Services; warranty % lines and promo prices are NOT in this table"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "A column",
+       "text": "lookup key is a formula =B&\"|\"&C; upgrades use variant L/D, services \"-\", delivery \"1-4\"/\"5+\""
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Quote rev1",
+     "purpose": "first version of the same quote (values only)",
+     "hidden": true,
+     "tables": [
+      {
+       "range": "A3:F7",
+       "header_rows": "3",
+       "one_row_is": "one quote line of revision 1",
+       "key_column": "A",
+       "title_cell": "A1",
+       "status": "superseded by sheet Quote"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "whole sheet",
+       "text": "HIDDEN superseded revision with different quantities and pasted values"
+      }
+     ],
+     "comments": [],
+     "hidden_why": "superseded revision 1 (12 units), kept hidden"
+    },
+    {
+     "name": "margin",
+     "purpose": "internal margin check (cost from stock file)",
+     "hidden": true,
+     "tables": [
+      {
+       "range": "A1:F3",
+       "header_rows": "1",
+       "one_row_is": "one device line with cost vs selling price",
+       "key_column": "A",
+       "note": "unit cost typed from Stock_Master batch rows B-2609 / B-2609b"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "whole sheet",
+       "text": "HIDDEN internal sheet with cost and margin; D2:D3 link to Quote!F14:F15"
+      }
+     ],
+     "comments": [],
+     "hidden_why": "internal – hide before sending!"
+    }
+   ]
+  },
+  {
+   "file": "QT-26-0181 Priya Nair.xlsx",
+   "purpose": "Filled quotation sent 19/10/2026 to an individual: MacBook + services + trade-in.",
+   "defined_names": [],
+   "sheets": [
+    {
+     "name": "Quote",
+     "purpose": "quotation with a trade-in block under the totals",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A13:H33",
+       "header_rows": "13",
+       "one_row_is": "one quotation line (rows with empty Code are unused or text-only)",
+       "key_column": "A (No., formula =ROW()-13) / B (Code)",
+       "title_cell": "A5",
+       "totals": "Subtotal H35, VAT H36, Total H37 (labels merged F:G)"
+      },
+      {
+       "range": "B40:H43",
+       "header_rows": "40 (title A39:H39 merged)",
+       "one_row_is": "one trade-in line (device bought from customer, or bonus)",
+       "key_column": "B (Ref)",
+       "title_cell": "A39"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A1:C3",
+       "value": "ReBoot Tech Co., Ltd.",
+       "note": ""
+      },
+      {
+       "range": "E1:H1",
+       "value": "Shop 1: 14 Canal Road  |  Shop 2: 88 Riverside Avenue",
+       "note": ""
+      },
+      {
+       "range": "E2:H2",
+       "value": "Warehouse: Unit 5, Eastgate Industrial Park",
+       "note": ""
+      },
+      {
+       "range": "E3:H3",
+       "value": "sales@reboot-tech.example  |  Tel. 0123 456 789",
+       "note": ""
+      },
+      {
+       "range": "A5:H5",
+       "value": "QUOTATION",
+       "note": ""
+      },
+      {
+       "range": "B7:C7",
+       "value": "QT-26-0181",
+       "note": ""
+      },
+      {
+       "range": "B8:D8",
+       "value": "Ms. Priya Nair (private)",
+       "note": ""
+      },
+      {
+       "range": "B9:D9",
+       "value": "priya.nair@mail.example / 0712 555 018",
+       "note": ""
+      },
+      {
+       "range": "B10:D11",
+       "value": "pick-up Shop 1",
+       "note": ""
+      },
+      {
+       "range": "F35:G35",
+       "value": "Subtotal (excl. VAT)",
+       "note": ""
+      },
+      {
+       "range": "F36:G36",
+       "value": "VAT 10%",
+       "note": ""
+      },
+      {
+       "range": "F37:G37",
+       "value": "TOTAL incl. VAT",
+       "note": ""
+      },
+      {
+       "range": "A39:H39",
+       "value": "TRADE-IN (no VAT – deducted from total incl. VAT)",
+       "note": ""
+      },
+      {
+       "range": "F43:G43",
+       "value": "Trade-in credit",
+       "note": ""
+      },
+      {
+       "range": "F45:G45",
+       "value": "AMOUNT TO PAY",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "B49",
+       "text": "1. Prices in USD. Laptops and desktops are refurbished, Windows 11 Pro installed."
+      },
+      {
+       "cell": "B50",
+       "text": "2. Warranty: Grade A/B 6 months, Grade C 30 days (return to shop)."
+      },
+      {
+       "cell": "B51",
+       "text": "3. Quotation valid 14 days, subject to stock."
+      },
+      {
+       "cell": "B52",
+       "text": "4. Business orders > $2,000: 50% deposit, balance on delivery. Individuals: payment on pickup."
+      }
+     ],
+     "traps": [
+      {
+       "where": "A14:H33",
+       "text": "unused item rows still contain formulas returning \"\" (empty text)"
+      },
+      {
+       "where": "D, F columns",
+       "text": "description and unit price are XLOOKUPs on Code|Grade into the Data sheet unless typed over"
+      },
+      {
+       "where": "A1:H11",
+       "text": "header block of merged cells: company A1:C3, address E1:H3, title A5:H5, customer B8:D8, address B10:D11"
+      },
+      {
+       "where": "A39:H45",
+       "text": "second table (trade-in) below the totals; final amount H45 is below the normal TOTAL H37"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Data",
+     "purpose": "lookup table for the Quote sheet (copied values of price list v3)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:F85",
+       "header_rows": "3",
+       "one_row_is": "one sellable item variant (model+grade, upgrade+L/D, service, accessory, delivery zone+qty band)",
+       "key_column": "A (Key = Code|Grade/Var, a formula)",
+       "title_cell": "A1",
+       "note": "copied from price list v3: Laptops/Desktops prices, Options & Services; warranty % lines and promo prices are NOT in this table"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "A column",
+       "text": "lookup key is a formula =B&\"|\"&C; upgrades use variant L/D, services \"-\", delivery \"1-4\"/\"5+\""
+      }
+     ],
+     "comments": []
+    }
+   ]
+  },
+  {
+   "file": "QT-26-0190_St Anne Primary School.xlsx",
+   "purpose": "Filled quotation sent 22/10/2026 to a school, with an alternative option table.",
+   "defined_names": [],
+   "sheets": [
+    {
+     "name": "Quote",
+     "purpose": "quotation with an alternative option table to the right",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A13:H33",
+       "header_rows": "13",
+       "one_row_is": "one quotation line (rows with empty Code are unused or text-only)",
+       "key_column": "A (No., formula =ROW()-13) / B (Code)",
+       "title_cell": "A5",
+       "totals": "Subtotal H35, VAT H36, Total H37 (labels merged F:G)"
+      },
+      {
+       "range": "J14:N22",
+       "header_rows": "14 (title J13:N13 merged)",
+       "one_row_is": "one line of the alternative offer; M20:N22 subtotal/VAT/total",
+       "key_column": "J (Code)",
+       "title_cell": "J13"
+      }
+     ],
+     "merged": [
+      {
+       "range": "A1:C3",
+       "value": "ReBoot Tech Co., Ltd.",
+       "note": ""
+      },
+      {
+       "range": "E1:H1",
+       "value": "Shop 1: 14 Canal Road  |  Shop 2: 88 Riverside Avenue",
+       "note": ""
+      },
+      {
+       "range": "E2:H2",
+       "value": "Warehouse: Unit 5, Eastgate Industrial Park",
+       "note": ""
+      },
+      {
+       "range": "E3:H3",
+       "value": "sales@reboot-tech.example  |  Tel. 0123 456 789",
+       "note": ""
+      },
+      {
+       "range": "A5:H5",
+       "value": "QUOTATION",
+       "note": ""
+      },
+      {
+       "range": "B7:C7",
+       "value": "QT-26-0190",
+       "note": ""
+      },
+      {
+       "range": "B8:D8",
+       "value": "St Anne Primary School",
+       "note": ""
+      },
+      {
+       "range": "B9:D9",
+       "value": "Mrs. Helen Doyle (Bursar)",
+       "note": ""
+      },
+      {
+       "range": "B10:D11",
+       "value": "St Anne Primary School, 2 Chapel Lane (Zone 1)",
+       "note": ""
+      },
+      {
+       "range": "F35:G35",
+       "value": "Subtotal (excl. VAT)",
+       "note": ""
+      },
+      {
+       "range": "F36:G36",
+       "value": "VAT 10%",
+       "note": ""
+      },
+      {
+       "range": "F37:G37",
+       "value": "TOTAL incl. VAT",
+       "note": ""
+      },
+      {
+       "range": "J13:N13",
+       "value": "OPTION B – Dell OptiPlex 7060 Micro instead of M720q",
+       "note": ""
+      }
+     ],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [
+      {
+       "cell": "D39",
+       "text": "NB: school asked for 10 PCs – only 8 x M720q B available (batch B-2605). Option B: only 5 x 7060M in stock, 3 more mid-Nov."
+      },
+      {
+       "cell": "B42",
+       "text": "1. Prices in USD. Laptops and desktops are refurbished, Windows 11 Pro installed."
+      },
+      {
+       "cell": "B43",
+       "text": "2. Warranty: Grade A/B 6 months, Grade C 30 days (return to shop)."
+      },
+      {
+       "cell": "B44",
+       "text": "3. Quotation valid 14 days, subject to stock."
+      },
+      {
+       "cell": "B45",
+       "text": "4. Business orders > $2,000: 50% deposit, balance on delivery. Individuals: payment on pickup."
+      }
+     ],
+     "traps": [
+      {
+       "where": "A14:H33",
+       "text": "unused item rows still contain formulas returning \"\" (empty text)"
+      },
+      {
+       "where": "D, F columns",
+       "text": "description and unit price are XLOOKUPs on Code|Grade into the Data sheet unless typed over"
+      },
+      {
+       "where": "A1:H11",
+       "text": "header block of merged cells: company A1:C3, address E1:H3, title A5:H5, customer B8:D8, address B10:D11"
+      },
+      {
+       "where": "J13:N22",
+       "text": "second quotation table to the RIGHT of the main one (alternative, not additional)"
+      }
+     ],
+     "comments": []
+    },
+    {
+     "name": "Data",
+     "purpose": "lookup table for the Quote sheet (copied values of price list v3)",
+     "hidden": false,
+     "tables": [
+      {
+       "range": "A3:F85",
+       "header_rows": "3",
+       "one_row_is": "one sellable item variant (model+grade, upgrade+L/D, service, accessory, delivery zone+qty band)",
+       "key_column": "A (Key = Code|Grade/Var, a formula)",
+       "title_cell": "A1",
+       "note": "copied from price list v3: Laptops/Desktops prices, Options & Services; warranty % lines and promo prices are NOT in this table"
+      }
+     ],
+     "merged": [],
+     "hidden_rows": [],
+     "hidden_cols": [],
+     "grouped_rows": [],
+     "rules": [],
+     "traps": [
+      {
+       "where": "A column",
+       "text": "lookup key is a formula =B&\"|\"&C; upgrades use variant L/D, services \"-\", delivery \"1-4\"/\"5+\""
+      }
+     ],
+     "comments": []
+    }
+   ]
+  },
+  {
+   "file": "request_0*.txt",
+   "purpose": "three customer e-mails (plain text) – see customer_requests"
+  }
+ ],
+ "relations": {
+  "within_file": [
+   {
+    "file": "ReBoot_Sales_Price_List_2026_v3.xlsx",
+    "from": "Promo Oct-Nov!D5:D7",
+    "to": "Laptops!$B$7:$J$26",
+    "how": "VLOOKUP(code, ..., 7, FALSE) → column H = Grade A price"
+   },
+   {
+    "file": "ReBoot_Sales_Price_List_2026_v3.xlsx",
+    "from": "Promo Oct-Nov!D8",
+    "to": "Desktops!E11",
+    "how": "direct link (H-800G4M Grade A ex VAT)"
+   },
+   {
+    "file": "ReBoot_Sales_Price_List_2026_v3.xlsx",
+    "from": "Desktops!F5:F22",
+    "to": "'Read me'!$C$8",
+    "how": "defined name VAT in =ROUND(E*(1+VAT),2)"
+   },
+   {
+    "file": "ReBoot_Sales_Price_List_2026_v3.xlsx",
+    "from": "Laptops!I,J (Lenovo/HP rows)",
+    "to": "Laptops!H same row",
+    "how": "Grade B/C derived from Grade A by formula"
+   },
+   {
+    "file": "Stock_Master_2026.xlsx",
+    "from": "Stock!C6:C50",
+    "to": "Models!$A$4:$C$25",
+    "how": "VLOOKUP model name by code (H-640G8 in Models!A26 is outside the range)"
+   },
+   {
+    "file": "Stock_Master_2026.xlsx",
+    "from": "Stock!O6:O50",
+    "to": "PriceRef!$A$4:$D$30",
+    "how": "INDEX/MATCH by code (rows) and grade (header B3:D3)"
+   },
+   {
+    "file": "Stock_Master_2026.xlsx",
+    "from": "Summary!B5:B7, E5:F7",
+    "to": "Stock!I,L,M,N (rows 6–60)",
+    "how": "COUNTIFS / SUMIFS"
+   },
+   {
+    "file": "Stock_Master_2026.xlsx",
+    "from": "Stock!I6:I200, L6:L200 (data validation)",
+    "to": "dropdowns!A1:A3, B1:B3 (hidden sheet)",
+    "how": "list validation"
+   },
+   {
+    "file": "Buyback_TradeIn_Prices_Sep2026.xlsx",
+    "from": "Calculator!C5, C12",
+    "to": "Laptops!$A$7:$G$25 and Laptops!$D$5:$F$5",
+    "how": "VLOOKUP + MATCH on the condition header"
+   },
+   {
+    "file": "Buyback_TradeIn_Prices_Sep2026.xlsx",
+    "from": "Calculator!D8:D10",
+    "to": "Laptops!K6, K5, K7",
+    "how": "deduction amounts"
+   },
+   {
+    "file": "Repair_Price_Table_2026.xlsx",
+    "from": "'Repair menu'!D (part price)",
+    "to": "Parts!$A$5:$G$34",
+    "how": "VLOOKUP part code, column 7 = Sell price"
+   },
+   {
+    "file": "Repair_Price_Table_2026.xlsx",
+    "from": "'Repair menu'!F (labour)",
+    "to": "Labour!$A$5:$D$9 (laptop) / $A$5:$E$9 (desktop row)",
+    "how": "VLOOKUP labour code"
+   },
+   {
+    "file": "Quotation_Template_v4.xlsx and the 3 QT-26-* files",
+    "from": "Quote!D14:D33, F14:F33",
+    "to": "Data!$A$4:$E$200",
+    "how": "XLOOKUP(Code&\"|\"&Grade) on key column Data!A (=B&\"|\"&C)"
+   },
+   {
+    "file": "QT-26-0174 Hartwell Logistics.xlsx",
+    "from": "margin!D2:D3 (hidden)",
+    "to": "Quote!F14:F15",
+    "how": "direct links"
+   }
+  ],
+  "across_files (no live external links – joined by codes / copied values)": [
+   {
+    "key": "model code (e.g. L-T14G2)",
+    "master": "Stock_Master_2026.xlsx › Models!A4:A24",
+    "used_in": [
+     "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops!B7:B26, Desktops!B5:B22, Promo Oct-Nov!A5:A8",
+     "Buyback_TradeIn_Prices_Sep2026.xlsx › Laptops!A7:A21, Desktops!B4:B10",
+     "Stock_Master_2026.xlsx › Stock!B, PriceRef!A",
+     "quote files › Data!B, Quote!B"
+    ]
+   },
+   {
+    "key": "prices",
+    "master": "ReBoot_Sales_Price_List_2026_v3.xlsx (v3)",
+    "copies": [
+     "Stock_Master_2026.xlsx › PriceRef = paste of price list v2 (stale; equals hidden sheet Laptops v2 (old) for laptops)",
+     "quote files › Data = paste of v3 (02/09/2026): Laptops H:J, Desktops E, Options & Services D/E (upgrades), J (services), D (accessories), delivery K/J"
+    ]
+   },
+   {
+    "key": "option / service codes (UP-*, SV-*, MON-*, ACC-*)",
+    "master": "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services",
+    "used_in": [
+     "quote files › Data!B",
+     "Buyback_TradeIn_Prices_Sep2026.xlsx › Rules!B9 (SV-WIPE)"
+    ]
+   },
+   {
+    "key": "quote numbers",
+    "master": "QT-26-0174 / 0181 / 0190 files (Quote!B7)",
+    "used_in": [
+     "Stock_Master_2026.xlsx › Stock!M/Q notes on reserved rows (B-2609, B-2609b, RB-1120, B-2605)"
+    ]
+   },
+   {
+    "key": "unit costs",
+    "master": "Stock_Master_2026.xlsx › Stock!N (batch rows B-2609 290, B-2609b 195)",
+    "used_in": [
+     "QT-26-0174 › margin!C2:C3 (typed copies)"
+    ]
+   },
+   {
+    "key": "trade-in values",
+    "master": "Buyback_TradeIn_Prices_Sep2026.xlsx › Laptops!F13 (840 G5 cond. C = 60), K6 (-10), Rules!B5 (bonus)",
+    "used_in": [
+     "QT-26-0181 › Quote!F41, H42"
+    ]
+   },
+   {
+    "key": "VAT",
+    "master": "ReBoot_Sales_Price_List_2026_v3.xlsx › 'Read me'!C8 (10%)",
+    "used_in": [
+     "quote files Quote!H36 (hardcoded 10%)",
+     "Repair_Price_Table_2026.xlsx (prices include VAT, Labour!A2)"
+    ]
+   }
+  ]
+ },
+ "customer_requests": [
+  {
+   "file": "request_01_brightline_laptops.txt",
+   "customer": "Sarah Okafor, Office Manager, Brightline Accounting (business)",
+   "facts": [
+    "about 15 laptops (\"around 15\")",
+    "model wish: ThinkPad T14 (= L-T14G2) or a Dell Latitude if cheaper",
+    "i5, 16 GB RAM, 512 GB SSD (256 too small)",
+    "condition: \"look decent\" (→ Grade A or B, not C)",
+    "Windows 11 Pro set up",
+    "longer warranty, 1 year (→ SV-WTY12)",
+    "delivery to office on Harbour Street",
+    "wants total incl. VAT",
+    "needed mid-November"
+   ],
+   "ask_back": [
+    "exact quantity (15? \"around\")",
+    "grade: B acceptable or A wanted?",
+    "delivery address / zone (Harbour Street → Z1/Z2/Z3?)",
+    "is the free Win 11 Pro clean install enough, or do they want the paid Setup service SV-OS ($25/unit: accounts, Office, e-mail)?",
+    "company invoice details (business → 50% deposit for orders > $2,000)",
+    "delivery date"
+   ],
+   "assumptions": [
+    "ThinkPad T14 Gen 2 Grade B: the model the customer named, Grade B \"looks decent\", 16GB in base spec, and the only i5 model with 15+ units available in stock",
+    "cheaper on paper but NOT in stock in that quantity: ThinkPad T480 B 259+45 (RAM)+39 (SSD) = 343/unit (1 unit), Latitude 5400 B 289+45+39 = 373/unit (1 unit), EliteBook 840 G7 B 409+39 = 448/unit (no B in stock) → mention as alternatives only",
+    "T14 Gen 2 base already has 16GB → only SSD 256→512 upgrade needed",
+    "Win 11 Pro clean install is free (Read me!B16) → no SV-OS line",
+    "delivery Zone 1 or 2 → free because order > $3,000 (Options!H20) and Z1 5+ units free; if Zone 3 add 15 x $10 = $150",
+    "warranty % on device price before discount, without upgrade (Options!H13)",
+    "Dell alternative: Latitude 7420 Grade B is 489 (more expensive) and its stock batch B-2609 is reserved for QT-26-0174"
+   ],
+   "lines": [
+    {
+     "item": "ThinkPad T14 Gen 2, Grade B (L-T14G2)",
+     "qty": 15,
+     "unit": 479,
+     "amount": 7185,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops!I9"
+    },
+    {
+     "item": "Upgrade SSD 256GB → 512GB, laptop (UP-SSD256-512)",
+     "qty": 15,
+     "unit": 39,
+     "amount": 585,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!D8"
+    },
+    {
+     "item": "Extended warranty +12 months (SV-WTY12) = 14% x 479 = 67.06 (> min 35)",
+     "qty": 15,
+     "unit": 67.06,
+     "amount": 1005.9,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!J6 (rate), ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!L6 (min $35, A/B only), ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!H13 (basis)"
+    },
+    {
+     "item": "Volume discount 5% on devices only (15 devices → tier 10–19)",
+     "qty": 1,
+     "unit": -359.25,
+     "amount": -359.25,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Bulk discount!D8, rule ReBoot_Sales_Price_List_2026_v3.xlsx › Bulk discount!F6"
+    },
+    {
+     "item": "Delivery (order > $3,000, Zone 1/2)",
+     "qty": 1,
+     "unit": 0,
+     "amount": 0,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!H20, ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!K17"
+    },
+    {
+     "item": "Windows 11 Pro clean install",
+     "qty": 15,
+     "unit": 0,
+     "amount": 0,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Read me!B16"
+    }
+   ],
+   "subtotal_excl_vat": 8416.65,
+   "vat": 841.67,
+   "total_incl_vat": 9258.32,
+   "vat_source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Read me!C8",
+   "stock_check": "T14 Gen 2 Grade B available (status In stock, Qty blank=1): 17 units = 5 single rows + batch B-2610 (Qty 12); RB-1051 is Reserved. Enough for 15."
+  },
+  {
+   "file": "request_02_reyes_repair.txt",
+   "customer": "Danny Reyes (private individual)",
+   "facts": [
+    "Dell Latitude 5490 (\"i think\") – bought from ReBoot last year",
+    "cracked screen with lines, works on external monitor",
+    "battery lasts about 1 hour",
+    "wants it back by Friday 30/10/2026 (mail sent Tue 27/10, drop-off Wed 28/10 at Shop 2 Riverside)"
+   ],
+   "ask_back": [
+    "confirm exact model (label under laptop / service tag)",
+    "touch or non-touch screen (non-touch 69 vs touch 119 part)",
+    "battery: 3-cell 42Wh (in stock) or 4-cell 68Wh (out of stock, ETA 05/11 → not before Friday)",
+    "is Friday a hard deadline → Express (+50% labour)?",
+    "data backup wanted ($20)?",
+    "any other damage from the fall (diagnosis)"
+   ],
+   "assumptions": [
+    "non-touch FHD screen (most common; ask)",
+    "3-cell battery because the 4-cell is out of stock (Qty 0, ETA 05/11) and Friday is wanted",
+    "repair prices INCLUDE VAT (Labour!A2) – different from the sales price list",
+    "multi-job rule: battery labour (lower) at 50%",
+    "diagnosis fee $25 waived because repair goes ahead",
+    "drop-off Wed 28/10 → Friday is 3 working days → standard turnaround (3–5 days) may make it; Express guarantees it"
+   ],
+   "lines": [
+    {
+     "item": "Screen 14\" FHD non-touch (SCR-14-FHD-30P)",
+     "qty": 1,
+     "unit": 69,
+     "amount": 69,
+     "source": "Repair_Price_Table_2026.xlsx › Parts!G6"
+    },
+    {
+     "item": "Labour Level 2 – screen (laptop)",
+     "qty": 1,
+     "unit": 40,
+     "amount": 40,
+     "source": "Repair_Price_Table_2026.xlsx › Labour!D7"
+    },
+    {
+     "item": "Battery Lat 5490 3-cell 42Wh (BAT-5490-3C), in stock: 2",
+     "qty": 1,
+     "unit": 39,
+     "amount": 39,
+     "source": "Repair_Price_Table_2026.xlsx › Parts!G13; qty Repair_Price_Table_2026.xlsx › Parts!H13"
+    },
+    {
+     "item": "Labour Level 1 – battery, 2nd job at 50% (20 x 50%)",
+     "qty": 1,
+     "unit": 10.0,
+     "amount": 10.0,
+     "source": "Repair_Price_Table_2026.xlsx › Labour!D6, rule Repair_Price_Table_2026.xlsx › Labour!A15"
+    },
+    {
+     "item": "Diagnosis (waived)",
+     "qty": 1,
+     "unit": 0,
+     "amount": 0,
+     "source": "Repair_Price_Table_2026.xlsx › Labour!D5, rule Repair_Price_Table_2026.xlsx › Labour!A14"
+    }
+   ],
+   "total_incl_vat": 158.0,
+   "options": [
+    "Express (+50% on labour 40+10=50): +25.0 → 183.0 incl. VAT (rule Repair_Price_Table_2026.xlsx › Labour!A16)",
+    "4-cell 68Wh battery instead of 3-cell: part 49 instead of 39 → 168.0 incl. VAT, but out of stock (Repair_Price_Table_2026.xlsx › Parts!K14) – not possible by Friday",
+    "touch screen instead: part 119 → +50",
+    "data backup $20 (Repair_Price_Table_2026.xlsx › Labour!A19)"
+   ],
+   "cross_check": "Repair menu: screen Repair_Price_Table_2026.xlsx › Repair menu!G6 = 109, battery 3-cell Repair_Price_Table_2026.xlsx › Repair menu!G11 = 59 (menu shows full labour; the 50% second-job rule must be applied by hand: 109 + 59 - 10 = 158)"
+  },
+  {
+   "file": "request_03_kowalski_tradein.txt",
+   "customer": "Marta Kowalski, Practice Manager, Kowalski Dental Clinic (business)",
+   "facts": [
+    "sell to us: 4 x Dell OptiPlex 7040 (i5, 8GB, 500GB HDD); 3 working but slow, 1 does not power on",
+    "buy: 4 x \"small HP computers that sit behind the monitor\" (= HP EliteDesk 800 G4 Mini, H-800G4M)",
+    "buy: 1 laptop for reception, \"cheap but reliable\"",
+    "old PCs as part payment (trade-in)",
+    "keeps monitors and keyboards (no accessories needed)",
+    "needs a proper invoice (business)"
+   ],
+   "ask_back": [
+    "condition of the 3 working OptiPlex (grade A/B/C) – offer depends on inspection; are drives/RAM still inside?",
+    "laptop: budget / screen size? (cheapest grade B is the 12.5\" X280; 14\" options from 249, or promo T480 Grade A 259)",
+    "Grade A for the HP Minis OK (promo, grade A only, until 30/11/2026)?",
+    "data erasure certificate for patient data ($5/device, SV-WIPE) – recommended for a dental clinic",
+    "delivery address / zone, or pickup; collection of old PCs is free when we deliver"
+   ],
+   "assumptions": [
+    "HP minis = H-800G4M Grade A at promo price 209 (valid 01/10–30/11/2026, max 10/customer, includes free setup service)",
+    "laptop = cheapest Grade B laptop: ThinkPad X280 Grade B 219 (Grade C excluded as \"reliable\" → 6-month warranty)",
+    "3 working OptiPlex 7040 graded B (45 each); dead one = \"Dead\" 10; no HDD deduction (desktop prices for 7040 already assume HDD)",
+    "volume discount: promo items do not count and are not discounted → only 1 device counts → 0%",
+    "trade-in bonus +10% (store credit) because she buys devices in the same transaction; buyback has no VAT and is deducted from total incl. VAT",
+    "delivery: 5 devices in Zone 1 = free (5+ units); Zone 2 would be $45, Zone 3 $50; not included",
+    "business seller 5+ devices bonus (+5%) does NOT apply: only 4 devices"
+   ],
+   "lines": [
+    {
+     "item": "HP EliteDesk 800 G4 Mini, Grade A – promo price",
+     "qty": 4,
+     "unit": 209,
+     "amount": 836,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Promo Oct-Nov!E8 (period ReBoot_Sales_Price_List_2026_v3.xlsx › Promo Oct-Nov!A2, rules ReBoot_Sales_Price_List_2026_v3.xlsx › Promo Oct-Nov!A10)"
+    },
+    {
+     "item": "Lenovo ThinkPad X280, Grade B",
+     "qty": 1,
+     "unit": 219,
+     "amount": 219,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops!I10"
+    },
+    {
+     "item": "Volume discount",
+     "qty": 1,
+     "unit": 0,
+     "amount": 0,
+     "source": "ReBoot_Sales_Price_List_2026_v3.xlsx › Bulk discount!D6, rule ReBoot_Sales_Price_List_2026_v3.xlsx › Bulk discount!F9"
+    }
+   ],
+   "subtotal_excl_vat": 1055,
+   "vat": 105.5,
+   "total_incl_vat": 1160.5,
+   "trade_in": [
+    {
+     "item": "Dell OptiPlex 7040, Cond. B (assumed)",
+     "qty": 3,
+     "unit": 45,
+     "amount": 135,
+     "source": "Buyback_TradeIn_Prices_Sep2026.xlsx › Desktops!D4"
+    },
+    {
+     "item": "Dell OptiPlex 7040, not working (\"Dead\")",
+     "qty": 1,
+     "unit": 10,
+     "amount": 10,
+     "source": "Buyback_TradeIn_Prices_Sep2026.xlsx › Desktops!F4"
+    },
+    {
+     "item": "HDD deduction (desktop)",
+     "qty": 0,
+     "unit": 0,
+     "amount": 0,
+     "source": "Buyback_TradeIn_Prices_Sep2026.xlsx › Laptops!L7"
+    },
+    {
+     "item": "Trade-in bonus 10% (store credit, max 100)",
+     "qty": 1,
+     "unit": 14.5,
+     "amount": 14.5,
+     "source": "Buyback_TradeIn_Prices_Sep2026.xlsx › Rules!B5"
+    }
+   ],
+   "trade_in_credit": 159.5,
+   "trade_in_vat_rule": "Buyback_TradeIn_Prices_Sep2026.xlsx › Rules!B6",
+   "amount_to_pay": 1001,
+   "options": [
+    "erasure certificates 4 x $5 = $20 + VAT = $22.00 (SV-WIPE, ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!J11)",
+    "if the 3 working PCs are grade C: 3 x 30 + 10 = 100, bonus 10 → credit 110"
+   ]
+  }
+ ],
+ "test_questions": [
+  {
+   "q": "Current (v3) selling price of a Lenovo ThinkPad T490, Grade B, excl. VAT?",
+   "a": 309,
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops!I8"
+   ],
+   "note": "formula =ROUND(H8*0.9/10,0)*10-1 on the Grade A price 339"
+  },
+  {
+   "q": "Price of a ThinkPad T480 Grade A with a RAM upgrade 8→16GB, ordered on 15/10/2026 (excl. VAT)?",
+   "a": 304,
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Promo Oct-Nov!E5",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Promo Oct-Nov!A2",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!D5"
+   ],
+   "note": "promo price 259 applies (Grade A, Oct–Nov) + current upgrade 45 = 304"
+  },
+  {
+   "q": "A student (with student ID) ordered the same configuration (T480 Grade A + RAM 8→16GB) on 20/08/2026. What was the price excl. VAT?",
+   "a": 298,
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Promo Oct-Nov!E15",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!D6",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops v2 (old)!C4"
+   ],
+   "note": "v2 list price 299 (hidden sheet) was overridden by the ENDED Back-to-school promo 249 (01/08–31/08, students only – Promo Oct-Nov!H15); RAM upgrade at the OLD price 49 (hidden row 6, valid until 31/08) → 298. A non-student would have paid 299 + 49 = 348"
+  },
+  {
+   "q": "Price incl. VAT of an HP EliteDesk 800 G4 Mini, Grade B?",
+   "a": 229.9,
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Desktops!F12",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Desktops!E12",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Read me!C8"
+   ],
+   "note": "209 x 1.1"
+  },
+  {
+   "q": "Maximum buyback offer for an HP EliteBook 840 G5 in condition B without charger?",
+   "a": 80,
+   "src": [
+    "Buyback_TradeIn_Prices_Sep2026.xlsx › Laptops!E13",
+    "Buyback_TradeIn_Prices_Sep2026.xlsx › Laptops!K6",
+    "Buyback_TradeIn_Prices_Sep2026.xlsx › Calculator!C12"
+   ],
+   "note": "90 - 10 = 80 (parts floor 30 not reached)"
+  },
+  {
+   "q": "Total credit for that 840 G5 if the customer buys a laptop in the same visit?",
+   "a": 88.0,
+   "src": [
+    "Buyback_TradeIn_Prices_Sep2026.xlsx › Calculator!C15",
+    "Buyback_TradeIn_Prices_Sep2026.xlsx › Rules!B5"
+   ],
+   "note": "80 + 10% bonus 8 = 88, store credit only"
+  },
+  {
+   "q": "Customer price to replace the screen of a ThinkPad T490 (non-touch)?",
+   "a": 109,
+   "src": [
+    "Repair_Price_Table_2026.xlsx › Repair menu!G6",
+    "Repair_Price_Table_2026.xlsx › Parts!G6",
+    "Repair_Price_Table_2026.xlsx › Labour!D7",
+    "Repair_Price_Table_2026.xlsx › Labour!A2"
+   ],
+   "note": "69 part + 40 labour = 109, incl. VAT"
+  },
+  {
+   "q": "Labour charge for an EXPRESS laptop screen replacement?",
+   "a": 60.0,
+   "src": [
+    "Repair_Price_Table_2026.xlsx › Labour!D7",
+    "Repair_Price_Table_2026.xlsx › Labour!A16"
+   ],
+   "note": "40 + 50% = 60"
+  },
+  {
+   "q": "An order has 12 laptops, 2 of them Grade C. Which volume discount rate applies, and to which units?",
+   "a": 0.05,
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Bulk discount!D8",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Bulk discount!F8",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Bulk discount!F6"
+   ],
+   "note": "Grade C does not count → 10 units → 5% on the 10 Grade A/B device prices only"
+  },
+  {
+   "q": "Price of a 12-month extended warranty on a Dell Latitude 5490 Grade B?",
+   "a": 35,
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops!I15",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!J6",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!L6"
+   ],
+   "note": "14% x 249 = 34.86 < minimum 35 → 35"
+  },
+  {
+   "q": "Can a Grade C ThinkPad T480 be sold with an extended warranty?",
+   "a": "No",
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!L6",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops!B29",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Read me!D14"
+   ],
+   "note": "extended warranty Grade A/B only; Grade C has 30 days"
+  },
+  {
+   "q": "How many ThinkPad T14 Gen 2 Grade B units are available to sell now (status In stock)?",
+   "a": 17,
+   "src": [
+    "Stock_Master_2026.xlsx › Stock!A17 (Shop 1, qty 1)",
+    "Stock_Master_2026.xlsx › Stock!A18 (Shop1, qty 1)",
+    "Stock_Master_2026.xlsx › Stock!A19 (Shop 2, qty 1)",
+    "Stock_Master_2026.xlsx › Stock!A20 (WH, qty 1)",
+    "Stock_Master_2026.xlsx › Stock!A22 (Warehouse, qty 1)",
+    "Stock_Master_2026.xlsx › Stock!A24 (Warehouse, qty 12)"
+   ],
+   "note": "batch row B-2610 counts 12; RB-1051 is Reserved; location spelling varies (Shop1, WH)"
+  },
+  {
+   "q": "What does the stock Summary show for Shop 1, and what is the real number of in-stock units at Shop 1?",
+   "a": "Summary shows 9; real = 10",
+   "src": [
+    "Stock_Master_2026.xlsx › Summary!B5"
+   ],
+   "note": "COUNTIFS misses 'Shop1' spelling (RB-1023); all Shop 1 rows are single units"
+  },
+  {
+   "q": "Delivery charge for 6 laptops to Zone 2, order value $1,800 excl. VAT?",
+   "a": 45,
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!K18",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!H20"
+   ],
+   "note": "5+ units Z2 = 45 per order; free only above $3,000"
+  },
+  {
+   "q": "Total incl. VAT of quotation QT-26-0174?",
+   "a": 7706.38,
+   "src": [
+    "QT-26-0174 Hartwell Logistics.xlsx › Quote!H37"
+   ],
+   "note": "subtotal 7,005.80 + VAT 700.58"
+  },
+  {
+   "q": "Sell price of part BAT-T14G2 and why does it not follow the formula?",
+   "a": 59,
+   "src": [
+    "Repair_Price_Table_2026.xlsx › Parts!G18"
+   ],
+   "note": "typed fixed price 59 (comment by Linh); formula =CEILING(38*1.6,5)-1 would give 64"
+  },
+  {
+   "q": "Total value of parts stock at cost?",
+   "a": 1322,
+   "src": [
+    "Repair_Price_Table_2026.xlsx › Parts!I36"
+   ],
+   "note": "SUBTOTAL(9) over I5:I34 = 404 + 252 + 128 + 538"
+  },
+  {
+   "q": "Can a MacBook Air M1 be sold with a RAM upgrade to 16GB?",
+   "a": "No",
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops!L26",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Options & Services!F5"
+   ],
+   "note": "Apple: no upgrades possible"
+  },
+  {
+   "q": "Stock row RB-1004 (ThinkPad T490 Grade A) shows which \"List price\", and what is the current price?",
+   "a": "Stock shows 349 (v2, stale); current v3 price is 339",
+   "src": [
+    "Stock_Master_2026.xlsx › Stock!O10",
+    "Stock_Master_2026.xlsx › PriceRef!B5",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Laptops!H8"
+   ],
+   "note": "Stock!O looks up PriceRef, which is a paste of price list v2"
+  },
+  {
+   "q": "Until when is the Autumn promo valid and how many T480 can one customer buy at promo price?",
+   "a": "30/11/2026; 10 units",
+   "src": [
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Promo Oct-Nov!A2",
+    "ReBoot_Sales_Price_List_2026_v3.xlsx › Promo Oct-Nov!G5"
+   ],
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+[
+ {
+  "id": "n1794127195958",
+  "key": "system|1|10|rows|0|4",
+  "where": "Hệ thống hiện tại, trang 1, mục 11 (Bảng), dòng 1 (メーカー), cột 5",
+  "value": "金額",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Tiep tuc ghep bang vi cac duong mau xanh noi giua 2 ben table",
+  "right": "",
+  "created": 1794127195.9580944,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127225174",
+  "key": "mineru|1|11|rows|1|4",
+  "where": "MinerU, trang 1, mục 12 (Bảng “◎機器代金 内訳 ◎工事・設定代金 内訳”), dòng 2 (A:弊社DC(ハウジング)), cột 5",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Ghep bang vi duong mau xanh",
+  "right": "",
+  "created": 1794127225.1748202,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127234757",
+  "key": "hunyuan|1|13|rows|14|2",
+  "where": "HunyuanOCR, trang 1, mục 14 (Bảng), dòng 15 (合計), cột 3",
+  "value": "¥36,200",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lech o",
+  "right": "",
+  "created": 1794127234.7579608,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127276669",
+  "key": "hunyuan|1|18|rows|8|5",
+  "where": "HunyuanOCR, trang 1, mục 19 (Bảng), dòng 9 (テストC), cột 6",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "SAI NGHIEM TRONG: Thieu mat 1 table",
+  "right": "",
+  "created": 1794127276.669732,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127299733",
+  "key": "qwen27b|1|11|header|0|3",
+  "where": "Qwen 27B, trang 1, mục 12 (Bảng)",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lan nay VLm cung ghep banng",
+  "right": "",
+  "created": 1794127299.7334387,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127326701",
+  "key": "gemma31b|1|0|text||",
+  "where": "Gemma 31B, trang 1, mục 1 (Tiêu đề)",
+  "value": "御見積書",
+  "kind": "note",
+  "quote": "",
+  "text": "Chi co Gemma tach duoc bang nay",
+  "right": "",
+  "created": 1794127326.7012587,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127363517",
+  "key": "ppst|1|0|text||",
+  "where": "PP-Structure, trang 1, mục 1 (Tiêu đề)",
+  "value": "御見積書",
+  "kind": "wrong",
+  "quote": "",
+  "text": "SAI NGHIEM TRONG: Thieu bang",
+  "right": "",
+  "created": 1794127363.5173886,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127400276",
+  "key": "paddle_vl|1|0|text||",
+  "where": "PaddleOCR-VL, trang 1, mục 1 (Đoạn chữ)",
+  "value": "見積番号：No. TEST-0007",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Ghep bang",
+  "right": "",
+  "created": 1794127400.276706,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127404676",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "Cac cong cu OCR va pdf extractor deu ghep bang. Hunyuan va Paddle ocr vl sai nghiem trong khi thieu bang va data. Chi co gemma tach duoc bang",
+  "right": "",
+  "created": 1794127404.6763391,
+  "changed": 1794127448.1701767,
+  "author": "Huy Doan"
+ }
+]

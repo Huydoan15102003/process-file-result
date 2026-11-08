@@ -1,0 +1,107 @@
+# Mô hình dữ liệu chuẩn hoá (bước 0, bản đề xuất chờ duyệt)
+
+Ngày: 2026-10-30. Đây là đầu ra của phần A (xử lý input) và đầu vào của phần B (agent báo giá), theo slide 7–8 của PM.
+
+## 1. Nguyên tắc
+
+1. **Không mất gốc.** Mỗi giá trị giữ cả bản gốc (như trong ô) lẫn bản đã chuẩn hoá, kèm địa chỉ `file!sheet!ô`.
+2. **Mỗi thứ có trạng thái.** Bảng, cột, dòng, giá trị, quy tắc, quan hệ đều mang một trạng thái (mục 3). Không có gì được coi là đúng chỉ vì code đã đọc ra.
+3. **Ai quyết định thì ghi lại.** Mỗi kết luận ghi rõ nguồn gốc: `code`, `llm` hay `admin`.
+4. **Cờ và quyết định là dữ liệu riêng.** Code gắn cờ, admin quyết định. Quyết định được nhớ theo bố cục file để lần sau tự áp dụng.
+5. **Không ghi đè.** Tải lên bản mới của file thì tạo phiên bản mới. Bản cũ được đóng hiệu lực, không bị xoá.
+6. **Không có từ của ngành nào trong schema.** Vai trò cột là loại chung (mã, tên, giá, số lượng…). Ý nghĩa nghiệp vụ nằm trong dữ liệu và cấu hình của admin.
+
+Ô gốc (giá trị, công thức, ẩn, gạch, comment, ô gộp) vẫn nằm trong file IR của parser (`ingest/excel.py`). Database chỉ lưu phần đã hiểu, và trỏ về ô gốc bằng địa chỉ.
+
+## 2. Các bảng
+
+```mermaid
+flowchart LR
+  F[source_file] --> S[sheet] --> B[block]
+  B --> C[col] & R[record]
+  R --> V[value]
+  C --> V
+  F --> RU[rule]
+  F --> K[knowledge]
+  V --- REL[relation] --- V
+  FL[flag] -.gắn vào.-> B & C & R & V & RU & REL
+  D[decision] -.áp cho.-> FL
+```
+
+| Bảng | Một dòng là | Cột chính |
+|---|---|---|
+| `source_file` | Một file đã tải lên | `name`, `md5`, `kind`, `received_at`, `layout_fp` (dấu vân tay bố cục), `family` (các phiên bản của cùng một file), `edition`, `valid_from`, `valid_to` |
+| `sheet` | Một sheet | `file_id`, `name`, `index`, `state` (visible / hidden / veryHidden) |
+| `block` | Một vùng trên sheet | `sheet_id`, `range`, `kind` (table / form / note / text / title), `status`, `origin` |
+| `col` | Một cột của bảng | `block_id`, `letter`, `header` (chữ của tiêu đề, nhiều tầng nối bằng ` / `), `header_cells`, `role`, `value_type`, `status`, `origin` |
+| `record` | Một dòng của bảng | `block_id`, `row_no`, `kind` (data / section / total / note), `status`, `origin` |
+| `value` | Một ô trong một dòng | `record_id`, `col_id`, `cell`, `raw` (chữ như trong ô), `formula`, `norm_type`, `norm` (giá trị chuẩn, dạng chữ), `unit`, `status` |
+| `rule` | Một câu quy định / ghi chú / điều kiện | `cells`, `text` (nguyên văn), `mark` (ký hiệu nếu có), `scope_kind` + `scope_id` (áp cho file / sheet / bảng / cột / dòng), `draft` (bản có cấu trúc do LLM soạn, có thể trống), `status`, `origin` |
+| `knowledge` | Một đoạn văn để đưa sang RAG | `cells` hoặc `range`, `text` |
+| `relation` | Một liên kết | `kind` (same_key / note_ref / formula_ref), `from_ref`, `to_ref`, `status`, `origin` |
+| `flag` | Một chỗ không chắc | `kind` (mục 4), `level` (warn / block), `target_table` + `target_id`, `cells`, `reason`, `suggestion`, `status` (open / accepted / rejected / auto) |
+| `decision` | Một quyết định của admin | `layout_fp`, `locator` (sheet + vùng + loại cờ, không dùng id), `action`, `by`, `at` |
+
+**Vai trò cột (`col.role`):** `key` (mã), `name`, `price`, `quantity`, `unit`, `percent`, `date`, `period` (kỳ tính phí), `text`, `other`, `unknown`. Danh sách cố định, không theo ngành.
+
+**Kiểu chuẩn (`value.norm_type`):** `decimal`, `percent` (lưu 0.1 cho 10%), `date` (ISO), `text`, `bool`, `empty`. Tiền và số đều lưu dạng chữ của Decimal, không dùng float.
+
+## 3. Trạng thái và cách dùng
+
+| Trạng thái | Nghĩa | Phần B được làm gì |
+|---|---|---|
+| `certain` | Lấy thẳng từ sự thật trong file, không phải đoán | Dùng để tính |
+| `inferred` | Code hoặc LLM suy ra, chưa ai xác nhận | Dùng được, nhưng báo giá ghi "cần xác nhận" |
+| `uncertain` | Có cờ đang mở | Không dùng để tính; hiện ra kèm lý do |
+| `conflict` | Có hai giá trị ứng viên trở lên | Không tính; hỏi lại |
+| `approved` | Admin đã duyệt | Dùng để tính |
+| `rejected` | Admin bảo sai | Không dùng |
+
+## 4. Các loại cờ
+
+Bước 1 làm nhóm **A**: chỉ dựa vào sự thật trong file và so sánh trong cùng file. Nhóm **B** cần biết vai trò cột/dòng (do LLM hoặc admin chốt) nên làm sau bước 3.
+
+| Mã cờ | Nhóm | Code nhận ra khi |
+|---|---|---|
+| `hidden` | A | Dòng / cột / sheet bị ẩn |
+| `struck` | A | Chữ gạch ngang |
+| `formula_odd` | A | Công thức khác dáng với đa số công thức cùng cột trong bảng |
+| `typed_over` | A | Ô gõ số tay nằm giữa một cột đa số là công thức |
+| `uncached` | A | Công thức không có kết quả đã lưu |
+| `type_odd` | A | Ô khác kiểu với đa số cột (chữ trong cột số, số trong cột chữ) |
+| `number_as_text` | A | Số được lưu dạng chữ |
+| `percent_mixed` | A | Cùng cột có ô định dạng % và ô không |
+| `layout_ambiguous` | A | Có hai dòng cùng giống header, bảng dính nhau, hoặc dòng lệch số cột |
+| `mark_unpaired` | A | Ký hiệu ở ô này không thấy xuất hiện ở ô khác, hoặc ngược lại |
+| `total_mismatch` | B | Dòng tổng khác tổng các dòng (cần biết dòng nào là tổng) |
+| `key_conflict` | B | Cùng mã nhưng khác giá, ở hai nơi |
+| `key_dangling` | B | Mã được nhắc ở nơi khác nhưng không có trong bảng master |
+| `expired` | B | Ngày hiệu lực đã qua (cần biết cột nào là ngày hiệu lực) |
+
+## 5. Ví dụ một dòng giá
+
+Sheet `料金表_クロノ勤怠Cloud_2026年度.xlsx!ライセンス`, bảng A3:L8:
+
+- Dòng 6 (`PR-01`): `value` cột C (role `price`) raw `600`, norm `600`, type `decimal`, status `certain`.
+- Dòng 7 (`EN-01`): `value` cột C raw `要見積`. Cột này đa số là số, nên code gắn cờ `type_odd`, status `uncertain`. Code không cần hiểu chữ đó nghĩa là gì; phần B sẽ không tính tiền từ ô này mà hiện lý do.
+- Cột L (dòng 4–7) đều là `=$C$5*(1-K…)`: cùng một dáng, nên **không** có cờ `formula_odd`. Tiêu đề cột cho biết đây là giá tham khảo theo gói Standard, tức là cố ý. Ví dụ này cho thấy: so dáng với cả cột tránh được báo nhầm, còn đoán theo nghĩa (LLM từng nghi ô L6 trỏ sai) thì có thể nhầm.
+- `rule`: câu ※1 ở A9, `mark` = `※1`, `scope_kind` = `record` nếu có ô nào trong bảng mang `※1`, nếu không thì `block` kèm cờ `mark_unpaired`. Text giữ nguyên văn, `draft` trống cho tới khi LLM soạn.
+
+## 6. Khớp với tiêu chí của PM (slide 9)
+
+| Tiêu chí | Đo bằng |
+|---|---|
+| Độ chính xác khi trích xuất | `value.raw` và `norm` so với đáp án |
+| Giữ nguyên cấu trúc | `block`, `col`, `record`, `relation` so với đáp án |
+| Dùng được dữ liệu | Phần B tra và tính được từ database, không đọc lại file |
+| Truy vết nguồn | Mọi dòng của mọi bảng đều có `cell` / `cells` trỏ về ô gốc |
+| Độ tin cậy | Cờ: bắt được bao nhiêu lỗi thật, bao nhiêu cờ thừa, **bao nhiêu giá trị sai mà không có cờ** (mục tiêu 0) |
+| Tái sử dụng | Chạy nguyên code trên bộ dữ liệu mù ngành mới, không sửa schema |
+
+## 7. Cần duyệt
+
+1. Lưu bằng **SQLite**, mỗi bộ file một database. Sau này chuyển sang PostgreSQL khi nối với LocalAI, schema giữ nguyên.
+2. Danh sách vai trò cột và các trạng thái ở mục 2–3.
+3. Danh sách cờ nhóm A ở mục 4 làm trước, ở bước 1.
+
+Lưu ý: parser hiện nhận dòng tổng bằng danh sách từ trong cấu hình domain (`total_labels`). Đây là danh sách từ, nên dễ overfit. Ở bước 2 sẽ đổi thành: code đề xuất dòng tổng theo dấu hiệu chung (in đậm, có công thức SUM, nằm cuối bảng), còn LLM hoặc admin chốt.

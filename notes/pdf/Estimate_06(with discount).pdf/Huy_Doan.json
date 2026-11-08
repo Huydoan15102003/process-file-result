@@ -1,0 +1,111 @@
+[
+ {
+  "id": "n1794125203019",
+  "key": "hunyuan|1|18|rows|25|2",
+  "where": "HunyuanOCR, trang 1, mục 19 (Bảng), dòng 26 (プロバイダー料 内訳（税抜き）), cột 3",
+  "value": "¥1,100",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lech o",
+  "right": "",
+  "created": 1794125203.0196724,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794125213619",
+  "key": "hunyuan|1|18|rows|25|4",
+  "where": "HunyuanOCR, trang 1, mục 19 (Bảng), dòng 26 (プロバイダー料 内訳（税抜き）), cột 5",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Phai o day",
+  "right": "",
+  "created": 1794125213.6193917,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794125234771",
+  "key": "hunyuan|1|20|rows|21|0",
+  "where": "HunyuanOCR, trang 1, mục 21 (Bảng), dòng 22, cột 1",
+  "value": "¥184,000",
+  "kind": "wrong",
+  "quote": "",
+  "text": "lech o. Loi sai co huu",
+  "right": "",
+  "created": 1794125234.7710838,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794125328578",
+  "key": "ppst|1|4|rows|8|0",
+  "where": "PP-Structure, trang 1, mục 5 (Bảng), dòng 9 (¥1,600 1 ¥1,60), cột 1",
+  "value": "¥1,600 1 ¥1,60",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Loi ghep o sai",
+  "right": "",
+  "created": 1794125328.5785813,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794125907558",
+  "key": "paddle_vl|1|5|rows|0|3",
+  "where": "PaddleOCR-VL, trang 1, mục 6 (Bảng), dòng 1 (品名), cột 4",
+  "value": "金額",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Ghep 2 table lai voi nhau",
+  "right": "",
+  "created": 1794125907.5588331,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794125948662",
+  "key": "mineru|1|3|rows|9|3",
+  "where": "MinerU, trang 1, mục 4 (Bảng), dòng 10 (◎月額利用料 内訳), cột 4",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Sai. Ghep 2 table lai voi nhau, sai ten cot",
+  "right": "",
+  "created": 1794125948.662251,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794125975998",
+  "key": "plumber|1|0|rows|0|0",
+  "where": "pdfplumber, trang 1, mục 1 (Bảng), dòng 1 (見積番号： No. TEST-0006\n御見積書\n作 成 日 ： 2025-09-29\n株式会社テスト商事F 御中\n御照会賜りました件、下記の通り御見積申し上げます。\n何卒、御用命下さいますようお願い致します。 TEST\nTEST／見本\n見本\n株式会社テスト通信\n件 名 : 弊社クラウド電話ご導入について\n納 品 場 所 : 貴社指定の場所 東京都テスト区サンプル町４－５－６テストタワー３Ｆ\n支 払 条 件 : 現金・月額利用料 TEL：03-XXXX-0006 FAX：03-XXXX-0007), cột 1",
+  "value": "見積番号： No. TEST-0006\n御見積書\n作 成 日 ： 2025-09-29\n株式会社テスト商事F 御中\n御照会賜りました件、下記の通り御見積申し上げます。\n何卒、御用命下さいますようお願い致します。 TEST\nTEST／見本\n見本\n株式会社テスト通信\n件 名 : 弊社クラウド電話ご導入について\n納 品 場 所 : 貴社指定の場所 東京都テスト区サンプル町４－５－６テストタワー３Ｆ\n支 払 条 件 : 現金・月額利用料 TEL：03-XXXX-0006 FAX：03-XXXX-0007",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Yeu table",
+  "right": "",
+  "created": 1794125975.9985478,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794126025213",
+  "key": "hunyuan|1|19|text||",
+  "where": "HunyuanOCR, trang 1, mục 20 (Đoạn chữ)",
+  "value": "◎初期費用 内訳",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Tach duoc table",
+  "right": "",
+  "created": 1794126025.2138379,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794126269181",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "Miner U ghep tat ca lai thanh 1 bang vi cot dai ngoai cung cua file, va Miner U khoanh vung bo cuc truoc nen no nhan dien toan bo file nay la 1 table (day la diem yeu)\nVan de tuong tu gap o cac cong cu trich xuat cau truc pdf (camelot, docling) khi nhan dien toan bo file thanh 1 table vi duong ke ngoai cung ben trai",
+  "right": "",
+  "created": 1794126269.1811342,
+  "changed": 1794126493.3975842,
+  "author": "Huy Doan"
+ }
+]

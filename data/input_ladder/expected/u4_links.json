@@ -1,0 +1,32 @@
+[
+ {
+  "from": "r2_03_reply_thread.eml",
+  "to": "r3_03_quote_daiwa.xlsx",
+  "by": "quote number MS-2026-0915-01"
+ },
+ {
+  "from": "r2_05_guide.docx",
+  "to": "r3_01_price_list_v3.2.xlsx",
+  "by": "「価格表（最新版）」 → the edition valid now"
+ },
+ {
+  "from": "r3_02_price_list_v3.1.xlsx",
+  "to": "r3_01_price_list_v3.2.xlsx",
+  "by": "older → newer edition of the same price list"
+ },
+ {
+  "from": "r4_02_quote_borderless.pdf",
+  "to": "r3_03_quote_daiwa.xlsx",
+  "by": "same document in another format (same quote number and total)"
+ },
+ {
+  "from": "r5_04_fax_2pages.tif",
+  "to": "r3_03_quote_daiwa.xlsx",
+  "by": "page 1 is the same quote"
+ },
+ {
+  "from": "r7_03_floor_plan.png",
+  "to": "r3_01_price_list_v3.2.xlsx",
+  "by": "door types → EL-ML300 / EL-ML300D rows"
+ }
+]

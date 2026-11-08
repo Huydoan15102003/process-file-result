@@ -1,0 +1,319 @@
+{
+ "d01_basic.docx": {
+  "must": [
+   [
+    "顔認証システム 導入ガイド",
+    "title|heading"
+   ],
+   [
+    "1. 概要",
+    "heading"
+   ],
+   [
+    "本書は顔認証端末の導入条件をまとめたものです。",
+    "para"
+   ],
+   [
+    "1.1 対象製品",
+    "heading"
+   ]
+  ]
+ },
+ "d02_numbering.docx": {
+  "must": [
+   [
+    "1.",
+    "list label"
+   ],
+   [
+    "2.",
+    "list label"
+   ],
+   [
+    "管理サーバーを1台設置する",
+    "para"
+   ],
+   [
+    "端末はPoE+で給電する",
+    "para"
+   ],
+   [
+    "両開き扉はEL-ML300Dを使う",
+    "para"
+   ]
+  ]
+ },
+ "d03_tables_merged.docx": {
+  "must": [
+   [
+    "区分",
+    "table cell"
+   ],
+   [
+    "顔認証端末",
+    "table cell (merged across 2 rows)"
+   ],
+   [
+    "FG-700",
+    "table cell"
+   ],
+   [
+    "268,000",
+    "table cell"
+   ],
+   [
+    "FG-700W",
+    "table cell"
+   ],
+   [
+    "328,000",
+    "table cell"
+   ],
+   [
+    "工事費（税抜・1台あたり）",
+    "table cell (merged across 3 columns)"
+   ],
+   [
+    "内訳",
+    "nested table cell"
+   ],
+   [
+    "設置費 38,000",
+    "nested table cell"
+   ]
+  ],
+  "rows": [
+   [
+    "区分",
+    "品番",
+    "価格"
+   ],
+   [
+    "顔認証端末",
+    "FG-700",
+    "268,000"
+   ],
+   [
+    "顔認証端末",
+    "FG-700W",
+    "328,000"
+   ]
+  ]
+ },
+ "d04_headers_footers.docx": {
+  "must": [
+   [
+    "社外秘",
+    "header (first page)"
+   ],
+   [
+    "導入ガイド 第4版",
+    "header"
+   ],
+   [
+    "2026年4月1日改定",
+    "footer"
+   ],
+   [
+    "第2章 保守",
+    "header (section 2)"
+   ],
+   [
+    "本文1ページ目",
+    "para"
+   ],
+   [
+    "本文2章",
+    "para"
+   ]
+  ]
+ },
+ "d05_footnotes_comments.docx": {
+  "must": [
+   [
+    "キャンペーン価格は228,000円です",
+    "para"
+   ],
+   [
+    "12月26日受注分まで",
+    "footnote"
+   ],
+   [
+    "価格表v3.2を優先",
+    "endnote"
+   ],
+   [
+    "この価格で良いか営業部長に確認",
+    "comment"
+   ]
+  ]
+ },
+ "d06_tracked_changes.docx": {
+  "must": [
+   [
+    "FG-700の価格は",
+    "para"
+   ],
+   [
+    "228,000円",
+    "inserted (tracked)"
+   ],
+   [
+    "に変更",
+    "para"
+   ]
+  ],
+  "marked": [
+   [
+    "268,000円",
+    "deleted (tracked)"
+   ]
+  ]
+ },
+ "d07_textbox.docx": {
+  "must": [
+   [
+    "構成例",
+    "para"
+   ],
+   [
+    "注意：ガラス扉は現地調査が必要です",
+    "text box"
+   ]
+  ]
+ },
+ "d08_form_controls.docx": {
+  "must": [
+   [
+    "申込者",
+    "para"
+   ],
+   [
+    "株式会社ABC",
+    "form field value"
+   ],
+   [
+    "☒",
+    "checkbox (checked)"
+   ],
+   [
+    "LAN配線あり",
+    "para"
+   ],
+   [
+    "☐",
+    "checkbox (unchecked)"
+   ],
+   [
+    "夜間作業",
+    "para"
+   ],
+   [
+    "Aプラン",
+    "dropdown value"
+   ]
+  ]
+ },
+ "d09_hidden_struck.docx": {
+  "must": [
+   [
+    "標準価格",
+    "para"
+   ],
+   [
+    "228,000円",
+    "para"
+   ]
+  ],
+  "marked": [
+   [
+    "268,000円",
+    "struck"
+   ],
+   [
+    "社内メモ：原価118,000円",
+    "hidden"
+   ]
+  ]
+ },
+ "d10_fields_links.docx": {
+  "must": [
+   [
+    "詳細は",
+    "para"
+   ],
+   [
+    "製品ページ",
+    "hyperlink text"
+   ],
+   [
+    "発行日：2026年10月15日",
+    "field result"
+   ],
+   [
+    "税込価格\t294,800円",
+    "tab kept"
+   ],
+   [
+    "1行目",
+    "para"
+   ],
+   [
+    "2行目",
+    "line break"
+   ],
+   [
+    "✓",
+    "symbol"
+   ]
+  ]
+ },
+ "d11_image_alt.docx": {
+  "must": [
+   [
+    "図1 構成図",
+    "para"
+   ],
+   [
+    "東京本社と大阪支社をVPNで接続した構成図",
+    "image alt text"
+   ]
+  ]
+ },
+ "d12_ruby_math.docx": {
+  "must": [
+   [
+    "顔認証",
+    "ruby base"
+   ],
+   [
+    "かおにんしょう",
+    "ruby reading"
+   ],
+   [
+    "金額",
+    "math"
+   ],
+   [
+    "単価",
+    "math"
+   ],
+   [
+    "数量",
+    "math"
+   ]
+  ]
+ },
+ "d13_long_60pages.docx": {
+  "must": [
+   [
+    "第60章",
+    "heading"
+   ],
+   [
+    "この章の最後の行です。60",
+    "para"
+   ]
+  ]
+ }
+}

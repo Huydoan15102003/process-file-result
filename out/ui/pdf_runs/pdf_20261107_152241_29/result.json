@@ -1,0 +1,181 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "h12_fax_handwriting.pdf",
+ "dpi": 200,
+ "runs_asked": 1,
+ "started": 1794039884.1769195,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 1,
+ "routes": [
+  {
+   "page": 1,
+   "route": "image",
+   "why": "trang không có lớp chữ (ảnh scan, FAX, ảnh chụp)"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"header\", \"title\": null, \"text\": \"2026/10/24 15:42 FROM: フラジ 0572-23-41xx TO: 057-219-66xx P.001/001\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"注文書\"}, {\"type\": \"text\", \"title\": null, \"text\": \"株式会社ミナトシステムズ 名古屋営業所 御中\"}, {\"type\": \"text\", \"title\": null, \"text\": \"下記の通り注文いたします\"}, {\"type\": \"text\", \"title\": null, \"text\": \"発注11 R8.10/24\"}, {\"type\": \"text\", \"title\": null, \"text\": \"見積No.MS-2026-1008-05\"}, {\"type\": \"text\", \"title\": null, \"text\": \"有限会社やまびこ建設\\n〒507-0013 峡阜県多治見市本町5-1xx\\nTEL: 0572-23-41xx FAX 0572-23-41xx\\n担当:松井\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"工事名\", \"(仮称)平和町倉庫新築工事\"], [\"設置場所\", \"多治見市平和町7丁目 現場\"], [\"納期\", \"11月中旬 希望(工程表どおり)\"]]}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"No\", \"品名・型番\", \"数量\", \"单位\", \"単価\", \"金額\"], [\"1\", \"屋外カメラCMB400\", \"6\", \"台\", \"65,000\", \"390,000\"], [\"2\", \"録画機NVR-16\", \"1\", \"台\", \"248,000\", \"248,000\"], [\"3\", \"HDD 4TB (増設)\", \"1\", \"台\", \"38,000\", \"38,000\"], [\"4\", \"PoEハブ16ポート\", \"1\", \"台\", \"72,000\", \"72,000\"], [\"5\", \"設置工事一式\", \"1\", \"式\", \"180,000\", \"180,000\"]]}, {\"type\": \"heading\", \"title\": null, \"text\": \"備考\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※HDDは2台で！(施主さん要望)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"・単価は前回の見積どおりでお願いします\"}, {\"type\": \"text\", \"title\": null, \"text\": \"・カメラ位置は図面FAX別送します\"}, {\"type\": \"text\", \"title\": null, \"text\": \"・請求書は現場名で\"}, {\"type\": \"text\", \"title\": null, \"text\": \"を本社文庫受御後、注文講座をEAXにてご返送ください。\"}]}",
+     "sec": 10.1,
+     "data": {
+      "blocks": [
+       {
+        "type": "header",
+        "title": null,
+        "text": "2026/10/24 15:42 FROM: フラジ 0572-23-41xx TO: 057-219-66xx P.001/001"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "注文書"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "株式会社ミナトシステムズ 名古屋営業所 御中"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "下記の通り注文いたします"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "発注11 R8.10/24"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "見積No.MS-2026-1008-05"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "有限会社やまびこ建設\n〒507-0013 峡阜県多治見市本町5-1xx\nTEL: 0572-23-41xx FAX 0572-23-41xx\n担当:松井"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "工事名",
+          "(仮称)平和町倉庫新築工事"
+         ],
+         [
+          "設置場所",
+          "多治見市平和町7丁目 現場"
+         ],
+         [
+          "納期",
+          "11月中旬 希望(工程表どおり)"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "No",
+          "品名・型番",
+          "数量",
+          "单位",
+          "単価",
+          "金額"
+         ],
+         [
+          "1",
+          "屋外カメラCMB400",
+          "6",
+          "台",
+          "65,000",
+          "390,000"
+         ],
+         [
+          "2",
+          "録画機NVR-16",
+          "1",
+          "台",
+          "248,000",
+          "248,000"
+         ],
+         [
+          "3",
+          "HDD 4TB (増設)",
+          "1",
+          "台",
+          "38,000",
+          "38,000"
+         ],
+         [
+          "4",
+          "PoEハブ16ポート",
+          "1",
+          "台",
+          "72,000",
+          "72,000"
+         ],
+         [
+          "5",
+          "設置工事一式",
+          "1",
+          "式",
+          "180,000",
+          "180,000"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "備考"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※HDDは2台で！(施主さん要望)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "・単価は前回の見積どおりでお願いします"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "・カメラ位置は図面FAX別送します"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "・請求書は現場名で"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "を本社文庫受御後、注文講座をEAXにてご返送ください。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  }
+ ],
+ "flagged": false,
+ "status": "done",
+ "finished": 1794039894.4732034
+}

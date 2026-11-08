@@ -1,0 +1,87 @@
+[
+ {
+  "id": "n1794126747185",
+  "key": "hunyuan|1|18|rows|3|5",
+  "where": "HunyuanOCR, trang 1, mục 19 (Bảng), dòng 4 (TEST-PBX標準プラン初期費用), cột 6",
+  "value": "TEST-PBX標準プラン初期費用",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lech o trong table",
+  "right": "",
+  "created": 1794126747.1851923,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794126773161",
+  "key": "hunyuan|1|18|rows|5|5",
+  "where": "HunyuanOCR, trang 1, mục 19 (Bảng), dòng 6 (SI費用（SE・顧客担当・その他諸経費含む）), cột 6",
+  "value": "SI費用（SE・顧客担当・その他諸経費含む）",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Mat luon cot so",
+  "right": "",
+  "created": 1794126773.1612463,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794126827160",
+  "key": "hunyuan|1|18|rows|0|4",
+  "where": "HunyuanOCR, trang 1, mục 19 (Bảng), dòng 1 (メーカー), cột 5",
+  "value": "金額",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Nhan dien sai dong chu",
+  "right": "",
+  "created": 1794126827.1609638,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794126870432",
+  "key": "mineru|1|14|rows|0|4",
+  "where": "MinerU, trang 1, mục 15 (Bảng), dòng 1 (メーカー), cột 5",
+  "value": "金額",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Bi ghep table vi phan duong noi giua 2 table",
+  "right": "",
+  "created": 1794126870.4322128,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794126971895",
+  "key": "system|1|11|rows|0|6",
+  "where": "Hệ thống hiện tại, trang 1, mục 12 (Bảng), dòng 1 (メーカー), cột 7",
+  "value": "内容",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Ghep bang vi doan noi o giua",
+  "right": "",
+  "created": 1794126971.8956616,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794126988559",
+  "key": "paddle_vl|1|17|rows|1|4",
+  "where": "PaddleOCR-VL, trang 1, mục 18 (Bảng), dòng 2 (■弊社DC側（クラウドPBX）), cột 5",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Cung bi ghep bang",
+  "right": "",
+  "created": 1794126988.5597262,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794127008532",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "Cac cong cu OCR va extract PDF deu ghep 2 table lai voi nhau vi doan noi mau xanh giua 2 bang",
+  "right": "",
+  "created": 1794127008.5320177,
+  "changed": 1794127046.0306265,
+  "author": "Huy Doan"
+ }
+]

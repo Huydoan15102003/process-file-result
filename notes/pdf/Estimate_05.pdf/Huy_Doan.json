@@ -1,0 +1,51 @@
+[
+ {
+  "id": "n1794124358225",
+  "key": "plumber|1|0|rows|0|0",
+  "where": "pdfplumber, trang 1, mục 1 (Bảng), dòng 1 (見積番号： No. TEST-0004\n御見積書\n作 成 日 ： 2024-09-17\n株式会社テスト商事D 御中\n御照会賜りました件、下記の通り御見積申し上げます。\n何卒、御用命下さいますようお願い致します。 TEST\nTEST／見本 見本\nTEST\n件 名 : テスト通信サービススタンダードご導入の件\n納 品 場 所 : 貴社指定の場所 東京都テスト区サンプル町４－５－６テストタワー３Ｆ\n支 払 条 件 : 現金・月額利用料 TEL：03-XXXX-0006 FAX：03-XXXX-0007\n有 効 期 間 : 本書作成日より1ヵ月 所属 テスト営業部D\n担当 テスト担当者G), cột 1",
+  "value": "見積番号： No. TEST-0004\n御見積書\n作 成 日 ： 2024-09-17\n株式会社テスト商事D 御中\n御照会賜りました件、下記の通り御見積申し上げます。\n何卒、御用命下さいますようお願い致します。 TEST\nTEST／見本 見本\nTEST\n件 名 : テスト通信サービススタンダードご導入の件\n納 品 場 所 : 貴社指定の場所 東京都テスト区サンプル町４－５－６テストタワー３Ｆ\n支 払 条 件 : 現金・月額利用料 TEL：03-XXXX-0006 FAX：03-XXXX-0007\n有 効 期 間 : 本書作成日より1ヵ月 所属 テスト営業部D\n担当 テスト担当者G",
+  "kind": "wrong",
+  "quote": "",
+  "text": "ko dung duoc cho table",
+  "right": "",
+  "created": 1794124358.2255514,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794124433648",
+  "key": "gemma31b|1|9|header|1|0",
+  "where": "Gemma 31B, trang 1, mục 10 (Bảng “◎月額利用料 内訳”)",
+  "value": "単価",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Nhan dien sai cot",
+  "right": "",
+  "created": 1794124433.6488013,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794124800486",
+  "key": "hunyuan|1|17|rows|22|2",
+  "where": "HunyuanOCR, trang 1, mục 18 (Bảng), dòng 23 (プロバイダー料 内訳（税抜き）), cột 3",
+  "value": "¥0",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lech o",
+  "right": "",
+  "created": 1794124800.486233,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794124909354",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "Nhin chung cac cong nghe duoc ki vong xu ly tot (Paddle, MinerU) deu xu ly tot. Camelot co the xu ly tot (khong can GPU).Hunyan bi lech 1 o, gemma cung lech\n\nNote: Cac bao cao se ko de cap nhieu den yomitoku vi nhieu kha nang se khong duoc su dung vi van de license.",
+  "right": "",
+  "created": 1794124909.3543806,
+  "changed": 1794125131.4395316,
+  "author": "Huy Doan"
+ }
+]

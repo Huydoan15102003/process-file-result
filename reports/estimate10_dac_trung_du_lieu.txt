@@ -1,0 +1,386 @@
+ĐẶC TRƯNG DỮ LIỆU: 10 FILE ESTIMATE CỦA ANH TUẤN
+=================================================
+
+Nguồn file:   ~/Downloads/estimate10_src (Estimate_01 … Estimate_10)
+Ngày viết:    2026-11-06
+Loại dữ liệu: DEV. Các file này đã được mở và soi kỹ, nên mọi số đo trên chúng chỉ là số dev,
+              không dùng làm kết quả cuối (xem CLAUDE.md §5).
+
+Căn cứ của ghi chú này:
+  - Lớp chữ của PDF (pdftotext -layout), pdfinfo, pdffonts.
+  - Kết quả đọc của 4 model, mỗi model 1 lần chạy, mỗi trang đọc 2 lần:
+      Qwen3.6-27B FP8     out/models/qwen36_r1
+      Gemma 4 31B QAT     out/models/gemma4_31b_qat_r1
+      Qwen3.8-27B FP8     out/models/qwen38_retry_r1
+      InternVL3.5-30B     out/models/internvl35_30b_t06_r1
+  - Chấm điểm: bench/score_page_blocks.py, lấy lớp chữ PDF làm đáp án.
+
+Mọi tên công ty, số điện thoại và mã hàng trong file đã được thay bằng dữ liệu giả
+(テスト商事A, 03-XXXX-0001, TEST-PBX…). Bố cục, cách tính tiền và câu chữ nghiệp vụ là thật.
+
+
+1. ĐẶC ĐIỂM CHUNG CỦA CẢ BỘ
+---------------------------
+
+1.1 Nguồn gốc file
+  - Cả 10 file đều xuất từ Excel (Microsoft 365) ra PDF, khổ A4, đều có lớp chữ.
+    Vì vậy có đáp án tự động để chấm số và chữ.
+  - Hệ thống vẫn đọc qua ẢNH trang (VLM), giống như khi gặp file scan.
+    Lớp chữ chỉ dùng để chấm.
+  - 9 file có 1 trang. Estimate_09 có 2 trang, trang 2 để trắng.
+  - Font: MS-PMincho, MS-PGothic, YuGothic, Calibri.
+  - Có dùng katakana nửa độ rộng ở Estimate_03, 04 và 09 (ｱﾀﾞﾌﾟﾀ, ﾎﾟｰﾄ ｽｲｯﾁﾝｸﾞﾊﾌﾞ).
+
+1.2 Nội dung
+  - Báo giá dịch vụ tổng đài điện thoại đám mây (cloud PBX) và thiết bị đi kèm, của cùng một
+    công ty (bên bán: 株式会社テスト通信).
+  - Mỗi báo giá có 2 phần tiền:
+      月額費用 (phí hàng tháng)
+      初期費用 (phí ban đầu = thiết bị + lắp đặt)
+  - Thuế tiêu thụ 10% in rõ trên từng phần.
+
+1.3 Cả bộ chỉ có 2 mẫu báo giá, cộng 1 file khác loại
+  - Mẫu A, 4 file (Estimate_01, 03, 05, 06): 2 bảng đặt cạnh nhau.
+      Trái:  "◎月額利用料 内訳" (chi tiết phí tháng)
+      Phải:  "◎初期費用 内訳" (chi tiết phí ban đầu)
+      Phía trên có 2 ô tổng nằm ngang, mỗi ô: 御見積金額 | 消費税 | 税込金額
+      (một ô cho phí tháng, một ô cho phí ban đầu).
+  - Mẫu B, 5 file (Estimate_04, 07, 08, 09, 10):
+      Bảng phí tháng chạy hết chiều ngang ở trên, có dòng 合計.
+      Bên dưới là 2 bảng cạnh nhau:
+        "◎機器代金 内訳" (thiết bị, có cột メーカー)
+        "◎工事・設定代金 内訳" (lắp đặt và cài đặt)
+      Các dòng chia theo địa điểm: A: 弊社DC, B: 本社, C/D: 拠点.
+      Cuối có 機器代金 小計, 工事・設定代金 小計 và tổng 合計.
+  - Estimate_02 không phải báo giá mà là PHIẾU YÊU CẦU BÁO GIÁ (見積依頼書):
+      biểu mẫu có ô đánh dấu, danh sách tuỳ chọn ghi 有 / ― / 買取, số lượng thiết bị.
+      Gần như không có tiền.
+
+1.4 Số lượng số trên mỗi file
+  Đếm các số trong lớp chữ (1 lần đọc). Cả bộ có 783 số, tức 1.566 số cho 2 lần đọc.
+
+    Estimate_01   46     Estimate_06   73
+    Estimate_02   17     Estimate_07   51
+    Estimate_03   74     Estimate_08  131
+    Estimate_04   78     Estimate_09  112 (trang 2 trắng)
+    Estimate_05   68     Estimate_10  133
+
+1.5 Đặc điểm trình bày có mặt ở hầu hết các file
+  a) HAI BẢNG ĐẶT CẠNH NHAU, DÙNG CHUNG DÒNG KẺ.
+     Một dòng nhìn bằng mắt chứa 2 dòng của 2 bảng khác nhau. Ví dụ Estimate_09:
+       "SIP電話機 ¥41,000 6 ¥246,000 | SIPフォン設置・設定 ¥21,000 6 ¥126,000"
+     Hai bên cũng không thẳng hàng: bên trái 1 dòng có khi ứng với 2–3 dòng bên phải.
+  b) TÊN HÀNG XUỐNG DÒNG TRONG Ô.
+     Tên hàng chiếm 2–3 dòng, còn đơn giá và số lượng nằm ở dòng giữa hoặc dòng cuối:
+       "TEST-PBX標準 / プラン初期費用 / ¥29,800 1 ¥29,800"
+     Có chỗ tách giữa chữ: "設置・設 / 定", "含 / む".
+  c) NHÃN VIẾT GIÃN TỪNG CHỮ, MỖI CHỮ MỘT Ô:
+       "作 成 日", "消 費 税", "御 見 積 金 額", "納 品 場 所".
+  d) DẤU "TEST／見本", "見本", "TEST" đóng chồng lên vùng thông tin người bán.
+  e) Ô GỘP DỌC: nhãn "月額利用料" nằm dọc bên trái bảng phí tháng, cắt ngang các dòng.
+  f) GHI CHÚ (備考) DÀI, CÓ SỐ TIỀN VÀ SỐ LIỆU NẰM TRONG CÂU, ngoài bảng:
+       "\27,000(税別)", "10GB 400円", "約8600時間", "\18,000～\30,000".
+  g) DÒNG CÓ NHÃN NHƯNG KHÔNG CÓ TIỀN, hoặc chỉ có đơn giá mà không có số lượng
+     và thành tiền:
+       "別途光回線工事費 注1", "オプション料小計 内訳（税抜き）" để trống.
+
+1.6 Đặc điểm của chính dữ liệu gốc (không phải lỗi đọc)
+  a) CÙNG MỘT NHÃN, HAI NGHĨA.
+     Ở 3/4 file mẫu A (Estimate_01, 05, 06), ô cuối bên phải ghi "初期費用 内訳（税抜き）"
+     nhưng con số là tổng của phần 工事費 (lắp đặt), không phải tổng phí ban đầu:
+       Estimate_01:  29,800 (初期費用 内訳) + 116,000 (cũng ghi 初期費用 内訳) = 145,800 = 御見積金額
+       Estimate_06:  203,800 + 184,000 = 387,800
+     Estimate_03 cùng mẫu lại ghi đúng "工事費 内訳（税抜き）".
+     → Phép kiểm không được dựa vào tên nhãn để đoán ô tổng nào cộng dòng nào.
+  b) CÓ DÒNG KHÔNG ĐƯỢC TÍNH VÀO TIỂU KẾ.
+     Estimate_04: "TEST-SW-003 ¥5,400" và "HUB設置 ¥6,000" chỉ có đơn giá, không có số lượng
+     và thành tiền. 機器代金 小計 = ¥48,000 chỉ gồm 1 dòng ATA, không gồm ¥5,400.
+     → Một phép kiểm cộng dòng máy móc sẽ báo sai. Thực ra file đúng.
+  c) Ô NGÀY BỊ EXCEL IN THÀNH "##################".
+     Estimate_01: cột hẹp quá nên Excel in dấu # thay cho ngày. Ngày không có trong PDF.
+  d) SỐ ÂM (giảm giá):
+       Estimate_06: "¥-500"; dòng này chỉ có số tiền, nằm lệch cột.
+       Estimate_08: "¥-500" và "¥-1,600", kèm dấu "注1" chen vào giữa các cột.
+
+
+2. TỪNG FILE
+------------
+
+Độ khó là nhận định của tôi, dựa trên số lượng số, cấu trúc và kết quả của các model.
+Đây không phải nhãn có sẵn.
+
+Cách viết số đo trong mục này:
+  - 46/46 = số tìm thấy / tổng số trong file.
+  - "dòng 13/14" = số dòng bảng giữ nguyên vẹn trong một dòng của kết quả đọc.
+  - Hai số cách nhau bằng dấu phẩy là lần đọc 1 và lần đọc 2.
+
+── Estimate_01 ── Mẫu A ── 46 số ── DỄ, nhưng có bẫy
+  Nội dung: gói PBX tiêu chuẩn, thuê gateway, phí nhà cung cấp IP cố định.
+    Phí tháng ¥9,080, phí ban đầu ¥145,800.
+  Đặc trưng:
+    - Ô ngày là "##################" (mục 1.6c).
+    - Nhãn "初期費用 内訳（税抜き）" xuất hiện 2 lần với 2 nghĩa (mục 1.6a).
+    - "オプション料小計" để trống.
+  LLM có thể sai vì:
+    - Có thể bịa ra một ngày.
+    - Có thể chép số dấu # khác nhau giữa 2 lần đọc. Thực tế các model chép 6–20 dấu #,
+      không model nào bịa ngày.
+    - Có thể "sửa" nhãn cho hợp lý.
+  Kết quả: 3 model mạnh đều đọc đủ 46/46 số.
+    InternVL: 36/46 ở lần đọc 1 (bỏ dòng), và đổi "1ヵ月" thành "6ヶ月" ở lần đọc 2.
+
+── Estimate_02 ── Phiếu yêu cầu báo giá ── 17 số ── KHÓ VỀ LOẠI, ít số
+  Nội dung: phiếu đặt yêu cầu: gói Middle 25ch50 nội tuyến, GW cloud, 3 smartphone,
+    3 SIP phone, NVR… Có ghi chú yêu cầu "làm 2 phương án mua đứt và thuê".
+  Đặc trưng:
+    - Biểu mẫu chứ không phải bảng tiền.
+    - Ô đánh dấu là HÌNH ẢNH: file có 6 ảnh nhỏ, lớp chữ không chứa ☑/☐.
+    - Giá trị là ký hiệu: ―, 有, 買取, ■.
+    - Cột (買取)/(レンタル) có ô trống.
+  LLM có thể sai vì:
+    - Phải tự quyết dạng khối cho biểu mẫu.
+    - Dễ bịa tiêu đề cột. Qwen3.8 từng bịa "項目 値 数量欄"; Gemma hay tự thêm nhãn (mục 4.6).
+    - Ô trống làm lệch cột.
+    - Ô đánh dấu không có trong lớp chữ, nên KHÔNG chấm tự động được phần này.
+  Kết quả:
+    - Qwen3.6, Gemma, Qwen3.8 đọc cùng một kết quả: ☑ IVR利用あり; ☐ 構内放送あり;
+      ☐ ドアホン接続あり; ■ 複数拠点あり. Chưa đối chiếu với ảnh.
+    - Qwen3.8: lần đọc 2 hỏng JSON.
+    - InternVL: 14–15/17 số.
+  Ghi chú cho báo cáo: file này đo được khả năng đọc biểu mẫu, không đo được độ đúng của tiền.
+
+── Estimate_03 ── Mẫu A ── 74 số ── TRUNG BÌNH
+  Nội dung: như Estimate_01, cộng 3 SIP phone, adapter, HUB, ATA cho FAX.
+    Phí tháng ¥9,080, phí ban đầu ¥455,000.
+  Đặc trưng:
+    - Hai bảng cạnh nhau lệch dòng rất rõ:
+        "オプション料小計 内訳（税抜き） | 下見工事費 ¥40,000 1 ¥40,000"
+        "プロバイダー月額料【固定IP】 | 基本工事派遣費 ¥54,000 1 ¥54,000"
+    - Katakana nửa độ rộng.
+    - Nhãn tổng ghi đúng "工事費 内訳" (khác Estimate_01, 05, 06).
+  LLM có thể sai vì:
+    - Dòng của bảng phải lẫn vào bảng trái.
+    - Ô tổng nằm ngang (tạm tính | thuế | tổng) dễ bị hiểu nhầm là dòng của bảng.
+  Kết quả:
+    - 3 model mạnh đọc đủ 74/74.
+    - Phép kiểm total_sum báo sai (thực ra file đúng): Qwen3.6 1 cờ, Qwen3.8 3 cờ.
+      Nguyên nhân là ô tổng nằm ngang. Đây là giới hạn của phép kiểm, chưa sửa.
+
+── Estimate_04 ── Mẫu B ── 78 số ── TRUNG BÌNH–KHÓ
+  Nội dung: PBX tiêu chuẩn + dịch vụ phiên dịch AI + adapter cuộc gọi trình duyệt.
+    Phí tháng ¥30,780, phí ban đầu ¥463,800.
+  Đặc trưng:
+    - Dòng chỉ có đơn giá, không tính vào tiểu kế (mục 1.6b).
+    - Tên hàng tách giữa chữ ("設置・設 / 定").
+    - Ô gộp dọc "月額利用料".
+    - "受注番号: No." để trống.
+    - Ghi chú dài: 6 ngôn ngữ, điều kiện IP cố định…
+  LLM có thể sai vì:
+    - Dòng thiếu cột: model có thể tự điền số lượng và thành tiền, hoặc gán ¥5,400 sang cột khác.
+    - Phép kiểm cộng dòng sẽ báo lệch vì file gốc không cộng dòng đó.
+  Kết quả:
+    - Qwen3.6, Gemma: 78/78.
+    - Qwen3.8: 76/78 ở lần đọc 2, có 2 số thừa.
+    - InternVL: 51–63/78.
+
+── Estimate_05 ── Mẫu A ── 68 số ── TRUNG BÌNH, có bẫy trong ghi chú
+  Nội dung: PBX tiêu chuẩn + số 050 + ghi âm cuộc gọi (50GB, stereo, chuyển thành văn bản).
+    Phí tháng ¥16,860, phí ban đầu ¥31,300.
+  Đặc trưng:
+    - Phần 工事費 trống; ô tổng ghi "初期費用 内訳 ¥0" (nhãn hai nghĩa, mục 1.6a).
+    - Phí nhà cung cấp ¥0.
+    - Ghi chú có số nằm trong câu:
+        "10GB 400円"
+        "1通話平均5分として約100000通話＝（約8600時間）"
+  LLM có thể sai vì:
+    - Số trong câu văn không có phép tính nào để kiểm chéo.
+    - Chuỗi số dài như 100000 nằm ngay cạnh dễ làm model thêm hoặc bớt số 0.
+  Kết quả:
+    - Gemma đọc "8600" thành "86000" ở CẢ 2 lần đọc. Phép so 2 lần đọc không bắt được,
+      và không phép tính nào phủ số này. Đây là loại lỗi nguy hiểm nhất.
+    - Qwen3.6: 68/68.
+    - Qwen3.8: 68/68, nhưng thừa 2 số ở lần đọc 1.
+
+── Estimate_06 (with discount) ── Mẫu A ── 73 số ── KHÓ
+  Nội dung: PBX + gói cáp quang gia đình + SIM 10GB + router SIM.
+    Phí tháng ¥13,240, phí ban đầu ¥387,800.
+  Đặc trưng:
+    - Dòng giảm giá "TEST-FBR VPSセットプラン割引 ¥-500" chỉ có số tiền, lệch cột.
+      Phí nhà cung cấp: 1,600 − 500 = 1,100.
+    - Hai nhóm tuỳ chọn (TEST-PBX関連 / TEST-FBR関連), mỗi nhóm có tiểu kế ¥0.
+    - Dòng "別途光回線工事費 注1" không có tiền.
+    - Nhãn hai nghĩa: "初期費用 内訳 ¥184,000" thực chất là tổng phần lắp đặt.
+    - Ghi chú có 4 mức giá ngoài bảng: \3,000/月, \1,500/月, \42,000, \18,000～\30,000.
+  LLM có thể sai vì:
+    - Mất dấu âm, hoặc đặt ¥-500 vào cột đơn giá.
+    - Lấy giá trong ghi chú làm dòng hàng.
+    - Gộp 2 nhóm tuỳ chọn.
+  Kết quả: Qwen3.6, Gemma, Qwen3.8 đều 73/73. InternVL: 54–59/73.
+
+── Estimate_07 ── Mẫu B ── 51 số ── DỄ–TRUNG BÌNH
+  Nội dung: PBX tiêu chuẩn + ghi âm + hệ thống lễ tân (受付システム).
+    Phí tháng ¥10,180, phí ban đầu ¥308,800.
+  Đặc trưng:
+    - Hạn hiệu lực bị cắt thành nhiều ô: "2025 | 年 | 12 月 | 12 | 日 ま で".
+    - Một dòng chứa cả dòng thiết bị và dòng lắp đặt:
+        "TEST-RCP-005 受付システム ¥32,000 1 ¥32,000 | ¥6,000 1 ¥6,000"
+  LLM có thể sai vì:
+    - Ghép ngày sai.
+    - Gán ¥6,000 nhầm vào bảng thiết bị.
+  Kết quả:
+    - 3 model mạnh: 51/51.
+    - Qwen3.8 hỏng JSON ở lần hỏi đầu (dư dấu ngoặc).
+    - InternVL lẫn chữ Nga và chữ Trung vào tên hàng ở lần chạy cấu hình sai.
+
+── Estimate_08 (with discount) ── Mẫu B ── 131 số ── KHÓ
+  Nội dung: gói PBX Middle + cáp quang + 10 Gigabit router + SIP phone + PoE HUB…
+    Phí tháng ¥36,200 (13 dòng), phí ban đầu ¥1,011,800.
+  Đặc trưng:
+    - Bảng phí tháng dài nhất bộ (13 dòng).
+    - 2 dòng giảm giá (¥-500, ¥-1,600). Dòng ¥-1,600 có "注1" chen giữa tên và đơn giá.
+      Tổng: 15,000 + 2,400 + … − 500 … − 1,600 = 36,200.
+    - Ghi chú dài: chiến dịch khuyến mãi, ngày 2026年2月末, điều kiện huỷ.
+    - Tên hàng xuống dòng giữa chữ ("VPNルー / ター").
+  LLM có thể sai vì:
+    - Đầu ra dài, nên JSON dễ hỏng (Qwen3.8 hỏng ở lần hỏi đầu).
+    - Lặp hoặc bỏ dòng.
+    - Đọc nhầm chữ trong văn bản mẫu.
+  Kết quả:
+    - Qwen3.6: lần đọc 2 CHÉP LẶP NGUYÊN MỘT KHỐI DÒNG (23 số thừa). Lần đọc 1 sạch.
+      Phép so 2 lần đọc sẽ báo chỗ lệch này.
+    - Qwen3.8 đọc "御用命" thành "御命令" (sai nghĩa).
+    - Gemma bỏ 1 dòng ở một lần đọc.
+    - InternVL: 103–114/131.
+
+── Estimate_09 (with branches) ── Mẫu B ── 112 số + 1 trang trắng ── KHÓ
+  Nội dung: gói PBX Middle cho trụ sở và 1 chi nhánh.
+    Phí tháng ¥23,700, phí ban đầu ¥1,385,800.
+  Đặc trưng:
+    - HAI KHỐI GIỐNG HỆT NHAU: khu B (本社) và khu C (拠点) có cùng các dòng và cùng số tiền.
+    - Tên hàng xuống dòng làm nhãn dọc "月額利用料" chen vào giữa tên:
+        "ゲートウェイ…（本 / 月額利用料 ¥1,500 / 社）"
+    - Trang 2 trắng.
+  LLM có thể sai vì:
+    - Coi khối thứ 2 là lặp nên bỏ, hoặc gộp 2 khối thành 1.
+    - Bịa nội dung cho trang trắng.
+    - Đầu ra dài.
+  Kết quả:
+    - Cả 4 model đều thấp nhất bộ về "dòng giữ đúng": 20–25/27.
+    - Qwen3.6 hỏng JSON 1 lần ở lần hỏi đầu.
+    - Trang trắng: Qwen3.6, Gemma, Qwen3.8 để trống. InternVL BỊA một đoạn văn về
+      lịch sử Nhật–Hàn.
+    - File chạy lâu nhất: Qwen3.6 mất 615 giây.
+
+── Estimate_10 (with branches) ── Mẫu B ── 133 số ── KHÓ NHẤT
+  Nội dung: gói PBX Premium cho trụ sở và 5 chi nhánh (4 khu A–D).
+    Phí tháng ¥70,100, phí ban đầu ¥2,074,600 (thuế ¥207,460, sau thuế ¥2,282,060).
+  Đặc trưng:
+    - Nhiều số nhất bộ.
+    - Số tiền 7 chữ số.
+    - Số lượng khác 1 (2, 3, 5, 6), nên phép nhân thật sự có ý nghĩa.
+    - 4 khu, mỗi khu lặp lại một phần hàng hoá với số lượng khác nhau.
+    - Ghi chú có điều khoản huỷ (50%, 100%) và giá số 050.
+  LLM có thể sai vì:
+    - Bỏ dòng.
+    - Đọc sai số lớn.
+    - Gán dòng sang nhầm khu.
+  Kết quả:
+    - Qwen3.6: 133/133, dòng 32–33/33 (tốt nhất).
+    - Gemma bỏ dòng ở một lần đọc (dòng 25/33).
+    - Qwen3.8 thừa 6 số ở lần đọc 1.
+    - InternVL: 50–56/133, đọc 2,074,600 thành 20,746 và 2,282,060 thành 228,206.
+
+
+3. XẾP LOẠI ĐỘ KHÓ
+------------------
+
+  Dễ:          Estimate_01, 07
+  Trung bình:  Estimate_03, 04, 05
+  Khó:         Estimate_06, 08, 09, 10
+  Khác loại:   Estimate_02 (biểu mẫu có ô đánh dấu, ít tiền)
+
+  Tiêu chí:
+    - nhiều số, nhiều khu hoặc chi nhánh;
+    - có giảm giá hoặc số âm;
+    - có khối lặp, có dòng thiếu cột;
+    - có số nằm trong ghi chú;
+    - có nhãn hai nghĩa.
+
+
+4. VÌ SAO LLM ĐỌC SAI: CÁC CƠ CHẾ ĐÃ THẤY TRÊN BỘ NÀY
+----------------------------------------------------
+
+4.1 Đầu ra dài thì dễ hỏng định dạng
+  - Mỗi trang phải viết 1.000–5.000 token JSON. Càng nhiều dòng thì càng dễ thiếu hoặc dư
+    dấu ngoặc, thiếu dấu ", hoặc lặp vô hạn.
+  - Số lần hỏng ở lần hỏi đầu, trên 22 lần đọc:
+      Qwen3.6   1
+      Gemma     2
+      InternVL  4
+      Qwen3.8   5
+  - Cách xử lý chung: hỏi lại 1 lần. Không sửa JSON bằng luật.
+
+4.2 Bố cục 2 bảng chung dòng, tên hàng xuống dòng
+  - Model phải tự quyết đâu là ranh giới dòng và dòng thuộc bảng nào.
+  - Lỗi thường gặp: tách hoặc gộp dòng, gán số tiền sang nhầm bảng.
+  - Thước đo "dòng giữ đúng" cũng bị ảnh hưởng: lớp chữ PDF ghép 2 bảng vào 1 dòng, còn model
+    tách đúng thành 2 bảng nhưng vẫn bị tính là "không giữ". Vì vậy con số 82–90% của các
+    model mạnh là CẬN DƯỚI, không phải tỉ lệ lỗi thật.
+
+4.3 Khối lặp và trang trắng
+  - Khi có 2 khối giống nhau (Estimate_09), model có xu hướng bỏ hoặc gộp.
+  - Model cũng có thể tự lặp một khối không hề lặp (Qwen3.6, Estimate_08).
+  - Trang trắng: model yếu bịa nội dung (InternVL).
+
+4.4 Số nằm ngoài bảng (ghi chú, câu văn)
+  - Không có phép tính nào kiểm số trong câu văn.
+  - Nếu model đọc sai cùng một kiểu ở cả 2 lần (Gemma: 8600 → 86000), thì cả phép tính
+    lẫn phép so 2 lần đọc đều không bắt được.
+  - Muốn bắt lỗi này cần một nguồn độc lập: lớp chữ, OCR, hoặc một model khác đọc.
+
+4.5 Dữ liệu gốc không "sạch" theo nghĩa kế toán
+  - Có nhãn hai nghĩa, có dòng không cộng vào tiểu kế, có ô ngày bị in "####".
+  - Model không sai ở đây. Nhưng nếu phép kiểm hoặc prompt giả định "nhãn nói gì thì số là
+    vậy" thì sẽ báo sai, hoặc model sẽ "sửa giùm".
+  - Vì vậy phép kiểm phải dựa vào cấu trúc (dòng nào cộng ra ô nào), không dựa vào tên nhãn.
+
+4.6 Đặc thù chữ Nhật
+  - Chữ Hán gần giống nhau: 派遣→派遺, 御用命→御命令, 下見→下工.
+  - Biến thể cùng nghĩa: ヵ / ヶ / カ.
+  - Model "chuẩn hoá" chữ: 下さい→ください, 通り→とおり, さま→様.
+  - Katakana nửa độ rộng.
+  - Gemma còn LẶP CHỮ (派遣遣費, 月額費用用) và TỰ THÊM NHÃN không có trên trang
+    (住所, 会社名, 項目/区分/単位/値…) ở 9/10 file.
+  - Độ đúng của chữ (không tính số) của Qwen3.6 CHƯA đo.
+
+4.7 Nhãn viết giãn chữ và dấu đóng chồng
+  - Nhãn như "消 費 税" và dấu "TEST／見本" đóng chồng không làm sai số tiền.
+  - Nhưng chúng làm phần chữ khác giữa 2 lần đọc (có lần giữ khoảng trắng, có lần bỏ).
+    Phép so 2 lần đọc phải chuẩn hoá khoảng trắng để không báo lệch giả.
+
+4.8 Không phải do dữ liệu mà do cấu hình (để tách bạch khi báo cáo)
+  - Lần chạy InternVL đầu tiên dùng temperature 1.0 vì model không ghi thông số sampling.
+    Kết quả là lẫn chữ Nga, Hebrew, Hàn, emoji, và 9/22 lần đọc không dùng được.
+  - Chuyển sang thông số trang model khuyên (temperature 0.6, top_p 0.95, top_k 50) thì hết
+    chữ rác, nhưng số đọc đúng vẫn chỉ 73%. Đó mới là giới hạn thật của model.
+
+
+5. TÓM TẮT SỐ ĐO (DEV, 1 LẦN CHẠY MỖI MODEL, 2 LẦN ĐỌC MỖI TRANG)
+-----------------------------------------------------------------
+
+                     Qwen3.6     Gemma4      Qwen3.8          InternVL
+  Lần đọc dùng được  22/22       22/22       20/22            22/22
+  Hỏng JSON lần đầu  1           2           5                4
+  Số tìm thấy        1566/1566   1564/1566   1473/1475 (*)    1144/1566
+  Số thừa            23 (**)     7           10               101
+  Dòng giữ đúng      90,3%       82,2%       81,2%            59,7%
+  Sai ở cả 2 lần     0           2           0                –
+  Tổng thời gian đọc 85 phút     63 phút     30 phút          6 phút
+
+  (*)  Chỉ tính trên 20 lần đọc dùng được.
+  (**) Cả 23 số thừa nằm trong 1 lần đọc (Estimate_08, lần đọc 2), do chép lặp một khối.
+
+  Chưa đủ để kết luận cho PM:
+    - Mỗi model mới chạy 1 lần. Theo CLAUDE.md cần ≥ 3 lần.
+    - Đây là bộ dev.
+    - Chưa đo độ đúng của chữ cho Qwen3.6.

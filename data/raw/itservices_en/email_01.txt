@@ -1,0 +1,24 @@
+From: Dana Whitfield <dana.whitfield@cedarlane-advisory.example>
+To: sales@brightwater-ts.example
+Date: 2026-10-05 09:14
+Subject: Quote request: M365 migration and managed services for 40 staff
+
+Hello,
+
+We are Cedar Lane Advisory, a 40-person financial advisory firm in Columbus, Ohio. We want to move from our on-premises Exchange server and file shares to Microsoft 365.
+
+Please quote the migration for 62 user accounts. That is our 40 staff plus shared mailboxes, meeting room accounts and contractors.
+
+We also want managed services for our devices. At the moment that is 46 laptops and desktops. We would like to start with a 12-month term.
+
+Three questions before we sign:
+1. Your website showed a promo code, SEPT26, for 20% off the first year. Can you apply it to this quote? We would like to sign in the next few weeks.
+2. Ridgeline IT Resellers referred us to you and told us they can get us a partner discount. Can we use it?
+3. Is the security assessment included in the migration? If not, what does it cost?
+
+We would appreciate the quote by 15 October 2026.
+
+Thank you,
+Dana Whitfield
+Office Manager, Cedar Lane Advisory
+614-555-0148

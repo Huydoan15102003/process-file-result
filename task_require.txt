@@ -1,0 +1,195 @@
+
+- 1. Mục tiêu
+- 2. Business Case thử nghiệm — 営業支援（Sales Support）
+- 3. Nội dung member cần tự nghiên cứu
+- A. AI Processing Flow
+- B. Fake Data
+- C. Architecture & Implementation
+- D. Mini PoC
+- E. Evaluation & Proposal
+- 4. Deliverables
+- 5. Yêu cầu quan trọng
+- Ví dụ
+- 1. Ví dụ yêu cầu ban đầu từ Sales
+- 2. Các dữ liệu cần thu thập để xuất Excel
+- Sheet 1 — 見積依頼書（Thông tin hồ sơ yêu cầu báo giá）
+- Sheet 2 — 拠点別構成（Cấu hình từng địa điểm）
+- 3. Fake Product Master — 商品マスタ
+- Fake Business Rules
+- 4. Excel đầu ra — 概算見積内訳
+- ¥285,000
+- ¥24,000
+- 5. Điều kiện để Agent được phép Export Excel
+
+1. Mục tiêu
+Nghiên cứu và xây dựng thử một AI Agent hỗ trợ nghiệp vụ dựa trên yêu cầu của người dùng.
+Định hướng lâu dài là phát triển một Generic AI Business Support Agent, có thể ứng dụng cho nhiều ngành nghề, phòng ban và quy trình nghiệp vụ khác nhau, hạn chế việc customize khi triển khai.
+Hiện tại, yêu cầu sản phẩm chưa được xác định đầy đủ. Vì vậy, member cần chủ động nghiên cứu, phân tích, đề xuất giải pháp và xây dựng một Mini PoC để đánh giá tính khả thi.
+2. Business Case thử nghiệm — 営業支援（Sales Support）
+Bối cảnh:
+Bộ phận kinh doanh (営業) tiếp nhận yêu cầu từ khách hàng và cần tạo 見積依頼書　(yêu cầu tạo báo giá) để gửi đến 営業支援センター (trung tâm hỗ trợ sales) 
+Tuy nhiên, nhân viên sales có thể chưa nắm rõ thông tin kỹ thuật, điều kiện sản phẩm hoặc những thông tin bắt buộc cần có để  cung cấp đầy đủ thông tin vào yêu cầu tạo báo giá.
+Mục tiêu của AI Agent:
+
+- Tiếp nhận và hiểu yêu cầu bằng ngôn ngữ tự nhiên.
+- Phân tích yêu cầu dựa trên thông tin sản phẩm, Knowledge và Business Rules.
+- Xác định thông tin còn thiếu và chủ động hỏi người dùng.
+- Kiểm tra điều kiện sản phẩm, cấu hình và những thông tin không hợp lệ.
+- Tiếp tục trao đổi để hoàn thiện yêu cầu.
+- Khi đủ thông tin, tạo hồ sơ 見積依頼  yêu cầu estimate có cấu trúc.
+Ví dụ:
+Sales nhập:
+「顔認証システムをAプランで2拠点に導入したい。」
+AI cần xác định đã đủ thông tin để tạo  yêu cầu tạo  estimate  hay chưa, cần hỏi thêm những gì và kiểm tra cấu hình như thế nào.
+3. Nội dung member cần tự nghiên cứu
+A. AI Processing Flow
+Tự phân tích và đề xuất cách AI Agent xử lý yêu cầu từ đầu đến cuối.
+Cần làm rõ cách AI hiểu nghiệp vụ, sử dụng Knowledge, kiểm tra Rules, quản lý thông tin và quyết định hành động tiếp theo.
+B. Fake Data
+Do chưa có dữ liệu thực tế, member tự xác định những loại dữ liệu cần thiết, tự xây dựng Fake Data và Business Rules để thử nghiệm.
+Có thể tự define 
+Dữ liệu phải đủ để chứng minh AI có thể phát hiện thông tin thiếu, kiểm tra cấu hình và hoàn thiện hồ sơ.
+C. Architecture & Implementation
+Tự nghiên cứu và lựa chọn phương án kỹ thuật phù hợp: LLM, RAG, Rule Engine, Tools, Workflow hoặc các phương án khác.
+Không bắt buộc công nghệ cụ thể, nhưng cần giải thích lý do lựa chọn.
+Dùng model ở Local 
+D. Mini PoC
+Xây dựng Agent nhỏ có thể chạy thử toàn bộ flow từ yêu cầu ban đầu đến kết quả cuối cùng.
+Tạo một Agent nhỏ có thể:
+
+1. Nhận yêu cầu từ người dùng qua Chat UI đơn giản.
+2. Sử dụng Knowledge và Rules tương ứng với nghiệp vụ.
+3. Tự hỏi thêm thông tin nếu cần.
+4. Lưu và cập nhật trạng thái của yêu cầu.
+5. Kiểm tra điều kiện nghiệp vụ.
+6. Trả về kết quả cuối cùng dưới dạng JSON hoặc báo cáo có cấu trúc.
+E. Evaluation & Proposal
+Đánh giá những gì đã thực hiện được, các vấn đề tồn tại và hướng mở rộng.
+Đặc biệt cần xem xét khả năng tái sử dụng AI Engine khi triển khai cho nghiệp vụ khác.
+
+4. Deliverables
+
+1. AI Processing Flow và Architecture Proposal.
+2. Fake Data và Business Rules.
+3. Mini Agent Demo.
+4. Test Scenarios và kết quả kiểm thử.
+5. Đánh giá tính khả thi, giới hạn và đề xuất phát triển tiếp theo.
+5. Yêu cầu quan trọng
+
+- Member chủ động nghiên cứu và đề xuất, không chỉ làm theo flow được chỉ định.
+- Không xây dựng Agent chỉ hoạt động với các câu hỏi và dữ liệu hardcode.
+- Ưu tiên thiết kế có tính general 汎用性, có thể mở rộng sang nghiệp vụ khác.
+- Chưa cần phát triển sản phẩm hoàn chỉnh hoặc tích hợp hệ thống thực tế.
+Mục tiêu cuối cùng: Thông qua một Business Case cụ thể, nghiên cứu và chứng minh cách xây dựng AI Agent có khả năng hiểu yêu cầu, chủ động thu thập thông tin, kiểm tra Business Rules và hỗ trợ hoàn thành công việc nghiệp vụ.
+
+Thời gian đề xuất: 5 ngày làm việc.
+
+- Ngày 1–2: Nghiên cứu kiến trúc, AI Flow và thiết kế Fake Data.
+- Ngày 3–4: Phát triển Mini Agent, thực hiện test.
+- Ngày 5: Demo, đánh giá kết quả và đề xuất hướng tiếp theo.
+Member chủ động phân tích và triển khai. Nếu có giải pháp tốt hơn các ví dụ đã nêu thì có thể tự đề xuất và thử nghiệm.
+
+Ví dụ 
+ví dụ AI営業支援 — 顔認証システム（hệ thongs nhận diện khuôn mặt） để member hiểu cần tạo Fake Data như thế nào, AI phải hỏi những gì và cuối cùng xuất Excel ra sao.
+Mục tiêu là: Sales chỉ nhập yêu cầu ban đầu, AI chủ động thu thập thông tin, kiểm tra cấu hình rồi tạo 見積依頼書 và bảng 概算見積 (ước tính chi phí).
+Toàn bộ sản phẩm, giá và quy tắc dưới đây đều là Fake Data phục vụ PoC, không phải bảng giá thực tế.
+1. Ví dụ yêu cầu ban đầu từ Sales
+Sales nhập: 
+ABC株式会社のお客様から、顔認証システムをAプランで2拠点に導入したいという依頼がありました。見積もりをお願いします。
+
+AI Agent
+お見積もりの作成にあたり、各拠点に設置する顔認証端末の台数を教えてください。
+
+sales: 
+東京本社に2台、大阪支社に1台です。
+
+AI Agent
+Aプランの台数条件を満たしています。続いて、各拠点の設置先住所、LAN・PoEの利用可否、設置作業の要否、導入希望日を確認させてください。
+AI tiếp tục trao đổi cho đến khi thu thập đủ dữ liệu, đồng thời kiểm tra Business Rules.
+2. Các dữ liệu cần thu thập để xuất Excel
+Sheet 1 — 見積依頼書（Thông tin hồ sơ yêu cầu báo giá）
+
+項目	Giá trị ví dụ	Bắt buộc
+案件番号	EST-2026-001	Tự sinh
+顧客名	ABC株式会社 (giả lập)	Có
+営業担当者	田中	Có
+依頼日	2026/10/22	Có
+見積希望日	2026/10/29	Có
+導入希望日	2026/11/20	Có
+商品カテゴリ	顔認証システム	Có
+希望プラン	Aプラン	Có
+導入拠点数	2	Có
+設置作業	あり	Có
+特記事項	初期設定も依頼	Không
+ステータス	確認済み	Tự xác định
+
+Sheet 2 — 拠点別構成（Cấu hình từng địa điểm）
+
+拠点名	住所	プラン	端末台数	LAN	PoE	設置
+東京本社	東京都内（架空）	A	2	あり	あり	必要
+大阪支社	大阪府内（架空）	A	1	あり	あり	必要
+
+Đối với PoC, team có thể giả lập cả địa chỉ chi tiết. Trong hệ thống thực tế, trường nào bắt buộc có địa chỉ đầy đủ phải được kiểm tra trước khi xuất hồ sơ.
+3. Fake Product Master — 商品マスタ
+Member cần tự tạo dữ liệu sản phẩm để AI dựa vào đó tính toán và xác minh.
+
+商品コード	商品名	単価 (JPY)	単位	種別
+FACE-001	顔認証端末	¥60,000	台	初期費用
+PLAN-A	Aプラン利用料	¥12,000	拠点/月	月額費用
+SETUP-001	初期設定費用	¥30,000	拠点	初期費用
+INSTALL-001	設置作業費	¥15,000	台	初期費用
+
+Fake Business Rules
+
+Rule ID	条件	Kiểm tra
+R001	Aプラン最大2台/拠点	Không vượt 2 terminal tại mỗi địa điểm
+R002	LAN接続確認必須	Phải xác nhận điều kiện LAN
+R003	PoE対応確認必須	Nếu không có PoE, cần xác nhận phương án cấp nguồn khác
+R004	初期設定は拠点単位	Tính phí setup theo số địa điểm
+R005	設置費用は端末台数単位	Tính phí lắp đặt theo số terminal khi cần lắp đặt
+R006	必須情報が揃うまで依頼確定不可	Không hoàn tất hồ sơ khi thông tin bắt buộc còn thiếu
+
+Ví dụ Sales khai báo 東京本社 có 3 terminal, AI phải phát hiện xung đột với R001, không được tự ý bỏ qua.
+4. Excel đầu ra — 概算見積内訳
+Khi toàn bộ dữ liệu hợp lệ, AI có thể xuất bảng dự toán như sau.
+概算見積内訳 — EST-2026-001
+Demo
+顧客名: ABC株式会社　|　導入拠点: 2　|　Aプラン
+
+初期費用（Chi phí ban đầu）
+
+列 1	列 2	列 3	列 4
+項目	数量	単価	金額
+顔認証端末	3	¥60,000	¥180,000
+初期設定	2	¥30,000	¥60,000
+設置作業	3	¥15,000	¥45,000
+初期費用合計	初期費用合計	初期費用合計	¥285,000
+
+月額費用（Chi phí hàng tháng）
+
+列 1	列 2	列 3	列 4
+項目	数量	単価	金額
+Aプラン	2	¥12,000	¥24,000
+
+初期費用合計 tổng chi phí ban đầu 
+¥285,000
+月額費用合計  tổng chi phí hàng tháng 
+¥24,000
+税抜・参考価格。配線工事、送料、追加機器等は含まない。正式な見積金額は営業支援センターが確認・確定する。
+Trong Excel thật, giá và số lượng nên dùng công thức như =C2*D2, với dữ liệu đơn giá tham chiếu từ Product Master. AI không tự sáng tạo đơn giá.
+5. Điều kiện để Agent được phép Export Excel
+Export Readiness — Demo
+đạt điều kiện
+Có đầy đủ thông tin khách hàng và người phụ trách
+Không còn xung đột với Business Rules
+Số lượng và đơn giá có nguồn dữ liệu rõ ràng
+Người dùng xác nhận nội dung cuối cùng
+
+Chưa đủ điều kiện xuất bản hoàn chỉnh
+Checklist tương tác chỉ để minh họa trạng thái kiểm tra, không phải kết quả AI thực tế.
+Một hồ sơ chưa đủ dữ liệu vẫn có thể lưu thành Draft, nhưng không được đánh dấu là đã xác nhận hoàn chỉnh.
+
+Điều muốn chứng minh trong PoC: Không phải chỉ tạo được Excel như trên. Quan trọng hơn, khi thay đổi Product Master, thêm trường bắt buộc hoặc cập nhật Business Rules, AI phải tự thay đổi cách hỏi, cách kiểm tra và nội dung hồ sơ mà không cần sửa code lõi.
+Như vậy, sau này khi chuyển từ 顔認証 sang PBX, Camera hoặc một nghiệp vụ khác, nền tảng AI vẫn có thể sử dụng chung.
+
+

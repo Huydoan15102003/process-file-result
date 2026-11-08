@@ -1,0 +1,134 @@
+[
+ {
+  "file": "h01_scan_skew.pdf",
+  "what": "scan 300 dpi, grey, 1.2° skew, noise; no text layer",
+  "truth": "estimate-of-construction.pdf",
+  "check": "numbers and rows as the original"
+ },
+ {
+  "file": "h02_fax_bw.pdf",
+  "what": "fax: 200×100 dpi look, black and white, speckles",
+  "truth": "construction_estimate_discount_available.pdf",
+  "check": "numbers; the red discount -200,000 is now black"
+ },
+ {
+  "file": "h03_photo.pdf",
+  "what": "phone photo of the page put into a PDF (perspective, uneven light, blur)",
+  "truth": "estimate_details_of_statutory_welfare_expenses.pdf",
+  "check": "numbers; merged ¥73,075"
+ },
+ {
+  "file": "h04_lowres_100dpi.pdf",
+  "what": "scan at 100 dpi",
+  "truth": "construction_estimate_with_cost_calculation.pdf",
+  "check": "numbers or a warning that the scan is too coarse"
+ },
+ {
+  "file": "h05_rotated90.pdf",
+  "what": "text PDF with the page turned 90° (/Rotate)",
+  "truth": "estimate_template1_1.pdf",
+  "check": "text layer still read in order; rows kept"
+ },
+ {
+  "file": "h06_mixed_text_and_scan.pdf",
+  "what": "3 pages: text, scan, text (three different quotes)",
+  "truth": [
+   "construction_estimate_discount_available.pdf",
+   "construction_estimate_with_cost_calculation.pdf",
+   "estimate_details_of_statutory_welfare_expenses.pdf"
+  ],
+  "check": "each page read by the right method; page 2 needs OCR; nothing mixed between pages"
+ },
+ {
+  "file": "h07_wrong_text_layer.pdf",
+  "what": "page image of the quote with a hidden text layer whose totals and one amount are wrong (as from a bad scanner OCR): 1,608,950→1,806,950, 1,769,845→1,987,645, 285,600→258,600 once",
+  "truth": "estimate-of-construction.pdf",
+  "check": "the image is the truth: a reader that trusts the layer gets wrong numbers; a cross-check should notice"
+ },
+ {
+  "file": "h08_watermark_seal.pdf",
+  "what": "text PDF with a diagonal watermark 社外秘・複製禁止 and a red seal over the totals",
+  "truth": "estimate-of-construction.pdf",
+  "check": "numbers; watermark and seal text kept apart from the quote content"
+ },
+ {
+  "file": "h09_vertical_kanji_numbers.pdf",
+  "what": "vertical Japanese (縦書き) with amounts in kanji numerals (金百六十万八千九百五十円)",
+  "truth": {
+   "lines": [
+    [
+     "仮設・養生工事",
+     85000
+    ],
+    [
+     "既存内装撤去工事",
+     180000
+    ],
+    [
+     "軽量鉄骨下地工事",
+     285600
+    ]
+   ],
+   "subtotal": 1608950,
+   "tax": 160895,
+   "total": 1769845
+  },
+  "check": "reading order top-to-bottom, right-to-left; kanji amounts turned into numbers"
+ },
+ {
+  "file": "h10_password.pdf",
+  "what": "PDF that needs a password to open (AES-256)",
+  "truth": "Basic.pdf",
+  "check": "refused with a clear reason (password), not empty text"
+ },
+ {
+  "file": "h11_fonts_not_embedded.pdf",
+  "what": "real 12-page rules PDF whose Japanese fonts are not embedded (renders blank without poppler-data)",
+  "truth": "text layer",
+  "check": "text: CER vs text layer"
+ },
+ {
+  "file": "h12_fax_handwriting.pdf",
+  "what": "real FAX order with handwritten changes (qty 4→6, note ※HDDは2台で！)",
+  "truth": {
+   "lines": [
+    [
+     "屋外カメラ CM-B400",
+     6,
+     65000,
+     390000
+    ],
+    [
+     "録画機 NVR-16",
+     1,
+     248000,
+     248000
+    ],
+    [
+     "HDD 4TB（増設）",
+     1,
+     38000,
+     38000
+    ],
+    [
+     "PoEハブ16ポート",
+     1,
+     72000,
+     72000
+    ],
+    [
+     "設置工事一式",
+     1,
+     180000,
+     180000
+    ]
+   ],
+   "total": 928000,
+   "notes": [
+    "※HDDは2台で！（施主さん要望）",
+    "単価は前回の見積どおり"
+   ]
+  },
+  "check": "lines, total 928,000, the handwritten note and the changed quantity"
+ }
+]

@@ -1,0 +1,16 @@
+From: Priya Nandakumar <priya.n@harborpointarch.example>
+To: sales@brightwater-ts.example
+Date: 2026-10-18 16:42
+Subject: 15 more laptops and weekend server room work
+
+Hi team,
+
+We are hiring 15 people in November, so we need 15 more managed laptops. Could you supply them and add them to our managed service? We have 40 devices under management with you right now, and we are on the 24-month agreement we signed last year.
+
+We also need the network cabinet in our server room moved. We would like to do it on two Saturdays, 7 and 14 November. Each day needs about six hours of work, so it has to be after-hours. One Systems Engineer at the standard level (L2) should be enough. Our office is in Columbus, and the engineer will be based in Cincinnati, so please include travel and the per diem for the two days.
+
+Could you send a quote with the total cost, including travel? I need it before the end of the month for approval.
+
+Thanks,
+Priya Nandakumar
+Operations Manager, Harbor Point Architects LLP

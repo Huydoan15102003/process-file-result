@@ -1,0 +1,63 @@
+[
+ {
+  "id": "n1794128018060",
+  "key": "general",
+  "where": "Ghi chú tổng hợp cho file",
+  "value": "",
+  "kind": "note",
+  "quote": "",
+  "text": "Cac cong cu OCR deu ghep bang. Lan nay ko co cong cu nao tach bang. Nhin chung, cac o khong bi lech khi bang ghep lai",
+  "right": "",
+  "created": 1794128018.0603595,
+  "changed": 1794128862.5571754,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794128059953",
+  "key": "hunyuan|1|29|rows|1|1",
+  "where": "HunyuanOCR, trang 1, mục 30 (Bảng), dòng 2 (:--), cột 2",
+  "value": ":--",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Thieu du lieu",
+  "right": "",
+  "created": 1794128059.9531014,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794128809603",
+  "key": "hunyuan|1|29|rows|29|6",
+  "where": "HunyuanOCR, trang 1, mục 30 (Bảng), dòng 30 (TEST-IP050番号を利用する場合1番号目￥500、2番号目以降￥280の月額費用が発生いたします。初期費用は￥500/番号毎で発生いたします。), cột 7",
+  "value": "TEST-IP050番号を利用する場合1番号目￥500、2番号目以降￥280の月額費用が発生いたします。初期費用は￥500/番号毎で発生いたします。",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Nhan dien nham text thanh bang",
+  "right": "",
+  "created": 1794128809.6039689,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794128971370",
+  "key": "hunyuan|1|29|rows|24|9",
+  "where": "HunyuanOCR, trang 1, mục 30 (Bảng), dòng 25 (機器代金 小計), cột 10",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Thieu mat so tong",
+  "right": "1,476,000",
+  "created": 1794128971.3708434,
+  "author": "Huy Doan"
+ },
+ {
+  "id": "n1794129002274",
+  "key": "hunyuan|1|29|rows|24|4",
+  "where": "HunyuanOCR, trang 1, mục 30 (Bảng), dòng 25 (機器代金 小計), cột 5",
+  "value": "",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Thieu so tong",
+  "right": "598,000",
+  "created": 1794129002.2744515,
+  "author": "Huy Doan"
+ }
+]

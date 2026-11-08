@@ -1,0 +1,19 @@
+From: Tessa Hollis <thollis@hollisfurniture.example>
+To: info@brightwater-ts.example
+Date: 2026-10-30 11:05
+Subject: Managed services - 12 or 24 months?
+
+Hello,
+
+We are a furniture company with a showroom and an office. We are not sure yet how many devices we will need. Right now we have around 35 computers, tablets and phones, but if the new warehouse office opens in January we could be closer to 60. We have not decided where the warehouse will be.
+
+Could you send me a comparison of a 12-month and a 24-month managed service term? I need to know:
+- the monthly cost in each case,
+- whether the setup fee applies,
+- whether a 24-month term locks us in (can we add or remove devices?).
+
+We may also buy some laptops from you, but I have not decided yet.
+
+Thanks,
+Tessa Hollis
+Office Manager, Hollis Furniture Co.

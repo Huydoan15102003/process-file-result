@@ -1,0 +1,272 @@
+
+Overview
+Hiện tại ở mảng Sale thì công ty đang tập trung vào 3 lĩnh vực chính 
+
+- Software Sales (ソフトウェア営業): Bán phần mềm quản lý chấm công, quản lý ca, phần mềm hành chính và các giải pháp tùy chỉnh.
+- Real Estate Sales (不動産営業): Tư vấn, môi giới, giao dịch mua bán hoặc cho thuê bất động sản.
+- Used PC Sales & Repair (中古PC販売・修理): Bán máy tính, laptop cũ, thu mua, kiểm tra, sửa chữa và hỗ trợ sau bán hàng.
+I. Bức tranh tổng thể Sales Support
+Mặc dù ba lĩnh vực kinh doanh khác nhau, chúng đều có một số nhóm công việc chung.
+
+Điểm quan trọng khi phát triển Generic Agent là: Có thể tái sử dụng những khả năng chung, nhưng mỗi lĩnh vực vẫn cần workflow và Business Rules riêng
+II. Software Sales 
+Giả sử công ty muốn bán phần mềm chấm công và quản lý ca làm việc cho một doanh nghiệp có nhiều chi nhánh.
+1. Quy trình Sales phần mềm 
+Step 1: Khai thác khách hàng tiềm năng
+
+- Tìm kiếm doanh nghiệp tiềm năng, liên hệ qua điện thoại hoặc email để giới thiệu sản phẩm.
+- Output: Lead Record / Call Log.
+- AI Support: Chuẩn bị kịch bản gọi điện, tóm tắt cuộc gọi, ghi nhận kết quả và nhắc follow-up.
+Step 2: Khảo sát nhu cầu ban đầu & Đặt lịch họp với khách hàng 
+
+- Kiểm tra khách hàng có nhu cầu hay không, xác định người phụ trách, đặt lịch họp và mục tiêu cuộc họp.
+- Output: Lead Qualification / Meeting Schedule.
+- AI Support: Tạo checklist thông tin còn thiếu, tổng hợp nhu cầu ban đầu và dự thảo email mời họp.
+Step 3: Khảo sát yêu cầu & Phân tích hiện trạng 
+
+- Khảo sát quy mô doanh nghiệp, số lượng nhân viên, số chi nhánh, cơ cấu phòng ban và các quy trình nghiệp vụ hiện tại.
+- Tìm hiểu hệ thống khách hàng đang sử dụng, những hạn chế đang gặp phải và các yêu cầu đối với phần mềm mới.
+- Output: Requirement Sheet / Meeting Minutes.
+- AI Support: Trích xuất yêu cầu từ biên bản họp, tổng hợp thông tin, phát hiện dữ liệu còn thiếu và đề xuất câu hỏi bổ sung.
+Step 4: Tư vấn giải pháp & Demo sản phẩm 
+
+- Giới thiệu các tính năng của phần mềm và tư vấn giải pháp phù hợp với yêu cầu của khách hàng.
+- Trình bày và demo các chức năng của phiên bản Base, xác định mức độ đáp ứng nhu cầu nghiệp vụ.
+- Ghi nhận phản hồi và những yêu cầu phát sinh trong quá trình demo.
+- Output: Feature Mapping / Demo Report.
+- AI Support: Đối chiếu yêu cầu khách hàng với Feature Master, phân loại tính năng có sẵn, chưa hỗ trợ hoặc cần xác nhận thêm.
+Step 5: Đánh giá yêu cầu Customize & Khả năng triển khai 
+
+- Phân tích các yêu cầu chưa được hỗ trợ bởi phiên bản Base.
+- Xác định những tính năng cần Customize, nhu cầu tích hợp với các hệ thống hiện có hoặc yêu cầu phát triển bổ sung.
+- Phối hợp với team Dev để đánh giá tính khả thi, phạm vi ảnh hưởng, effort và thời gian triển khai.
+- Output: Customization Request / Technical Review / GAP Analysis.
+- AI Support: Tự động phân tích GAP giữa yêu cầu khách hàng và chức năng hiện có, tạo danh sách yêu cầu Customize và hồ sơ gửi Dev đánh giá. Các kết luận về effort, chi phí và tính khả thi cần được nhân sự phụ trách xác nhận.
+Step 6: Lập báo giá & Gửi đề xuất cho khách hàng 
+
+- Tổng hợp các hạng mục chi phí dựa trên giải pháp đã thống nhất.
+- Xác định chi phí License, phí khởi tạo hệ thống (Initial Setup), chi phí Customize, phí triển khai, đào tạo và phí bảo trì định kỳ.
+- Chuẩn bị báo giá và tài liệu đề xuất giải pháp để gửi khách hàng.
+- Output: 見積依頼書 / 概算見積書 / Proposal Document.
+- AI Support: Thu thập và kiểm tra thông tin cần thiết để lập báo giá, tham chiếu Price Master, áp dụng Business Rules để tính toán và tự động tạo bản dự toán có cấu trúc.
+Step 7: Đàm phán điều kiện & Ký kết hợp đồng (条件交渉・契約締結 — Negotiation & Contract)
+
+- Trao đổi và thống nhất với khách hàng về chi phí, phạm vi cung cấp, tiến độ triển khai và các điều khoản hợp đồng.
+- Xác nhận các điều kiện về thanh toán, bảo trì, hỗ trợ kỹ thuật và SLA (Service Level Agreement).
+- Hoàn thiện và tiến hành ký kết hợp đồng sau khi các bên thống nhất.
+- Output: Contract / Approved Scope / Final Quotation.
+- AI Support: Tổng hợp nội dung đàm phán, so sánh thay đổi giữa các phiên bản báo giá, kiểm tra checklist hợp đồng và phát hiện những điều khoản cần xác nhận thêm.
+Step 8: Dùng thử & Chuẩn bị triển khai hệ thống 
+
+- Tổ chức môi trường Trial/PoC hoặc chuẩn bị môi trường triển khai chính thức theo thỏa thuận.
+- Thiết lập hệ thống, cấu hình các tính năng, chuẩn bị dữ liệu ban đầu và hướng dẫn khách hàng sử dụng.
+- Ghi nhận các vấn đề phát sinh, phản hồi của khách hàng và những yêu cầu cần điều chỉnh.
+- Phối hợp với team Dev và bộ phận kỹ thuật để đảm bảo hệ thống đáp ứng các điều kiện đã thống nhất.
+- Output: Trial Report / Implementation Plan / Setup Checklist / Issue List.
+- AI Support: Tạo checklist triển khai, tổng hợp phản hồi, phân loại issue, theo dõi tiến độ xử lý và hỗ trợ chuẩn bị báo cáo đánh giá Trial/PoC.
+Step 9: Đưa hệ thống vào vận hành & Hỗ trợ sau bán hàng 
+
+- Chính thức đưa phần mềm vào sử dụng sau khi hoàn tất các điều kiện triển khai và nghiệm thu.
+- Tiếp nhận yêu cầu hỗ trợ, xử lý sự cố và hướng dẫn khách hàng trong quá trình vận hành.
+- Theo dõi mức độ sử dụng, quản lý hợp đồng bảo trì, gia hạn License và đề xuất mở rộng tính năng khi cần.
+- Output: Go-live Report / Support Ticket / Maintenance Record / Renewal Record.
+- AI Support: Tự động phân loại yêu cầu hỗ trợ, tóm tắt sự cố, truy xuất Knowledge Base để đề xuất hướng xử lý, theo dõi hợp đồng và hỗ trợ chuẩn bị thông tin gia hạn.
+2. Ví dụ cụ thể: Bán phần mềm chấm công
+Giả sử một công ty Nhật muốn triển khai hệ thống chấm công cho 250 nhân viên ở ba địa điểm.
+Customer Request — Ví dụ giả lập
+「従業員約250名、3拠点で利用できる勤怠管理システムを検討しています。シフト管理と有給休暇管理も必要です。概算費用を知りたいです。」
+Tiếng Việt : Chúng tôi đang xem xét triển khai hệ thống quản lý chấm công sử dụng cho khoảng 250 nhân viên tại 3 chi nhánh. Hệ thống cần có thêm chức năng quản lý ca làm việc và quản lý nghỉ phép có lương. Chúng tôi muốn xin báo giá ước tính. 
+Trong trường hợp này, AI không nên ngay lập tức tạo báo giá.
+Thay vào đó, Agent cần xác định các nhóm dữ liệu:
+
+Nhóm thông tin	Ví dụ cần thu thập
+Customer	Tên công ty, người phụ trách, liên hệ
+Organization	Số nhân viên, số chi nhánh, phòng ban
+Attendance	Cách chấm công hiện tại, máy chấm công, mobile, web
+Shift	Ca cố định, ca xoay, ca đêm, quy tắc đổi ca
+Feature	Chấm công, xin nghỉ, phê duyệt, xuất lương
+Integration	CSV, API, hệ thống tính lương
+Customization	Tính năng có sẵn hay yêu cầu phát triển thêm
+Deployment	Cloud hay on-premise, ngày dự kiến sử dụng
+Pricing	Số license, phí setup, tích hợp và phí duy trì
+
+III. Sale Bất động sản
+Hiện tại thông thường ở Nhật sẽ chia thành ba nghiệp vụ:
+
+- 不動産売買仲介: Môi giới mua bán bất động sản.
+- 賃貸仲介: Môi giới cho thuê bất động sản.
+- 売却相談・査定: Tiếp nhận khách hàng muốn bán tài sản và hỗ trợ định giá.
+Đây là ba nhánh có dữ liệu, điều kiện xử lý và đầu ra khác nhau.
+Quy trình A — Môi giới mua bất động sản
+Step 1: Tiếp nhận yêu cầu khách hàng
+
+- Tiếp nhận yêu cầu mua nhà, đất, căn hộ.
+- Output: Customer Inquiry Record / Lead Record.
+- AI Support: Tiếp nhận, phân loại yêu cầu và ghi nhận thông tin khách hàng.
+Step 2: Khảo sát nhu cầu & Điều kiện tìm kiếm
+
+- Thu thập khu vực, ngân sách, diện tích, loại nhà và thời điểm mua.
+- Output: Customer Requirement Sheet.
+- AI Support: Phát hiện thông tin còn thiếu, chủ động hỏi bổ sung và chuẩn hóa điều kiện tìm kiếm.
+Step 3: Tìm kiếm & Đối chiếu bất động sản phù hợp
+
+- Tìm bất động sản phù hợp từ danh sách được phép giới thiệu.
+- Output: Property Matching List.
+- AI Support: Đối chiếu yêu cầu với Property Master và đề xuất các bất động sản phù hợp.
+Step 4: Giới thiệu bất động sản & Đặt lịch xem
+
+- Giới thiệu bất động sản phù hợp và đặt lịch xem thực tế.
+- Output: Property Introduction / Viewing Schedule.
+- AI Support: Tổng hợp thông tin bất động sản, hỗ trợ đặt lịch và ghi nhận phản hồi khách hàng.
+Step 5: Xác nhận ý định mua & Điều chỉnh điều kiện giao dịch
+
+- Xác nhận ý định mua, điều kiện giao dịch và phương án tài chính.
+- Output: Purchase Conditions Sheet / Negotiation Record.
+- AI Support: Tổng hợp điều kiện giao dịch, phát hiện thông tin thiếu và hỗ trợ chuẩn bị nội dung thương lượng.
+Step 6: Chuẩn bị hồ sơ đăng ký mua
+
+- Chuẩn bị đơn đăng ký mua bất động sản.
+- Output: Purchase Application Form.
+- AI Support: Hỗ trợ điền biểu mẫu, kiểm tra thông tin bắt buộc và chuẩn bị checklist hồ sơ.
+Step 7: Giải thích nội dung quan trọng & Ký kết hợp đồng
+
+- Thực hiện thủ tục giải thích nội dung quan trọng và ký hợp đồng.
+- Output: Important Matters Explanation / Sales Contract.
+- AI Support: Hỗ trợ chuẩn bị tài liệu, kiểm tra thông tin và tạo checklist hợp đồng.
+Step 8: Thanh toán, Bàn giao & Chăm sóc sau giao dịch
+
+- Thanh toán, bàn giao bất động sản và chăm sóc khách hàng sau giao dịch.
+- Output: Settlement Record / Property Handover Record.
+- AI Support: Tạo checklist thanh toán, bàn giao và theo dõi các công việc còn lại.
+Khách hàng nói:
+
+東京都内で、予算4,000万円以内の中古マンションを探しています。駅から徒歩10分以内が希望です。
+Dịch : Tôi cần tìm 1 căn hộ cũ trong ngân sách khoảng 40,000,000 yên và cách ga 10 phút đi bộ 
+
+
+Agent cần tiếp tục hỏi:
+
+- Khu vực hoặc tuyến tàu mong muốn.
+- Diện tích và số phòng.
+- Nhà để ở hay đầu tư.
+- Thời điểm muốn mua.
+- Điều kiện vay vốn nếu có.
+- Các yêu cầu khác như bãi đỗ xe hoặc tuổi công trình.
+Sau đó, Agent có thể lọc danh sách bất động sản từ Property Master.
+Quy trình B — Môi giới cho thuê
+Quy trình này khác mua bán ở phần xác minh điều kiện thuê và đăng ký.
+Quy trình Môi giới Cho thuê 
+Tiếp nhận yêu cầu → Xác nhận điều kiện → Giới thiệu bất động sản → Xem nhà thực tế → Đăng ký thuê → Thẩm định hồ sơ → Ký hợp đồng → Bàn giao & Nhập học/Chuyển vàoVí dụ khách hàng muốn thuê căn hộ 1LDK tại Tokyo, ngân sách 120.000 JPY/tháng, có thể nuôi thú cưng.
+Agent phải kiểm tra các thông tin như:
+
+- Ngân sách tính cả phí quản lý hay chưa.
+- Thời gian vào ở.
+- Số người ở.
+- Điều kiện nuôi thú cưng.
+- Chi phí ban đầu như deposit, key money và phí môi giới.
+- Điều kiện đăng ký của từng bất động sản.
+Ở workflow này, Agent có thể tạo 初期費用概算書 (bảng dự toán chi phí ban đầu) từ dữ liệu đã xác nhận. Việc xét duyệt hồ sơ vẫn thuộc bên có thẩm quyền.
+Quy trình C — Tiếp nhận yêu cầu bán bất động sản
+Trường hợp chủ nhà liên hệ công ty để bán căn hộ.
+Tư vấn bán nhà → Thu thập thông tin bất động sản → Điều tra sơ bộ & Định giá → Đề xuất phương án bán → Ký hợp đồng môi giới → Triển khai bán hàng → Ký hợp đồng mua bán → Bàn giao nhà
+Trong quy trình này, AI có thể hỗ trợ thu thập đặc điểm bất động sản, chuẩn bị checklist hồ sơ, ghi nhận giá mong muốn và tổng hợp thông tin cho người phụ trách định giá. Giá thẩm định cuối cùng cần được chuyên viên kiểm tra. 
+
+IV. Used PC Sales & Repair — 中古PC販売・修理
+Quy trình A — Bán PC/Laptop cũ
+Step 1: Tiếp nhận yêu cầu & Khảo sát nhu cầu
+
+- Tiếp nhận yêu cầu tìm mua PC/Laptop theo mục đích sử dụng và ngân sách của khách hàng.
+- Output: Customer Requirement Sheet / Lead Record.
+- AI Support: Thu thập thông tin, xác định nhu cầu và chủ động hỏi bổ sung những điều kiện còn thiếu.
+Step 2: Tìm kiếm sản phẩm & Kiểm tra tồn kho
+
+- Kiểm tra Inventory, thông số kỹ thuật và tình trạng tồn kho của thiết bị.
+- Output: Product Matching List / Inventory Status.
+- AI Support: Đối chiếu yêu cầu với Inventory Master và lọc danh sách thiết bị phù hợp.
+Step 3: Tư vấn sản phẩm & Tình trạng thiết bị
+
+- Tư vấn cấu hình, ngoại hình, tình trạng pin, bảo hành và các đặc điểm của thiết bị.
+- Output: Product Recommendation / Product Comparison.
+- AI Support: Tổng hợp thông tin, so sánh các thiết bị và đề xuất sản phẩm phù hợp với nhu cầu khách hàng.
+Step 4: Lập báo giá & Xác nhận đơn hàng
+
+- Tạo báo giá, xác nhận số lượng, giá bán và phương thức nhận hàng.
+- Output: Quotation / Order Confirmation.
+- AI Support: Kiểm tra giá từ Price Master, tính toán chi phí và hỗ trợ tạo báo giá.
+Step 5: Thanh toán & Chuẩn bị bàn giao
+
+- Xác nhận thanh toán và kiểm tra tình trạng thiết bị trước khi bàn giao.
+- Output: Payment Record / Delivery Checklist.
+- AI Support: Theo dõi trạng thái đơn hàng, tạo checklist kiểm tra thiết bị và chuẩn bị bàn giao.
+Step 6: Bàn giao & Hỗ trợ bảo hành
+
+- Bàn giao thiết bị, hướng dẫn sử dụng và hỗ trợ các yêu cầu bảo hành sau bán hàng.
+- Output: Delivery Record / Warranty Record.
+- AI Support: Tổng hợp thông tin bảo hành, theo dõi thời hạn và hỗ trợ tiếp nhận yêu cầu từ khách hàng.
+Ví dụ AI Agent
+Khách hàng yêu cầu:
+
+予算5万円以内で、ExcelやZoomが使える中古ノートパソコンを探しています。
+Dịch : Tôi muốn tìm Laptop cũ dưới 50000 yên có thể chạy được Exel , Zoom
+
+
+AI Agent cần thực hiện:
+
+- Xác định ngân sách và mục đích sử dụng.
+- Hỏi bổ sung về kích thước màn hình, trọng lượng, hệ điều hành, bàn phím, thời lượng pin và bảo hành.
+- Tìm kiếm thiết bị phù hợp từ Inventory Master.
+- Đối chiếu thông số kỹ thuật, tình trạng thiết bị và giá bán.
+- Đề xuất những sản phẩm phù hợp và hỗ trợ tạo báo giá.
+Quy trình B — Tiếp nhận sửa chữa PC/Laptop
+Step 1: Tiếp nhận yêu cầu sửa chữa
+
+- Tiếp nhận thông tin thiết bị và mô tả hiện tượng lỗi từ khách hàng.
+- Output: Repair Request / Customer Information.
+- AI Support: Thu thập thông tin thiết bị, ghi nhận triệu chứng và tạo hồ sơ tiếp nhận sửa chữa.
+Step 2: Kiểm tra sơ bộ & Phân loại lỗi
+
+- Thu thập thông tin chi tiết về triệu chứng và phân loại lỗi ban đầu.
+- Output: Initial Diagnosis Report / Issue Classification.
+- AI Support: Chủ động hỏi bổ sung, đối chiếu với Knowledge Base và đề xuất những nguyên nhân có thể xảy ra.
+Step 3: Kiểm tra kỹ thuật thực tế
+
+- Kỹ thuật viên kiểm tra thiết bị, xác định nguyên nhân và phương án sửa chữa.
+- Output: Technical Diagnosis Report.
+- AI Support: Tổng hợp thông tin tiếp nhận, chuẩn bị checklist kiểm tra và hỗ trợ ghi nhận kết quả chẩn đoán của kỹ thuật viên.
+Step 4: Lập báo giá sửa chữa
+
+- Dự toán chi phí linh kiện, nhân công và thời gian sửa chữa.
+- Output: Repair Quotation / Cost Estimate.
+- AI Support: Tham chiếu Price Master, tổng hợp các hạng mục chi phí và hỗ trợ tạo báo giá dựa trên kết quả kiểm tra kỹ thuật.
+Step 5: Xác nhận đồng ý sửa chữa
+
+- Gửi báo giá và xác nhận khách hàng đồng ý hoặc từ chối phương án sửa chữa.
+- Output: Customer Approval / Repair Confirmation.
+- AI Support: Tổng hợp nội dung báo giá, ghi nhận quyết định của khách hàng và cập nhật trạng thái yêu cầu sửa chữa.
+Step 6: Tiến hành sửa chữa
+
+- Thực hiện sửa chữa hoặc thay thế linh kiện theo phương án đã được phê duyệt.
+- Output: Repair Work Record / Parts Replacement Record.
+- AI Support: Theo dõi tiến độ sửa chữa, ghi nhận linh kiện sử dụng và hỗ trợ cập nhật trạng thái xử lý.
+Step 7: Kiểm tra hoạt động & Bàn giao thiết bị
+
+- Kiểm tra thiết bị sau sửa chữa, xác nhận tình trạng hoạt động và bàn giao cho khách hàng.
+- Output: Repair Completion Report / Delivery Record / Warranty Information.
+- AI Support: Tạo checklist kiểm tra, tổng hợp kết quả sửa chữa, chuẩn bị biên bản bàn giao và thông tin bảo hành.
+Ví dụ AI Agent
+Khách hàng yêu cầu:
+
+ノートパソコンの電源が入らなくなりました。修理できますか？
+Dịch : Laptop tôi không bật nguồn đc, có thể sửa ko?
+
+
+AI Agent cần thực hiện:
+
+- Thu thập thông tin hãng sản xuất và model thiết bị.
+- Hỏi về hiện tượng khi nhấn nút nguồn, chẳng hạn đèn báo hoặc tiếng quạt.
+- Xác nhận thiết bị có từng bị rơi, va đập hoặc vào nước hay không.
+- Kiểm tra khách hàng đã thử bộ sạc khác chưa.
+- Xác nhận tình trạng bảo hành của thiết bị.
+- Hỏi về dữ liệu quan trọng cần bảo toàn trước khi sửa chữa.
+- Đối chiếu triệu chứng với Knowledge Base để phân loại lỗi sơ bộ.
+- Tạo hồ sơ tiếp nhận sửa chữa  và chuyển cho kỹ thuật viên kiểm tra.

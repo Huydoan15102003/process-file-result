@@ -1,0 +1,582 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "loai21__MOT経費精算 設定マニュアル ver.11.3_基幹アップ__p2-40-41.pdf",
+ "dpi": 200,
+ "runs_asked": 2,
+ "started": 1794383021.5406203,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 3,
+ "routes": [
+  {
+   "page": 1,
+   "route": "both",
+   "why": "trang có lớp chữ và 2 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 2,
+   "route": "both",
+   "why": "trang có lớp chữ và 7 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 3,
+   "route": "both",
+   "why": "trang có lớp chữ và 4 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"1．はじめに\", \"\"], [\"\", \"本書について\"], [\"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"本書は、「MOT経費精算」の初期設定マニュアルです。\\n記載されている内容を元に初期設定を行ってください。本製品は、基本的に、経理ご担当者様にご設定していた\\nだくことを推奨しております。ご利用方法につきましてはユーザマニュアルをご参照ください。本書は紛失しないよ\\nうに、大切に保管してください。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆本書および本サービスの一部または全部を無断で転載、複製、改変することはできません。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆本書および本サービスの内容は、改変・改良・その他の都合により予告無く変更することがあります。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆本サービスの使用または使用不能から生ずる付随的な損害（事業利益の損失・事業の中断・記録内容の\\n変化・消失など）に関して、当社は一切責任を負いません。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆取扱説明書の記載内容を守らないことにより生じた損害に関して、当社は一切責任を負いません。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆接続機器との組み合わせによる誤動作から生じた損害に関して、当社は一切責任を負いません。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆本書に記載されている会社名、製品名は、それぞれ各社の商標または登録商標です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"1\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2017VALTEC CO., LTD. All rights reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "1．はじめに",
+          ""
+         ],
+         [
+          "",
+          "本書について"
+         ],
+         [
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "本書は、「MOT経費精算」の初期設定マニュアルです。\n記載されている内容を元に初期設定を行ってください。本製品は、基本的に、経理ご担当者様にご設定していた\nだくことを推奨しております。ご利用方法につきましてはユーザマニュアルをご参照ください。本書は紛失しないよ\nうに、大切に保管してください。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆本書および本サービスの一部または全部を無断で転載、複製、改変することはできません。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆本書および本サービスの内容は、改変・改良・その他の都合により予告無く変更することがあります。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆本サービスの使用または使用不能から生ずる付随的な損害（事業利益の損失・事業の中断・記録内容の\n変化・消失など）に関して、当社は一切責任を負いません。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆取扱説明書の記載内容を守らないことにより生じた損害に関して、当社は一切責任を負いません。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆接続機器との組み合わせによる誤動作から生じた損害に関して、当社は一切責任を負いません。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆本書に記載されている会社名、製品名は、それぞれ各社の商標または登録商標です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2017VALTEC CO., LTD. All rights reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 0.0,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "rows",
+     "row": 0,
+     "col": 0,
+     "a": "1．はじめに",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "rows",
+     "row": 1,
+     "col": 1,
+     "a": "本書について",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "本書は、「MOT経費精算」の初期設定マニュアルです。\n記載されている内容を元に初期設定を行ってください。本製品は、基本的に、経理ご担当者様にご設定していた\nだくことを推奨しております。ご利用方法につきましてはユーザマニュアルをご参照ください。本書は紛失しないよ\nうに、大切に保管してください。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "◆本書および本サービスの一部または全部を無断で転載、複製、改変することはできません。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "◆本書および本サービスの内容は、改変・改良・その他の都合により予告無く変更することがあります。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "◆本サービスの使用または使用不能から生ずる付随的な損害（事業利益の損失・事業の中断・記録内容の\n変化・消失など）に関して、当社は一切責任を負いません。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "◆取扱説明書の記載内容を守らないことにより生じた損害に関して、当社は一切責任を負いません。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "◆接続機器との組み合わせによる誤動作から生じた損害に関して、当社は一切責任を負いません。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 7,
+     "part": "text",
+     "a": "◆本書に記載されている会社名、製品名は、それぞれ各社の商標または登録商標です。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "text",
+     "a": "1",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 9,
+     "part": "text",
+     "a": "©2017VALTEC CO., LTD. All rights reserved.",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "1",
+      "2017"
+     ],
+     "only_b": [],
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"2．マスタ管理\", \"\"], [\"\", \"2-4. 「4.銀行情報管理」／2.銀行支店登録\"], [\"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"マスタ管理＞「4.銀行情報管理」＞2.銀行支店登録 画面\"}, {\"type\": \"text\", \"title\": null, \"text\": \"銀行支店名と銀行コードを登録します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"①銀行支店情報を登録します。（銀行登録で登録済の銀行を紐づけます）\\n手動で登録する場合、[支店を追加]ボタンを押下します。\\n一括で取り込みする場合は、[CSV出力]ボタン押下でCSVファイルを出力し、取り込み情報を入力後、\\n[CSVインポート]ボタンを押下します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"■[CSV出力]ボタンを押下した場合 ■[支店を追加]ボタンを押下した場合\\n②各項目に入力後、ファイルを保存します。 ②各項目に入力後、[保存]ボタンを押下します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"銀行コードには、\\n「銀行登録」で登録済\\nの銀行コードを入力\"}, {\"type\": \"text\", \"title\": null, \"text\": \"[CSVインポート]ボタンを押下し、\\n保存したファイルを取り込みします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"これで「銀行支店登録」が完了です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"39\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2017VALTEC CO., LTD. All rights reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "2．マスタ管理",
+          ""
+         ],
+         [
+          "",
+          "2-4. 「4.銀行情報管理」／2.銀行支店登録"
+         ],
+         [
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "マスタ管理＞「4.銀行情報管理」＞2.銀行支店登録 画面"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "銀行支店名と銀行コードを登録します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "①銀行支店情報を登録します。（銀行登録で登録済の銀行を紐づけます）\n手動で登録する場合、[支店を追加]ボタンを押下します。\n一括で取り込みする場合は、[CSV出力]ボタン押下でCSVファイルを出力し、取り込み情報を入力後、\n[CSVインポート]ボタンを押下します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "■[CSV出力]ボタンを押下した場合 ■[支店を追加]ボタンを押下した場合\n②各項目に入力後、ファイルを保存します。 ②各項目に入力後、[保存]ボタンを押下します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "銀行コードには、\n「銀行登録」で登録済\nの銀行コードを入力"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "[CSVインポート]ボタンを押下し、\n保存したファイルを取り込みします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "これで「銀行支店登録」が完了です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "39"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2017VALTEC CO., LTD. All rights reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 0.0,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "rows",
+     "row": 0,
+     "col": 0,
+     "a": "2．マスタ管理",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "rows",
+     "row": 1,
+     "col": 1,
+     "a": "2-4. 「4.銀行情報管理」／2.銀行支店登録",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "マスタ管理＞「4.銀行情報管理」＞2.銀行支店登録 画面",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "銀行支店名と銀行コードを登録します。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "①銀行支店情報を登録します。（銀行登録で登録済の銀行を紐づけます）\n手動で登録する場合、[支店を追加]ボタンを押下します。\n一括で取り込みする場合は、[CSV出力]ボタン押下でCSVファイルを出力し、取り込み情報を入力後、\n[CSVインポート]ボタンを押下します。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "■[CSV出力]ボタンを押下した場合 ■[支店を追加]ボタンを押下した場合\n②各項目に入力後、ファイルを保存します。 ②各項目に入力後、[保存]ボタンを押下します。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "銀行コードには、\n「銀行登録」で登録済\nの銀行コードを入力",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "[CSVインポート]ボタンを押下し、\n保存したファイルを取り込みします。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 7,
+     "part": "text",
+     "a": "これで「銀行支店登録」が完了です。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "text",
+     "a": "39",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 9,
+     "part": "text",
+     "a": "©2017VALTEC CO., LTD. All rights reserved.",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "1",
+      "2",
+      "2",
+      "2",
+      "39",
+      "2017"
+     ],
+     "only_b": [],
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"2．マスタ管理\", \"\"], [\"\", \"2-4. 「4.銀行情報管理」／3.会社口座登録\"], [\"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"マスタ管理＞「4.銀行情報管理」＞3.会社口座登録 画面\"}, {\"type\": \"text\", \"title\": null, \"text\": \"口座情報は、会社単位で登録します。\\n・ FBデータを作成する際に、「振込元口座」として選択する口座情報を登録します。\\n・ 現金支払処理を行う際に、「振込元口座」として選択する現金支払処理を行う口座情報を登録します。\\n※現金支払処理では口座の選択が必須となっております。\\nそのため、小口現金口座のご利用がない場合は、 「現金支払処理用」の架空の口座を1つ登録してください。\\n「勘定科目コード」「補助科目コード」「部門」項目には、現金支払いの仕訳データの貸方に出力する情報を\\nご入力いただく必要がございますが、その他の項目は、架空の情報で構いません 。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"①[会社口座を追加]ボタンを押下します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \">>次ページで\\n会社口座の各項目へ入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"40\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2017VALTEC CO., LTD. All rights reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "2．マスタ管理",
+          ""
+         ],
+         [
+          "",
+          "2-4. 「4.銀行情報管理」／3.会社口座登録"
+         ],
+         [
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "マスタ管理＞「4.銀行情報管理」＞3.会社口座登録 画面"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "口座情報は、会社単位で登録します。\n・ FBデータを作成する際に、「振込元口座」として選択する口座情報を登録します。\n・ 現金支払処理を行う際に、「振込元口座」として選択する現金支払処理を行う口座情報を登録します。\n※現金支払処理では口座の選択が必須となっております。\nそのため、小口現金口座のご利用がない場合は、 「現金支払処理用」の架空の口座を1つ登録してください。\n「勘定科目コード」「補助科目コード」「部門」項目には、現金支払いの仕訳データの貸方に出力する情報を\nご入力いただく必要がございますが、その他の項目は、架空の情報で構いません 。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "①[会社口座を追加]ボタンを押下します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": ">>次ページで\n会社口座の各項目へ入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "40"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2017VALTEC CO., LTD. All rights reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 0.0,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "rows",
+     "row": 0,
+     "col": 0,
+     "a": "2．マスタ管理",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "rows",
+     "row": 1,
+     "col": 1,
+     "a": "2-4. 「4.銀行情報管理」／3.会社口座登録",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "マスタ管理＞「4.銀行情報管理」＞3.会社口座登録 画面",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "口座情報は、会社単位で登録します。\n・ FBデータを作成する際に、「振込元口座」として選択する口座情報を登録します。\n・ 現金支払処理を行う際に、「振込元口座」として選択する現金支払処理を行う口座情報を登録します。\n※現金支払処理では口座の選択が必須となっております。\nそのため、小口現金口座のご利用がない場合は、 「現金支払処理用」の架空の口座を1つ登録してください。\n「勘定科目コード」「補助科目コード」「部門」項目には、現金支払いの仕訳データの貸方に出力する情報を\nご入力いただく必要がございますが、その他の項目は、架空の情報で構いません 。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "①[会社口座を追加]ボタンを押下します。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": ">>次ページで\n会社口座の各項目へ入力します。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "40",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "©2017VALTEC CO., LTD. All rights reserved.",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "1",
+      "1",
+      "2",
+      "40",
+      "2017"
+     ],
+     "only_b": [],
+     "other": 1
+    }
+   ]
+  }
+ ],
+ "flagged": true,
+ "status": "done",
+ "finished": 1794383023.1722836
+}

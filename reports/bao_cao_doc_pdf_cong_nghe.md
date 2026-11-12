@@ -1,15 +1,15 @@
 # Báo cáo đọc PDF: công nghệ đã thử nghiệm
 
-Ngày: 2026-11-08. Bản chia sẻ trên Claude: https://claude.ai/artifact/8N4qpKKJ5d78bgzSqqf9Z1 (file này là bản lưu trữ cùng nội dung).
+Ngày: 2026-11-09. Báo cáo chia sẻ trên Claude (bản mới, gộp công nghệ và kết quả soi): https://claude.ai/artifact/Y6K3boCJswUiJrZUnD9NXz
 
 ## Tóm tắt
 
-Đã thử 10 công nghệ đọc PDF thuộc 3 nhóm. Lựa chọn hiện tại: **Camelot + pdfplumber** cho trang có lớp chữ (không cần GPU) và **MinerU** cho trang scan (khoảng 3,2 GB GPU). Tổng cộng nằm trong giới hạn 10–12 GB mà PM đặt ra.
+Đã thử 9 công nghệ đọc PDF thuộc 3 nhóm. Hướng hiện tại: **MinerU** làm bộ đọc chính cho mọi loại trang (khoảng 3,2 GB GPU); **Camelot + pdfplumber** đọc lớp chữ có sẵn trong PDF (không cần GPU) làm nguồn thứ hai để so số; chỗ lệch gắn cờ cho người kiểm. Tổng cộng nằm trong giới hạn 10–12 GB của dự án.
 
 - **Bài toán:** đọc đúng số và cấu trúc bảng trong PDF báo giá của công ty, kể cả công ty và ngành chưa từng thấy, rồi đưa cho các bước sau xử lý.
 - **Ràng buộc:** một model hoặc một giải pháp tối đa 10–12 GB GPU. Các VLM lớn (Qwen 27B, Gemma 31B) đọc tốt nhất nhưng cần 17–28 GB, nên chỉ dùng làm mốc so sánh.
 - **3 nhóm đã thử:** (A) đọc lớp chữ có sẵn trong PDF, (B) OCR và phân tích tài liệu bằng model nhỏ, (C) VLM lớn làm mốc.
-- **Phần này chỉ giới thiệu công nghệ.** Số đo chi tiết và kết luận cuối nằm ở phần Kết quả (viết sau). Mọi số trong báo cáo đo trên bộ file đã soi (số dev).
+- **Kết quả** lấy từ việc soi tận mắt 32 file (ảnh trang gốc đặt cạnh kết quả từng công nghệ), không dùng điểm tự động. Chi tiết từng file: `reports/ket_qua_soi_32_file_pdf.md`. Mọi kết quả đo trên bộ file đã soi (số dev).
 
 ## Tiêu chí chọn công nghệ để thử
 
@@ -17,7 +17,7 @@ Một công nghệ được đưa vào thử khi đáp ứng 5 tiêu chí dướ
 
 | Tiêu chí | Yêu cầu | Vì sao |
 | --- | --- | --- |
-| GPU | Tối đa 10–12 GB cho cả giải pháp | Giới hạn do PM đặt; máy dùng chung với các dịch vụ khác |
+| GPU | Tối đa 10–12 GB cho cả giải pháp | Giới hạn của dự án; máy dùng chung với các dịch vụ khác |
 | License | Dùng thương mại được; không GPL, AGPL, NC; không dùng thư viện PyMuPDF | Quy định của dự án; dùng nội bộ trong công ty vẫn tính là thương mại |
 | Chạy tại chỗ | Chạy trên máy công ty, không gửi file ra ngoài | Báo giá là dữ liệu khách hàng |
 | Tiếng Nhật | Đọc được chữ Hán, kana, số và ký hiệu tiền tệ của Nhật | Tài liệu chủ yếu bằng tiếng Nhật |
@@ -27,14 +27,13 @@ Trước khi chọn công cụ, hệ thống xem từng trang có lớp chữ (c
 
 ## Bảng tóm tắt
 
-Hai công nghệ đang dùng, tám công nghệ đã loại hoặc chỉ làm mốc. GPU và tốc độ đo trên máy công ty (RTX 5060 Ti / 4060 Ti 16 GB); riêng Qwen và Gemma chạy trên máy thuê.
+Một công nghệ đọc chính, hai công nghệ đọc lớp chữ làm nguồn so số, sáu công nghệ đã loại hoặc chỉ làm mốc. GPU và tốc độ đo trên máy công ty (RTX 5060 Ti / 4060 Ti 16 GB); riêng Qwen và Gemma chạy trên máy thuê.
 
 | Công nghệ | Nhóm | Xuất xứ | License | GPU đo được | Tốc độ | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| Camelot | A. Lớp chữ | Cộng đồng mã nguồn mở (camelot-dev) | MIT | 0 | khoảng 1 giây/file | **Đang dùng** (trang có lớp chữ) |
-| pdfplumber | A. Lớp chữ | Cộng đồng mã nguồn mở (Jeremy Singer-Vine) | MIT | 0 | dưới 1 giây/file | **Đang dùng** (chữ ngoài bảng); loại phần dựng bảng |
-| Docling | A. Lớp chữ | IBM Research | MIT | có dùng | khoảng 1,7 giây/file | Loại |
-| MinerU | B. OCR model nhỏ | OpenDataLab, Shanghai AI Lab (Trung Quốc) | Apache 2.0 + điều khoản riêng | 3,2 GB | khoảng 3–6 giây/trang | **Đang dùng** (trang scan) |
+| Camelot | A. Lớp chữ | Cộng đồng mã nguồn mở (camelot-dev) | MIT | 0 | khoảng 1 giây/file | **Nguồn so số** (trang có lớp chữ) |
+| pdfplumber | A. Lớp chữ | Cộng đồng mã nguồn mở (Jeremy Singer-Vine) | MIT | 0 | dưới 1 giây/file | **Nguồn so số** (chữ ngoài bảng); loại phần dựng bảng |
+| MinerU | B. OCR model nhỏ | OpenDataLab, Shanghai AI Lab (Trung Quốc) | Apache 2.0 + điều khoản riêng | 3,2 GB | khoảng 3–6 giây/trang | **Bộ đọc chính** (mọi loại trang) |
 | PaddleOCR-VL 1.6 | B. OCR model nhỏ | Baidu (Trung Quốc) | Apache 2.0 | 12,7 GB | khoảng 11 giây/trang | Loại: vượt GPU |
 | PP-StructureV3 | B. OCR model nhỏ | Baidu (Trung Quốc) | Apache 2.0 | 6,8 GB | khoảng 1,5 giây/trang | Loại |
 | YomiToku | B. OCR model nhỏ | MLism (Nhật) | CC BY-NC-SA 4.0 | 2,6 GB | khoảng 0,7 giây/trang | Loại: license |
@@ -42,13 +41,34 @@ Hai công nghệ đang dùng, tám công nghệ đã loại hoặc chỉ làm m�
 | Qwen3.6 / 3.8 27B | C. VLM lớn | Alibaba (Trung Quốc) | Apache 2.0 | khoảng 28 GB | vài phút/trang | Mốc so sánh |
 | Gemma 4 31B | C. VLM lớn | Google | Apache 2.0 | khoảng 17 GB | vài phút/trang | Mốc so sánh |
 
+## Kết quả soi 32 file
+
+Soi tận mắt: ảnh trang gốc đặt cạnh kết quả từng công nghệ. **Hỏng nặng** = mất bảng, mất hoặc sai số tiền / số lượng, tin lớp chữ sai. **Hỏng nhẹ** = tiền đúng nhưng có chữ hoặc dòng trống bị bịa hay thiếu. **Sửa nhẹ** = đủ tiền nhưng sai cấu trúc (gộp bảng, lệch ô).
+
+| Công nghệ | File đọc được | Tốt | Sửa nhẹ | Hỏng nhẹ | Hỏng nặng | Gộp bảng (6 báo giá có 2 bảng cạnh nhau) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Camelot | 25 | 3 | 18 | 0 | 4 | 6/6 |
+| pdfplumber | 25 | 1 | 13 | 0 | 11 | cả trang một bảng |
+| **MinerU** | 32 | 7 | 17 | 6 | 2 | 6/6 |
+| PaddleOCR-VL | 32 | 5 | 15 | 1 | 11 | 6/6 |
+| PP-StructureV3 | 32 | 3 | 3 | 1 | 25 | mất bảng |
+| YomiToku | 32 | 11 | 13 | 1 | 7 | 3/6 |
+| HunyuanOCR | 32 | 1 | 11 | 3 | 17 | mất bảng |
+| Qwen 27B | 32 | 14 | 12 | 5 | 1 | 3/6 |
+| Gemma 31B | 10 | 5 | 5 | 0 | 0 | 1/6 |
+
+- **Trên 10 báo giá thật**, Camelot, MinerU, YomiToku, Qwen, Gemma không làm mất hay sai số tiền nào.
+- **Lỗi hay gặp nhất là gộp hai bảng đặt cạnh nhau**; tiền không mất nhưng cần một bước tách bảng dùng chung.
+- **Lớp chữ có thể sai** (h07): Camelot, pdfplumber ra số sai theo lớp chữ ẩn, mọi bộ đọc ảnh ra đúng. Vì vậy lớp chữ là nguồn thứ hai để so, không phải đáp án tuyệt đối.
+- **MinerU** hỏng nặng 2/32 file: biểu mẫu E02 (mất giá trị) và FAX viết tay h12 (mất tổng 928,000).
+
 ## Nhóm A: đọc lớp chữ có sẵn trong PDF
 
-PDF xuất từ Excel, Word hay phần mềm đã chứa sẵn từng ký tự kèm vị trí (lớp chữ). Nhóm này lấy thẳng lớp chữ đó, nên số chính xác tuyệt đối, không cần GPU. Điểm chung: không đọc được file scan, và không thấy nội dung vẽ bằng hình (ô tích, con dấu).
+PDF xuất từ Excel, Word hay phần mềm đã chứa sẵn từng ký tự kèm vị trí (lớp chữ). Nhóm này lấy thẳng lớp chữ đó, không cần GPU; số đúng khi lớp chữ đúng, nhưng lớp chữ ẩn có thể khác ảnh trang (file h07). Điểm chung: không đọc được file scan, và không thấy nội dung vẽ bằng hình (ô tích, con dấu).
 
 ### Camelot
 
-Thư viện chuyên tìm và dựng bảng từ lớp chữ PDF. **Đang dùng** cho trang có lớp chữ.
+Thư viện chuyên tìm và dựng bảng từ lớp chữ PDF. **Dùng làm nguồn thứ hai để so số** trên trang có lớp chữ; cấu trúc bảng không tốt hơn MinerU.
 
 | Mục | Nội dung |
 | --- | --- |
@@ -59,13 +79,14 @@ Thư viện chuyên tìm và dựng bảng từ lớp chữ PDF. **Đang dùng**
 | License | MIT, dùng thương mại được |
 | Tài nguyên | Không cần GPU; khoảng 1 giây/file; chạy lại ra kết quả y hệt |
 | Review | Tự công bố trên ICDAR-2013: TEDS khoảng 0,78 (lattice). Đo độc lập ([arXiv 2511.16134](https://arxiv.org/abs/2511.16134)): F1-TEDS 0,68 trên báo cáo có kẻ bảng |
-| Điểm mạnh | Giữ dòng bảng tốt nhất trong các công nghệ đã thử, kể cả so với VLM 27B; tách đúng các khối phí tháng / phí ban đầu thành bảng riêng; có toạ độ từng ô |
-| Điểm yếu | Gộp dòng khi bảng chỉ kẻ đường dọc, còn các dòng phân cách bằng màu nền; có lúc gộp hai bảng đặt cạnh nhau, hoặc gộp dòng dữ liệu với dòng tổng; không ghép được nhãn với giá trị trong biểu mẫu |
+| Kết quả soi | 25 file đọc được: 3 tốt, 18 sửa nhẹ, 4 hỏng nặng. Không mất tiền ở file có lớp chữ bình thường; hỏng ở biểu mẫu (E02), lớp chữ ẩn sai (h07), trang quét lẫn trong file (h06), chữ dọc (h09) |
+| Điểm mạnh | Không làm mất hay sai số tiền ở 10 báo giá thật; tách được hai bảng cạnh nhau khi không có dải màu nối (E01, E03, E05); có toạ độ từng ô |
+| Điểm yếu | Không đọc được scan; tin lớp chữ ẩn khi lớp này sai (h07 ra ¥1,987,645 thay vì ¥1,769,845); gộp hai bảng cạnh nhau 6/9 báo giá; dồn nhiều hàng vào một hàng (Basic mục 9 dòng 2; E04 mục 7 dòng 6 「¥4,800 ¥30,780」); sinh đoạn chữ lặp lại số của bảng (E01, E03, E05), dễ cộng trùng |
 | Vì sao thử | Benchmark độc lập xếp Camelot cao hơn pdfplumber trên bảng có kẻ; license MIT; không phụ thuộc PyMuPDF |
 
 ### pdfplumber
 
-Thư viện đọc lớp chữ PDF kèm toạ độ từng ký tự, đường kẻ và ô màu. **Đang dùng** để đọc chữ ngoài bảng; phần dựng bảng của nó đã bị thay bằng Camelot.
+Thư viện đọc lớp chữ PDF kèm toạ độ từng ký tự, đường kẻ và ô màu. **Dùng làm nguồn so số** phần chữ ngoài bảng; phần dựng bảng của nó kém hơn Camelot.
 
 | Mục | Nội dung |
 | --- | --- |
@@ -76,26 +97,10 @@ Thư viện đọc lớp chữ PDF kèm toạ độ từng ký tự, đường k
 | License | MIT |
 | Tài nguyên | Không cần GPU; dưới 1 giây/file; kết quả lặp lại y hệt |
 | Review | Đo độc lập ([arXiv 2511.16134](https://arxiv.org/abs/2511.16134)): F1-TEDS 0,54 trên báo cáo có kẻ bảng, 0,12 trên bài báo khoa học |
+| Kết quả soi | 25 file đọc được: 1 tốt, 13 sửa nhẹ, 11 hỏng nặng (cả trang một bảng, không có bảng, cắt chữ số cuối của đơn giá sang cột số lượng ở E07, E09) |
 | Điểm mạnh | Nhanh, ổn định, chi tiết đến từng ký tự và màu nền; là nền để kiểm lớp chữ |
 | Điểm yếu | Với PDF xuất từ Excel, thường coi cả sheet là một bảng lớn; mất ô ở bảng tô màu; không tìm được bảng không kẻ |
 | Vì sao thử | Là bộ đọc sẵn có của dự án, dùng làm mốc cho nhóm lớp chữ |
-
-### Docling
-
-Bộ công cụ chuyển tài liệu thành dữ liệu có cấu trúc, dùng model AI để nhận bố cục và dựng bảng. **Đã loại.**
-
-| Mục | Nội dung |
-| --- | --- |
-| Khái niệm | Model nhận bố cục trang (tiêu đề, đoạn, bảng, hình) cộng model TableFormer dựng ô bảng, chạy trên lớp chữ |
-| Xuất xứ | IBM Research phát triển, nay là dự án [docling-project](https://github.com/docling-project/docling) |
-| Dùng để làm gì | Chuyển PDF thành Markdown/JSON có bảng, dùng nhiều trong hệ thống RAG |
-| Cấu hình đã chạy | Docling 2.148, tắt OCR (chỉ đọc lớp chữ), bật dựng bảng |
-| License | Code MIT; trọng số model Apache 2.0 / CDLA-Permissive |
-| Tài nguyên | Có dùng GPU (ít); khoảng 1,7 giây/file |
-| Review | Đo độc lập ([arXiv 2511.16134](https://arxiv.org/abs/2511.16134)): cao nhất, F1-TEDS 0,79–0,90 trên 3/4 bộ. Có lỗi đang mở với tiếng Nhật: dựng sai bảng hoá đơn ([#2338](https://github.com/docling-project/docling/issues/2338)), lệch ô khi lớp chữ CJK không chuẩn ([#4083](https://github.com/docling-project/docling/issues/4083)) |
-| Điểm mạnh | Benchmark độc lập tốt nhất với bảng không kẻ; ra cấu trúc đầy đủ (tiêu đề, đoạn, bảng) |
-| Điểm yếu | Trên báo giá tiếng Nhật của mình tách nhóm tổng kém; coi biểu mẫu là hình rồi bỏ qua nội dung; nặng và chậm hơn Camelot |
-| Vì sao thử | Benchmark độc lập tốt nhất cho bảng không kẻ; license thoáng; không dùng PyMuPDF |
 
 ## Nhóm B: OCR và phân tích tài liệu bằng model nhỏ
 
@@ -103,7 +108,7 @@ Nhóm này đọc ảnh trang nên dùng được cho file scan, FAX, ảnh ch�
 
 ### MinerU
 
-Bộ công cụ chuyển tài liệu thành Markdown/JSON, ghép nhiều model nhỏ với một VLM 1.2B. **Đang dùng** cho trang scan.
+Bộ công cụ chuyển tài liệu thành Markdown/JSON, ghép nhiều model nhỏ với một VLM 1.2B. **Bộ đọc chính** cho mọi loại trang (có lớp chữ, scan, FAX).
 
 | Mục | Nội dung |
 | --- | --- |
@@ -114,8 +119,9 @@ Bộ công cụ chuyển tài liệu thành Markdown/JSON, ghép nhiều model n
 | License | Apache 2.0 cộng điều khoản riêng: phải mua license khi trên 100 triệu người dùng/tháng hoặc doanh thu trên 20 triệu USD/tháng; phải ghi rõ có dùng MinerU nếu cung cấp dịch vụ online cho bên thứ ba. Công ty dùng nội bộ thì không vướng. Code từng là AGPL đến bản 3.1 (04/2026) |
 | Tài nguyên | 3,2 GB GPU; khoảng 3–6 giây/trang (mỗi lần gọi mất thêm khoảng 10 giây nạp model) |
 | Review | [Card model](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B): OmniDocBench v1.6 TEDS 93,4, chỉ sau PaddleOCR-VL 1.6 (94,8). OmniDocBench do chính nhóm MinerU duy trì. Chưa có benchmark tiếng Nhật công bố |
-| Điểm mạnh | Ngang PaddleOCR-VL về cấu trúc nhưng chỉ tốn khoảng 1/4 GPU; đọc chữ Hán gần như không sai; đọc được ô tích |
-| Điểm yếu | Có lúc mất dấu trừ của dòng giảm giá; chỉ có toạ độ cả bảng, không có toạ độ từng ô; chưa ghép được nhãn với giá trị trong biểu mẫu |
+| Kết quả soi | 32/32 file đọc được: 7 tốt, 17 sửa nhẹ, 6 hỏng nhẹ, 2 hỏng nặng (biểu mẫu E02 mất giá trị; FAX viết tay h12 mất tổng 928,000). Không làm mất hay sai số tiền nào trên 10 báo giá thật |
+| Điểm mạnh | Ít hỏng nặng nhất trong nhóm OCR nhỏ, chỉ tốn khoảng 1/4 GPU so với PaddleOCR-VL; đọc chữ Hán gần như không sai; đọc được ô tích, trang xoay |
+| Điểm yếu | Gộp hai bảng cạnh nhau 6/9 báo giá, có file gộp cả trang thành một bảng (E06, file 工事 mẫu); mất giá trị ở biểu mẫu; thừa 1 dòng ¥0 trống ở 4 file; chỉ có toạ độ cả bảng, không có toạ độ từng ô |
 | Vì sao thử | Benchmark chung gần top; license vừa đổi sang cho phép dùng thương mại; VLM nhỏ vừa GPU |
 | Cần làm trước khi dùng thật | Bản VLM dạng GGUF đang dùng nằm ở repo của bên thứ ba, không ghi license; phải chuyển sang trọng số chính thức (Apache) chạy qua vLLM. Tránh bản cũ MinerU2.5-2509 (AGPL) |
 
@@ -132,7 +138,8 @@ Model đọc tài liệu 0.9B của Baidu, đứng đầu nhiều benchmark tài
 | License | Apache 2.0 (code và trọng số) |
 | Tài nguyên | Đỉnh 12,7 GB GPU (trung vị 7,1 GB); khoảng 11 giây/trang. Tài liệu nói chạy qua vLLM chỉ khoảng 3–4 GB, chưa đo |
 | Review | Nhà phát triển: TEDS 92,8 (bản 1.5) trên OmniDocBench v1.5 ([arXiv](https://arxiv.org/html/2601.21957)). Độc lập (LREC 2026): **tốt nhất với văn bản chữ dọc tiếng Nhật thật**, CER 20,1 ([arXiv 2511.15059](https://arxiv.org/html/2511.15059v1)). Chữ viết tay tiếng Nhật kém hơn Qwen3-VL-8B (0,61 so với 0,79, [JaWildText](https://arxiv.org/html/2603.27942v1)) |
-| Điểm mạnh | Giữ dòng bảng trên file scan tốt nhất trong các công nghệ nhỏ; có bằng chứng độc lập về tiếng Nhật |
+| Kết quả soi | 5 tốt, 15 sửa nhẹ, 1 hỏng nhẹ, 11 hỏng nặng / 32. Hay mất ô 見積金額 (file 工事 mẫu, h02, h04, h06); sai 1 số ở E10 (¥9,800 thay ¥9,600) |
+| Điểm mạnh | Đủ bảng ở báo giá thật (chỉ gộp bảng); có bằng chứng độc lập về tiếng Nhật |
 | Điểm yếu | Vượt GPU khi chạy mặc định; không có toạ độ từng ô; có lúc coi cả trang là hình rồi mất nội dung; đôi khi đọc chữ Hán thành dạng phồn thể hoặc giản thể |
 | Vì sao thử | Đứng đầu benchmark chung; là lựa chọn thay YomiToku nếu không mua license |
 
@@ -149,13 +156,14 @@ Pipeline gồm nhiều model nhỏ của Baidu, ra bảng có toạ độ từng
 | License | Apache 2.0 |
 | Tài nguyên | 6,8 GB GPU (nhà phát triển: cấu hình mặc định đỉnh 14 GB, bản nhẹ 7–8,5 GB); khoảng 1,5 giây/trang |
 | Review | Nhà phát triển: TEDS 81,7 trên OmniDocBench v1.5, thấp hơn PaddleOCR-VL |
+| Kết quả soi | 3 tốt, 3 sửa nhẹ, 1 hỏng nhẹ, 25 hỏng nặng / 32: mất bảng (E08, E09), mất tổng, mất số lượng, có chữ bịa |
 | Điểm mạnh | Có toạ độ từng ô và độ tin cậy từng chữ; nhanh; tự xoay trang |
 | Điểm yếu | Bộ nhận bố cục coi gần cả trang báo giá là một bảng rồi bỏ các bảng đúng bên trong; có lúc xuất HTML hỏng; đọc chữ Hán thành chữ Trung giản thể (8% chữ Hán; còn 1,8% với PP-OCRv6) |
 | Vì sao thử | Đầu ra cùng loại với YomiToku (ô + toạ độ) nhưng license Apache |
 
 ### YomiToku
 
-Bộ OCR và phân tích bố cục chuyên cho tiếng Nhật. **Đã loại** vì license, dù là công nghệ tốt nhất cho file scan trong các lần thử.
+Bộ OCR và phân tích bố cục chuyên cho tiếng Nhật. **Đã loại** vì license, dù là công nghệ ít lỗi nhất trong nhóm OCR nhỏ.
 
 | Mục | Nội dung |
 | --- | --- |
@@ -166,7 +174,8 @@ Bộ OCR và phân tích bố cục chuyên cho tiếng Nhật. **Đã loại** 
 | License | **CC BY-NC-SA 4.0 cho cả code lẫn trọng số.** Hướng dẫn chính thức ghi rõ dùng nội bộ vẫn tính là thương mại ([hướng dẫn](https://raw.githubusercontent.com/kotaro-kinoshita/yomitoku/main/docs/commercial_use_guideline.ja.md)). Muốn dùng phải mua: liên hệ MLism, hoặc bản trên [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-64qkuwrqi4lhi) (10 USD/giờ máy cộng phí SageMaker) |
 | Tài nguyên | 2,6 GB GPU; khoảng 0,7 giây/trang; chạy lại ra kết quả y hệt |
 | Review | Chỉ có lời tự công bố của nhà phát triển và một so sánh không chính thức; không có benchmark độc lập về bảng |
-| Điểm mạnh | Đọc số trên file scan tốt nhất; nhẹ nhất, nhanh nhất; có toạ độ từng ô |
+| Kết quả soi | 11 tốt, 13 sửa nhẹ, 1 hỏng nhẹ, 7 hỏng nặng / 32. Hỏng: biểu mẫu E02, ảnh chụp h03 (bảng vỡ), FAX viết tay h12, đơn scan r5_02 (mất dấu tick), trang xoay h05, đọc ¥286,200 thành 「¥286.200」 (template), ¥228,000 thành ¥28,000 (r4_03) |
+| Điểm mạnh | Nhiều file "tốt" nhất trong nhóm OCR nhỏ; tách được hai bảng cạnh nhau ở 3/6 báo giá; nhẹ nhất, nhanh nhất; có toạ độ từng ô |
 | Điểm yếu | License; bản miễn phí không tự xoay trang; có lúc coi cả trang là hình (nội dung vẫn có trong JSON nhưng không ra Markdown) |
 | Vì sao thử | Chuyên tiếng Nhật; được thử miễn phí để chọn công nghệ (hướng dẫn license cho phép) |
 
@@ -183,6 +192,7 @@ Model OCR khoảng 1B của Tencent; chính là bộ OCR mà LocalAI (hệ thố
 | License | License riêng của Tencent, loại trừ EU, Anh, Hàn Quốc |
 | Tài nguyên | 6,8 GB GPU (giữ sẵn); khoảng 14 giây/trang |
 | Review | Không tìm thấy bằng chứng độc lập về tiếng Nhật |
+| Kết quả soi | 1 tốt, 11 sửa nhẹ, 3 hỏng nhẹ, 17 hỏng nặng / 32: biểu mẫu E02 không ra cặp nhãn → giá trị, mất bảng 工事 (E08), mất 4 số tiền (E04 mục 17), mất tiểu kế và tổng (E10 mục 30), bịa ¥1,600 (E03), bịa câu tiếng Anh trên trang trắng (E09) |
 | Điểm mạnh | Đọc chữ Hán rất chuẩn (0 chữ sai trên 10 file Estimate) |
 | Điểm yếu | Cấu trúc bảng kém; trang dày bị cắt cụt vì giới hạn 6.144 token; prompt của LocalAI bỏ header, footer nên mất số. Repo đã lên bản mới nhận ảnh lớn hơn: nếu LocalAI tải lại model mà không đổi cấu hình thì sẽ lỗi |
 | Vì sao thử | Là mốc của hệ thống công ty đang có; cần biết giải pháp mới hơn hay kém nó |
@@ -203,7 +213,8 @@ VLM 27B của Alibaba, đọc ảnh trang thành các khối dữ liệu. **Mố
 | Cấu hình đã chạy | Bản FP8 trên vLLM 0.32, máy thuê; ảnh 200 dpi; mỗi trang đọc 2 lần thành JSON các khối rồi so với nhau |
 | License | Apache 2.0 |
 | Tài nguyên | Khoảng 28 GB GPU; vài phút/trang (trang dày tới 8 phút) |
-| Điểm mạnh | Đọc đủ 783/783 số trên 10 file Estimate; ghép đúng nhãn với giá trị trong biểu mẫu; thấy ô tích; hiểu bố cục hai bảng đặt cạnh nhau |
+| Kết quả soi | 14 tốt, 12 sửa nhẹ, 5 hỏng nhẹ, 1 hỏng nặng / 32. Hỏng nặng: h11 ra 「（空白ページ）」 ở mọi trang. Hỏng nhẹ: tự viết tiếp chữ bị cắt trên trang (h01, h07, h08), bịa địa chỉ trên FAX viết tay (h12) |
+| Điểm mạnh | Không mất tiền trên báo giá thật và scan; ghép đúng nhãn với giá trị trong biểu mẫu; thấy ô tích; tách được hai bảng cạnh nhau ở 3/6 báo giá |
 | Điểm yếu | Vượt giới hạn GPU nhiều lần; chậm; kết quả khác nhau giữa các lần chạy (cùng ảnh, cùng câu hỏi: tách đúng khối giá 6/9 file lần đầu, 4/9 lần sau); không tự biết khi mình sai |
 | Vì sao thử | Là cách đọc đã dùng trước khi có giới hạn GPU; cho biết mức chất lượng cao nhất có thể đạt |
 
@@ -219,29 +230,15 @@ VLM 31B của Google, chạy bản nén 4-bit. **Mốc so sánh** thứ hai.
 | Cấu hình đã chạy | Bản QAT w4a16 trên vLLM, máy thuê; cùng câu hỏi và cách đọc 2 lần như Qwen; chỉ chạy trên 10 file Estimate |
 | License | Apache 2.0 |
 | Tài nguyên | Khoảng 17 GB GPU; vài phút/trang |
-| Điểm mạnh | Gần bằng Qwen về số (1564/1566); ra cặp nhãn → giá trị rõ nhất với biểu mẫu |
-| Điểm yếu | Vượt giới hạn GPU; giữ dòng bảng kém Qwen (347/422 so với 381/422) |
+| Kết quả soi | 10 báo giá: 5 tốt, 5 sửa nhẹ, không file nào hỏng |
+| Điểm mạnh | Tách bảng tốt nhất (chỉ gộp 1/9 báo giá, E10); ra cặp nhãn → giá trị rõ với biểu mẫu |
+| Điểm yếu | Vượt giới hạn GPU; dòng tiêu đề bảng có lúc ghi dọc (E05, E06); mất cột メーカー ở E08 |
 | Vì sao thử | Mốc thứ hai, khác nhà phát triển với Qwen; nhỏ hơn Qwen nhờ nén 4-bit |
-
-## Đã xem xét nhưng không thử
-
-Các công nghệ dưới đây bị loại ngay từ bước rà soát, chủ yếu vì license hoặc GPU.
-
-| Công nghệ | Lý do không thử |
-| --- | --- |
-| Marker / Surya | Code Apache nhưng trọng số model chỉ miễn phí cho công ty dưới 5 triệu USD doanh thu hoặc vốn |
-| PDF-Extract-Kit | License AGPL và dùng PyMuPDF |
-| olmOCR 2 (7B) | Cần từ 12 GB GPU trở lên; thiên về tiếng Anh; không có toạ độ |
-| Unstructured | Phụ thuộc poppler (GPL) và pikepdf (MPL) |
-| Nougat | Trọng số license phi thương mại (NC) |
-| DeepSeek-OCR | Đo độc lập cho thấy hỏng với chữ dọc tiếng Nhật (CER 182) |
-| dots.ocr | License có điều khoản thêm, cần pháp lý xem |
-| tabula-java | Cần Java; không trả toạ độ từng ô |
-| GLM-OCR (1.3B, MIT) | Đạt tiêu chí nhưng chưa kịp thử; ứng viên cho lần sau |
 
 ## Cách đọc báo cáo này
 
-- **Số dev:** mọi số đo trong báo cáo lấy từ 33 file đã soi kỹ (10 báo giá thật xuất từ Excel và 23 file thử nhiều mức khó). Chúng cho biết xu hướng, chưa phải chất lượng thật với file của công ty và ngành khác.
+- **Số dev:** mọi kết quả lấy từ 32 file đã soi kỹ (10 báo giá thật xuất từ Excel và 22 file thử nhiều mức khó; 1 file có mật khẩu không đọc). Chúng cho biết xu hướng, chưa phải chất lượng thật với file của công ty và ngành khác.
+- **Cách soi:** mở ảnh trang gốc cạnh kết quả từng công nghệ, xếp mỗi kết quả vào 4 mức (tốt, sửa nhẹ, hỏng nhẹ, hỏng nặng), mỗi công nghệ một lần chạy. Không dùng điểm tự động: điểm đó lấy lớp chữ làm đáp án nên có lợi cho Camelot, và không bắt được lỗi gộp bảng, dồn hàng.
 - **Review:** ghi rõ ai đo. Số của nhà phát triển thường có lợi cho họ; ví dụ OmniDocBench do chính nhóm MinerU duy trì. Đo độc lập đáng tin hơn nhưng hiếm, và hầu như không có cho báo giá tiếng Nhật.
 - **Phiên bản:** các công nghệ này đổi rất nhanh (MinerU đổi license tháng 04/2026, HunyuanOCR đổi bản model gần đây). Thông tin đúng tại ngày ghi ở đầu trang.
-- **Phần tiếp theo** (viết sau): kết quả đo chi tiết trên từng loại file, loại trang nào dùng công nghệ nào, và các việc còn lại trước khi đưa vào dùng thật.
+- **Chi tiết từng file:** `reports/ket_qua_soi_32_file_pdf.md` (bảng mức 32 file × 9 công nghệ và lỗi kèm vị trí trên giao diện).

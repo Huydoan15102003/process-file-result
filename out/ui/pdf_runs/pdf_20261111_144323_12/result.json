@@ -1,0 +1,379 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "loai08__ArobaViewClient_V5__p2-69-70.pdf",
+ "dpi": 200,
+ "runs_asked": 2,
+ "started": 1794383031.063169,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 3,
+ "routes": [
+  {
+   "page": 1,
+   "route": "text",
+   "why": "trang có lớp chữ"
+  },
+  {
+   "page": 2,
+   "route": "both",
+   "why": "trang có lớp chữ và 1 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 3,
+   "route": "both",
+   "why": "trang có lớp chữ và 4 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"\", \"\", \"アロバビュークライアント  バージョン 5.0（64bit 版）向け  設定＆操作マニュアル\", \"\", \"\"], [\"\", \"\", \"更新履歴\", \"\", \"\"], [\"日付\", \"\", \"\", \"更新内容\", \"管理番号\"], [\"2022/09/28\", \"初版\", \"64bit 版対応\", \"\", \"42270\"], [\"2022/12/15\", \"第 2 版\", \"目次不備の微修正\", \"\", \"42270\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"2\"}, {\"type\": \"text\", \"title\": null, \"text\": \"Copyright© 2022 aroba Inc. All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "",
+          "",
+          "アロバビュークライアント  バージョン 5.0（64bit 版）向け  設定＆操作マニュアル",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "更新履歴",
+          "",
+          ""
+         ],
+         [
+          "日付",
+          "",
+          "",
+          "更新内容",
+          "管理番号"
+         ],
+         [
+          "2022/09/28",
+          "初版",
+          "64bit 版対応",
+          "",
+          "42270"
+         ],
+         [
+          "2022/12/15",
+          "第 2 版",
+          "目次不備の微修正",
+          "",
+          "42270"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "Copyright© 2022 aroba Inc. All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 2,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"アロバビュークライアント バージョン5.0（64bit版）向け 設定＆操作マニュアル\"}, {\"type\": \"text\", \"title\": null, \"text\": \"4. 設定が終わったら ＜変更＞をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"69\"}, {\"type\": \"text\", \"title\": null, \"text\": \"Copyright© 2022 aroba Inc. All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "アロバビュークライアント バージョン5.0（64bit版）向け 設定＆操作マニュアル"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "4. 設定が終わったら ＜変更＞をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "69"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "Copyright© 2022 aroba Inc. All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 0.0,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "text",
+     "a": "アロバビュークライアント バージョン5.0（64bit版）向け 設定＆操作マニュアル",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "4. 設定が終わったら ＜変更＞をクリックします。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "69",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "Copyright© 2022 aroba Inc. All Rights Reserved.",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "5",
+      "64",
+      "69",
+      "2022"
+     ],
+     "only_b": [],
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"アロバビュークライアント バージョン5.0（64bit版）向け 設定＆操作マニュアル\"}, {\"type\": \"text\", \"title\": null, \"text\": \"ユーザー\"}, {\"type\": \"text\", \"title\": null, \"text\": \"ユーザーの登録・変更・削除とGUESTユーザーの設定を行います。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"・ユーザー名は5～64文字の半角英数文字で指定してください。\\n・メールアドレスは、イベント通知メール機能を利用する際に使用されます。必要がなければ空欄でもかまいません。\\n・ユーザーアカウントは最大500ユーザーまでとなります。\\n・「利用できるカメラグループ」のプルダウンで 「すべてのカメラグループ」を選択すると、[管理者設定] ＞ [ユーザ権\\n限] で全カメラが表示されます。登録直後はすべてのカメラのモニタリング権限が付与されます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"・「利用できるカメラグループ」のプルダウンで任意のカメラグループを選択すると、[管理者設定] ＞ [ユーザ権限]\\nでそのカメラグループに属するカメラのみ表示されます。登録直後はそのカメラのみモニタリング権限が付与されま\\nす。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"9.5.1 ユーザーを登録するには\"}, {\"type\": \"text\", \"title\": null, \"text\": \"1. [管理者設定] ウィンドウの [ユーザ] をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2. [ユーザ] 画面が表示されたら [新規ユーザ登録] ボタンをクリックします。\\n※ アロバビューインストール直後は、「arobaview」というユーザーのみが登録されています。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3. 必要事項を入力し、＜登録＞ボタンをクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"70\"}, {\"type\": \"text\", \"title\": null, \"text\": \"Copyright© 2022 aroba Inc. All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "アロバビュークライアント バージョン5.0（64bit版）向け 設定＆操作マニュアル"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "ユーザー"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "ユーザーの登録・変更・削除とGUESTユーザーの設定を行います。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "・ユーザー名は5～64文字の半角英数文字で指定してください。\n・メールアドレスは、イベント通知メール機能を利用する際に使用されます。必要がなければ空欄でもかまいません。\n・ユーザーアカウントは最大500ユーザーまでとなります。\n・「利用できるカメラグループ」のプルダウンで 「すべてのカメラグループ」を選択すると、[管理者設定] ＞ [ユーザ権\n限] で全カメラが表示されます。登録直後はすべてのカメラのモニタリング権限が付与されます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "・「利用できるカメラグループ」のプルダウンで任意のカメラグループを選択すると、[管理者設定] ＞ [ユーザ権限]\nでそのカメラグループに属するカメラのみ表示されます。登録直後はそのカメラのみモニタリング権限が付与されま\nす。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "9.5.1 ユーザーを登録するには"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1. [管理者設定] ウィンドウの [ユーザ] をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2. [ユーザ] 画面が表示されたら [新規ユーザ登録] ボタンをクリックします。\n※ アロバビューインストール直後は、「arobaview」というユーザーのみが登録されています。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3. 必要事項を入力し、＜登録＞ボタンをクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "70"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "Copyright© 2022 aroba Inc. All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 0.0,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "text",
+     "a": "アロバビュークライアント バージョン5.0（64bit版）向け 設定＆操作マニュアル",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "ユーザー",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "ユーザーの登録・変更・削除とGUESTユーザーの設定を行います。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "・ユーザー名は5～64文字の半角英数文字で指定してください。\n・メールアドレスは、イベント通知メール機能を利用する際に使用されます。必要がなければ空欄でもかまいません。\n・ユーザーアカウントは最大500ユーザーまでとなります。\n・「利用できるカメラグループ」のプルダウンで 「すべてのカメラグループ」を選択すると、[管理者設定] ＞ [ユーザ権\n限] で全カメラが表示されます。登録直後はすべてのカメラのモニタリング権限が付与されます。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "・「利用できるカメラグループ」のプルダウンで任意のカメラグループを選択すると、[管理者設定] ＞ [ユーザ権限]\nでそのカメラグループに属するカメラのみ表示されます。登録直後はそのカメラのみモニタリング権限が付与されま\nす。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "9.5.1 ユーザーを登録するには",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "1. [管理者設定] ウィンドウの [ユーザ] をクリックします。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 7,
+     "part": "text",
+     "a": "2. [ユーザ] 画面が表示されたら [新規ユーザ登録] ボタンをクリックします。\n※ アロバビューインストール直後は、「arobaview」というユーザーのみが登録されています。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "text",
+     "a": "3. 必要事項を入力し、＜登録＞ボタンをクリックします。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 9,
+     "part": "text",
+     "a": "70",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 10,
+     "part": "text",
+     "a": "Copyright© 2022 aroba Inc. All Rights Reserved.",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "5",
+      "5",
+      "64",
+      "64",
+      "70",
+      "500",
+      "2022"
+     ],
+     "only_b": [],
+     "other": 1
+    }
+   ]
+  }
+ ],
+ "flagged": true,
+ "status": "done",
+ "finished": 1794383032.8256037
+}

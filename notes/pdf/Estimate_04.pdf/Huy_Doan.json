@@ -1,8 +1,8 @@
 [
  {
   "id": "n1794121455652",
-  "key": "system|1|6|rows|5|4",
-  "where": "Hệ thống hiện tại, trang 1, mục 7 (Bảng), dòng 6 (VPS プロバイダーサービス 月額費用 合計), cột 5",
+  "key": "camelot|1|6|rows|5|4",
+  "where": "Camelot + pdfplumber, trang 1, mục 7 (Bảng), dòng 6 (VPS プロバイダーサービス 月額費用 合計), cột 5",
   "value": "¥4,800 ¥30,780",
   "kind": "wrong",
   "quote": "",

@@ -1,0 +1,601 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "BeSHOKUオーダー操作方法.pdf",
+ "dpi": 200,
+ "runs_asked": 2,
+ "started": 1794381896.802686,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 2,
+ "routes": [
+  {
+   "page": 1,
+   "route": "both",
+   "why": "trang có lớp chữ và 30 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 2,
+   "route": "both",
+   "why": "trang có lớp chữ và 32 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"操作方法 《利用開始～注文》\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"STEP1. 座席のQRコードを スマホで読み取る\", \"\", \"\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"STEP2. ［注文を開始する］を タップ\", \"\"], [\"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP1. STEP2. STEP3.\\n座席のQRコードを ［注文を開始する］を 注文する商品を\\nスマホで読み取る タップ 選択する\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"STEP6. カート内の商品・数量を確認し、 ［注文を確定する］をタップ\", \"\"], [\"\", \"\"]]}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"STEP5. 画面下部の［カート］ をタップ\", \"\", \"\", \"\"], [\"\", \"カートに商品が 入っている状態\", \"\", \"\"], [\"\", \"\", \"\", \"\"], [\"\", \"\", \"\", \"\"]]}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"STEP4. で数量を選択し、 ［カートに追加する］をタップ\", \"\"], [\"\", \"\"], [\"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP4. STEP5. STEP6.\\nで数量を選択し、 画面下部の［カート］ カート内の商品・数量を確認し、\"}, {\"type\": \"text\", \"title\": null, \"text\": \"［カートに追加する］をタップ をタップ ［注文を確定する］をタップ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP7. STEP8.\\n注文完了\\n商品選択画面に戻る\"}, {\"type\": \"text\", \"title\": null, \"text\": \"［閉じる］をタップ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※QRコードは株式会社デンソーウェーブの登録商標です 1\"}]}",
+     "sec": 0.6,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "操作方法 《利用開始～注文》"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "STEP1. 座席のQRコードを スマホで読み取る",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "STEP2. ［注文を開始する］を タップ",
+          ""
+         ],
+         [
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP1. STEP2. STEP3.\n座席のQRコードを ［注文を開始する］を 注文する商品を\nスマホで読み取る タップ 選択する"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "STEP6. カート内の商品・数量を確認し、 ［注文を確定する］をタップ",
+          ""
+         ],
+         [
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "STEP5. 画面下部の［カート］ をタップ",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "カートに商品が 入っている状態",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "STEP4. で数量を選択し、 ［カートに追加する］をタップ",
+          ""
+         ],
+         [
+          "",
+          ""
+         ],
+         [
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP4. STEP5. STEP6.\nで数量を選択し、 画面下部の［カート］ カート内の商品・数量を確認し、"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "［カートに追加する］をタップ をタップ ［注文を確定する］をタップ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP7. STEP8.\n注文完了\n商品選択画面に戻る"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "［閉じる］をタップ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※QRコードは株式会社デンソーウェーブの登録商標です 1"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"heading\", \"title\": null, \"text\": \"操作方法 《利用開始～注文》\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP1.\"}, {\"type\": \"text\", \"title\": null, \"text\": \"座席のQRコードをスマホで読み取る\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP4.\"}, {\"type\": \"text\", \"title\": null, \"text\": \"⊕ ⊖ で数量を選択し、\\n[カートに追加する] をタップ\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP7.\"}, {\"type\": \"text\", \"title\": null, \"text\": \"注文完了\\n[閉じる] をタップ\"}, {\"type\": \"note\", \"title\": null, \"text\": \"[注文を開始する] をタップ\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP2.\"}, {\"type\": \"note\", \"title\": null, \"text\": \"STEP5.\"}, {\"type\": \"note\", \"title\": null, \"text\": \"画面下部の [カート]\\nをタップ\"}, {\"type\": \"note\", \"title\": null, \"text\": \"STEP8.\\n商品選択画面に戻る\"}, {\"type\": \"note\", \"title\": null, \"text\": \"STEP3.\\n注文する商品を選択する\"}, {\"type\": \"note\", \"title\": null, \"text\": \"カート内の商品・数量を確認し、\\n[注文を確定する] をタップ\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP6.\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"※QRコードは株式会社デンソーウェープの登録商標です\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"1\"}]}",
+     "sec": 5.1,
+     "data": {
+      "blocks": [
+       {
+        "type": "heading",
+        "title": null,
+        "text": "操作方法 《利用開始～注文》"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP1."
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "座席のQRコードをスマホで読み取る"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP4."
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "⊕ ⊖ で数量を選択し、\n[カートに追加する] をタップ"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP7."
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "注文完了\n[閉じる] をタップ"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "[注文を開始する] をタップ"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP2."
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "STEP5."
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "画面下部の [カート]\nをタップ"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "STEP8.\n商品選択画面に戻る"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "STEP3.\n注文する商品を選択する"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "カート内の商品・数量を確認し、\n[注文を確定する] をタップ"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP6."
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "※QRコードは株式会社デンソーウェープの登録商標です"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "1"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 1,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "STEP4.",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "⊕ ⊖ で数量を選択し、\n[カートに追加する] をタップ",
+     "b": "STEP4. で数量を選択し、 ［カートに追加する］をタップ",
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "STEP7.",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "注文完了\n[閉じる] をタップ",
+     "b": "［閉じる］をタップ",
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "text",
+     "a": "STEP2.",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 9,
+     "part": "text",
+     "a": "STEP5.",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 10,
+     "part": "text",
+     "a": "画面下部の [カート]\nをタップ",
+     "b": "STEP5. 画面下部の［カート］ をタップ",
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "text",
+     "a": "STEP8.\n商品選択画面に戻る",
+     "b": "STEP7. STEP8.\n注文完了\n商品選択画面に戻る",
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 12,
+     "part": "text",
+     "a": "STEP3.\n注文する商品を選択する",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 14,
+     "part": "text",
+     "a": "STEP6.",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 15,
+     "part": "text",
+     "a": "※QRコードは株式会社デンソーウェープの登録商標です",
+     "b": "※QRコードは株式会社デンソーウェーブの登録商標です 1",
+     "other": 0
+    },
+    {
+     "kind": "only_other",
+     "values": [
+      "STEP2. ［注文を開始する］を タップ",
+      "STEP1. STEP2. STEP3.\n座席のQRコードを ［注文を開始する］を 注文する商品を\nスマホで読み取る タップ 選択する",
+      "STEP6. カート内の商品・数量を確認し、 ［注文を確定する］をタップ",
+      "カートに商品が 入っている状態",
+      "STEP4. STEP5. STEP6.\nで数量を選択し、 画面下部の［カート］ カート内の商品・数量を確認し、",
+      "［カートに追加する］をタップ をタップ ［注文を確定する］をタップ"
+     ],
+     "other": 0
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"操作方法 《会計》\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"STEP3. 割り勘計算（目安）をしたい 場合は、 で人数を調整\", \"\", \"\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP1. STEP2. STEP3.\\n画面下部の［注文履歴］を 注文履歴・金額を確認 割り勘計算（目安）をしたい\\nタップ 場合は、 で人数を調整\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP4. STEP5.\\n［会計］をタップ 画面に表示された精算用のQRコードを、精算機にかざしてお支払い\"}, {\"type\": \"text\", \"title\": null, \"text\": \"サンプル\"}, {\"type\": \"text\", \"title\": null, \"text\": \"＜飲み放題をご利用の場合＞\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面右上で残り時間を表示し、時間が終了すると自動で\"}, {\"type\": \"text\", \"title\": null, \"text\": \"「ご利用ありがとうございます。」の画面に切り替わり、［注文履歴］画面へ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"時間終了で\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面切り替え\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※QRコードは株式会社デンソーウェーブの登録商標です 2\"}]}",
+     "sec": 0.6,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "操作方法 《会計》"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "STEP3. 割り勘計算（目安）をしたい 場合は、 で人数を調整",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP1. STEP2. STEP3.\n画面下部の［注文履歴］を 注文履歴・金額を確認 割り勘計算（目安）をしたい\nタップ 場合は、 で人数を調整"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP4. STEP5.\n［会計］をタップ 画面に表示された精算用のQRコードを、精算機にかざしてお支払い"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "サンプル"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "＜飲み放題をご利用の場合＞"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面右上で残り時間を表示し、時間が終了すると自動で"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "「ご利用ありがとうございます。」の画面に切り替わり、［注文履歴］画面へ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "時間終了で"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面切り替え"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※QRコードは株式会社デンソーウェーブの登録商標です 2"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"STEP2.\\n注文履歴・金額を確認\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"操作方法 《会計》\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP1.\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面下部の [注文履歴] をタップ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP3.\\n割り勘計算（目安）をしたい\\n場合は、⊕⊖で人数を調整\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP4.\"}, {\"type\": \"text\", \"title\": null, \"text\": \"[会計] をタップ\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP5.\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面に表示された精算用のQRコードを、精算機にかざしてお支払い\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"＜飲み放題をご利用の場合＞\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面右上で残り時間を表示し、時間が終了すると自動で「ご利用ありがとうございます。」の画面に切り替わり、「注文履歴」画面へ\"}, {\"type\": \"note\", \"title\": null, \"text\": \"※QRコードは株式会社デンソーウェーブの登録商標です\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"2\"}]}",
+     "sec": 5.1,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP2.\n注文履歴・金額を確認"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "操作方法 《会計》"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP1."
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面下部の [注文履歴] をタップ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP3.\n割り勘計算（目安）をしたい\n場合は、⊕⊖で人数を調整"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP4."
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "[会計] をタップ"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP5."
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面に表示された精算用のQRコードを、精算機にかざしてお支払い"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "＜飲み放題をご利用の場合＞"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面右上で残り時間を表示し、時間が終了すると自動で「ご利用ありがとうございます。」の画面に切り替わり、「注文履歴」画面へ"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "※QRコードは株式会社デンソーウェーブの登録商標です"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "2"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 1,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "text",
+     "a": "STEP2.\n注文履歴・金額を確認",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "STEP1.",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "画面下部の [注文履歴] をタップ",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "STEP4.",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 7,
+     "part": "text",
+     "a": "STEP5.",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "only_other",
+     "values": [
+      "STEP1. STEP2. STEP3.\n画面下部の［注文履歴］を 注文履歴・金額を確認 割り勘計算（目安）をしたい\nタップ 場合は、 で人数を調整",
+      "STEP4. STEP5.\n［会計］をタップ 画面に表示された精算用のQRコードを、精算機にかざしてお支払い",
+      "サンプル",
+      "時間終了で",
+      "画面切り替え"
+     ],
+     "other": 0
+    }
+   ]
+  }
+ ],
+ "flagged": true,
+ "status": "done",
+ "finished": 1794381908.5157409
+}

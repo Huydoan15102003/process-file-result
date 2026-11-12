@@ -4,7 +4,7 @@
  "file": "Estimate_08(with discount).pdf",
  "dpi": 200,
  "runs_asked": 1,
- "started": 1794040585.9241002,
+ "started": 1794192505.3615317,
  "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
  "pages": 1,
  "routes": [
@@ -468,5 +468,5 @@
  ],
  "flagged": false,
  "status": "done",
- "finished": 1794040586.90471
+ "finished": 1794192506.4090517
 }

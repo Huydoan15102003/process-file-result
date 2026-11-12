@@ -1,0 +1,156 @@
+[
+ {
+  "loai": "01_muc_luc_ro_rang",
+  "mo_ta": "Mục lục rõ ràng",
+  "file": "1.店舗基本設定_WEB予約パッケージ.pdf",
+  "pages": 16,
+  "split": "holdout"
+ },
+ {
+  "loai": "02_muc_luc_cham_phuc_tap",
+  "mo_ta": "Mục lục dạng chấm nhưng phức tạp",
+  "file": "Webマニュアル.pdf",
+  "pages": 113,
+  "split": "holdout"
+ },
+ {
+  "loai": "03_nhieu_kieu_danh_so",
+  "mo_ta": "Trong 1 mục lục có nhiều kiểu đánh số",
+  "file": "MOTHG+雇用契約書マニュアル.pdf",
+  "pages": 71,
+  "split": "holdout"
+ },
+ {
+  "loai": "04_muc_luc_double",
+  "mo_ta": "Mục lục bị double",
+  "file": "MOTHG内線設定・依頼マニュアル.pdf",
+  "pages": 93,
+  "split": "holdout"
+ },
+ {
+  "loai": "05_muc_luc_khong_dau_cham",
+  "mo_ta": "Mục lục không có dấu chấm",
+  "file": "クレジットカード決済操作マニュアル.pdf",
+  "pages": 20,
+  "split": "holdout"
+ },
+ {
+  "loai": "06_muc_luc_dang_bang",
+  "mo_ta": "Mục lục dạng bảng (table)",
+  "file": "Webマニュアル(出退勤).pdf",
+  "pages": 34,
+  "split": "holdout"
+ },
+ {
+  "loai": "07_muc_luc_sai",
+  "mo_ta": "Mục lục bị sai",
+  "file": "Retela_Manual.pdf",
+  "pages": 65,
+  "split": "dev"
+ },
+ {
+  "loai": "08_tren_100_trang",
+  "mo_ta": "File dài hơn 100 trang, mục lục dài ≥ 4 trang",
+  "file": "ArobaViewClient_V5.pdf",
+  "pages": 139,
+  "split": "dev"
+ },
+ {
+  "loai": "09_chia_nhieu_file",
+  "mo_ta": "Nội dung chia thành nhiều file, mục lục ở file đầu",
+  "file": "NISG9000Std_マニュアル-1-142.pdf",
+  "pages": 142,
+  "split": "holdout"
+ },
+ {
+  "loai": "10_khong_muc_luc_hop_dong",
+  "mo_ta": "Không có mục lục (hợp đồng, quy ước; header rõ)",
+  "file": "POSサービス・保守約款（POS導入あり）.pdf",
+  "pages": 8,
+  "split": "holdout"
+ },
+ {
+  "loai": "11_khong_muc_luc_vi_tri_kho_hieu",
+  "mo_ta": "Không mục lục, text mô tả vị trí khó hiểu, độ khó cao",
+  "file": "ハンディマニュアル.pdf",
+  "pages": 7,
+  "split": "holdout"
+ },
+ {
+  "loai": "12_nhieu_bang",
+  "mo_ta": "Nội dung có nhiều bảng",
+  "file": "メール送信設定マニュアル.pdf",
+  "pages": 6,
+  "split": "holdout"
+ },
+ {
+  "loai": "13_khong_title_khong_muc_luc",
+  "mo_ta": "Không title, không mục lục (BeSHOKUオーダー: toàn ảnh)",
+  "file": "BeSHOKUオーダー操作方法.pdf",
+  "pages": 2,
+  "split": "holdout"
+ },
+ {
+  "loai": "14_vao_step_luon",
+  "mo_ta": "Không mục lục, không title, vào step luôn",
+  "file": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113.pdf",
+  "pages": 6,
+  "split": "dev"
+ },
+ {
+  "loai": "15_giai_thich_tren_anh",
+  "mo_ta": "Không có text bên ngoài, giải thích trực tiếp trên ảnh",
+  "file": "SWAN管理画面かんたんマニュアル.pdf",
+  "pages": 9,
+  "split": "holdout"
+ },
+ {
+  "loai": "16_bang_phuc_tap_step_diagram",
+  "mo_ta": "Data dạng bảng phức tạp, step diagram",
+  "file": "MOTHG+承認マニュアル.pdf",
+  "pages": 42,
+  "split": "holdout"
+ },
+ {
+  "loai": "17_viet_giai_thich_vao_anh",
+  "mo_ta": "Viết giải thích trực tiếp vào ảnh",
+  "file": "MOTHG+年末調整使い方ガイド.pdf",
+  "pages": 27,
+  "split": "holdout"
+ },
+ {
+  "loai": "18_step_trong_bang",
+  "mo_ta": "Các step mô tả nằm trong bảng",
+  "file": "MOTHG内線設定・依頼マニュアル.pdf",
+  "pages": 93,
+  "split": "holdout"
+ },
+ {
+  "loai": "19_nut_bam_bang_icon",
+  "mo_ta": "Giải thích nút bấm bằng icon",
+  "file": "ウェアラブルカメラ_管理画面 ユーザーマニュアル 第1.0版.pdf",
+  "pages": 63,
+  "split": "dev"
+ },
+ {
+  "loai": "20_ppt_khong_muc_luc",
+  "mo_ta": "PDF từ PowerPoint, không có mục lục",
+  "file": "PasoRi　設定・操作マニュアル.pdf",
+  "pages": 12,
+  "split": "holdout"
+ },
+ {
+  "loai": "21_ppt_co_muc_luc",
+  "mo_ta": "PDF từ PowerPoint, có mục lục",
+  "file": "MOT経費精算 設定マニュアル ver.11.3_基幹アップ.pdf",
+  "pages": 80,
+  "split": "holdout"
+ },
+ {
+  "loai": "23_bang_qua_nhieu_trang",
+  "mo_ta": "Table nằm ở nhiều trang (trang sau không có header; nhiều table cùng tiêu đề liên tiếp). Notion ghi 'Windows版Mot/phone ユーザーマニュアル'; chọn bản đầy đủ 81 trang theo tên, không theo nội dung",
+  "file": "MOTPhone_Windows_setup_manual.pdf",
+  "pages": 81,
+  "split": "holdout"
+ }
+]

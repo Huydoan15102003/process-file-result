@@ -4,7 +4,7 @@
  "file": "estimate_details_of_statutory_welfare_expenses.pdf",
  "dpi": 200,
  "runs_asked": 1,
- "started": 1794040387.518011,
+ "started": 1794192346.1789916,
  "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
  "pages": 1,
  "routes": [
@@ -209,5 +209,5 @@
  ],
  "flagged": false,
  "status": "done",
- "finished": 1794040388.2418056
+ "finished": 1794192346.910098
 }

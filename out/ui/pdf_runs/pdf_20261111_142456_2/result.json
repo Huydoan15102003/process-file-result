@@ -1,0 +1,1502 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113.pdf",
+ "dpi": 200,
+ "runs_asked": 2,
+ "started": 1794381908.8272038,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 6,
+ "routes": [
+  {
+   "page": 1,
+   "route": "both",
+   "why": "trang có lớp chữ và 10 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 2,
+   "route": "both",
+   "why": "trang có lớp chữ và 10 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 3,
+   "route": "both",
+   "why": "trang có lớp chữ và 9 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 4,
+   "route": "both",
+   "why": "trang có lớp chữ và 9 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 5,
+   "route": "both",
+   "why": "trang có lớp chữ và 11 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 6,
+   "route": "both",
+   "why": "trang có lớp chữ và 8 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"text\", \"title\": null, \"text\": \"操作方法\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP1. ログイン方法\\nMOT/WEB 請求書のログイン画面を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❶ご登録いただいているユーザーID（メールアドレス）とパスワードを入力します。\\n❷ログイン後、ログインしたままの状態を維持したい場合は、チェックをつけます。\\nチェックを外してログインすると、一定時間操作がない場合にログアウトします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❸入力後、［ログイン］をクリックします。\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"\", \"\", \"\"], [\"\", \"\", \"\"], [\"3\", \"\", \"1    2\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"■ユーザーID（メールアドレス）と初期パスワードは、事前にお送りしているメールで  ご確認いただけます。  ※メールの紛失など、パスワードが不明の場合は、パスワードを忘れた場合から    パスワードの再設定（STEP3. 参照）を行ってください。  パスワードを忘れた場合からパスワード再設定を行う場合、STEP2. の「初期パスワード の変更」は不要です。\", \"\", \"\"], [\"\", \"※\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"1\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2024 V ALTEC Co.,Ltd.All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "操作方法"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP1. ログイン方法\nMOT/WEB 請求書のログイン画面を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❶ご登録いただいているユーザーID（メールアドレス）とパスワードを入力します。\n❷ログイン後、ログインしたままの状態を維持したい場合は、チェックをつけます。\nチェックを外してログインすると、一定時間操作がない場合にログアウトします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❸入力後、［ログイン］をクリックします。"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "3",
+          "",
+          "1    2"
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "■ユーザーID（メールアドレス）と初期パスワードは、事前にお送りしているメールで  ご確認いただけます。  ※メールの紛失など、パスワードが不明の場合は、パスワードを忘れた場合から    パスワードの再設定（STEP3. 参照）を行ってください。  パスワードを忘れた場合からパスワード再設定を行う場合、STEP2. の「初期パスワード の変更」は不要です。",
+          "",
+          ""
+         ],
+         [
+          "",
+          "※",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2024 V ALTEC Co.,Ltd.All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"header\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"操作方法\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP1. ログイン方法\"}, {\"type\": \"text\", \"title\": null, \"text\": \"MOT/WEB 請求書のログイン画面を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"①ご登録いただいているユーザーID（メールアドレス）とパスワードを入力します。\\n②ログイン後、ログインしたままの状態を維持したい場合は、チェックをつけます。\\nチェックを外してログインすると、一定時間操作がない場合にログアウトします。\\n③入力後、[ログイン]をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"■ユーザーID（メールアドレス）と初期パスワードは、事前にお送りしているメールでご確認いただけます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※メールの紛失など、パスワードが不明の場合は、パスワードを忘れた場合からパスワードの再設定（STEP3. 参照）を行ってください。\\nパスワードを忘れた場合からパスワード再設定を行う場合、STEP2. の「初期パスワードの変更」は不要です。\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"1\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"©2024 VALTEC Co., Ltd. All Rights Reserved.\"}]}",
+     "sec": 3.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "header",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "操作方法"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP1. ログイン方法"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "MOT/WEB 請求書のログイン画面を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "①ご登録いただいているユーザーID（メールアドレス）とパスワードを入力します。\n②ログイン後、ログインしたままの状態を維持したい場合は、チェックをつけます。\nチェックを外してログインすると、一定時間操作がない場合にログアウトします。\n③入力後、[ログイン]をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "■ユーザーID（メールアドレス）と初期パスワードは、事前にお送りしているメールでご確認いただけます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※メールの紛失など、パスワードが不明の場合は、パスワードを忘れた場合からパスワードの再設定（STEP3. 参照）を行ってください。\nパスワードを忘れた場合からパスワード再設定を行う場合、STEP2. の「初期パスワードの変更」は不要です。"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "1"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "©2024 VALTEC Co., Ltd. All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "❶ご登録いただいているユーザーID（メールアドレス）とパスワードを入力します。\n❷ログイン後、ログインしたままの状態を維持したい場合は、チェックをつけます。\nチェックを外してログインすると、一定時間操作がない場合にログアウトします。",
+     "b": "①ご登録いただいているユーザーID（メールアドレス）とパスワードを入力します。\n②ログイン後、ログインしたままの状態を維持したい場合は、チェックをつけます。\nチェックを外してログインすると、一定時間操作がない場合にログアウトします。\n③入力後、[ログイン]をクリックします。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "❸入力後、［ログイン］をクリックします。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "rows",
+     "row": 2,
+     "col": 0,
+     "a": "3",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "rows",
+     "row": 2,
+     "col": 2,
+     "a": "1    2",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "12"
+     ],
+     "only_b": [
+      "1",
+      "2"
+     ],
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP2. 初期パスワードの変更\\nWeb 請求画面をご利用いただく前に、初期で設定されているパスワードの変更をお願いい\\nたします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❶ログイン後の画面上部にある［パスワード変更］をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"1\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❷現在のパスワードと新しいパスワードを入力します。\\n❸入力後、［変更内容を保存］をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3\"}, {\"type\": \"text\", \"title\": null, \"text\": \"これで、パスワード変更は完了です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面上部の［ログアウト］をクリックし、一旦ログアウトした後、\\n再度新しいパスワードでログインし直しください。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2024 V ALTEC Co.,Ltd.All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP2. 初期パスワードの変更\nWeb 請求画面をご利用いただく前に、初期で設定されているパスワードの変更をお願いい\nたします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❶ログイン後の画面上部にある［パスワード変更］をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❷現在のパスワードと新しいパスワードを入力します。\n❸入力後、［変更内容を保存］をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "これで、パスワード変更は完了です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面上部の［ログアウト］をクリックし、一旦ログアウトした後、\n再度新しいパスワードでログインし直しください。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2024 V ALTEC Co.,Ltd.All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"header\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP2. 初期パスワードの変更\"}, {\"type\": \"text\", \"title\": null, \"text\": \"Web 請求画面をご利用いただく前に、初期で設定されているパスワードの変更をお願いいたします。\"}, {\"type\": \"note\", \"title\": null, \"text\": \"①ログイン後の画面上部にある [パスワード変更] をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"②現在のパスワードと新しいパスワードを入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"③入力後、[変更内容を保存] をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"これで、パスワード変更は完了です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面上部の【ログアウト】をクリックし、一旦ログアウトした後、再度新しいパスワードでログインし直しください。\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"2\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"©2024 VALTEC Co., Ltd. All Rights Reserved.\"}]}",
+     "sec": 3.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "header",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP2. 初期パスワードの変更"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "Web 請求画面をご利用いただく前に、初期で設定されているパスワードの変更をお願いいたします。"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "①ログイン後の画面上部にある [パスワード変更] をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "②現在のパスワードと新しいパスワードを入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "③入力後、[変更内容を保存] をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "これで、パスワード変更は完了です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面上部の【ログアウト】をクリックし、一旦ログアウトした後、再度新しいパスワードでログインし直しください。"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "2"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "©2024 VALTEC Co., Ltd. All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "❶ログイン後の画面上部にある［パスワード変更］をクリックします。",
+     "b": "①ログイン後の画面上部にある [パスワード変更] をクリックします。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "1",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "❷現在のパスワードと新しいパスワードを入力します。\n❸入力後、［変更内容を保存］をクリックします。",
+     "b": "②現在のパスワードと新しいパスワードを入力します。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "3",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "only_other",
+     "values": [
+      "③入力後、[変更内容を保存] をクリックします。"
+     ],
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP3. パスワードを忘れた場合\\nメールの紛失など、パスワードが不明の場合は、以下の手順でパスワードの再設定を行っ\\nてください。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❶ログイン画面にあるパスワードを忘れた場合をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"1\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❷ご登録いただいているメールアドレスを入力します。\\n❸入力後、［次に進む］をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3\"}, {\"type\": \"text\", \"title\": null, \"text\": \"ご入力いただいたメールアドレス宛に、【確認コード】が届きます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"＜受信メールイメージ＞\"}, {\"type\": \"text\", \"title\": null, \"text\": \"▶次ページに続く\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2024 V ALTEC Co.,Ltd.All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP3. パスワードを忘れた場合\nメールの紛失など、パスワードが不明の場合は、以下の手順でパスワードの再設定を行っ\nてください。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❶ログイン画面にあるパスワードを忘れた場合をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❷ご登録いただいているメールアドレスを入力します。\n❸入力後、［次に進む］をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "ご入力いただいたメールアドレス宛に、【確認コード】が届きます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "＜受信メールイメージ＞"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "▶次ページに続く"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2024 V ALTEC Co.,Ltd.All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"header\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP3. パスワードを忘れた場合\"}, {\"type\": \"text\", \"title\": null, \"text\": \"メールの紛失など、パスワードが不明の場合は、以下の手順でパスワードの再設定を行ってください。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"①ログイン画面にあるパスワードを忘れた場合をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"②ご登録いただいているメールアドレスを入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"③入力後、【次に進む】をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"ご入力いただいたメールアドレス宛に、【確認コード】が届きます。\"}, {\"type\": \"note\", \"title\": null, \"text\": \"<受信メールイメージ>\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"▶次ページに続く\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"©2024 VALTEC Co., Ltd. All Rights Reserved.\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"3\"}]}",
+     "sec": 3.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "header",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP3. パスワードを忘れた場合"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "メールの紛失など、パスワードが不明の場合は、以下の手順でパスワードの再設定を行ってください。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "①ログイン画面にあるパスワードを忘れた場合をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "②ご登録いただいているメールアドレスを入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "③入力後、【次に進む】をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "ご入力いただいたメールアドレス宛に、【確認コード】が届きます。"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "<受信メールイメージ>"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "▶次ページに続く"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "©2024 VALTEC Co., Ltd. All Rights Reserved."
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "3"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "❶ログイン画面にあるパスワードを忘れた場合をクリックします。",
+     "b": "①ログイン画面にあるパスワードを忘れた場合をクリックします。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "1",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "❷ご登録いただいているメールアドレスを入力します。\n❸入力後、［次に進む］をクリックします。",
+     "b": "②ご登録いただいているメールアドレスを入力します。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "2",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "only_other",
+     "values": [
+      "③入力後、【次に進む】をクリックします。"
+     ],
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❹メールアドレスに届いた【確認コード】を入力します。\\n※メールが届かない場合は、コードを再送 をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❺新しいパスワードを入力します。\\n❻入力後、［変更内容を保存］をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"4\"}, {\"type\": \"text\", \"title\": null, \"text\": \"5\"}, {\"type\": \"text\", \"title\": null, \"text\": \"6\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❼新たに設定し直したパスワードでログインし、請求情報一覧を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"これで、パスワードの再設定が完了です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"4\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2024 V ALTEC Co.,Ltd.All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❹メールアドレスに届いた【確認コード】を入力します。\n※メールが届かない場合は、コードを再送 をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❺新しいパスワードを入力します。\n❻入力後、［変更内容を保存］をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "4"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "5"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "6"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❼新たに設定し直したパスワードでログインし、請求情報一覧を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "これで、パスワードの再設定が完了です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "4"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2024 V ALTEC Co.,Ltd.All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"header\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"text\", \"title\": null, \"text\": \"④メールアドレスに届いた【確認コード】を入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※メールが届かない場合は、コードを再送をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"⑤新しいパスワードを入力します。\"}, {\"type\": \"note\", \"title\": null, \"text\": \"⑥入力後、[変更内容を保存] をクリックします。\"}, {\"type\": \"note\", \"title\": null, \"text\": \"⑦新たに設定し直したパスワードでログインし、請求情報一覧を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"これで、パスワードの再設定が完了です。\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"4\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"©2024 VALTEC Co., Ltd. All Rights Reserved.\"}]}",
+     "sec": 3.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "header",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "④メールアドレスに届いた【確認コード】を入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※メールが届かない場合は、コードを再送をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "⑤新しいパスワードを入力します。"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "⑥入力後、[変更内容を保存] をクリックします。"
+       },
+       {
+        "type": "note",
+        "title": null,
+        "text": "⑦新たに設定し直したパスワードでログインし、請求情報一覧を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "これで、パスワードの再設定が完了です。"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "4"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "©2024 VALTEC Co., Ltd. All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "❹メールアドレスに届いた【確認コード】を入力します。\n※メールが届かない場合は、コードを再送 をクリックします。",
+     "b": "④メールアドレスに届いた【確認コード】を入力します。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "❺新しいパスワードを入力します。\n❻入力後、［変更内容を保存］をクリックします。",
+     "b": "⑥入力後、[変更内容を保存] をクリックします。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "5",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "6",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 7,
+     "part": "text",
+     "a": "❼新たに設定し直したパスワードでログインし、請求情報一覧を表示します。",
+     "b": "⑦新たに設定し直したパスワードでログインし、請求情報一覧を表示します。",
+     "other": 1
+    },
+    {
+     "kind": "only_other",
+     "values": [
+      "⑤新しいパスワードを入力します。"
+     ],
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [],
+     "only_b": [
+      "7"
+     ],
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP4. 請求書の確認\\nログイン後、請求情報一覧を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❶請 求 年 月 ：請求年月を指定し、［検索］をクリックすることで、\\n対象の請求書を一覧に表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❷請 求 書 番 号 ：「請求書番号」をクリックすると、「請求情報詳細」を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"1\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2\"}, {\"type\": \"text\", \"title\": null, \"text\": \"＜請求情報詳細＞\\n❸［ダウンロード］：請求書をダウンロードします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3\"}, {\"type\": \"text\", \"title\": null, \"text\": \"をクリックすると、請求情報一覧の画面に戻ります。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"5\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2024 V ALTEC Co.,Ltd.All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP4. 請求書の確認\nログイン後、請求情報一覧を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❶請 求 年 月 ：請求年月を指定し、［検索］をクリックすることで、\n対象の請求書を一覧に表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❷請 求 書 番 号 ：「請求書番号」をクリックすると、「請求情報詳細」を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "＜請求情報詳細＞\n❸［ダウンロード］：請求書をダウンロードします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "をクリックすると、請求情報一覧の画面に戻ります。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "5"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2024 V ALTEC Co.,Ltd.All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"header\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP4. 請求書の確認\"}, {\"type\": \"text\", \"title\": null, \"text\": \"ログイン後、請求情報一覧を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"①請求年月:請求年月を指定し、[検索]をクリックすることで、\"}, {\"type\": \"text\", \"title\": null, \"text\": \"対象の請求書を一覧に表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"②請求書番号:「請求書番号」をクリックすると、「請求情報詳細」を表示します。\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"<請求情報詳細>\"}, {\"type\": \"text\", \"title\": null, \"text\": \"③ [ダウンロード]:請求書をダウンロードします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"をクリックすると、請求情報一覧の画面に戻ります。\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"5\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"©2024 VALTEC Co., Ltd. All Rights Reserved.\"}]}",
+     "sec": 3.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "header",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP4. 請求書の確認"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "ログイン後、請求情報一覧を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "①請求年月:請求年月を指定し、[検索]をクリックすることで、"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "対象の請求書を一覧に表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "②請求書番号:「請求書番号」をクリックすると、「請求情報詳細」を表示します。"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "<請求情報詳細>"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "③ [ダウンロード]:請求書をダウンロードします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "をクリックすると、請求情報一覧の画面に戻ります。"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "5"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "©2024 VALTEC Co., Ltd. All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "❶請 求 年 月 ：請求年月を指定し、［検索］をクリックすることで、\n対象の請求書を一覧に表示します。",
+     "b": "①請求年月:請求年月を指定し、[検索]をクリックすることで、",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "❷請 求 書 番 号 ：「請求書番号」をクリックすると、「請求情報詳細」を表示します。",
+     "b": "②請求書番号:「請求書番号」をクリックすると、「請求情報詳細」を表示します。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "1",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "2",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "＜請求情報詳細＞\n❸［ダウンロード］：請求書をダウンロードします。",
+     "b": "③ [ダウンロード]:請求書をダウンロードします。",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 7,
+     "part": "text",
+     "a": "3",
+     "b": null,
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP5. 画面説明\\n画面上部の各ボタンの説明です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❶［ マ イ ペ ー ジ ］：ログイン後の請求情報一覧の画面を表示します。\\n❷［パスワード変更］：本画面にログインするパスワードを変更したい場合に利用します。\\n❸［ ロ グ ア ウ ト ］：本画面からログアウトします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"1 2 3\"}, {\"type\": \"text\", \"title\": null, \"text\": \"6\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2024 V ALTEC Co.,Ltd.All Rights Reserved.\"}]}",
+     "sec": 0.4,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP5. 画面説明\n画面上部の各ボタンの説明です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❶［ マ イ ペ ー ジ ］：ログイン後の請求情報一覧の画面を表示します。\n❷［パスワード変更］：本画面にログインするパスワードを変更したい場合に利用します。\n❸［ ロ グ ア ウ ト ］：本画面からログアウトします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1 2 3"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "6"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2024 V ALTEC Co.,Ltd.All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"header\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"STEP5. 画面說明\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面上部の各ボタンの説明です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"① [マイページ]: ログイン後の請求情報一覧の画面を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"② [パスワード変更]:本画面にログインするパスワードを変更したい場合に利用します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"③ [ログアウト]: 本画面からログアウトします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"請求情報一覽\"}, {\"type\": \"text\", \"title\": null, \"text\": \"請求年月\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2024/02\"}, {\"type\": \"text\", \"title\": null, \"text\": \"Q検索\"}, {\"type\": \"text\", \"title\": null, \"text\": \"請求書は必ず請求年月を指定して検索を行ってください。\\n請求書番号をクリックすると「請求情報詳細」がご確認いただけます。\\n「請求情報詳細」よりダウンロードを行ってください。\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"請求書番号\", \"請求日\", \"請求先名\", \"請求額\", \"支払方法\", \"支払期限\"], [\"11111110\", \"2024/02/27\", \"株式会社テストE 経理部\", \"11,000\", \"振込\", \"2024/03/15\"], [\"11111111\", \"2024/02/28\", \"株式会社テストE 経理部\", \"11,000\", \"振込\", \"2024/04/15\"], [\"11111112\", \"2024/02/28\", \"株式会社テストE 経理部\", \"11,000\", \"口座引き落とし\", \"2024/04/15\"]]}, {\"type\": \"footer\", \"title\": null, \"text\": \"6\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"©2024 VALTEC Co., Ltd. All Rights Reserved.\"}]}",
+     "sec": 3.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "header",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "STEP5. 画面說明"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面上部の各ボタンの説明です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "① [マイページ]: ログイン後の請求情報一覧の画面を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "② [パスワード変更]:本画面にログインするパスワードを変更したい場合に利用します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "③ [ログアウト]: 本画面からログアウトします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "請求情報一覽"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "請求年月"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2024/02"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "Q検索"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "請求書は必ず請求年月を指定して検索を行ってください。\n請求書番号をクリックすると「請求情報詳細」がご確認いただけます。\n「請求情報詳細」よりダウンロードを行ってください。"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "請求書番号",
+          "請求日",
+          "請求先名",
+          "請求額",
+          "支払方法",
+          "支払期限"
+         ],
+         [
+          "11111110",
+          "2024/02/27",
+          "株式会社テストE 経理部",
+          "11,000",
+          "振込",
+          "2024/03/15"
+         ],
+         [
+          "11111111",
+          "2024/02/28",
+          "株式会社テストE 経理部",
+          "11,000",
+          "振込",
+          "2024/04/15"
+         ],
+         [
+          "11111112",
+          "2024/02/28",
+          "株式会社テストE 経理部",
+          "11,000",
+          "口座引き落とし",
+          "2024/04/15"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "6"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "©2024 VALTEC Co., Ltd. All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 1,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "STEP5. 画面說明",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "① [マイページ]: ログイン後の請求情報一覧の画面を表示します。",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "② [パスワード変更]:本画面にログインするパスワードを変更したい場合に利用します。",
+     "b": "❶［ マ イ ペ ー ジ ］：ログイン後の請求情報一覧の画面を表示します。\n❷［パスワード変更］：本画面にログインするパスワードを変更したい場合に利用します。\n❸［ ロ グ ア ウ ト ］：本画面からログアウトします。",
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "③ [ログアウト]: 本画面からログアウトします。",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "請求情報一覽",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 7,
+     "part": "text",
+     "a": "請求年月",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "text",
+     "a": "2024/02",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 9,
+     "part": "text",
+     "a": "Q検索",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 10,
+     "part": "text",
+     "a": "請求書は必ず請求年月を指定して検索を行ってください。\n請求書番号をクリックすると「請求情報詳細」がご確認いただけます。\n「請求情報詳細」よりダウンロードを行ってください。",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 0,
+     "col": 0,
+     "a": "請求書番号",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 0,
+     "col": 1,
+     "a": "請求日",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 0,
+     "col": 2,
+     "a": "請求先名",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 0,
+     "col": 3,
+     "a": "請求額",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 0,
+     "col": 4,
+     "a": "支払方法",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 0,
+     "col": 5,
+     "a": "支払期限",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 1,
+     "col": 0,
+     "a": "11111110",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 1,
+     "col": 1,
+     "a": "2024/02/27",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 1,
+     "col": 2,
+     "a": "株式会社テストE 経理部",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 1,
+     "col": 3,
+     "a": "11,000",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 1,
+     "col": 4,
+     "a": "振込",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 1,
+     "col": 5,
+     "a": "2024/03/15",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 2,
+     "col": 0,
+     "a": "11111111",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 2,
+     "col": 1,
+     "a": "2024/02/28",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 2,
+     "col": 2,
+     "a": "株式会社テストE 経理部",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 2,
+     "col": 3,
+     "a": "11,000",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 2,
+     "col": 4,
+     "a": "振込",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 2,
+     "col": 5,
+     "a": "2024/04/15",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 3,
+     "col": 0,
+     "a": "11111112",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 3,
+     "col": 1,
+     "a": "2024/02/28",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 3,
+     "col": 2,
+     "a": "株式会社テストE 経理部",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 3,
+     "col": 3,
+     "a": "11,000",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 3,
+     "col": 4,
+     "a": "口座引き落とし",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "diff",
+     "block": 11,
+     "part": "rows",
+     "row": 3,
+     "col": 5,
+     "a": "2024/04/15",
+     "b": null,
+     "other": 0
+    },
+    {
+     "kind": "only_other",
+     "values": [
+      "STEP5. 画面説明\n画面上部の各ボタンの説明です。",
+      "1 2 3"
+     ],
+     "other": 0
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "2",
+      "2",
+      "2",
+      "2",
+      "3",
+      "4",
+      "4",
+      "15",
+      "15",
+      "15",
+      "27",
+      "28",
+      "28",
+      "2024",
+      "2024",
+      "2024",
+      "2024",
+      "2024",
+      "2024",
+      "2024"
+     ],
+     "only_b": [],
+     "other": 0
+    }
+   ]
+  }
+ ],
+ "flagged": true,
+ "status": "done",
+ "finished": 1794381933.3198156
+}

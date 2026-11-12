@@ -1,0 +1,310 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "loai17__MOTHG+年末調整使い方ガイド__p2-13-14.pdf",
+ "dpi": 200,
+ "runs_asked": 2,
+ "started": 1794383005.7765305,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 3,
+ "routes": [
+  {
+   "page": 1,
+   "route": "text",
+   "why": "trang có lớp chữ"
+  },
+  {
+   "page": 2,
+   "route": "both",
+   "why": "trang có lớp chữ và 3 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 3,
+   "route": "both",
+   "why": "trang có lớp chữ và 3 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"年末調整申告書を提出するまでの流れ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"［1］申告書提出の流れ\\n1. MOT/HGにログインする\\n2. タスクに着手する\\n3. 提出する申告書を選択する\\n4. 申告書データを登録する\\n給与所得者の扶養控除等（異動）申告書 等\\n給与所得者の保険料控除申告書\"}, {\"type\": \"text\", \"title\": null, \"text\": \"5. 登録内容を確認して提出する\\n6. 台紙を印刷して、証明書類を貼って提出する\\n7. 申告書を提出した後に、誤りに気付いた場合\\n8. 提出した申告書が差し戻された場合\"}, {\"type\": \"text\", \"title\": null, \"text\": \"［2］こんなときは\\n1. 保険料控除の記入例\\n2. 給与所得者の（特定増改築等）住宅借入金等特別控除申告書を提出する\\n3. 「住宅借入金等特別控除申告書」「年末残高等証明書」の記入例\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "年末調整申告書を提出するまでの流れ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "［1］申告書提出の流れ\n1. MOT/HGにログインする\n2. タスクに着手する\n3. 提出する申告書を選択する\n4. 申告書データを登録する\n給与所得者の扶養控除等（異動）申告書 等\n給与所得者の保険料控除申告書"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "5. 登録内容を確認して提出する\n6. 台紙を印刷して、証明書類を貼って提出する\n7. 申告書を提出した後に、誤りに気付いた場合\n8. 提出した申告書が差し戻された場合"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "［2］こんなときは\n1. 保険料控除の記入例\n2. 給与所得者の（特定増改築等）住宅借入金等特別控除申告書を提出する\n3. 「住宅借入金等特別控除申告書」「年末残高等証明書」の記入例"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 2,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"［1］- 4. 申告書データを登録する\\n給与所得者の扶養控除等（異動）申告書【翌年分】 （３／３）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"当ページで翌年の「扶養控除等（異動）申告書」データの入力は完了です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"「変更あり」を選択すると、扶養親族の\\n「編集」「削除」が行えます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"［次の書類へ］ボタンをクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"13\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "［1］- 4. 申告書データを登録する\n給与所得者の扶養控除等（異動）申告書【翌年分】 （３／３）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "当ページで翌年の「扶養控除等（異動）申告書」データの入力は完了です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "「変更あり」を選択すると、扶養親族の\n「編集」「削除」が行えます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "［次の書類へ］ボタンをクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "13"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 0.0,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "text",
+     "a": "［1］- 4. 申告書データを登録する\n給与所得者の扶養控除等（異動）申告書【翌年分】 （３／３）",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "当ページで翌年の「扶養控除等（異動）申告書」データの入力は完了です。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "「変更あり」を選択すると、扶養親族の\n「編集」「削除」が行えます。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "［次の書類へ］ボタンをクリックします。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "13",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "1",
+      "3",
+      "3",
+      "13"
+     ],
+     "only_b": [],
+     "other": 1
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"［1］- 4. 申告書データを登録する\\n給与所得者の保険料控除申告書（１／２）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"前年に入力した情報があれば初期表示されます。今年度はじめて申告する場合は入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"控除対象となる項目で［追加する］ボタンを\\n選択すると、入力画面が表示されます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"入力・確認が終わったら、\\n［入力完了］ボタンをクリックした後、［前へ戻る］\\nボタンをクリックします。\\n［入力完了］ボタンをクリックせずに前へ戻ると、入\\n力内容は保存されません。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"入力・確認が終わったら、［次の書類へ］ボタンをクリックします。\\n複数の控除がある場合は、入力完了後に［前へ戻る］ボタンをク\"}, {\"type\": \"text\", \"title\": null, \"text\": \"【参考】 リックして保険料控除申告書画面へ戻り、再度［追加する］ボタン\\n住宅ローン控除を受ける方は、続いて［2］- 3. 給与所得者の をクリックして入力してください。\\n（特定増改築等）住宅借入金等特別控除申告書画面が\\n表示されます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"14\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "［1］- 4. 申告書データを登録する\n給与所得者の保険料控除申告書（１／２）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "前年に入力した情報があれば初期表示されます。今年度はじめて申告する場合は入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "控除対象となる項目で［追加する］ボタンを\n選択すると、入力画面が表示されます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "入力・確認が終わったら、\n［入力完了］ボタンをクリックした後、［前へ戻る］\nボタンをクリックします。\n［入力完了］ボタンをクリックせずに前へ戻ると、入\n力内容は保存されません。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "入力・確認が終わったら、［次の書類へ］ボタンをクリックします。\n複数の控除がある場合は、入力完了後に［前へ戻る］ボタンをク"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "【参考】 リックして保険料控除申告書画面へ戻り、再度［追加する］ボタン\n住宅ローン控除を受ける方は、続いて［2］- 3. 給与所得者の をクリックして入力してください。\n（特定増改築等）住宅借入金等特別控除申告書画面が\n表示されます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "14"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 0.0,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 0,
+     "part": "text",
+     "a": "［1］- 4. 申告書データを登録する\n給与所得者の保険料控除申告書（１／２）",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 1,
+     "part": "text",
+     "a": "前年に入力した情報があれば初期表示されます。今年度はじめて申告する場合は入力します。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "控除対象となる項目で［追加する］ボタンを\n選択すると、入力画面が表示されます。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "text",
+     "a": "入力・確認が終わったら、\n［入力完了］ボタンをクリックした後、［前へ戻る］\nボタンをクリックします。\n［入力完了］ボタンをクリックせずに前へ戻ると、入\n力内容は保存されません。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 4,
+     "part": "text",
+     "a": "入力・確認が終わったら、［次の書類へ］ボタンをクリックします。\n複数の控除がある場合は、入力完了後に［前へ戻る］ボタンをク",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "【参考】 リックして保険料控除申告書画面へ戻り、再度［追加する］ボタン\n住宅ローン控除を受ける方は、続いて［2］- 3. 給与所得者の をクリックして入力してください。\n（特定増改築等）住宅借入金等特別控除申告書画面が\n表示されます。",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "14",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [
+      "1",
+      "1",
+      "2",
+      "2",
+      "14"
+     ],
+     "only_b": [],
+     "other": 1
+    }
+   ]
+  }
+ ],
+ "flagged": true,
+ "status": "done",
+ "finished": 1794383007.792146
+}

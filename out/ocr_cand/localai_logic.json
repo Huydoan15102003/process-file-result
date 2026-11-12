@@ -1,0 +1,104 @@
+{
+ "totals": {
+  "Hunyuan manual": {
+   "chars": 14026,
+   "numbers": 483,
+   "chat chars": 13509,
+   "chat numbers": 440,
+   "rag_raw chars": 13702,
+   "rag_raw numbers": 445,
+   "rag chars": 13702,
+   "rag numbers": 445
+  },
+  "Hunyuan est10": {
+   "chars": 10051,
+   "numbers": 783,
+   "chat chars": 7976,
+   "chat numbers": 672,
+   "rag_raw chars": 7218,
+   "rag_raw numbers": 562,
+   "rag chars": 7789,
+   "rag numbers": 569
+  },
+  "Ovis manual": {
+   "chars": 14026,
+   "numbers": 483,
+   "chat chars": 13782,
+   "chat numbers": 465,
+   "rag_raw chars": 13833,
+   "rag_raw numbers": 468,
+   "rag chars": 13833,
+   "rag numbers": 473,
+   "card chars": 13833,
+   "card numbers": 468
+  },
+  "Ovis est10": {
+   "chars": 10051,
+   "numbers": 783,
+   "chat chars": 9931,
+   "chat numbers": 778,
+   "rag_raw chars": 9991,
+   "rag_raw numbers": 782,
+   "rag chars": 9999,
+   "rag numbers": 781,
+   "card chars": 9991,
+   "card numbers": 782
+  },
+  "LightOn manual": {
+   "chars": 14026,
+   "numbers": 483,
+   "chat chars": 13871,
+   "chat numbers": 465,
+   "rag_raw chars": 13861,
+   "rag_raw numbers": 465,
+   "rag chars": 13865,
+   "rag numbers": 469,
+   "card chars": 13846,
+   "card numbers": 466
+  },
+  "LightOn est10": {
+   "chars": 10051,
+   "numbers": 783,
+   "chat chars": 9954,
+   "chat numbers": 782,
+   "rag_raw chars": 9956,
+   "rag_raw numbers": 783,
+   "rag chars": 9953,
+   "rag numbers": 782,
+   "card chars": 9942,
+   "card numbers": 783
+  }
+ },
+ "clean_text_lost": {
+  "Hunyuan": [
+   {
+    "set": "est10",
+    "file": "Estimate_05",
+    "lost": [
+     "100000"
+    ],
+    "n": 1
+   }
+  ],
+  "Ovis": [
+   {
+    "set": "est10",
+    "file": "Estimate_05",
+    "lost": [
+     "100000"
+    ],
+    "n": 1
+   }
+  ],
+  "LightOn": [
+   {
+    "set": "est10",
+    "file": "Estimate_05",
+    "lost": [
+     "100000"
+    ],
+    "n": 1
+   }
+  ]
+ }
+}

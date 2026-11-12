@@ -1,0 +1,5723 @@
+{
+ "table": {
+  "Estimate_01.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "46/46",
+     "words": "46/46",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "14/14",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "1x6",
+      "1x6",
+      "19x5",
+      "19x4"
+     ],
+     "checks": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "46/46",
+     "words": "46/46",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "14/14",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "27x13"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "45/46",
+     "words": "45/46",
+     "missing": [
+      "-0001"
+     ],
+     "not_in_truth": [],
+     "rows": "13/14",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "4x2",
+      "19x5",
+      "19x4",
+      "2x6",
+      "3x1"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "45/46",
+     "words": "45/46",
+     "missing": [
+      "-0001"
+     ],
+     "not_in_truth": [],
+     "rows": "13/14",
+     "text_not_in_file": [
+      "カ月",
+      "\\n",
+      "\\n",
+      "稅",
+      "稅",
+      "\\n",
+      "稅",
+      "稅",
+      "ブ",
+      "內",
+      "☐",
+      "ブ",
+      "ブ"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "3x2",
+      "2x2",
+      "2x6",
+      "19x5",
+      "19x4"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Partial",
+    "score": {
+     "numbers": "44/46",
+     "words": "46/46",
+     "missing": [
+      "-0001",
+      "116000"
+     ],
+     "not_in_truth": [
+      "1118",
+      "168",
+      "300",
+      "32%",
+      "726"
+     ],
+     "rows": "13/14",
+     "text_not_in_file": [
+      "ピ",
+      "·",
+      "额",
+      "额",
+      "エ",
+      "容",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "2x6",
+      "19x5",
+      "4x4",
+      "19x4"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "46/46",
+     "words": "46/46",
+     "missing": [],
+     "not_in_truth": [
+      "145"
+     ],
+     "rows": "13/14",
+     "text_not_in_file": [
+      "·",
+      "\\\\\\\\\\\\\\\\\\\\\\\\さん",
+      "◎",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "4x5",
+      "3x6",
+      "19x5",
+      "19x4"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "40/46",
+     "words": "40/46",
+     "missing": [
+      "1",
+      "1500",
+      "1600",
+      "5980"
+     ],
+     "not_in_truth": [
+      "15001",
+      "16001",
+      "59801"
+     ],
+     "rows": "10/14",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "2x6",
+      "21x5",
+      "26x5"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "46/46",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "13/14",
+     "text_not_in_file": [
+      "ヶ月",
+      "外"
+     ],
+     "sec": 149.8
+    }
+   },
+   "gemma31b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "46/46",
+     "rows": "12/14"
+    }
+   }
+  },
+  "Estimate_02 .pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "17/17",
+     "words": "17/17",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "4/4",
+     "text_not_in_file": [
+      "3331",
+      "―有―――有―",
+      "――――――"
+     ],
+     "groups_in_one_row": "0/0",
+     "tables": [
+      "7x1",
+      "10x1",
+      "29x1"
+     ],
+     "checks": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "17/17",
+     "words": "17/17",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "4/4",
+     "text_not_in_file": [],
+     "groups_in_one_row": "0/0",
+     "tables": [
+      "6x2",
+      "2x2"
+     ],
+     "checks": []
+    }
+   },
+   "mineru": {
+    "band": "Fail",
+    "score": {
+     "numbers": "11/17",
+     "words": "11/17",
+     "missing": [
+      "-12",
+      "-9",
+      "2025",
+      "25",
+      "251126",
+      "50"
+     ],
+     "not_in_truth": [],
+     "rows": "1/4",
+     "text_not_in_file": [
+      "![]",
+      "images",
+      "page0image0.jpg",
+      "依賴",
+      "![]",
+      "images/page0image5.jpg",
+      "☑",
+      "□",
+      "□",
+      "·",
+      "·",
+      "ンド"
+     ],
+     "groups_in_one_row": "0/0",
+     "tables": [],
+     "checks": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Fail",
+    "score": {
+     "numbers": "5/17",
+     "words": "5/17",
+     "missing": [
+      "-12",
+      "-9",
+      "1",
+      "100",
+      "2",
+      "2025",
+      "25",
+      "3",
+      "50"
+     ],
+     "not_in_truth": [
+      "237",
+      "272",
+      "321",
+      "431",
+      "50%",
+      "54%",
+      "636",
+      "893",
+      "921",
+      "925"
+     ],
+     "rows": "1/4",
+     "text_not_in_file": [
+      "□",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "0/0",
+     "tables": [],
+     "checks": []
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/17",
+     "words": "16/17",
+     "missing": [
+      "-12",
+      "-9",
+      "0120",
+      "050",
+      "0800",
+      "1",
+      "100",
+      "2",
+      "2025",
+      "25",
+      "251126",
+      "3"
+     ],
+     "not_in_truth": [
+      "177",
+      "236",
+      "391",
+      "61%",
+      "966"
+     ],
+     "rows": "0/4",
+     "text_not_in_file": [
+      "口",
+      "·"
+     ],
+     "groups_in_one_row": "0/0",
+     "tables": [],
+     "checks": []
+    }
+   },
+   "yomitoku": {
+    "band": "Fail",
+    "score": {
+     "numbers": "1/17",
+     "words": "17/17",
+     "missing": [
+      "-12",
+      "-9",
+      "0120",
+      "050",
+      "0800",
+      "1",
+      "100",
+      "2",
+      "2025",
+      "25",
+      "3",
+      "50"
+     ],
+     "not_in_truth": [],
+     "rows": "0/4",
+     "text_not_in_file": [],
+     "groups_in_one_row": "0/0",
+     "tables": [],
+     "checks": []
+    }
+   },
+   "hunyuan": {
+    "band": "Pass",
+    "score": {
+     "numbers": "17/17",
+     "words": "17/17",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "4/4",
+     "text_not_in_file": [
+      "→"
+     ],
+     "groups_in_one_row": "0/0",
+     "tables": [],
+     "checks": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "17/17",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "4/4",
+     "text_not_in_file": [
+      "→",
+      "外",
+      "☑",
+      "☐",
+      "☐",
+      "外",
+      "外"
+     ],
+     "sec": 285.0
+    }
+   },
+   "gemma31b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "17/17",
+     "rows": "4/4"
+    }
+   }
+  },
+  "Estimate_03.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "74/74",
+     "words": "74/74",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "23/24",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "3x2",
+      "1x6",
+      "1x6",
+      "19x5",
+      "19x4"
+     ],
+     "checks": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "74/74",
+     "words": "74/74",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "22/24",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "27x13"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "73/74",
+     "words": "73/74",
+     "missing": [
+      "-0002"
+     ],
+     "not_in_truth": [],
+     "rows": "21/24",
+     "text_not_in_file": [
+      "\\\\\\",
+      "![](images/page0image6.jpg)"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "4x4",
+      "19x5",
+      "19x4",
+      "2x6"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "74/74",
+     "words": "74/74",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "21/24",
+     "text_not_in_file": [
+      "$\\underline{\\text{",
+      "}}$",
+      "カ月",
+      "\\n",
+      "\\n",
+      "稅",
+      "稅",
+      "\\n",
+      "稅",
+      "稅",
+      "オ",
+      "ブ"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "4x4",
+      "1x2",
+      "2x6",
+      "19x5",
+      "19x4",
+      "3x1"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Partial",
+    "score": {
+     "numbers": "67/74",
+     "words": "72/74",
+     "missing": [
+      "-0003",
+      "-5",
+      "-6",
+      "03",
+      "1",
+      "3",
+      "4"
+     ],
+     "not_in_truth": [
+      "1164",
+      "143",
+      "38%",
+      "386",
+      "703"
+     ],
+     "rows": "19/24",
+     "text_not_in_file": [
+      "·",
+      "额",
+      "额",
+      "变",
+      "月额",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "19x5",
+      "2x6",
+      "19x4",
+      "4x2"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "74/74",
+     "words": "74/74",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "21/24",
+     "text_not_in_file": [
+      "·",
+      "\\5\\",
+      "·",
+      "\\)",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "4x4",
+      "3x6",
+      "19x4",
+      "19x5"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "67/74",
+     "words": "67/74",
+     "missing": [
+      "-0002",
+      "-0003",
+      "-5",
+      "-6",
+      "03",
+      "3",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "17/24",
+     "text_not_in_file": [],
+     "groups_in_one_row": "0/2",
+     "tables": [
+      "19x7",
+      "22x6"
+     ],
+     "checks": []
+    }
+   },
+   "qwen27b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "74/74",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "21/24",
+     "text_not_in_file": [],
+     "sec": 193.8
+    }
+   },
+   "gemma31b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "74/74",
+     "rows": "21/24"
+    }
+   }
+  },
+  "Estimate_04.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "78/78",
+     "words": "78/78",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "23/23",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "7x5",
+      "1x6",
+      "19x10",
+      "1x3"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "two_amounts"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Partial",
+    "score": {
+     "numbers": "78/78",
+     "words": "78/78",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "21/23",
+     "text_not_in_file": [
+      "業ア語成ト",
+      "ホ"
+     ],
+     "groups_in_one_row": "0/1",
+     "tables": [
+      "41x18"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "78/78",
+     "words": "78/78",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "23/23",
+     "text_not_in_file": [
+      "\\\\\\",
+      "\\\\\\\\",
+      "\\\\\\\\",
+      "·",
+      "訊",
+      "•"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "3x2",
+      "7x5",
+      "19x9",
+      "1x6",
+      "1x3"
+     ],
+     "checks": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "78/78",
+     "words": "78/78",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "22/23",
+     "text_not_in_file": [
+      "$\\frac{",
+      "}{",
+      "}$",
+      "カ月",
+      "拔)",
+      "內訛",
+      "·",
+      "駅",
+      "昇",
+      "费",
+      "变换",
+      "识",
+      "·"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "2x2",
+      "7x5",
+      "1x6",
+      "21x9"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "69/78",
+     "words": "76/78",
+     "missing": [
+      "-8",
+      "-9",
+      "1",
+      "120000",
+      "29800",
+      "463800",
+      "87000"
+     ],
+     "not_in_truth": [],
+     "rows": "19/23",
+     "text_not_in_file": [
+      "月额",
+      "单",
+      "·順",
+      "·",
+      "·",
+      "变换",
+      "遗费",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "オ"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "7x5",
+      "20x12",
+      "1x6"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "78/78",
+     "words": "78/78",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/23",
+     "text_not_in_file": [
+      "\\8\\",
+      "\\)",
+      "·",
+      "·",
+      "·",
+      "·",
+      "資",
+      "·",
+      "·",
+      "すい\\)",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "3x2",
+      "7x5",
+      "1x6",
+      "19x5",
+      "19x4"
+     ],
+     "checks": []
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "59/78",
+     "words": "59/78",
+     "missing": [
+      "-0004",
+      "-0005",
+      "-004",
+      "-8",
+      "-9",
+      "03",
+      "1",
+      "21000",
+      "32000",
+      "42000",
+      "501",
+      "6000"
+     ],
+     "not_in_truth": [],
+     "rows": "16/23",
+     "text_not_in_file": [
+      "パ"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "7x6",
+      "1x6",
+      "20x8",
+      "1x4"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "78/78",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "23/23",
+     "text_not_in_file": [],
+     "sec": 86.2
+    }
+   },
+   "gemma31b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "78/78",
+     "rows": "19/23"
+    }
+   }
+  },
+  "Estimate_05.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "68/68",
+     "words": "68/68",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "18/18",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "1x6",
+      "1x6",
+      "19x4",
+      "19x5"
+     ],
+     "checks": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "68/68",
+     "words": "68/68",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "18/18",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "27x13"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "68/68",
+     "words": "68/68",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "16/18",
+     "text_not_in_file": [
+      "\\\\\\\\",
+      "![](images/page0image7.jpg)"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "4x2",
+      "19x5",
+      "19x4",
+      "2x6"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Fail",
+    "score": {
+     "numbers": "60/68",
+     "words": "60/68",
+     "missing": [
+      "1",
+      "10",
+      "100000",
+      "400",
+      "5",
+      "50",
+      "8600"
+     ],
+     "not_in_truth": [],
+     "rows": "14/18",
+     "text_not_in_file": [
+      "$\\underline{\\text{",
+      "}}$",
+      "カ月",
+      "\\n",
+      "\\n",
+      "\\n",
+      "ブ",
+      "\\nブ",
+      "\\n"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "3x2",
+      "3x2",
+      "2x6",
+      "19x5",
+      "19x4"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "59/68",
+     "words": "66/68",
+     "missing": [
+      "-0004",
+      "-0006",
+      "-0007",
+      "-5",
+      "-6",
+      "03",
+      "3",
+      "4"
+     ],
+     "not_in_truth": [
+      "1153",
+      "171",
+      "34%",
+      "405",
+      "741"
+     ],
+     "rows": "14/18",
+     "text_not_in_file": [
+      "·",
+      "额",
+      "额",
+      "费"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "2x6",
+      "19x5",
+      "5x3",
+      "19x4"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "68/68",
+     "words": "68/68",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "16/18",
+     "text_not_in_file": [
+      "·",
+      "\\5\\",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "4x4",
+      "3x6",
+      "19x5",
+      "19x4"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "68/68",
+     "words": "68/68",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "16/18",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "2x6",
+      "23x5",
+      "21x5"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "68/68",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "16/18",
+     "text_not_in_file": [
+      "か月"
+     ],
+     "sec": 59.1
+    }
+   },
+   "gemma31b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "67/68",
+     "rows": "14/18"
+    }
+   }
+  },
+  "Estimate_06(with discount).pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "73/73",
+     "words": "73/73",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "21/21",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "23x4",
+      "38x17"
+     ],
+     "checks": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "73/73",
+     "words": "73/73",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "21/21",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "35x16"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Fail",
+    "score": {
+     "numbers": "64/73",
+     "words": "64/73",
+     "missing": [
+      "-0006",
+      "-0007",
+      "-5",
+      "-6",
+      "03",
+      "3",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "19/21",
+     "text_not_in_file": [
+      "\\\\\\\\"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "36x10"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Fail",
+    "score": {
+     "numbers": "65/73",
+     "words": "65/73",
+     "missing": [
+      "-0006",
+      "-0007",
+      "-5",
+      "-6",
+      "03",
+      "3",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "19/21",
+     "text_not_in_file": [
+      "\\n",
+      "\\n",
+      "稅",
+      "稅",
+      "\\n",
+      "稅",
+      "稅",
+      "ブ",
+      "內",
+      "ブ",
+      "パ",
+      "パ",
+      "ブ",
+      "パ",
+      "\\n"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "6x4",
+      "2x6",
+      "25x8"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "57/73",
+     "words": "71/73",
+     "missing": [
+      "-0006",
+      "-0007",
+      "-001",
+      "-5",
+      "-6",
+      "0",
+      "03",
+      "1",
+      "1100",
+      "1500",
+      "18000",
+      "3"
+     ],
+     "not_in_truth": [
+      "160"
+     ],
+     "rows": "16/21",
+     "text_not_in_file": [
+      "费",
+      "额",
+      "费用",
+      "额",
+      "费",
+      "费",
+      "费",
+      "·",
+      "费",
+      "·",
+      "费·",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "23x4",
+      "2x6",
+      "23x5"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "73/73",
+     "words": "73/73",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [
+      "·",
+      "\\5\\",
+      "·",
+      "〜",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "4x5",
+      "3x6",
+      "23x5",
+      "23x4"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "70/73",
+     "words": "70/73",
+     "missing": [
+      "18",
+      "27000",
+      "42000"
+     ],
+     "not_in_truth": [],
+     "rows": "19/21",
+     "text_not_in_file": [],
+     "groups_in_one_row": "2/2",
+     "tables": [
+      "2x6",
+      "26x5",
+      "22x5"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "73/73",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [
+      "令",
+      "カ月"
+     ],
+     "sec": 102.5
+    }
+   },
+   "gemma31b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "73/73",
+     "rows": "19/21"
+    }
+   }
+  },
+  "Estimate_07.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "51/51",
+     "words": "51/51",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "13/13",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "6x5",
+      "1x6",
+      "18x10",
+      "1x3"
+     ],
+     "checks": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "50/51",
+     "words": "50/51",
+     "missing": [
+      "32000"
+     ],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "38x18"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "50/51",
+     "words": "50/51",
+     "missing": [
+      "-0005"
+     ],
+     "not_in_truth": [],
+     "rows": "13/13",
+     "text_not_in_file": [
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x10",
+      "6x5",
+      "18x10",
+      "1x6",
+      "1x3",
+      "3x1"
+     ],
+     "checks": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "50/51",
+     "words": "50/51",
+     "missing": [
+      "-0005"
+     ],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [
+      "有效期",
+      "☐",
+      "拔)",
+      "內",
+      "·",
+      "ブ"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x4",
+      "6x5",
+      "1x6",
+      "19x9",
+      "3x1"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "35/51",
+     "words": "51/51",
+     "missing": [
+      "-0006",
+      "-0007",
+      "-005",
+      "03",
+      "1",
+      "11",
+      "12",
+      "2025",
+      "308800",
+      "3200",
+      "339680",
+      "5980"
+     ],
+     "not_in_truth": [],
+     "rows": "0/13",
+     "text_not_in_file": [
+      "·",
+      "销1",
+      "费记",
+      "·"
+     ],
+     "groups_in_one_row": "0/1",
+     "tables": [
+      "13x31"
+     ],
+     "checks": []
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "51/51",
+     "words": "51/51",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [
+      "\\)",
+      "·",
+      "\\)",
+      "·",
+      "·",
+      "\\)",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x5",
+      "5x5",
+      "1x6",
+      "18x10"
+     ],
+     "checks": []
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "50/51",
+     "words": "50/51",
+     "missing": [
+      "276800"
+     ],
+     "not_in_truth": [],
+     "rows": "11/13",
+     "text_not_in_file": [],
+     "groups_in_one_row": "0/1",
+     "tables": [
+      "5x5",
+      "12x7",
+      "6x4",
+      "17x10",
+      "1x4"
+     ],
+     "checks": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "51/51",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "13/13",
+     "text_not_in_file": [
+      "markdown"
+     ],
+     "sec": 76.1
+    }
+   },
+   "gemma31b": {
+    "band": "Fail",
+    "score": {
+     "numbers": "51/51",
+     "rows": "9/13"
+    }
+   }
+  },
+  "Estimate_08(with discount).pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "131/131",
+     "words": "131/131",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "34/34",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "16x5",
+      "1x6",
+      "18x10",
+      "1x3"
+     ],
+     "checks": []
+    }
+   },
+   "plumber": {
+    "band": "Partial",
+    "score": {
+     "numbers": "131/131",
+     "words": "131/131",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "29/34",
+     "text_not_in_file": [],
+     "groups_in_one_row": "0/1",
+     "tables": [
+      "47x17"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "131/131",
+     "words": "131/131",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "34/34",
+     "text_not_in_file": [
+      "![](images/page0image5.jpg)"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x5",
+      "16x5",
+      "18x10",
+      "3x3",
+      "1x6"
+     ],
+     "checks": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "131/131",
+     "words": "131/131",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "33/34",
+     "text_not_in_file": [
+      "费",
+      "计",
+      "拔",
+      "稅",
+      "內",
+      "·",
+      "\\n",
+      "\\n",
+      "\\n",
+      "\\n",
+      "\\n",
+      "\\n"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x9",
+      "16x5",
+      "1x6",
+      "18x9",
+      "2x3"
+     ],
+     "checks": []
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "65/131",
+     "words": "131/131",
+     "missing": [
+      "-0006",
+      "-0007",
+      "-001",
+      "-004",
+      "-008",
+      "-009",
+      "-010",
+      "-07",
+      "03",
+      "1",
+      "10",
+      "1011800"
+     ],
+     "not_in_truth": [
+      "025"
+     ],
+     "rows": "18/34",
+     "text_not_in_file": [
+      "月额",
+      "ピ",
+      "艦否凶院",
+      "院费常",
+      "器",
+      "卸",
+      "现金器",
+      ".\"\".",
+      "場条前",
+      "民効件納支有",
+      "一",
+      "ピ"
+     ],
+     "groups_in_one_row": "0/1",
+     "tables": [
+      "16x5",
+      "4x13",
+      "8x2",
+      "19x10"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "127/131",
+     "words": "130/131",
+     "missing": [
+      "10",
+      "11",
+      "2025",
+      "24"
+     ],
+     "not_in_truth": [],
+     "rows": "28/34",
+     "text_not_in_file": [
+      "〕",
+      "\\)",
+      "\\)",
+      "\\)",
+      "·",
+      "·",
+      "·",
+      "\\)",
+      "·",
+      "\\)",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "16x5",
+      "1x6",
+      "18x5",
+      "18x4"
+     ],
+     "checks": []
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "94/131",
+     "words": "94/131",
+     "missing": [
+      "-0007",
+      "-004",
+      "-07",
+      "1",
+      "1011800",
+      "12000",
+      "2",
+      "21000",
+      "211000",
+      "3",
+      "3000",
+      "32000"
+     ],
+     "not_in_truth": [],
+     "rows": "24/34",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "15x5",
+      "1x6",
+      "21x6"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "131/131",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "33/34",
+     "text_not_in_file": [
+      "令"
+     ],
+     "sec": 119.3
+    }
+   },
+   "gemma31b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "131/131",
+     "rows": "28/34"
+    }
+   }
+  },
+  "Estimate_09(with branches).pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "112/112",
+     "words": "112/112",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "27/27",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "7x5",
+      "1x6",
+      "20x10",
+      "1x3"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Fail",
+    "score": {
+     "numbers": "100/112",
+     "words": "100/112",
+     "missing": [
+      "21000",
+      "211000",
+      "32000",
+      "42000",
+      "44000",
+      "6000"
+     ],
+     "not_in_truth": [
+      "2100",
+      "21100",
+      "4200",
+      "4400",
+      "600"
+     ],
+     "rows": "15/27",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "40x16"
+     ],
+     "checks": [
+      "row_math",
+      "row_math",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "112/112",
+     "words": "112/112",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "27/27",
+     "text_not_in_file": [
+      "カ月",
+      "·",
+      "Theimageprovidediscompletelyblank,withnovisibletext,f",
+      "ures,orcontenttoextract",
+      "herefore,thereisnoOCRresulttooutput."
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x2",
+      "7x5",
+      "20x10",
+      "1x6",
+      "1x3",
+      "1x1"
+     ],
+     "checks": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "112/112",
+     "words": "112/112",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "25/27",
+     "text_not_in_file": [
+      "フ",
+      "ビニ",
+      "カ月",
+      "拔",
+      "☐",
+      "內訛",
+      "葬",
+      "ヘ",
+      "·",
+      "万"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x2",
+      "7x5",
+      "1x6",
+      "20x9",
+      "1x3"
+     ],
+     "checks": []
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "25/112",
+     "words": "108/112",
+     "missing": [
+      "-0003",
+      "-001",
+      "-002",
+      "-003",
+      "-004",
+      "-008",
+      "-10",
+      "-5",
+      "03",
+      "1",
+      "12000",
+      "126000"
+     ],
+     "not_in_truth": [],
+     "rows": "6/27",
+     "text_not_in_file": [
+      "エ",
+      "錄"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "8x5",
+      "1x12",
+      "5x1",
+      "36x12"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum",
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "112/112",
+     "words": "112/112",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "26/27",
+     "text_not_in_file": [
+      "社\\)",
+      "\\)",
+      "·",
+      "·",
+      "·",
+      "·",
+      "\\)",
+      "·",
+      "\\)",
+      "·",
+      "\\)",
+      "\\+",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x2",
+      "7x5",
+      "1x6",
+      "12x10",
+      "7x4",
+      "7x5"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "105/112",
+     "words": "105/112",
+     "missing": [
+      "-001",
+      "-002",
+      "-10",
+      "-5",
+      "1385800",
+      "18",
+      "27000"
+     ],
+     "not_in_truth": [],
+     "rows": "24/27",
+     "text_not_in_file": [
+      "<tdcolspan",
+      "eaut",
+      "or'ss",
+      "natureishere."
+     ],
+     "groups_in_one_row": "0/1",
+     "tables": [
+      "7x6",
+      "24x9",
+      "0x0"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "112/112",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "27/27",
+     "text_not_in_file": [
+      "ヶ",
+      "©",
+      "©",
+      "©",
+      "(空白ページ"
+     ],
+     "sec": 229.3
+    }
+   },
+   "gemma31b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "112/112",
+     "rows": "20/27"
+    }
+   }
+  },
+  "Estimate_10(with branches).pdf": {
+   "camelot": {
+    "band": "Partial",
+    "score": {
+     "numbers": "129/133",
+     "words": "129/133",
+     "missing": [
+      "1",
+      "2",
+      "3"
+     ],
+     "not_in_truth": [],
+     "rows": "30/33",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "3x2",
+      "6x5",
+      "1x6",
+      "29x12"
+     ],
+     "checks": [
+      "row_math",
+      "row_math"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Partial",
+    "score": {
+     "numbers": "133/133",
+     "words": "133/133",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "29/33",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "51x15"
+     ],
+     "checks": [
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "132/133",
+     "words": "132/133",
+     "missing": [
+      "050"
+     ],
+     "not_in_truth": [],
+     "rows": "32/33",
+     "text_not_in_file": [],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x2",
+      "5x3",
+      "6x5",
+      "27x9",
+      "1x6",
+      "1x3",
+      "1x1"
+     ],
+     "checks": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "132/133",
+     "words": "132/133",
+     "missing": [
+      "9600"
+     ],
+     "not_in_truth": [
+      "9800"
+     ],
+     "rows": "31/33",
+     "text_not_in_file": [
+      "\\n",
+      "☐月额费",
+      "积·",
+      "準額",
+      "拔)",
+      "內訛",
+      "投",
+      "換",
+      "投",
+      "換",
+      "投",
+      "·"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x4",
+      "2x2",
+      "2x2",
+      "6x5",
+      "1x6",
+      "26x10",
+      "1x3"
+     ],
+     "checks": [
+      "total_sum"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "114/133",
+     "words": "129/133",
+     "missing": [
+      "-0006",
+      "-0007",
+      "-003",
+      "03",
+      "100%",
+      "144000",
+      "2",
+      "207460",
+      "21000",
+      "2282060",
+      "3",
+      "42000"
+     ],
+     "not_in_truth": [
+      "06000",
+      "1.600"
+     ],
+     "rows": "26/33",
+     "text_not_in_file": [
+      "单佰",
+      "叶",
+      "·",
+      "单佰",
+      "叶1",
+      "11G",
+      "费",
+      "·",
+      "[ブ",
+      "·",
+      "オ",
+      "·",
+      "费",
+      "オ",
+      "·"
+     ],
+     "groups_in_one_row": "0/1",
+     "tables": [
+      "35x13",
+      "4x4",
+      "7x5",
+      "5x4"
+     ],
+     "checks": [
+      "row_math",
+      "total_sum",
+      "total_sum",
+      "total_sum",
+      "total_sum",
+      "total_sum"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "133/133",
+     "words": "133/133",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "33/33",
+     "text_not_in_file": [
+      "責",
+      "·",
+      "\\)",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ],
+     "groups_in_one_row": "1/1",
+     "tables": [
+      "4x2",
+      "6x5",
+      "2x6",
+      "27x10"
+     ],
+     "checks": []
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "130/133",
+     "words": "130/133",
+     "missing": [
+      "1476000",
+      "2074600",
+      "598600"
+     ],
+     "not_in_truth": [],
+     "rows": "31/33",
+     "text_not_in_file": [],
+     "groups_in_one_row": "0/1",
+     "tables": [],
+     "checks": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "133/133",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "33/33",
+     "text_not_in_file": [
+      "令",
+      "ア",
+      "ア"
+     ],
+     "sec": 177.5
+    }
+   },
+   "gemma31b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "133/133",
+     "rows": "31/33"
+    }
+   }
+  },
+  "Basic.pdf": {
+   "camelot": {
+    "band": "Partial",
+    "score": {
+     "numbers": "38/38",
+     "words": "38/38",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "7/10",
+     "text_not_in_file": []
+    }
+   },
+   "plumber": {
+    "band": "Fail",
+    "score": {
+     "numbers": "27/38",
+     "words": "27/38",
+     "missing": [
+      "-01",
+      "-03",
+      "-08",
+      "2022",
+      "27500",
+      "54000",
+      "5500",
+      "81500"
+     ],
+     "not_in_truth": [],
+     "rows": "5/10",
+     "text_not_in_file": []
+    }
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "38/38",
+     "words": "38/38",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/10",
+     "text_not_in_file": [
+      "OOO",
+      "OF![](images/page0image",
+      ".jpg)"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Fail",
+    "score": {
+     "numbers": "30/38",
+     "words": "30/38",
+     "missing": [
+      "10%",
+      "2",
+      "2022",
+      "27500",
+      "54000",
+      "8%",
+      "81500",
+      "9"
+     ],
+     "not_in_truth": [
+      "1042",
+      "1134",
+      "279",
+      "377"
+     ],
+     "rows": "6/10",
+     "text_not_in_file": [
+      "☐",
+      "☐",
+      "OOO"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "33/38",
+     "words": "38/38",
+     "missing": [
+      "1234567",
+      "2",
+      "2022",
+      "81500",
+      "9"
+     ],
+     "not_in_truth": [],
+     "rows": "8/10",
+     "text_not_in_file": [
+      "OOO",
+      "OF",
+      "减",
+      "减"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "38/38",
+     "words": "38/38",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/10",
+     "text_not_in_file": [
+      "〇",
+      "\\0",
+      "OF"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Pass",
+    "score": {
+     "numbers": "38/38",
+     "words": "38/38",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/10",
+     "text_not_in_file": [
+      "OF"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "38/38",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/10",
+     "text_not_in_file": [
+      "〇〇〇",
+      "とお",
+      "よろ"
+     ],
+     "sec": 75.9
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "construction_estimate_discount_available.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "36/36",
+     "words": "36/36",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "8/8",
+     "text_not_in_file": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "36/36",
+     "words": "36/36",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "8/8",
+     "text_not_in_file": []
+    }
+   },
+   "mineru": {
+    "band": "Fail",
+    "score": {
+     "numbers": "34/36",
+     "words": "34/36",
+     "missing": [
+      "15",
+      "5"
+     ],
+     "not_in_truth": [],
+     "rows": "4/8",
+     "text_not_in_file": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "35/36",
+     "words": "35/36",
+     "missing": [
+      "4730000"
+     ],
+     "not_in_truth": [],
+     "rows": "6/8",
+     "text_not_in_file": [
+      "单"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "25/36",
+     "words": "36/36",
+     "missing": [
+      "-0000",
+      "-200000",
+      "03",
+      "1000000",
+      "15",
+      "2026",
+      "30",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "5/8",
+     "text_not_in_file": [
+      "力",
+      "值",
+      "值",
+      "值"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "36/36",
+     "words": "36/36",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "6/8",
+     "text_not_in_file": []
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "36/36",
+     "words": "36/36",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "6/8",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "36/36",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "6/8",
+     "text_not_in_file": [
+      "〜"
+     ],
+     "sec": 75.2
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "construction_estimate_with_cost_calculation.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "11/11",
+     "text_not_in_file": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "11/11",
+     "text_not_in_file": []
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/11",
+     "text_not_in_file": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "11/11",
+     "text_not_in_file": [
+      "舖增",
+      "舖增",
+      "☑",
+      "单",
+      "單佰",
+      "內裝"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "32/42",
+     "words": "42/42",
+     "missing": [
+      "1",
+      "10%",
+      "2",
+      "20%",
+      "2026",
+      "30",
+      "385000",
+      "3850000",
+      "4"
+     ],
+     "not_in_truth": [
+      "1500"
+     ],
+     "rows": "8/11",
+     "text_not_in_file": [
+      "舖增",
+      "舖增"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/11",
+     "text_not_in_file": []
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "41/42",
+     "words": "41/42",
+     "missing": [
+      "4235000"
+     ],
+     "not_in_truth": [],
+     "rows": "8/11",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/11",
+     "text_not_in_file": [],
+     "sec": 72.3
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "estimate-of-construction.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "16/16",
+     "text_not_in_file": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "16/16",
+     "text_not_in_file": []
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "11",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "13/16",
+     "text_not_in_file": [
+      "单",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "11",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [
+      "1061",
+      "26%",
+      "496",
+      "590",
+      "749"
+     ],
+     "rows": "13/16",
+     "text_not_in_file": [
+      "单",
+      "^{",
+      "}$",
+      "ポ",
+      "ポ",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "60/76",
+     "words": "71/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "1",
+      "11",
+      "2",
+      "2026",
+      "42",
+      "55",
+      "68",
+      "95"
+     ],
+     "not_in_truth": [
+      "1131",
+      "29%",
+      "464",
+      "563",
+      "785"
+     ],
+     "rows": "5/16",
+     "text_not_in_file": [
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "额"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": [
+      "·",
+      "\\8\\1",
+      "·",
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": [
+      "付"
+     ],
+     "sec": 36.9
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "estimate_details_of_statutory_welfare_expenses.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": []
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "40/42",
+     "words": "40/42",
+     "missing": [
+      "-1",
+      "-8"
+     ],
+     "not_in_truth": [],
+     "rows": "11/13",
+     "text_not_in_file": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": []
+    }
+   },
+   "ppst": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [
+      "內",
+      "內"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "13/13",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [],
+     "sec": 208.0
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "estimate_template1_1.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "48/48",
+     "words": "48/48",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "14/14",
+     "text_not_in_file": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "48/48",
+     "words": "48/48",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "14/14",
+     "text_not_in_file": []
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "44/48",
+     "words": "44/48",
+     "missing": [
+      "-02",
+      "-09",
+      "1234567",
+      "2022"
+     ],
+     "not_in_truth": [
+      "7280"
+     ],
+     "rows": "13/14",
+     "text_not_in_file": [
+      "![](im",
+      "ges/page0",
+      "mage",
+      ".jpg)",
+      "![](images/page",
+      "image5.jpg)",
+      "OOO",
+      "![](images/page0image9.jpg)"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Fail",
+    "score": {
+     "numbers": "42/48",
+     "words": "42/48",
+     "missing": [
+      "-02",
+      "-09",
+      "0",
+      "10",
+      "1234567",
+      "2022"
+     ],
+     "not_in_truth": [
+      "100",
+      "191",
+      "192",
+      "237",
+      "294",
+      "348",
+      "354",
+      "406",
+      "447",
+      "505",
+      "597"
+     ],
+     "rows": "12/14",
+     "text_not_in_file": [
+      "テ",
+      "OOO",
+      "对",
+      "对"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "37/48",
+     "words": "48/48",
+     "missing": [
+      "-00",
+      "-02",
+      "-09",
+      "0",
+      "11000",
+      "1234567",
+      "2022",
+      "2200",
+      "286200",
+      "32",
+      "5"
+     ],
+     "not_in_truth": [
+      "-000",
+      "128",
+      "133",
+      "189",
+      "256",
+      "320",
+      "324",
+      "388",
+      "431",
+      "483",
+      "579"
+     ],
+     "rows": "11/14",
+     "text_not_in_file": [
+      "テ",
+      "OOO",
+      "额",
+      "额",
+      "·",
+      "·",
+      "..."
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "47/48",
+     "words": "47/48",
+     "missing": [
+      "286200"
+     ],
+     "not_in_truth": [
+      "286.200"
+     ],
+     "rows": "14/14",
+     "text_not_in_file": [
+      "\\0",
+      "OF",
+      "·",
+      "·",
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "47/48",
+     "words": "47/48",
+     "missing": [
+      "0"
+     ],
+     "not_in_truth": [],
+     "rows": "4/14",
+     "text_not_in_file": [
+      "0OOO"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "48/48",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "14/14",
+     "text_not_in_file": [],
+     "sec": 45.0
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "r4_02_quote_borderless.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "words": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "21/21",
+     "text_not_in_file": [
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "words": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "21/21",
+     "text_not_in_file": [
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "words": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [
+      "粋"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "106/111",
+     "words": "106/111",
+     "missing": [
+      "10",
+      "120",
+      "2",
+      "6",
+      "7"
+     ],
+     "not_in_truth": [],
+     "rows": "15/21",
+     "text_not_in_file": [
+      "纳入场",
+      "粧",
+      "有效",
+      "•"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Partial",
+    "score": {
+     "numbers": "105/111",
+     "words": "111/111",
+     "missing": [
+      "-50000",
+      "10%",
+      "207340",
+      "2073400",
+      "2123400",
+      "2280740"
+     ],
+     "not_in_truth": [
+      "1027",
+      "11%",
+      "1163",
+      "316",
+      "397"
+     ],
+     "rows": "19/21",
+     "text_not_in_file": [
+      "·",
+      "单",
+      "顏",
+      "查",
+      "•",
+      "•",
+      "•"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "words": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [
+      "\\\\",
+      "\\9\\",
+      "印",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "98/111",
+     "words": "98/111",
+     "missing": [
+      "-0023",
+      "-14",
+      "-30000",
+      "-5442",
+      "-7810",
+      "-7811",
+      "-9",
+      "03",
+      "108",
+      "3",
+      "5"
+     ],
+     "not_in_truth": [],
+     "rows": "6/21",
+     "text_not_in_file": [
+      "回"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [],
+     "sec": 53.7
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "r4_03_price_ruled.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "157/157",
+     "words": "157/157",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "25/25",
+     "text_not_in_file": [
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "‧",
+      "∕",
+      "∕",
+      "‧",
+      "∕",
+      "⻄",
+      "‧"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "157/157",
+     "words": "157/157",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "24/25",
+     "text_not_in_file": [
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "∕",
+      "‧",
+      "∕",
+      "∕",
+      "‧",
+      "∕",
+      "⻄",
+      "‧"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "157/157",
+     "words": "157/157",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "25/25",
+     "text_not_in_file": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "157/157",
+     "words": "157/157",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "25/25",
+     "text_not_in_file": [
+      "顏",
+      "屏",
+      "屏",
+      "屏",
+      "屏",
+      "屏",
+      "屏",
+      "屏",
+      "屏",
+      "屏",
+      "屏"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "110/157",
+     "words": "157/157",
+     "missing": [
+      "-500",
+      "-700",
+      "1",
+      "10",
+      "12",
+      "2",
+      "2026",
+      "228000",
+      "26",
+      "3",
+      "31000",
+      "35000"
+     ],
+     "not_in_truth": [],
+     "rows": "7/25",
+     "text_not_in_file": [
+      "顏",
+      "顏",
+      "顏",
+      "顏",
+      "顏",
+      "·",
+      "顏"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "156/157",
+     "words": "156/157",
+     "missing": [
+      "228000"
+     ],
+     "not_in_truth": [
+      "28000"
+     ],
+     "rows": "19/25",
+     "text_not_in_file": [
+      "\\)",
+      "·",
+      "〜\\",
+      "〜",
+      "·",
+      "K\\",
+      "K\\"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "142/157",
+     "words": "142/157",
+     "missing": [
+      "-020",
+      "-021",
+      "1",
+      "38000",
+      "42000",
+      "472800",
+      "60000",
+      "6800"
+     ],
+     "not_in_truth": [],
+     "rows": "21/25",
+     "text_not_in_file": [
+      "<td"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "157/157",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "25/25",
+     "text_not_in_file": [],
+     "sec": 284.5
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "r4_04_two_column.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "90/90",
+     "words": "90/90",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/22",
+     "text_not_in_file": [
+      "‧",
+      "⻑",
+      "‧"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "90/90",
+     "words": "90/90",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/22",
+     "text_not_in_file": [
+      "‧",
+      "⻑",
+      "‧"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Fail",
+    "score": {
+     "numbers": "90/90",
+     "words": "90/90",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/22",
+     "text_not_in_file": [
+      "秘"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Fail",
+    "score": {
+     "numbers": "90/90",
+     "words": "90/90",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/22",
+     "text_not_in_file": [
+      "秘"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "90/90",
+     "words": "90/90",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/22",
+     "text_not_in_file": [
+      "·",
+      "别",
+      "ロ",
+      "秘"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Fail",
+    "score": {
+     "numbers": "90/90",
+     "words": "90/90",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/22",
+     "text_not_in_file": [
+      "秘",
+      "ー",
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "90/90",
+     "words": "90/90",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/22",
+     "text_not_in_file": [
+      "秘"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Fail",
+    "score": {
+     "numbers": "90/90",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/22",
+     "text_not_in_file": [
+      "秘"
+     ],
+     "sec": 167.5
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h01_scan_skew.pdf": {
+   "camelot": {
+    "band": "NA",
+    "score": null
+   },
+   "plumber": {
+    "band": "NA",
+    "score": null
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "11",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "13/16",
+     "text_not_in_file": [
+      "单",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "11",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [
+      "1054",
+      "26%",
+      "488",
+      "585",
+      "740"
+     ],
+     "rows": "13/16",
+     "text_not_in_file": [
+      "单",
+      "^{{",
+      "}}$",
+      "^{{",
+      "}}$",
+      "^{{",
+      "}}$",
+      "^{{",
+      "}}$"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "67/76",
+     "words": "75/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "1",
+      "11",
+      "2",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "9/16",
+     "text_not_in_file": [
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "额"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": [
+      "エ",
+      "·",
+      "\\8\\1",
+      "·",
+      "\\)"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": [],
+     "sec": 54.3
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h03_photo.pdf": {
+   "camelot": {
+    "band": "NA",
+    "score": null
+   },
+   "plumber": {
+    "band": "NA",
+    "score": null
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "41/42",
+     "words": "41/42",
+     "missing": [
+      "1174883"
+     ],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [
+      "內",
+      "內"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Partial",
+    "score": {
+     "numbers": "41/42",
+     "words": "42/42",
+     "missing": [
+      "1174883"
+     ],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [
+      "单"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Fail",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "8/13",
+     "text_not_in_file": [
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/13",
+     "text_not_in_file": [],
+     "sec": 302.9
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h04_lowres_100dpi.pdf": {
+   "camelot": {
+    "band": "NA",
+    "score": null
+   },
+   "plumber": {
+    "band": "NA",
+    "score": null
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "10/11",
+     "text_not_in_file": [
+      "单"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "41/42",
+     "words": "41/42",
+     "missing": [
+      "4235000"
+     ],
+     "not_in_truth": [],
+     "rows": "11/11",
+     "text_not_in_file": [
+      "舖增",
+      "舖增",
+      "☑",
+      "项",
+      "单",
+      "单佃",
+      "额",
+      "內裝"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "35/42",
+     "words": "41/42",
+     "missing": [
+      "-0000",
+      "000",
+      "1",
+      "10%",
+      "385000",
+      "3850000",
+      "400000"
+     ],
+     "not_in_truth": [
+      "400.000"
+     ],
+     "rows": "7/11",
+     "text_not_in_file": [
+      "舖增",
+      "舖增",
+      "力",
+      "额",
+      "项",
+      "额"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/11",
+     "text_not_in_file": []
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "42/42",
+     "words": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/11",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "42/42",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "9/11",
+     "text_not_in_file": [],
+     "sec": 62.9
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "r5_02_leave_form_scan.pdf": {
+   "camelot": {
+    "band": "NA",
+    "score": null
+   },
+   "plumber": {
+    "band": "NA",
+    "score": null
+   },
+   "mineru": {
+    "band": "NA",
+    "score": null
+   },
+   "paddle_vl": {
+    "band": "NA",
+    "score": null
+   },
+   "ppst": {
+    "band": "NA",
+    "score": null
+   },
+   "yomitoku": {
+    "band": "NA",
+    "score": null
+   },
+   "hunyuan": {
+    "band": "NA",
+    "score": null
+   },
+   "qwen27b": {
+    "band": "NA",
+    "score": null
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "r5_03_quote_scan.pdf": {
+   "camelot": {
+    "band": "NA",
+    "score": null
+   },
+   "plumber": {
+    "band": "NA",
+    "score": null
+   },
+   "mineru": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "words": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [
+      "粧"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "words": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [
+      "粧",
+      "效"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Partial",
+    "score": {
+     "numbers": "105/111",
+     "words": "111/111",
+     "missing": [
+      "-50000",
+      "10%",
+      "207340",
+      "2073400",
+      "2123400",
+      "2280740"
+     ],
+     "not_in_truth": [
+      "1014",
+      "11%",
+      "1150",
+      "335",
+      "415"
+     ],
+     "rows": "17/21",
+     "text_not_in_file": [
+      "·",
+      "单",
+      "单",
+      "顏",
+      "查費",
+      "•",
+      "·"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "words": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [
+      "\\\\",
+      "\\9\\",
+      "印",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "98/111",
+     "words": "98/111",
+     "missing": [
+      "-0023",
+      "-14",
+      "-30000",
+      "-5442",
+      "-7810",
+      "-7811",
+      "-9",
+      "03",
+      "108",
+      "3",
+      "5"
+     ],
+     "not_in_truth": [],
+     "rows": "6/21",
+     "text_not_in_file": [
+      "回"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "111/111",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "20/21",
+     "text_not_in_file": [],
+     "sec": 97.7
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h02_fax_bw.pdf": {
+   "camelot": {
+    "band": "NA",
+    "score": null
+   },
+   "plumber": {
+    "band": "NA",
+    "score": null
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "35/36",
+     "words": "35/36",
+     "missing": [
+      "-200000"
+     ],
+     "not_in_truth": [
+      "200000"
+     ],
+     "rows": "6/8",
+     "text_not_in_file": [
+      "稿",
+      "×",
+      "单"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "34/36",
+     "words": "34/36",
+     "missing": [
+      "-200000",
+      "4730000"
+     ],
+     "not_in_truth": [
+      "200000"
+     ],
+     "rows": "8/8",
+     "text_not_in_file": [
+      "植將",
+      "看",
+      "☑",
+      "单",
+      "類"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "30/36",
+     "words": "35/36",
+     "missing": [
+      "-200000",
+      "15",
+      "2026",
+      "30",
+      "4"
+     ],
+     "not_in_truth": [
+      "200000"
+     ],
+     "rows": "7/8",
+     "text_not_in_file": [
+      "植需",
+      "电话器",
+      "力",
+      "单",
+      "单",
+      "值",
+      "额"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "35/36",
+     "words": "35/36",
+     "missing": [
+      "-200000"
+     ],
+     "not_in_truth": [
+      "200000"
+     ],
+     "rows": "6/8",
+     "text_not_in_file": [
+      "ヵ"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "32/36",
+     "words": "32/36",
+     "missing": [
+      "-200000",
+      "10%",
+      "430000",
+      "4300000"
+     ],
+     "not_in_truth": [],
+     "rows": "5/8",
+     "text_not_in_file": [
+      "若",
+      "ヵ",
+      "</"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "35/36",
+     "missing": [
+      "-200000"
+     ],
+     "not_in_truth": [
+      "200000"
+     ],
+     "rows": "6/8",
+     "text_not_in_file": [],
+     "sec": 146.8
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h05_rotated90.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "48/48",
+     "words": "48/48",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "14/14",
+     "text_not_in_file": [
+      "社会式",
+      "※"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Fail",
+    "score": {
+     "numbers": "48/48",
+     "words": "48/48",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "4/14",
+     "text_not_in_file": [
+      "社",
+      "※",
+      "株"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Fail",
+    "score": {
+     "numbers": "35/48",
+     "words": "35/48",
+     "missing": [
+      "-00",
+      "-0000",
+      "-02",
+      "-09",
+      "-4567",
+      "0",
+      "00",
+      "123",
+      "1234567",
+      "2022",
+      "30",
+      "7"
+     ],
+     "not_in_truth": [],
+     "rows": "11/14",
+     "text_not_in_file": [
+      "年金比茶",
+      "≠"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Fail",
+    "score": {
+     "numbers": "36/48",
+     "words": "36/48",
+     "missing": [
+      "-02",
+      "-09",
+      "-4567",
+      "0",
+      "10",
+      "123",
+      "1234567",
+      "16500",
+      "2022",
+      "26400",
+      "30",
+      "7"
+     ],
+     "not_in_truth": [
+      "1238",
+      "1342",
+      "503",
+      "596"
+     ],
+     "rows": "9/14",
+     "text_not_in_file": [
+      "OOOE",
+      "对",
+      "对"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "37/48",
+     "words": "48/48",
+     "missing": [
+      "-00",
+      "-02",
+      "-09",
+      "0",
+      "11000",
+      "1234567",
+      "2022",
+      "2200",
+      "286200",
+      "32",
+      "5"
+     ],
+     "not_in_truth": [
+      "-000",
+      "126",
+      "132",
+      "183",
+      "249",
+      "315",
+      "318",
+      "383",
+      "429",
+      "481",
+      "578"
+     ],
+     "rows": "11/14",
+     "text_not_in_file": [
+      "土",
+      "テ",
+      "求",
+      "OOO",
+      "额",
+      "·",
+      "·"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Fail",
+    "score": {
+     "numbers": "47/48",
+     "words": "47/48",
+     "missing": [
+      "880"
+     ],
+     "not_in_truth": [
+      "088"
+     ],
+     "rows": "4/14",
+     "text_not_in_file": [
+      "\\0",
+      "OF",
+      "一勝·",
+      "·",
+      "\\)·",
+      "※",
+      "\\)\\",
+      "\\)"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "36/48",
+     "words": "36/48",
+     "missing": [
+      "09",
+      "1",
+      "10",
+      "2",
+      "20",
+      "2022",
+      "286200",
+      "30",
+      "5"
+     ],
+     "not_in_truth": [],
+     "rows": "5/14",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "48/48",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "14/14",
+     "text_not_in_file": [
+      "↓",
+      "Of",
+      "↓",
+      "〇",
+      "カ",
+      "も"
+     ],
+     "sec": 321.6
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h08_watermark_seal.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "16/16",
+     "text_not_in_file": [
+      "止",
+      "禁",
+      "製",
+      "複",
+      "‧",
+      "社外秘‧複製禁止",
+      "承認"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Partial",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "12/16",
+     "text_not_in_file": [
+      "止",
+      "禁",
+      "製",
+      "複",
+      "‧",
+      "‧",
+      "秘",
+      "外"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "11",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "13/16",
+     "text_not_in_file": [
+      "![](images/page0image",
+      ".jpg)",
+      "单",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "承認"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "70/76",
+     "words": "70/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "0",
+      "11",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [
+      "1020",
+      "1061",
+      "1282",
+      "13%",
+      "1449",
+      "26%",
+      "496",
+      "598",
+      "749",
+      "854"
+     ],
+     "rows": "13/16",
+     "text_not_in_file": [
+      "单",
+      "单价",
+      "额",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "承認"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "59/76",
+     "words": "67/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "1",
+      "11",
+      "160895",
+      "1608950",
+      "2",
+      "2026",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "not_in_truth": [
+      "1148",
+      "1608",
+      "30%",
+      "468",
+      "575",
+      "788",
+      "895",
+      "950"
+     ],
+     "rows": "5/16",
+     "text_not_in_file": [
+      "·",
+      "兑",
+      "·",
+      "·",
+      "·",
+      "承認",
+      "额"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "73/76",
+     "words": "73/76",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845"
+     ],
+     "not_in_truth": [
+      "1608",
+      "1769",
+      "845",
+      "895",
+      "950"
+     ],
+     "rows": "15/16",
+     "text_not_in_file": [
+      "·",
+      "\\8\\1",
+      "·",
+      "·",
+      "承認"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "58/76",
+     "words": "58/76",
+     "missing": [
+      "-0023",
+      "-1",
+      "-1104",
+      "-1234",
+      "-2026",
+      "-5678",
+      "-5679",
+      "-8",
+      "03",
+      "11",
+      "160",
+      "160895"
+     ],
+     "not_in_truth": [],
+     "rows": "10/16",
+     "text_not_in_file": [
+      "承認"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": [
+      "複製禁止",
+      "承認"
+     ],
+     "sec": 134.7
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h09_vertical_kanji_numbers.pdf": {
+   "camelot": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/6",
+     "words": "0/6",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845",
+      "180000",
+      "285600",
+      "85000"
+     ],
+     "not_in_truth": []
+    }
+   },
+   "plumber": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/6",
+     "words": "0/6",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845",
+      "180000",
+      "285600",
+      "85000"
+     ],
+     "not_in_truth": []
+    }
+   },
+   "mineru": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/6",
+     "words": "0/6",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845",
+      "180000",
+      "285600",
+      "85000"
+     ],
+     "not_in_truth": []
+    }
+   },
+   "paddle_vl": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/6",
+     "words": "0/6",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845",
+      "180000",
+      "285600",
+      "85000"
+     ],
+     "not_in_truth": []
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/6",
+     "words": "0/6",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845",
+      "180000",
+      "285600",
+      "85000"
+     ],
+     "not_in_truth": []
+    }
+   },
+   "yomitoku": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/6",
+     "words": "0/6",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845",
+      "180000",
+      "285600",
+      "85000"
+     ],
+     "not_in_truth": []
+    }
+   },
+   "hunyuan": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/6",
+     "words": "0/6",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845",
+      "180000",
+      "285600",
+      "85000"
+     ],
+     "not_in_truth": []
+    }
+   },
+   "qwen27b": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/6",
+     "missing": [
+      "160895",
+      "1608950",
+      "1769845",
+      "180000",
+      "285600",
+      "85000"
+     ],
+     "not_in_truth": [],
+     "sec": 114.2
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h12_fax_handwriting.pdf": {
+   "camelot": {
+    "band": "NA",
+    "score": null
+   },
+   "plumber": {
+    "band": "NA",
+    "score": null
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "15/16",
+     "words": "15/16",
+     "missing": [
+      "928000"
+     ],
+     "not_in_truth": [
+      "-0013",
+      "-1008",
+      "-2026",
+      "0572",
+      "400",
+      "507",
+      "8.10"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "15/16",
+     "words": "15/16",
+     "missing": [
+      "928000"
+     ],
+     "not_in_truth": [
+      "-0033",
+      "-1008",
+      "-2026",
+      "0572",
+      "400",
+      "507",
+      "8.10"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "14/16",
+     "words": "16/16",
+     "missing": [
+      "1",
+      "928000"
+     ],
+     "not_in_truth": [
+      "-1008",
+      "-2026",
+      "-23.41",
+      "0572",
+      "057223",
+      "1072",
+      "1185",
+      "252",
+      "307003",
+      "357",
+      "8.10"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "16/16",
+     "words": "16/16",
+     "missing": [],
+     "not_in_truth": [
+      "-100805",
+      "-2026",
+      "-23.41",
+      "0011001",
+      "052.219",
+      "0572",
+      "15.42",
+      "2026",
+      "400",
+      "8.10"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "15/16",
+     "words": "15/16",
+     "missing": [
+      "928000"
+     ],
+     "not_in_truth": [
+      "-0013",
+      "-1008",
+      "-2026",
+      "0572",
+      "307",
+      "400",
+      "8.10"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "16/16",
+     "missing": [],
+     "not_in_truth": [
+      "-0013",
+      "-1008",
+      "-2026",
+      "-219",
+      "001",
+      "052",
+      "0572",
+      "2026",
+      "400",
+      "507",
+      "8.10"
+     ],
+     "sec": 108.3
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h06_mixed_text_and_scan.pdf": {
+   "camelot": {
+    "band": "Fail",
+    "score": {
+     "numbers": "88/120",
+     "words": "88/120",
+     "missing": [
+      "-0000",
+      "000",
+      "03",
+      "1",
+      "1000000",
+      "12",
+      "130010",
+      "1500000",
+      "2",
+      "20%",
+      "2025",
+      "300000"
+     ],
+     "not_in_truth": [],
+     "rows": "23/32",
+     "text_not_in_file": []
+    }
+   },
+   "plumber": {
+    "band": "Fail",
+    "score": {
+     "numbers": "88/120",
+     "words": "88/120",
+     "missing": [
+      "-0000",
+      "000",
+      "03",
+      "1",
+      "1000000",
+      "12",
+      "130010",
+      "1500000",
+      "2",
+      "20%",
+      "2025",
+      "300000"
+     ],
+     "not_in_truth": [],
+     "rows": "23/32",
+     "text_not_in_file": []
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "118/120",
+     "words": "118/120",
+     "missing": [
+      "-1",
+      "-8"
+     ],
+     "not_in_truth": [],
+     "rows": "26/32",
+     "text_not_in_file": [
+      "增",
+      "增",
+      "单"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Pass",
+    "score": {
+     "numbers": "119/120",
+     "words": "119/120",
+     "missing": [
+      "4730000"
+     ],
+     "not_in_truth": [],
+     "rows": "30/32",
+     "text_not_in_file": [
+      "单",
+      "增",
+      "增",
+      "☑",
+      "单",
+      "單佃",
+      "內裝"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "101/120",
+     "words": "120/120",
+     "missing": [
+      "-0000",
+      "-200000",
+      "03",
+      "1000000",
+      "15",
+      "2",
+      "2026",
+      "30",
+      "3850000",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "27/32",
+     "text_not_in_file": [
+      "力",
+      "值",
+      "值",
+      "值",
+      "舖增",
+      "舖增",
+      "力",
+      "內",
+      "內"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Partial",
+    "score": {
+     "numbers": "120/120",
+     "words": "120/120",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "27/32",
+     "text_not_in_file": [
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "115/120",
+     "words": "115/120",
+     "missing": [
+      "-0000",
+      "000",
+      "03"
+     ],
+     "not_in_truth": [],
+     "rows": "28/32",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Partial",
+    "score": {
+     "numbers": "120/120",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "28/32",
+     "text_not_in_file": [],
+     "sec": 422.7
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h07_wrong_text_layer.pdf": {
+   "camelot": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "1608950",
+      "1769845",
+      "285600"
+     ],
+     "not_in_truth": [
+      "1806950",
+      "1987645",
+      "258600"
+     ],
+     "rows": "14/16",
+     "text_not_in_file": [
+      "⻘",
+      "⻄",
+      "〜",
+      "⻄",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧"
+     ]
+    }
+   },
+   "plumber": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "1608950",
+      "1769845",
+      "285600"
+     ],
+     "not_in_truth": [
+      "1806950",
+      "1987645",
+      "258600"
+     ],
+     "rows": "14/16",
+     "text_not_in_file": [
+      "⻘",
+      "⻄",
+      "〜",
+      "⻄",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧",
+      "‧"
+     ]
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "11",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [],
+     "rows": "13/16",
+     "text_not_in_file": [
+      "单",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$",
+      "^{",
+      "}$"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "71/76",
+     "words": "71/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "11",
+      "2026",
+      "4"
+     ],
+     "not_in_truth": [
+      "1062",
+      "26%",
+      "497",
+      "590",
+      "748"
+     ],
+     "rows": "13/16",
+     "text_not_in_file": [
+      "额",
+      "单",
+      "^{{",
+      "}}$",
+      "ポ",
+      "ポ",
+      "^{{",
+      "}}$",
+      "^{{",
+      "}}$",
+      "^{{",
+      "}}$"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Fail",
+    "score": {
+     "numbers": "58/76",
+     "words": "70/76",
+     "missing": [
+      "-1104",
+      "-2026",
+      "1",
+      "11",
+      "1769845",
+      "2",
+      "2026",
+      "4",
+      "42",
+      "55",
+      "68",
+      "95"
+     ],
+     "not_in_truth": [
+      "1114",
+      "28%",
+      "462",
+      "561",
+      "773"
+     ],
+     "rows": "5/16",
+     "text_not_in_file": [
+      "·",
+      "金额",
+      "·",
+      "·",
+      "·",
+      "·",
+      "·",
+      "额"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": [
+      "·",
+      "\\8\\1",
+      "·",
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "words": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": []
+    }
+   },
+   "qwen27b": {
+    "band": "Pass",
+    "score": {
+     "numbers": "76/76",
+     "missing": [],
+     "not_in_truth": [],
+     "rows": "15/16",
+     "text_not_in_file": [],
+     "sec": 60.7
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  },
+  "h11_fonts_not_embedded.pdf": {
+   "camelot": {
+    "band": "Pass",
+    "score": {
+     "numbers": "591/600",
+     "words": "591/600",
+     "missing": [
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5",
+      "-6",
+      "-7",
+      "-8",
+      "-9"
+     ],
+     "not_in_truth": [],
+     "rows": "123/123",
+     "text_not_in_file": []
+    }
+   },
+   "plumber": {
+    "band": "Pass",
+    "score": {
+     "numbers": "591/600",
+     "words": "591/600",
+     "missing": [
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5",
+      "-6",
+      "-7",
+      "-8",
+      "-9"
+     ],
+     "not_in_truth": [],
+     "rows": "123/123",
+     "text_not_in_file": []
+    }
+   },
+   "mineru": {
+    "band": "Partial",
+    "score": {
+     "numbers": "554/600",
+     "words": "554/600",
+     "missing": [
+      "-00",
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5",
+      "-6",
+      "-7",
+      "-8",
+      "-9",
+      "0",
+      "1"
+     ],
+     "not_in_truth": [
+      "-000"
+     ],
+     "rows": "121/123",
+     "text_not_in_file": [
+      "證",
+      "遲",
+      "增",
+      "假",
+      "别",
+      "歷",
+      "高",
+      "高"
+     ]
+    }
+   },
+   "paddle_vl": {
+    "band": "Partial",
+    "score": {
+     "numbers": "552/600",
+     "words": "552/600",
+     "missing": [
+      "-00",
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5",
+      "-6",
+      "-7",
+      "-8",
+      "-9",
+      "0",
+      "1"
+     ],
+     "not_in_truth": [
+      "-000"
+     ],
+     "rows": "111/123",
+     "text_not_in_file": [
+      "试",
+      "项",
+      "遲",
+      "增",
+      "俊",
+      "别",
+      "兒",
+      "诊",
+      "//",
+      "//",
+      "兢",
+      "衝",
+      "高",
+      "\\n",
+      "高"
+     ]
+    }
+   },
+   "ppst": {
+    "band": "Partial",
+    "score": {
+     "numbers": "544/600",
+     "words": "581/600",
+     "missing": [
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5",
+      "-6",
+      "-7",
+      "-8",
+      "-9",
+      "1",
+      "10",
+      "11"
+     ],
+     "not_in_truth": [
+      "32025"
+     ],
+     "rows": "122/123",
+     "text_not_in_file": [
+      "·",
+      "别",
+      "AA",
+      "增",
+      "TT",
+      "一小王a",
+      "卜",
+      "·",
+      "·",
+      "·",
+      "∥",
+      "∥",
+      "增",
+      "·",
+      "高"
+     ]
+    }
+   },
+   "yomitoku": {
+    "band": "Pass",
+    "score": {
+     "numbers": "591/600",
+     "words": "591/600",
+     "missing": [
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5",
+      "-6",
+      "-7",
+      "-8",
+      "-9"
+     ],
+     "not_in_truth": [],
+     "rows": "122/123",
+     "text_not_in_file": [
+      "\\~",
+      "\\~",
+      "\\~",
+      "\\~",
+      "\\~",
+      "\\~",
+      "\\~",
+      "·",
+      "条\\",
+      "\\)",
+      "\\)第",
+      "·",
+      "·",
+      "·",
+      "·"
+     ]
+    }
+   },
+   "hunyuan": {
+    "band": "Partial",
+    "score": {
+     "numbers": "560/600",
+     "words": "560/600",
+     "missing": [
+      "-00",
+      "-1",
+      "-2",
+      "-3",
+      "-4",
+      "-5",
+      "-6",
+      "-7",
+      "-8",
+      "-9",
+      "0",
+      "1"
+     ],
+     "not_in_truth": [
+      "-000"
+     ],
+     "rows": "121/123",
+     "text_not_in_file": [
+      "高",
+      "高"
+     ]
+    }
+   },
+   "qwen27b": {
+    "band": "Fail",
+    "score": {
+     "numbers": "0/600",
+     "missing": [
+      "-00",
+      "-001",
+      "-1",
+      "-2",
+      "-3",
+      "-370",
+      "-4",
+      "-5",
+      "-6",
+      "-7",
+      "-8",
+      "-9"
+     ],
+     "not_in_truth": [],
+     "rows": "0/123",
+     "text_not_in_file": [
+      "空白ページ",
+      "空白ページ",
+      "空白ページ",
+      "空白ページ",
+      "空白ページ",
+      "空白ページ",
+      "空白ページ",
+      "空白ページ",
+      "空白ページ",
+      "空白ページ",
+      "画像",
+      "文字",
+      "表の構成のみ",
+      "Markdown形式",
+      "再現"
+     ],
+     "sec": 96.3
+    }
+   },
+   "gemma31b": {
+    "band": "NA",
+    "score": null
+   }
+  }
+ },
+ "summary": {
+  "camelot": {
+   "tested": 25,
+   "Pass": 20,
+   "Partial": 3,
+   "Fail": 2,
+   "NA": 7,
+   "numbers": "2293/2349",
+   "rows": "531/552",
+   "groups": "13/13"
+  },
+  "plumber": {
+   "tested": 25,
+   "Pass": 15,
+   "Partial": 5,
+   "Fail": 5,
+   "NA": 7,
+   "numbers": "2273/2349",
+   "rows": "492/552",
+   "groups": "11/13"
+  },
+  "mineru": {
+   "tested": 31,
+   "Pass": 10,
+   "Partial": 15,
+   "Fail": 6,
+   "NA": 1,
+   "numbers": "2555/2672",
+   "rows": "563/621",
+   "groups": "13/13"
+  },
+  "paddle_vl": {
+   "tested": 31,
+   "Pass": 11,
+   "Partial": 12,
+   "Fail": 8,
+   "NA": 1,
+   "numbers": "2529/2672",
+   "rows": "546/621",
+   "groups": "13/13"
+  },
+  "ppst": {
+   "tested": 31,
+   "Pass": 1,
+   "Partial": 6,
+   "Fail": 24,
+   "NA": 1,
+   "numbers": "2160/2672",
+   "rows": "443/621",
+   "groups": "10/13"
+  },
+  "yomitoku": {
+   "tested": 31,
+   "Pass": 14,
+   "Partial": 12,
+   "Fail": 5,
+   "NA": 1,
+   "numbers": "2630/2672",
+   "rows": "549/621",
+   "groups": "13/13"
+  },
+  "hunyuan": {
+   "tested": 31,
+   "Pass": 7,
+   "Partial": 13,
+   "Fail": 11,
+   "NA": 1,
+   "numbers": "2460/2672",
+   "rows": "495/621",
+   "groups": "8/13"
+  },
+  "qwen27b": {
+   "tested": 31,
+   "Pass": 21,
+   "Partial": 7,
+   "Fail": 3,
+   "NA": 1,
+   "numbers": "2065/2672",
+   "rows": "462/621",
+   "groups": "–"
+  },
+  "gemma31b": {
+   "tested": 10,
+   "Pass": 3,
+   "Partial": 6,
+   "Fail": 1,
+   "NA": 22,
+   "numbers": "782/783",
+   "rows": "177/211",
+   "groups": "–"
+  }
+ }
+}

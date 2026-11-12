@@ -304,13 +304,13 @@ function runState(m) {
   if (m.status === "running") return `<span class="state s-wait"><span class="dot"></span>Đang đọc…</span>`;
   const s = m.summary;
   if (m.status === "error" || !s || s.error) return `<span class="state s-bad"><span class="dot"></span>Không đọc được</span>`;
-  return s.flagged ? `<span class="state s-check"><span class="dot"></span>Cần xem lại</span>` : `<span class="state s-ok"><span class="dot"></span>Đọc xong</span>`;
+  return `<span class="state s-ok"><span class="dot"></span>Đã đọc</span>`;  // what each tool read is judged in the file's tabs
 }
 function drawList() {
   const ul = $("#list"); if (!ul) return;
   ul.innerHTML = list.map(m => {
     const s = m.summary, when = new Date(m.created * 1000).toLocaleString("vi-VN", {dateStyle: "short", timeStyle: "short"});
-    const what = s && !s.error ? (s.old ? `${s.pages} trang, đọc theo cách cũ, ` : `${s.pages} trang, ${s.blocks} mục, ${s.tables} bảng, `) : "";
+    const what = s && !s.error ? `${s.pages} trang, ` : "";
     return `<li data-id="${esc(m.id)}" tabindex="0"><span class="r-name">${esc(m.file)}</span>${runState(m)}<span class="r-sub">${what}${when}</span></li>`;
   }).join("") || `<li class="muted" style="cursor:default">Chưa có file nào. Bắt đầu ở phần trên.</li>`;
   ul.querySelectorAll("li[data-id]").forEach(li => { li.onclick = () => go(li.dataset.id); li.onkeydown = e => { if (e.key === "Enter") go(li.dataset.id); }; });
@@ -382,14 +382,16 @@ function viewRun() {
   const all = pgs.flatMap(pg => dataOf(pg).blocks || []);
   // The other readers tried on this file (bench.collect_readers): one tab each, and a tab comparing them.
   const R = data.readers?.readers || [];
-  const tabs = [["data", bySource ? "Hệ thống hiện tại (Camelot + MinerU)" : "Dữ liệu trên trang"], ...(R.length ? [["cmp", "Tổng hợp so sánh"]] : []),
-    ...R.map(x => [`r:${x.id}`, x.name]), ["runs", bySource ? "Nguồn đọc" : `Các lần đọc (${r.runs_asked})`]];
-  if (!tabs.some(([k]) => k === tab)) tab = "data";
+  // With the readers gathered, each tool has its own tab (the first one that read the file opens) and no combined reading is shown;
+  // a file uploaded since (no readers gathered) shows its own read.
+  const tabs = R.length ? [["cmp", "Tổng hợp so sánh"], ...R.map(x => [`r:${x.id}`, x.name])]
+    : [["data", "Dữ liệu trên trang"], ["runs", bySource ? "Nguồn đọc" : `Các lần đọc (${r.runs_asked})`]];
+  if (!tabs.some(([k]) => k === tab)) tab = R.length ? `r:${(R.find(x => x.page_reads) || R[0]).id}` : "data";
   const reader = tab.startsWith("r:") ? R.find(x => `r:${x.id}` === tab) : null;
   noteReader = reader ? reader.id : "system";
-  const own = tab === "data" || tab === "runs";
+  const own = !R.length;
   return head + `<h1 class="title">${esc(r.file)}</h1>
-    <div class="facts">${r.pages} trang, ${all.length} mục (${countKinds(all)}), ${bySource ? routeFacts(r) : `mỗi trang đọc ${r.runs_asked} lần`}, mất ${mins(secs)}</div>
+    <div class="facts">${R.length ? `${r.pages} trang, đọc bằng ${R.length} giải pháp (mỗi tab một giải pháp)` : `${r.pages} trang, ${all.length} mục (${countKinds(all)}), ${bySource ? routeFacts(r) : `mỗi trang đọc ${r.runs_asked} lần`}, mất ${mins(secs)}`}</div>
     ${own ? viewPoints(r) : ""}
     <div class="split">
       <aside class="sheet ${big ? "big" : ""}" aria-label="Trang gốc"><div class="sheet-h"><b>Trang gốc</b><button class="zoom" id="zoom">${big ? "Thu nhỏ" : "Phóng to"}</button></div>
@@ -429,7 +431,7 @@ function openNote(el, quote) {
   const value = el.cloneNode(true); value.querySelectorAll(".note, .other").forEach(x => x.remove());
   const B = rid === "system" ? dataOf(pagesOf(data.result).find(p => String(p.page) === page) || {runs: [{}], chosen: 0}).blocks || []
     : ((data.readers?.readers || []).find(x => x.id === rid)?.page_reads || []).find(p => String(p.page) === page)?.runs[0].data.blocks || [];
-  const b = B[+bi], where = `${rid === "system" ? "Hệ thống hiện tại" : (data.readers?.readers || []).find(x => x.id === rid)?.name || rid}, trang ${page}, ${bName(b, +bi)}${part === "rows" ? `, ${rowName(b, +row)}, cột ${+col + 1}` : part === "pairs" ? `, cặp ${+row + 1}` : ""}`;
+  const b = B[+bi], where = `${rid === "system" ? "Dữ liệu trên trang" : (data.readers?.readers || []).find(x => x.id === rid)?.name || rid}, trang ${page}, ${bName(b, +bi)}${part === "rows" ? `, ${rowName(b, +row)}, cột ${+col + 1}` : part === "pairs" ? `, cặp ${+row + 1}` : ""}`;
   closeNote();
   const box = document.createElement("div"); box.id = "notebox"; box.setAttribute("role", "dialog");
   box.innerHTML = `<b>Ghi chú của bạn</b><div class="muted" style="margin:2px 0 8px">${esc(where)}</div>
@@ -494,7 +496,7 @@ document.addEventListener("mouseup", e => {
 // What the current system is (ingest/pdf_pages.py), and how it read each page of this file.
 function viewSystem(r) {
   const how = {text: "lớp chữ: Camelot + pdfplumber", image: "ảnh: MinerU", both: "cả hai (Camelot + pdfplumber và MinerU), rồi so"};
-  return `<div class="box" style="margin-top:0"><b>Hệ thống hiện tại là gì</b>
+  return `<div class="box" style="margin-top:0"><b>File này được đọc thế nào</b>
     <p style="margin:6px 0 4px">Cách đọc PDF đang dùng (<code>ingest/pdf_pages.py</code>), ghép các công cụ tốt nhất đã thử. Mỗi trang được xem trước, rồi đọc theo loại trang:</p>
     <ul class="texts" style="margin:0 0 6px">
       <li><b>Trang có lớp chữ</b> (PDF xuất từ Excel, Word…): <b>Camelot</b> tìm bảng, <b>pdfplumber</b> đọc chữ ngoài bảng. Không cần GPU, khoảng 1 giây.</li>
@@ -512,7 +514,6 @@ const scoreCell = (s, k) => s?.[k] ? esc(s[k]) : `<span class="muted">–</span>
 function viewCompare(r, R) {
   return `<p class="muted" style="margin-top:0">Cùng một file, đọc bằng từng giải pháp đã thử. <b>Số đúng</b>, <b>dòng bảng</b> và <b>nhóm tổng</b> là điểm so với đáp án của file (lớp chữ của chính PDF, hoặc đáp án viết tay); đây là số dev vì các file này đã được soi. <b>Cờ</b> là số chỗ các phép kiểm (phép nhân, cộng tổng, ô chứa hai số) thấy không khớp. Bấm tên giải pháp để xem dữ liệu nó đọc ra.</p>
     <div class="scroll"><table class="grid cmp vs"><thead><tr><th>Giải pháp</th><th class="num">Số đúng</th><th class="num">Dòng bảng</th><th class="num">Nhóm tổng</th><th class="num">Cờ</th><th class="num">Ghi chú</th><th>Chi phí</th><th>Đánh giá</th></tr></thead><tbody>
-    <tr><td><button class="link" data-tab="data">Hệ thống hiện tại (Camelot + MinerU)</button><div class="muted">${esc(routeFacts(r) || "–")}</div></td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">${flagsOf(r.page_reads)}</td><td class="num">${noteCount("system")}</td><td>0 GB với lớp chữ, khoảng 3 GB với trang scan</td><td>Camelot cho trang có lớp chữ, MinerU cho trang scan</td></tr>
     ${R.map(x => `<tr><td><button class="link" data-tab="r:${esc(x.id)}">${esc(x.name)}</button><div class="muted">đọc từ ${esc(x.kind)}</div></td>
       <td class="num">${scoreCell(x.score, "numbers")}</td><td class="num">${scoreCell(x.score, "rows")}</td><td class="num">${scoreCell(x.score, "groups_in_one_row")}</td>
       <td class="num">${x.page_reads ? flagsOf(x.page_reads) : "–"}</td><td class="num">${noteCount(x.id)}</td><td>GPU ${esc(x.gpu)}<div class="muted">${esc(x.speed)}</div></td>

@@ -1,0 +1,291 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "manual_m002_p35.pdf",
+ "dpi": 200,
+ "runs_asked": 2,
+ "started": 1794364027.2495477,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 1,
+ "routes": [
+  {
+   "page": 1,
+   "route": "both",
+   "why": "trang có lớp chữ và 11 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"2.下書きのシフトを確定する\\n下書き保存したシフトを確定します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"（１）左メニュー「シフト管理」を選択後、カレンダー表示の画面にて月別表示をクリックし、\\n「スタッフ別」、「役割別」どちらかのタブを選択して、シフト登録画面を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"クリック\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"（\", \"\", \"\", \"\"], [\"❶  ❷\", \"\", \"\", \"\"], [\"\", \"\", \"\", \"\"], [\"\", \"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"（２）「スタッフ別」、または「役割別」画面で、入力されている下書きシフトをクリックし、\\nシフト詳細画面で、[確認して送信]をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❶「スタッフ別」画面 ❷「役割別」画面\"}, {\"type\": \"text\", \"title\": null, \"text\": \"クリック\"}, {\"type\": \"text\", \"title\": null, \"text\": \"クリック\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"クリック\", \"\", \"\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"クリック クリック\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2022 VALTEC Co.,Ltd.All Rights Reserved.\\n35\"}]}",
+     "sec": 1.0,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "2.下書きのシフトを確定する\n下書き保存したシフトを確定します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "（１）左メニュー「シフト管理」を選択後、カレンダー表示の画面にて月別表示をクリックし、\n「スタッフ別」、「役割別」どちらかのタブを選択して、シフト登録画面を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "クリック"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "（",
+          "",
+          "",
+          ""
+         ],
+         [
+          "❶  ❷",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "（２）「スタッフ別」、または「役割別」画面で、入力されている下書きシフトをクリックし、\nシフト詳細画面で、[確認して送信]をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❶「スタッフ別」画面 ❷「役割別」画面"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "クリック"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "クリック"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "クリック",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "クリック クリック"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2022 VALTEC Co.,Ltd.All Rights Reserved.\n35"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"heading\", \"title\": null, \"text\": \"2.下書きのシフトを確定する\"}, {\"type\": \"text\", \"title\": null, \"text\": \"下書き保存したシフトを確定します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"（1）左メニュー「シフト管理」を選択後、カレンダー表示の画面にて月別表示をクリックし、「スタッフ別」、「役割別」どちらかのタブを選択して、シフト登録画面を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"〈2023/07/01日～2023/07/31日〉 カレンダー表示\"}, {\"type\": \"text\", \"title\": null, \"text\": \"雇用形態の取り込み すべて表示。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(2) 「スタッフ別」、または「役割別」画面で、入力されている下書きシフトをクリックし、シフト詳細画面で、[確認して送信]をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"①「スタッフ別」画面\"}, {\"type\": \"text\", \"title\": null, \"text\": \"②「役割別」画面\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"©2022 VALTEC Co., Ltd. All Rights Reserved.\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"35\"}, {\"type\": \"footer\", \"title\": null, \"text\": \"VALTEC\"}]}",
+     "sec": 16.3,
+     "data": {
+      "blocks": [
+       {
+        "type": "heading",
+        "title": null,
+        "text": "2.下書きのシフトを確定する"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "下書き保存したシフトを確定します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "（1）左メニュー「シフト管理」を選択後、カレンダー表示の画面にて月別表示をクリックし、「スタッフ別」、「役割別」どちらかのタブを選択して、シフト登録画面を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "〈2023/07/01日～2023/07/31日〉 カレンダー表示"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "雇用形態の取り込み すべて表示。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(2) 「スタッフ別」、または「役割別」画面で、入力されている下書きシフトをクリックし、シフト詳細画面で、[確認して送信]をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "①「スタッフ別」画面"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "②「役割別」画面"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "©2022 VALTEC Co., Ltd. All Rights Reserved."
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "35"
+       },
+       {
+        "type": "footer",
+        "title": null,
+        "text": "VALTEC"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "diff",
+     "block": 2,
+     "part": "text",
+     "a": "クリック",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 3,
+     "part": "rows",
+     "row": 1,
+     "col": 0,
+     "a": "❶  ❷",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 5,
+     "part": "text",
+     "a": "❶「スタッフ別」画面 ❷「役割別」画面",
+     "b": "①「スタッフ別」画面",
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 6,
+     "part": "text",
+     "a": "クリック",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 7,
+     "part": "text",
+     "a": "クリック",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 8,
+     "part": "rows",
+     "row": 0,
+     "col": 0,
+     "a": "クリック",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "diff",
+     "block": 9,
+     "part": "text",
+     "a": "クリック クリック",
+     "b": null,
+     "other": 1
+    },
+    {
+     "kind": "only_other",
+     "values": [
+      "〈2023/07/01日～2023/07/31日〉 カレンダー表示",
+      "雇用形態の取り込み すべて表示。",
+      "②「役割別」画面",
+      "VALTEC"
+     ],
+     "other": 1
+    },
+    {
+     "kind": "numbers_differ",
+     "only_a": [],
+     "only_b": [
+      "1",
+      "1",
+      "2",
+      "7",
+      "7",
+      "31",
+      "2023",
+      "2023"
+     ],
+     "other": 1
+    }
+   ]
+  }
+ ],
+ "flagged": true,
+ "status": "done",
+ "finished": 1794364044.8118951
+}

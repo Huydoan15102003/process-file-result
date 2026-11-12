@@ -4,7 +4,7 @@
  "file": "Basic.pdf",
  "dpi": 200,
  "runs_asked": 1,
- "started": 1794040343.1282778,
+ "started": 1794192341.4820487,
  "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
  "pages": 1,
  "routes": [
@@ -202,5 +202,5 @@
  ],
  "flagged": true,
  "status": "done",
- "finished": 1794040343.8526554
+ "finished": 1794192342.2019038
 }

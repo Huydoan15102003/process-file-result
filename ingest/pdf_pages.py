@@ -104,10 +104,11 @@ def read_text_pages(pdf: Path, pages: list[int]) -> dict[int, list[dict]]:
                 x1, y1, x2, y2 = t._bbox  # PDF coordinates, origin at the bottom left
                 rows = [[str(c).replace("\n", " ").strip() for c in r] for r in t.df.values.tolist()]
                 boxes.append((page.height - y2, page.height - y1, x1, x2, rows))
-            # a line belongs to a table when most of it lies in the table's box (its cells hold that text)
-            share = lambda l, b: (max(0.0, min(l["x1"], b[3]) - max(l["x0"], b[2])) / max(1e-6, l["x1"] - l["x0"])
-                                  * max(0.0, min(l["bottom"], b[1]) - max(l["top"], b[0])) / max(1e-6, l["bottom"] - l["top"]))
-            inside = lambda l: any(share(l, b) > 0.5 for b in boxes)
+            # a line wholly in a table's box is the table's (its cells hold that text). Measured on the dev text-layer
+            # files: "most of the line in the box" dropped the text of cells Camelot leaves empty (10 numbers lost),
+            # and checking the line's words against the cells changed nothing; numbers read twice come from tables
+            # Camelot returns one inside another, not from these lines
+            inside = lambda l: any(b[2] - 3 <= l["x0"] and l["x1"] <= b[3] + 3 and b[0] - 3 <= l["top"] and l["bottom"] <= b[1] + 3 for b in boxes)
             lines = [l for l in page.extract_text_lines() if l["text"].strip() and not inside(l)]
             items = [(top, {"type": "text", "title": None, "text": text}) for top, text in _paragraphs(lines)]
             items += [(b[0], {"type": "table", "title": None, "header": [], "rows": b[4]}) for b in boxes]

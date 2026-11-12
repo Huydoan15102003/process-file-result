@@ -1,0 +1,8987 @@
+[
+ {
+  "set": "manual50",
+  "page": "m000_p2",
+  "mode": "chat",
+  "layer_chars": 280,
+  "layer_numbers": 48,
+  "Hunyuan": {
+   "chars": 237,
+   "numbers": 46,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 280,
+   "numbers": 48,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 280,
+   "numbers": 48,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m000_p2",
+  "mode": "rag",
+  "layer_chars": 280,
+  "layer_numbers": 48,
+  "Hunyuan": {
+   "chars": 280,
+   "numbers": 48,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 280,
+   "numbers": 48,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 280,
+   "numbers": 48,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m001_p11",
+  "mode": "chat",
+  "layer_chars": 310,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 310,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 310,
+   "numbers": 4,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 309,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m001_p11",
+  "mode": "rag",
+  "layer_chars": 310,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 304,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 310,
+   "numbers": 4,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 309,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m002_p46",
+  "mode": "chat",
+  "layer_chars": 371,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 369,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 371,
+   "numbers": 4,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 370,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m002_p46",
+  "mode": "rag",
+  "layer_chars": 371,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 371,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 371,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 370,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m004_p16",
+  "mode": "chat",
+  "layer_chars": 136,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 136,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 136,
+   "numbers": 3,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 136,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m004_p16",
+  "mode": "rag",
+  "layer_chars": 136,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 136,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 136,
+   "numbers": 3,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 136,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m005_p3",
+  "mode": "chat",
+  "layer_chars": 208,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 205,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 205,
+   "numbers": 9,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 204,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m005_p3",
+  "mode": "rag",
+  "layer_chars": 208,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 205,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 205,
+   "numbers": 9,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 204,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m006_p62",
+  "mode": "chat",
+  "layer_chars": 174,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 140,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 174,
+   "numbers": 7,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 174,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m006_p62",
+  "mode": "rag",
+  "layer_chars": 174,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 140,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 174,
+   "numbers": 7,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 174,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m008_p16",
+  "mode": "chat",
+  "layer_chars": 90,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 53,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 87,
+   "numbers": 3,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 87,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m008_p16",
+  "mode": "rag",
+  "layer_chars": 90,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 59,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 87,
+   "numbers": 3,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 87,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m009_p41",
+  "mode": "chat",
+  "layer_chars": 121,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 88,
+   "numbers": 1,
+   "cut": true,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 113,
+   "numbers": 3,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 121,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m009_p41",
+  "mode": "rag",
+  "layer_chars": 121,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 113,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 113,
+   "numbers": 3,
+   "cut": false,
+   "img": 4,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 121,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m010_p28",
+  "mode": "chat",
+  "layer_chars": 206,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 194,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 198,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 205,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m010_p28",
+  "mode": "rag",
+  "layer_chars": 206,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 195,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 198,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 206,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m012_p1",
+  "mode": "chat",
+  "layer_chars": 75,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 75,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 75,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 75,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m012_p1",
+  "mode": "rag",
+  "layer_chars": 75,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 75,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 75,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 75,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m013_p49",
+  "mode": "chat",
+  "layer_chars": 280,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 254,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 280,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 280,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m013_p49",
+  "mode": "rag",
+  "layer_chars": 280,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 254,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 280,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 280,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m014_p4",
+  "mode": "chat",
+  "layer_chars": 132,
+  "layer_numbers": 10,
+  "Hunyuan": {
+   "chars": 132,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 132,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 132,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m014_p4",
+  "mode": "rag",
+  "layer_chars": 132,
+  "layer_numbers": 10,
+  "Hunyuan": {
+   "chars": 132,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 132,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 132,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m016_p2",
+  "mode": "chat",
+  "layer_chars": 277,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 277,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 277,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 275,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m016_p2",
+  "mode": "rag",
+  "layer_chars": 277,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 276,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 277,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 275,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m017_p5",
+  "mode": "chat",
+  "layer_chars": 489,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 488,
+   "numbers": 17,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 488,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 489,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m017_p5",
+  "mode": "rag",
+  "layer_chars": 489,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 488,
+   "numbers": 17,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 488,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 489,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m018_p5",
+  "mode": "chat",
+  "layer_chars": 194,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 192,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 194,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 194,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m018_p5",
+  "mode": "rag",
+  "layer_chars": 194,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 192,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 194,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 194,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m020_p2",
+  "mode": "chat",
+  "layer_chars": 283,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 281,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 281,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 281,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m020_p2",
+  "mode": "rag",
+  "layer_chars": 283,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 282,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 282,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 282,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m021_p6",
+  "mode": "chat",
+  "layer_chars": 249,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 249,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 249,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 248,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m021_p6",
+  "mode": "rag",
+  "layer_chars": 249,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 249,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 249,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 248,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m022_p16",
+  "mode": "chat",
+  "layer_chars": 314,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 313,
+   "numbers": 7,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 313,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 313,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m022_p16",
+  "mode": "rag",
+  "layer_chars": 314,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 313,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 314,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 313,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m024_p4",
+  "mode": "chat",
+  "layer_chars": 178,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 178,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 178,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 178,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m024_p4",
+  "mode": "rag",
+  "layer_chars": 178,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 177,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 178,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 178,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m026_p11",
+  "mode": "chat",
+  "layer_chars": 256,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 255,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 255,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 255,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m026_p11",
+  "mode": "rag",
+  "layer_chars": 256,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 255,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 255,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 255,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m027_p5",
+  "mode": "chat",
+  "layer_chars": 175,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 175,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 175,
+   "numbers": 0,
+   "cut": false,
+   "img": 9,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 175,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m027_p5",
+  "mode": "rag",
+  "layer_chars": 175,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 175,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 175,
+   "numbers": 0,
+   "cut": false,
+   "img": 9,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 175,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m030_p3",
+  "mode": "chat",
+  "layer_chars": 149,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 149,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 148,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 145,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "お客さまからの電話対応",
+    "基本的にお客さまからの電話は何らかの問い合わせです。お客様が自発的に話をしている間は、"
+   ]
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m030_p3",
+  "mode": "rag",
+  "layer_chars": 149,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 149,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 148,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 145,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "お客さまからの電話対応",
+    "基本的にお客さまからの電話は何らかの問い合わせです。お客様が自発的に話をしている間は、"
+   ]
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m032_p13",
+  "mode": "chat",
+  "layer_chars": 193,
+  "layer_numbers": 16,
+  "Hunyuan": {
+   "chars": 193,
+   "numbers": 16,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 193,
+   "numbers": 16,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 193,
+   "numbers": 16,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m032_p13",
+  "mode": "rag",
+  "layer_chars": 193,
+  "layer_numbers": 16,
+  "Hunyuan": {
+   "chars": 193,
+   "numbers": 16,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 193,
+   "numbers": 16,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 193,
+   "numbers": 16,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m033_p3",
+  "mode": "chat",
+  "layer_chars": 364,
+  "layer_numbers": 1,
+  "Hunyuan": {
+   "chars": 363,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 363,
+   "numbers": 1,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 363,
+   "numbers": 1,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m033_p3",
+  "mode": "rag",
+  "layer_chars": 364,
+  "layer_numbers": 1,
+  "Hunyuan": {
+   "chars": 363,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 364,
+   "numbers": 1,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 363,
+   "numbers": 1,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m034_p6",
+  "mode": "chat",
+  "layer_chars": 690,
+  "layer_numbers": 41,
+  "Hunyuan": {
+   "chars": 690,
+   "numbers": 41,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 690,
+   "numbers": 41,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 674,
+   "numbers": 40,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "※液晶交換の納期は1週間程 上半身ユニット交換は海外からの部品取り寄せが必要になりますので2週間程かかる可能性があります"
+   ]
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m034_p6",
+  "mode": "rag",
+  "layer_chars": 690,
+  "layer_numbers": 41,
+  "Hunyuan": {
+   "chars": 690,
+   "numbers": 41,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 690,
+   "numbers": 41,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 674,
+   "numbers": 40,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "※液晶交換の納期は1週間程 上半身ユニット交換は海外からの部品取り寄せが必要になりますので2週間程かかる可能性があります"
+   ]
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m036_p1",
+  "mode": "chat",
+  "layer_chars": 359,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 359,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 358,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 358,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m036_p1",
+  "mode": "rag",
+  "layer_chars": 359,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 359,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 358,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 358,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m038_p16",
+  "mode": "chat",
+  "layer_chars": 193,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 189,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 193,
+   "numbers": 6,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 193,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m038_p16",
+  "mode": "rag",
+  "layer_chars": 193,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 189,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 193,
+   "numbers": 6,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 193,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m039_p87",
+  "mode": "chat",
+  "layer_chars": 123,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 121,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 123,
+   "numbers": 6,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 123,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m039_p87",
+  "mode": "rag",
+  "layer_chars": 123,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 121,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 123,
+   "numbers": 6,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 123,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m040_p28",
+  "mode": "chat",
+  "layer_chars": 226,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 167,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 185,
+   "numbers": 5,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 185,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m040_p28",
+  "mode": "rag",
+  "layer_chars": 226,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 221,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 185,
+   "numbers": 5,
+   "cut": false,
+   "img": 3,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "クリック                             「更新先フォルダ」が"
+   ]
+  },
+  "LightOn": {
+   "chars": 215,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "クリック                             「更新先フォルダ」が"
+   ]
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m042_p16",
+  "mode": "chat",
+  "layer_chars": 520,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 485,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 520,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 520,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m042_p16",
+  "mode": "rag",
+  "layer_chars": 520,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 500,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 520,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 520,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m043_p47",
+  "mode": "chat",
+  "layer_chars": 320,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 287,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 320,
+   "numbers": 7,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 320,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m043_p47",
+  "mode": "rag",
+  "layer_chars": 320,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 287,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 320,
+   "numbers": 7,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 320,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m044_p15",
+  "mode": "chat",
+  "layer_chars": 339,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 338,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 307,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "ダブルクリック",
+    "[アクティベート]を押下"
+   ]
+  },
+  "LightOn": {
+   "chars": 339,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m044_p15",
+  "mode": "rag",
+  "layer_chars": 339,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 319,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 307,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "ダブルクリック"
+   ]
+  },
+  "LightOn": {
+   "chars": 339,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m046_p109",
+  "mode": "chat",
+  "layer_chars": 623,
+  "layer_numbers": 49,
+  "Hunyuan": {
+   "chars": 614,
+   "numbers": 40,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 610,
+   "numbers": 40,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 610,
+   "numbers": 40,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m046_p109",
+  "mode": "rag",
+  "layer_chars": 623,
+  "layer_numbers": 49,
+  "Hunyuan": {
+   "chars": 614,
+   "numbers": 40,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 610,
+   "numbers": 45,
+   "cut": false,
+   "img": 4,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 613,
+   "numbers": 44,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m047_p10",
+  "mode": "chat",
+  "layer_chars": 93,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 93,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 89,
+   "numbers": 12,
+   "cut": false,
+   "img": 3,
+   "worse": true,
+   "better": false,
+   "missing": []
+  },
+  "LightOn": {
+   "chars": 93,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m047_p10",
+  "mode": "rag",
+  "layer_chars": 93,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 89,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 89,
+   "numbers": 12,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 93,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m048_p11",
+  "mode": "chat",
+  "layer_chars": 361,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 300,
+   "numbers": 7,
+   "cut": true,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 360,
+   "numbers": 11,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 361,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m048_p11",
+  "mode": "rag",
+  "layer_chars": 361,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 361,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 360,
+   "numbers": 11,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 361,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m050_p3",
+  "mode": "chat",
+  "layer_chars": 136,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 136,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 136,
+   "numbers": 6,
+   "cut": false,
+   "img": 10,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 136,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m050_p3",
+  "mode": "rag",
+  "layer_chars": 136,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 136,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 136,
+   "numbers": 6,
+   "cut": false,
+   "img": 10,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 133,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "１-３機器概要 （最終更新日：2022/4/13）                                       社外秘"
+   ]
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m051_p7",
+  "mode": "chat",
+  "layer_chars": 639,
+  "layer_numbers": 35,
+  "Hunyuan": {
+   "chars": 631,
+   "numbers": 34,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 638,
+   "numbers": 35,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 629,
+   "numbers": 35,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m051_p7",
+  "mode": "rag",
+  "layer_chars": 639,
+  "layer_numbers": 35,
+  "Hunyuan": {
+   "chars": 631,
+   "numbers": 34,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 637,
+   "numbers": 35,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 629,
+   "numbers": 35,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m052_p9",
+  "mode": "chat",
+  "layer_chars": 375,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 374,
+   "numbers": 16,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 375,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 375,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m052_p9",
+  "mode": "rag",
+  "layer_chars": 375,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 374,
+   "numbers": 16,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 375,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 375,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m054_p8",
+  "mode": "chat",
+  "layer_chars": 490,
+  "layer_numbers": 25,
+  "Hunyuan": {
+   "chars": 489,
+   "numbers": 24,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 489,
+   "numbers": 25,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 490,
+   "numbers": 25,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m054_p8",
+  "mode": "rag",
+  "layer_chars": 490,
+  "layer_numbers": 25,
+  "Hunyuan": {
+   "chars": 489,
+   "numbers": 24,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 490,
+   "numbers": 25,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 490,
+   "numbers": 25,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m055_p21",
+  "mode": "chat",
+  "layer_chars": 399,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 388,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 390,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 388,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m055_p21",
+  "mode": "rag",
+  "layer_chars": 399,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 389,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 399,
+   "numbers": 4,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 388,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m056_p8",
+  "mode": "chat",
+  "layer_chars": 307,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 244,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 305,
+   "numbers": 7,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 305,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": true,
+   "missing": []
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m056_p8",
+  "mode": "rag",
+  "layer_chars": 307,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 242,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 304,
+   "numbers": 7,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 305,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": true,
+   "missing": []
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m058_p8",
+  "mode": "chat",
+  "layer_chars": 507,
+  "layer_numbers": 16,
+  "Hunyuan": {
+   "chars": 501,
+   "numbers": 15,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 507,
+   "numbers": 16,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 494,
+   "numbers": 16,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m058_p8",
+  "mode": "rag",
+  "layer_chars": 507,
+  "layer_numbers": 16,
+  "Hunyuan": {
+   "chars": 498,
+   "numbers": 15,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 507,
+   "numbers": 16,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 493,
+   "numbers": 16,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m059_p18",
+  "mode": "chat",
+  "layer_chars": 353,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 353,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 349,
+   "numbers": 9,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 353,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m059_p18",
+  "mode": "rag",
+  "layer_chars": 353,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 353,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 349,
+   "numbers": 9,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 353,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m060_p15",
+  "mode": "chat",
+  "layer_chars": 419,
+  "layer_numbers": 26,
+  "Hunyuan": {
+   "chars": 419,
+   "numbers": 26,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 419,
+   "numbers": 26,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 419,
+   "numbers": 26,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m060_p15",
+  "mode": "rag",
+  "layer_chars": 419,
+  "layer_numbers": 26,
+  "Hunyuan": {
+   "chars": 417,
+   "numbers": 25,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 419,
+   "numbers": 26,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 419,
+   "numbers": 26,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m062_p8",
+  "mode": "chat",
+  "layer_chars": 59,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 59,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 59,
+   "numbers": 12,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 59,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m062_p8",
+  "mode": "rag",
+  "layer_chars": 59,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 59,
+   "numbers": 12,
+   "cut": true,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 59,
+   "numbers": 12,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 59,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m063_p28",
+  "mode": "chat",
+  "layer_chars": 242,
+  "layer_numbers": 8,
+  "Hunyuan": {
+   "chars": 242,
+   "numbers": 8,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 242,
+   "numbers": 8,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 242,
+   "numbers": 8,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m063_p28",
+  "mode": "rag",
+  "layer_chars": 242,
+  "layer_numbers": 8,
+  "Hunyuan": {
+   "chars": 242,
+   "numbers": 8,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 242,
+   "numbers": 8,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 242,
+   "numbers": 8,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m064_p5",
+  "mode": "chat",
+  "layer_chars": 87,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 74,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 21,
+   "numbers": 0,
+   "cut": false,
+   "img": 2,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "返しをご案内",
+    "※個別対応指示は受けかね",
+    "ますので、対応内容欄に記",
+    "入しないようご注意下さい。"
+   ]
+  },
+  "LightOn": {
+   "chars": 87,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m064_p5",
+  "mode": "rag",
+  "layer_chars": 87,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 87,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 21,
+   "numbers": 0,
+   "cut": false,
+   "img": 2,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "席」の場合のみ、",
+    "指定の内線番号に",
+    "転送致します。",
+    "返しをご案内",
+    "※個別対応指示は受けかね",
+    "ますので、対応内容欄に記"
+   ]
+  },
+  "LightOn": {
+   "chars": 34,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "席」の場合のみ、",
+    "指定の内線番号に",
+    "転送致します。",
+    "返しをご案内",
+    "※個別対応指示は受けかね",
+    "ますので、対応内容欄に記"
+   ]
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m066_p1",
+  "mode": "chat",
+  "layer_chars": 485,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 473,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 445,
+   "numbers": 6,
+   "cut": false,
+   "img": 3,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "マーケはマーケ本部、本社は本社を選択",
+    "無記入でOK"
+   ]
+  },
+  "LightOn": {
+   "chars": 461,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "顧客を入力して検索",
+    "※同じ客先名がたくさん出てくる場合は設置した受注伝票の",
+    "顧客番号と必ず同じものを選択して下さい。",
+    "申込書左上に記入の申込み日付",
+    "拠点は札幌支店なら札幌を選択",
+    "申込書に記入の金額を税抜きで入力"
+   ]
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m066_p1",
+  "mode": "rag",
+  "layer_chars": 485,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 482,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 485,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 485,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m068_p29",
+  "mode": "chat",
+  "layer_chars": 177,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 177,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 177,
+   "numbers": 3,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 175,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "manual50",
+  "page": "m068_p29",
+  "mode": "rag",
+  "layer_chars": 177,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 177,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 177,
+   "numbers": 3,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 167,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "上記のメッセージが表示されたら、送信完了です。",
+    "■相手には、以下のようなメールが届き、解錠用の QR コードを開くことができます。",
+    "「一時利用日時」で設定した日時のみ解錠が可能となります。"
+   ]
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p1",
+  "mode": "chat",
+  "layer_chars": 44,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 44,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 44,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 44,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p1",
+  "mode": "rag",
+  "layer_chars": 44,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 44,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 44,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 44,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p2",
+  "mode": "chat",
+  "layer_chars": 169,
+  "layer_numbers": 30,
+  "Hunyuan": {
+   "chars": 169,
+   "numbers": 30,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 169,
+   "numbers": 30,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 169,
+   "numbers": 30,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p2",
+  "mode": "rag",
+  "layer_chars": 169,
+  "layer_numbers": 30,
+  "Hunyuan": {
+   "chars": 169,
+   "numbers": 30,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 169,
+   "numbers": 30,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 169,
+   "numbers": 30,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p3",
+  "mode": "chat",
+  "layer_chars": 272,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 271,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 269,
+   "numbers": 7,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 269,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p3",
+  "mode": "rag",
+  "layer_chars": 272,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 270,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 269,
+   "numbers": 7,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 269,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p4",
+  "mode": "chat",
+  "layer_chars": 129,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 128,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 129,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 126,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p4",
+  "mode": "rag",
+  "layer_chars": 129,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 128,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 129,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 122,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": true,
+   "missing": [
+    "2. 店舗基本設定とは",
+    "店舗基本設定では店舗毎の営業時間や定休日、税計算の設定等、",
+    "設定は店舗毎に行う必要がございます。",
+    "《店舗基本設定画面の開き方》",
+    "1.ホーム画面で「各種設定」－「店舗基本設定」を選択します 。",
+    "2.店舗基本設定画面が表示されます。"
+   ]
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p5",
+  "mode": "chat",
+  "layer_chars": 267,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 262,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 259,
+   "numbers": 12,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 259,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p5",
+  "mode": "rag",
+  "layer_chars": 267,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 262,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 262,
+   "numbers": 12,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 261,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p6",
+  "mode": "chat",
+  "layer_chars": 534,
+  "layer_numbers": 32,
+  "Hunyuan": {
+   "chars": 534,
+   "numbers": 32,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 529,
+   "numbers": 27,
+   "cut": false,
+   "img": 3,
+   "worse": true,
+   "better": false,
+   "missing": []
+  },
+  "LightOn": {
+   "chars": 534,
+   "numbers": 32,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p6",
+  "mode": "rag",
+  "layer_chars": 534,
+  "layer_numbers": 32,
+  "Hunyuan": {
+   "chars": 529,
+   "numbers": 27,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 529,
+   "numbers": 27,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 534,
+   "numbers": 32,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p7",
+  "mode": "chat",
+  "layer_chars": 124,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 123,
+   "numbers": 8,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 124,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 124,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p7",
+  "mode": "rag",
+  "layer_chars": 124,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 123,
+   "numbers": 8,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 124,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 124,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p8",
+  "mode": "chat",
+  "layer_chars": 227,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 227,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 225,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 225,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p8",
+  "mode": "rag",
+  "layer_chars": 227,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 227,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 225,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": true,
+   "better": false,
+   "missing": []
+  },
+  "LightOn": {
+   "chars": 227,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p9",
+  "mode": "chat",
+  "layer_chars": 176,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 176,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 174,
+   "numbers": 3,
+   "cut": false,
+   "img": 2,
+   "worse": true,
+   "better": false,
+   "missing": []
+  },
+  "LightOn": {
+   "chars": 174,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": []
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p9",
+  "mode": "rag",
+  "layer_chars": 176,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 175,
+   "numbers": 4,
+   "cut": true,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 171,
+   "numbers": 3,
+   "cut": false,
+   "img": 2,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "※店舗基本設定画面での設定とは別に予約種別登録画面にて予約種別を登録する必要がございます。"
+   ]
+  },
+  "LightOn": {
+   "chars": 176,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p10",
+  "mode": "chat",
+  "layer_chars": 166,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 166,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 164,
+   "numbers": 3,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 163,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p10",
+  "mode": "rag",
+  "layer_chars": 166,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 166,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 164,
+   "numbers": 3,
+   "cut": false,
+   "img": 2,
+   "worse": true,
+   "better": false,
+   "missing": []
+  },
+  "LightOn": {
+   "chars": 163,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p11",
+  "mode": "chat",
+  "layer_chars": 170,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 154,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 167,
+   "numbers": 7,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 167,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p11",
+  "mode": "rag",
+  "layer_chars": 170,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 153,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 167,
+   "numbers": 7,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 168,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p12",
+  "mode": "chat",
+  "layer_chars": 145,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 143,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 145,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 144,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p12",
+  "mode": "rag",
+  "layer_chars": 145,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 143,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 145,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 145,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p13",
+  "mode": "chat",
+  "layer_chars": 1084,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 1082,
+   "numbers": 11,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1084,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1084,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p13",
+  "mode": "rag",
+  "layer_chars": 1084,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 1082,
+   "numbers": 11,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1084,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1084,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p14",
+  "mode": "chat",
+  "layer_chars": 370,
+  "layer_numbers": 30,
+  "Hunyuan": {
+   "chars": 368,
+   "numbers": 29,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 370,
+   "numbers": 30,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 370,
+   "numbers": 28,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "商品代金（内税）- 商品代金（内税）/1.08",
+    "1980-1980/1.08＝1980-1833・・・・＝146.66666・・・",
+    "商品代金（外税）＊0.08",
+    "1980×0.08＝158.4"
+   ]
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p14",
+  "mode": "rag",
+  "layer_chars": 370,
+  "layer_numbers": 30,
+  "Hunyuan": {
+   "chars": 366,
+   "numbers": 29,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 366,
+   "numbers": 27,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "商品代金（内税）- 商品代金（内税）/1.08",
+    "1980×0.08＝158.4"
+   ]
+  },
+  "LightOn": {
+   "chars": 366,
+   "numbers": 27,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "商品代金（内税）- 商品代金（内税）/1.08",
+    "商品代金（外税）＊0.08",
+    "1980×0.08＝158.4"
+   ]
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p15",
+  "mode": "chat",
+  "layer_chars": 454,
+  "layer_numbers": 41,
+  "Hunyuan": {
+   "chars": 454,
+   "numbers": 41,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 454,
+   "numbers": 38,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "商品代金（内税）＊割引率",
+    "3333×0.15＝499.95",
+    "5673-5673/1.08＝5673-5252.77・・・＝420 円（切り捨ての場合）"
+   ]
+  },
+  "LightOn": {
+   "chars": 454,
+   "numbers": 38,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "3333×0.15＝499.95",
+    "割引額：6674×0.15＝1001 円（切り捨ての場合）",
+    "5673-5673/1.08＝5673-5252.77・・・＝420 円（切り捨ての場合）"
+   ]
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p15",
+  "mode": "rag",
+  "layer_chars": 454,
+  "layer_numbers": 41,
+  "Hunyuan": {
+   "chars": 454,
+   "numbers": 41,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 454,
+   "numbers": 38,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "商品代金（内税）＊割引率",
+    "3333×0.15＝499.95",
+    "5673-5673/1.08＝5673-5252.77・・・＝420 円（切り捨ての場合）"
+   ]
+  },
+  "LightOn": {
+   "chars": 454,
+   "numbers": 38,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "3333×0.15＝499.95",
+    "割引額：6674×0.15＝1001 円（切り捨ての場合）",
+    "5673-5673/1.08＝5673-5252.77・・・＝420 円（切り捨ての場合）"
+   ]
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p16",
+  "mode": "chat",
+  "layer_chars": 445,
+  "layer_numbers": 41,
+  "Hunyuan": {
+   "chars": 445,
+   "numbers": 41,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 445,
+   "numbers": 40,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "商品代金（外税）＊割引率",
+    "3333×0.15＝499.95",
+    "伝票割引でさらに 15％引きした場合の割引額 6674×0.15＝1001.1≒1001 円"
+   ]
+  },
+  "LightOn": {
+   "chars": 445,
+   "numbers": 40,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "3333×0.15＝499.95",
+    "伝票割引でさらに 15％引きした場合の割引額 6674×0.15＝1001.1≒1001 円"
+   ]
+  }
+ },
+ {
+  "set": "loai01",
+  "page": "1.店舗基本設定_WEB予約パッケージ#p16",
+  "mode": "rag",
+  "layer_chars": 445,
+  "layer_numbers": 41,
+  "Hunyuan": {
+   "chars": 442,
+   "numbers": 41,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 445,
+   "numbers": 40,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "商品代金（外税）＊割引率",
+    "3333×0.15＝499.95",
+    "伝票割引でさらに 15％引きした場合の割引額 6674×0.15＝1001.1≒1001 円"
+   ]
+  },
+  "LightOn": {
+   "chars": 445,
+   "numbers": 40,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "3333×0.15＝499.95",
+    "伝票割引でさらに 15％引きした場合の割引額 6674×0.15＝1001.1≒1001 円"
+   ]
+  }
+ },
+ {
+  "set": "loai02",
+  "page": "loai02__Webマニュアル__p2-56-57#p1",
+  "mode": "chat",
+  "layer_chars": 388,
+  "layer_numbers": 86,
+  "Hunyuan": {
+   "chars": 384,
+   "numbers": 84,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 388,
+   "numbers": 86,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 387,
+   "numbers": 86,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai02",
+  "page": "loai02__Webマニュアル__p2-56-57#p1",
+  "mode": "rag",
+  "layer_chars": 388,
+  "layer_numbers": 86,
+  "Hunyuan": {
+   "chars": 384,
+   "numbers": 84,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 388,
+   "numbers": 86,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 388,
+   "numbers": 86,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai02",
+  "page": "loai02__Webマニュアル__p2-56-57#p2",
+  "mode": "chat",
+  "layer_chars": 323,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 318,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 323,
+   "numbers": 14,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 322,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai02",
+  "page": "loai02__Webマニュアル__p2-56-57#p2",
+  "mode": "rag",
+  "layer_chars": 323,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 318,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 323,
+   "numbers": 14,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 322,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai02",
+  "page": "loai02__Webマニュアル__p2-56-57#p3",
+  "mode": "chat",
+  "layer_chars": 130,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 125,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 130,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 130,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai02",
+  "page": "loai02__Webマニュアル__p2-56-57#p3",
+  "mode": "rag",
+  "layer_chars": 130,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 125,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 130,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 130,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai03",
+  "page": "loai03__MOTHG+雇用契約書マニュアル__p2-35-36#p1",
+  "mode": "chat",
+  "layer_chars": 496,
+  "layer_numbers": 57,
+  "Hunyuan": {
+   "chars": 453,
+   "numbers": 55,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 496,
+   "numbers": 57,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 494,
+   "numbers": 57,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai03",
+  "page": "loai03__MOTHG+雇用契約書マニュアル__p2-35-36#p1",
+  "mode": "rag",
+  "layer_chars": 496,
+  "layer_numbers": 57,
+  "Hunyuan": {
+   "chars": 453,
+   "numbers": 55,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 496,
+   "numbers": 57,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 494,
+   "numbers": 57,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai03",
+  "page": "loai03__MOTHG+雇用契約書マニュアル__p2-35-36#p2",
+  "mode": "chat",
+  "layer_chars": 315,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 271,
+   "numbers": 7,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 315,
+   "numbers": 9,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 314,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai03",
+  "page": "loai03__MOTHG+雇用契約書マニュアル__p2-35-36#p2",
+  "mode": "rag",
+  "layer_chars": 315,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 271,
+   "numbers": 7,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 315,
+   "numbers": 9,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 315,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai03",
+  "page": "loai03__MOTHG+雇用契約書マニュアル__p2-35-36#p3",
+  "mode": "chat",
+  "layer_chars": 169,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 129,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 169,
+   "numbers": 3,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 169,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai03",
+  "page": "loai03__MOTHG+雇用契約書マニュアル__p2-35-36#p3",
+  "mode": "rag",
+  "layer_chars": 169,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 128,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 169,
+   "numbers": 3,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 169,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai04",
+  "page": "loai04+18__MOTHG内線設定・依頼マニュアル__p2-46-47#p1",
+  "mode": "chat",
+  "layer_chars": 446,
+  "layer_numbers": 69,
+  "Hunyuan": {
+   "chars": 403,
+   "numbers": 67,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 446,
+   "numbers": 69,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 446,
+   "numbers": 69,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai04",
+  "page": "loai04+18__MOTHG内線設定・依頼マニュアル__p2-46-47#p1",
+  "mode": "rag",
+  "layer_chars": 446,
+  "layer_numbers": 69,
+  "Hunyuan": {
+   "chars": 403,
+   "numbers": 67,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 446,
+   "numbers": 69,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 446,
+   "numbers": 69,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai04",
+  "page": "loai04+18__MOTHG内線設定・依頼マニュアル__p2-46-47#p2",
+  "mode": "chat",
+  "layer_chars": 355,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 316,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 116,
+   "numbers": 4,
+   "cut": false,
+   "img": 3,
+   "worse": true,
+   "better": true,
+   "missing": [
+    "■項目一覧            ＊は必須項目です",
+    "項目名                      説明       現バージョンではご利用いただけません。",
+    "内線番号 ＊                   内線番号を入力してください（指定の範囲内で入力）。",
+    "他の社員に付与していない未設定の番号で設定してください。",
+    "※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要",
+    "パスワード ＊                  内線番号のパスワードを入力してください。"
+   ]
+  },
+  "LightOn": {
+   "chars": 355,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai04",
+  "page": "loai04+18__MOTHG内線設定・依頼マニュアル__p2-46-47#p2",
+  "mode": "rag",
+  "layer_chars": 355,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 318,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 116,
+   "numbers": 4,
+   "cut": false,
+   "img": 3,
+   "worse": true,
+   "better": true,
+   "missing": [
+    "■項目一覧            ＊は必須項目です",
+    "他の社員に付与していない未設定の番号で設定してください。",
+    "※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要",
+    "パスワード ＊                  内線番号のパスワードを入力してください。",
+    "をクリックすると入力した値を表示することができます。",
+    "※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要"
+   ]
+  },
+  "LightOn": {
+   "chars": 355,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai04",
+  "page": "loai04+18__MOTHG内線設定・依頼マニュアル__p2-46-47#p3",
+  "mode": "chat",
+  "layer_chars": 324,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 322,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 324,
+   "numbers": 6,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 324,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai04",
+  "page": "loai04+18__MOTHG内線設定・依頼マニュアル__p2-46-47#p3",
+  "mode": "rag",
+  "layer_chars": 324,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 322,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 324,
+   "numbers": 6,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 324,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai05",
+  "page": "loai05__クレジットカード決済操作マニュアル__p2-10-11#p1",
+  "mode": "chat",
+  "layer_chars": 117,
+  "layer_numbers": 18,
+  "Hunyuan": {
+   "chars": 117,
+   "numbers": 18,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 117,
+   "numbers": 18,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 117,
+   "numbers": 18,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai05",
+  "page": "loai05__クレジットカード決済操作マニュアル__p2-10-11#p1",
+  "mode": "rag",
+  "layer_chars": 117,
+  "layer_numbers": 18,
+  "Hunyuan": {
+   "chars": 117,
+   "numbers": 18,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 117,
+   "numbers": 18,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 117,
+   "numbers": 18,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai05",
+  "page": "loai05__クレジットカード決済操作マニュアル__p2-10-11#p2",
+  "mode": "chat",
+  "layer_chars": 476,
+  "layer_numbers": 10,
+  "Hunyuan": {
+   "chars": 467,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 467,
+   "numbers": 10,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 467,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai05",
+  "page": "loai05__クレジットカード決済操作マニュアル__p2-10-11#p2",
+  "mode": "rag",
+  "layer_chars": 476,
+  "layer_numbers": 10,
+  "Hunyuan": {
+   "chars": 466,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 467,
+   "numbers": 10,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 465,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai05",
+  "page": "loai05__クレジットカード決済操作マニュアル__p2-10-11#p3",
+  "mode": "chat",
+  "layer_chars": 428,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 424,
+   "numbers": 14,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 424,
+   "numbers": 14,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 420,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai05",
+  "page": "loai05__クレジットカード決済操作マニュアル__p2-10-11#p3",
+  "mode": "rag",
+  "layer_chars": 428,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 423,
+   "numbers": 14,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 424,
+   "numbers": 14,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 420,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai06",
+  "page": "loai06__Webマニュアル(出退勤)__p2-17-18#p1",
+  "mode": "chat",
+  "layer_chars": 284,
+  "layer_numbers": 52,
+  "Hunyuan": {
+   "chars": 183,
+   "numbers": 50,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 186,
+   "numbers": 52,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 178,
+   "numbers": 52,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": true,
+   "missing": [
+    "勤怠管理メニュー",
+    "2.勤怠管理メニュー",
+    "3-1.出勤一覧                     P5",
+    "出勤予定（日別）",
+    "3-4.出勤予定（日別）             P11",
+    "出勤予定（月別）"
+   ]
+  }
+ },
+ {
+  "set": "loai06",
+  "page": "loai06__Webマニュアル(出退勤)__p2-17-18#p1",
+  "mode": "rag",
+  "layer_chars": 284,
+  "layer_numbers": 52,
+  "Hunyuan": {
+   "chars": 202,
+   "numbers": 51,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 186,
+   "numbers": 52,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": true,
+   "missing": []
+  },
+  "LightOn": {
+   "chars": 175,
+   "numbers": 52,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": true,
+   "missing": [
+    "勤怠管理メニュー",
+    "2.勤怠管理メニュー",
+    "3-1.出勤一覧                     P5",
+    "出勤予定（日別）",
+    "3-4.出勤予定（日別）             P11",
+    "出勤予定（月別）"
+   ]
+  }
+ },
+ {
+  "set": "loai06",
+  "page": "loai06__Webマニュアル(出退勤)__p2-17-18#p2",
+  "mode": "chat",
+  "layer_chars": 287,
+  "layer_numbers": 8,
+  "Hunyuan": {
+   "chars": 283,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 287,
+   "numbers": 8,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 287,
+   "numbers": 8,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai06",
+  "page": "loai06__Webマニュアル(出退勤)__p2-17-18#p2",
+  "mode": "rag",
+  "layer_chars": 287,
+  "layer_numbers": 8,
+  "Hunyuan": {
+   "chars": 283,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 287,
+   "numbers": 8,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 287,
+   "numbers": 8,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai06",
+  "page": "loai06__Webマニュアル(出退勤)__p2-17-18#p3",
+  "mode": "chat",
+  "layer_chars": 276,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 272,
+   "numbers": 7,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 276,
+   "numbers": 9,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 276,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai06",
+  "page": "loai06__Webマニュアル(出退勤)__p2-17-18#p3",
+  "mode": "rag",
+  "layer_chars": 276,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 272,
+   "numbers": 7,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 276,
+   "numbers": 9,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 276,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai07",
+  "page": "loai07__Retela_Manual__p2-32-33#p1",
+  "mode": "chat",
+  "layer_chars": 389,
+  "layer_numbers": 115,
+  "Hunyuan": {
+   "chars": 389,
+   "numbers": 115,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 389,
+   "numbers": 115,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 389,
+   "numbers": 115,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai07",
+  "page": "loai07__Retela_Manual__p2-32-33#p1",
+  "mode": "rag",
+  "layer_chars": 389,
+  "layer_numbers": 115,
+  "Hunyuan": {
+   "chars": 389,
+   "numbers": 115,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 389,
+   "numbers": 115,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 389,
+   "numbers": 115,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai07",
+  "page": "loai07__Retela_Manual__p2-32-33#p2",
+  "mode": "chat",
+  "layer_chars": 80,
+  "layer_numbers": 8,
+  "Hunyuan": {
+   "chars": 76,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 80,
+   "numbers": 8,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 80,
+   "numbers": 8,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai07",
+  "page": "loai07__Retela_Manual__p2-32-33#p2",
+  "mode": "rag",
+  "layer_chars": 80,
+  "layer_numbers": 8,
+  "Hunyuan": {
+   "chars": 76,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 80,
+   "numbers": 8,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 80,
+   "numbers": 8,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai07",
+  "page": "loai07__Retela_Manual__p2-32-33#p3",
+  "mode": "chat",
+  "layer_chars": 88,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 83,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 87,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 87,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai07",
+  "page": "loai07__Retela_Manual__p2-32-33#p3",
+  "mode": "rag",
+  "layer_chars": 88,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 83,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 87,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 87,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai08",
+  "page": "loai08__ArobaViewClient_V5__p2-69-70#p1",
+  "mode": "chat",
+  "layer_chars": 136,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 136,
+   "numbers": 14,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 136,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 136,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai08",
+  "page": "loai08__ArobaViewClient_V5__p2-69-70#p1",
+  "mode": "rag",
+  "layer_chars": 136,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 136,
+   "numbers": 14,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 136,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 136,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai08",
+  "page": "loai08__ArobaViewClient_V5__p2-69-70#p2",
+  "mode": "chat",
+  "layer_chars": 93,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 93,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 93,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 93,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai08",
+  "page": "loai08__ArobaViewClient_V5__p2-69-70#p2",
+  "mode": "rag",
+  "layer_chars": 93,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 57,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 93,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 93,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai08",
+  "page": "loai08__ArobaViewClient_V5__p2-69-70#p3",
+  "mode": "chat",
+  "layer_chars": 524,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 523,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 524,
+   "numbers": 12,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 522,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai08",
+  "page": "loai08__ArobaViewClient_V5__p2-69-70#p3",
+  "mode": "rag",
+  "layer_chars": 524,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 522,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 524,
+   "numbers": 12,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 523,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai09",
+  "page": "loai09__NISG9000Std_マニュアル-1-142__p2-71-72#p1",
+  "mode": "chat",
+  "layer_chars": 573,
+  "layer_numbers": 93,
+  "Hunyuan": {
+   "chars": 572,
+   "numbers": 92,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 573,
+   "numbers": 93,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 572,
+   "numbers": 93,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai09",
+  "page": "loai09__NISG9000Std_マニュアル-1-142__p2-71-72#p1",
+  "mode": "rag",
+  "layer_chars": 573,
+  "layer_numbers": 93,
+  "Hunyuan": {
+   "chars": 573,
+   "numbers": 93,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 573,
+   "numbers": 93,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 572,
+   "numbers": 93,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai09",
+  "page": "loai09__NISG9000Std_マニュアル-1-142__p2-71-72#p2",
+  "mode": "chat",
+  "layer_chars": 176,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 173,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 176,
+   "numbers": 2,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 176,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai09",
+  "page": "loai09__NISG9000Std_マニュアル-1-142__p2-71-72#p2",
+  "mode": "rag",
+  "layer_chars": 176,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 174,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 176,
+   "numbers": 2,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 176,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai09",
+  "page": "loai09__NISG9000Std_マニュアル-1-142__p2-71-72#p3",
+  "mode": "chat",
+  "layer_chars": 170,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 168,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 170,
+   "numbers": 5,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 170,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai09",
+  "page": "loai09__NISG9000Std_マニュアル-1-142__p2-71-72#p3",
+  "mode": "rag",
+  "layer_chars": 170,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 169,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 170,
+   "numbers": 5,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 170,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p1",
+  "mode": "chat",
+  "layer_chars": 1058,
+  "layer_numbers": 24,
+  "Hunyuan": {
+   "chars": 1045,
+   "numbers": 23,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1058,
+   "numbers": 24,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1046,
+   "numbers": 24,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p1",
+  "mode": "rag",
+  "layer_chars": 1058,
+  "layer_numbers": 24,
+  "Hunyuan": {
+   "chars": 1045,
+   "numbers": 22,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1058,
+   "numbers": 24,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1046,
+   "numbers": 24,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p2",
+  "mode": "chat",
+  "layer_chars": 1222,
+  "layer_numbers": 35,
+  "Hunyuan": {
+   "chars": 1222,
+   "numbers": 33,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1214,
+   "numbers": 33,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 1213,
+   "numbers": 33,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p2",
+  "mode": "rag",
+  "layer_chars": 1222,
+  "layer_numbers": 35,
+  "Hunyuan": {
+   "chars": 1214,
+   "numbers": 33,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1222,
+   "numbers": 33,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 1213,
+   "numbers": 33,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p3",
+  "mode": "chat",
+  "layer_chars": 1195,
+  "layer_numbers": 19,
+  "Hunyuan": {
+   "chars": 1189,
+   "numbers": 19,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1195,
+   "numbers": 19,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 1184,
+   "numbers": 19,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p3",
+  "mode": "rag",
+  "layer_chars": 1195,
+  "layer_numbers": 19,
+  "Hunyuan": {
+   "chars": 1192,
+   "numbers": 19,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1195,
+   "numbers": 19,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 1184,
+   "numbers": 19,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p4",
+  "mode": "chat",
+  "layer_chars": 1121,
+  "layer_numbers": 34,
+  "Hunyuan": {
+   "chars": 1114,
+   "numbers": 31,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1121,
+   "numbers": 34,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1121,
+   "numbers": 34,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p4",
+  "mode": "rag",
+  "layer_chars": 1121,
+  "layer_numbers": 34,
+  "Hunyuan": {
+   "chars": 1114,
+   "numbers": 31,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1121,
+   "numbers": 34,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1121,
+   "numbers": 34,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p5",
+  "mode": "chat",
+  "layer_chars": 1327,
+  "layer_numbers": 32,
+  "Hunyuan": {
+   "chars": 1316,
+   "numbers": 28,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1327,
+   "numbers": 32,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1322,
+   "numbers": 32,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p5",
+  "mode": "rag",
+  "layer_chars": 1327,
+  "layer_numbers": 32,
+  "Hunyuan": {
+   "chars": 1319,
+   "numbers": 32,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1327,
+   "numbers": 32,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 1322,
+   "numbers": 32,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p6",
+  "mode": "chat",
+  "layer_chars": 1082,
+  "layer_numbers": 35,
+  "Hunyuan": {
+   "chars": 1081,
+   "numbers": 31,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1081,
+   "numbers": 35,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1079,
+   "numbers": 35,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p6",
+  "mode": "rag",
+  "layer_chars": 1082,
+  "layer_numbers": 35,
+  "Hunyuan": {
+   "chars": 1080,
+   "numbers": 34,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 1081,
+   "numbers": 35,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 1077,
+   "numbers": 35,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p7",
+  "mode": "chat",
+  "layer_chars": 912,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 912,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 912,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 906,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p7",
+  "mode": "rag",
+  "layer_chars": 912,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 912,
+   "numbers": 8,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 912,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 906,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p8",
+  "mode": "chat",
+  "layer_chars": 422,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 420,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 417,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 415,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai10",
+  "page": "POSサービス・保守約款（POS導入あり）#p8",
+  "mode": "rag",
+  "layer_chars": 422,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 421,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 422,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 417,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p1",
+  "mode": "chat",
+  "layer_chars": 55,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 55,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 55,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 55,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p1",
+  "mode": "rag",
+  "layer_chars": 55,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 55,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 55,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 55,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p2",
+  "mode": "chat",
+  "layer_chars": 814,
+  "layer_numbers": 22,
+  "Hunyuan": {
+   "chars": 738,
+   "numbers": 21,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 814,
+   "numbers": 22,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 747,
+   "numbers": 17,
+   "cut": true,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "方法：［店舗］［倉庫］［在庫月］を選択し棚"
+   ]
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p2",
+  "mode": "rag",
+  "layer_chars": 814,
+  "layer_numbers": 22,
+  "Hunyuan": {
+   "chars": 647,
+   "numbers": 12,
+   "cut": true,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 814,
+   "numbers": 22,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 810,
+   "numbers": 22,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p3",
+  "mode": "chat",
+  "layer_chars": 123,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 123,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 123,
+   "numbers": 4,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 115,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "①全商品の棚卸データを作成する",
+    "棚卸の対象商品と実棚数の初期値を設定するために行います。",
+    "1、【棚卸表出力】より全件のリストをCSV出力します。",
+    "2、出力したファイルを【棚卸表取込】より取込みます。",
+    "※全商品のリストが実棚数0として作成されます。【棚卸データ修正】より確認できます。"
+   ]
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p3",
+  "mode": "rag",
+  "layer_chars": 123,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 123,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 123,
+   "numbers": 4,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 115,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "①全商品の棚卸データを作成する",
+    "棚卸の対象商品と実棚数の初期値を設定するために行います。",
+    "1、【棚卸表出力】より全件のリストをCSV出力します。",
+    "2、出力したファイルを【棚卸表取込】より取込みます。",
+    "※全商品のリストが実棚数0として作成されます。【棚卸データ修正】より確認できます。"
+   ]
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p4",
+  "mode": "chat",
+  "layer_chars": 312,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 312,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 312,
+   "numbers": 9,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 311,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p4",
+  "mode": "rag",
+  "layer_chars": 312,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 312,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 312,
+   "numbers": 9,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 311,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p5",
+  "mode": "chat",
+  "layer_chars": 253,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 252,
+   "numbers": 7,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 252,
+   "numbers": 7,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 244,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "④ハンディの棚卸データをアプリに取込む",
+    "ハンディ端末に登録された棚卸データをアプリに取込みます。",
+    "※ハンディの画面で数字が増えていく事が確認できれば問題なく取込されています。",
+    "⑤棚卸データをサーバに送信する",
+    "アプリに取込んだ棚卸データをサーバに送信します。",
+    "1、［店舗］［倉庫］［在庫月］を選択します。"
+   ]
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p5",
+  "mode": "rag",
+  "layer_chars": 253,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 253,
+   "numbers": 7,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 252,
+   "numbers": 7,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 246,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "④ハンディの棚卸データをアプリに取込む",
+    "ハンディ端末に登録された棚卸データをアプリに取込みます。",
+    "2、アプリのメニュー［棚卸］>［ﾂｰﾙ］>［ﾃﾞｰﾀ取込］を選択しします。",
+    "※ハンディの画面で数字が増えていく事が確認できれば問題なく取込されています。",
+    "⑤棚卸データをサーバに送信する",
+    "アプリに取込んだ棚卸データをサーバに送信します。"
+   ]
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p6",
+  "mode": "chat",
+  "layer_chars": 475,
+  "layer_numbers": 18,
+  "Hunyuan": {
+   "chars": 458,
+   "numbers": 17,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 450,
+   "numbers": 17,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 446,
+   "numbers": 18,
+   "cut": false,
+   "img": 0,
+   "worse": true,
+   "better": true,
+   "missing": [
+    "※実棚数更新：現在数えている実棚数を取込した数字に更新します。",
+    "※実棚数加算：現在数えている実棚数に取込した数字を上乗せします。",
+    "取込んだ棚卸データの実棚数を修正します。"
+   ]
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p6",
+  "mode": "rag",
+  "layer_chars": 475,
+  "layer_numbers": 18,
+  "Hunyuan": {
+   "chars": 450,
+   "numbers": 17,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 460,
+   "numbers": 18,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 446,
+   "numbers": 18,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p7",
+  "mode": "chat",
+  "layer_chars": 113,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 113,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 113,
+   "numbers": 2,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 113,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai11",
+  "page": "ハンディマニュアル#p7",
+  "mode": "rag",
+  "layer_chars": 113,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 113,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 113,
+   "numbers": 2,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 113,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p1",
+  "mode": "chat",
+  "layer_chars": 40,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 40,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 40,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 40,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p1",
+  "mode": "rag",
+  "layer_chars": 40,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 40,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 40,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 40,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p2",
+  "mode": "chat",
+  "layer_chars": 42,
+  "layer_numbers": 10,
+  "Hunyuan": {
+   "chars": 42,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 42,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 42,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p2",
+  "mode": "rag",
+  "layer_chars": 42,
+  "layer_numbers": 10,
+  "Hunyuan": {
+   "chars": 42,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 42,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 42,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p3",
+  "mode": "chat",
+  "layer_chars": 391,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 390,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 391,
+   "numbers": 6,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 391,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p3",
+  "mode": "rag",
+  "layer_chars": 391,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 390,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 391,
+   "numbers": 6,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 391,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p4",
+  "mode": "chat",
+  "layer_chars": 565,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 551,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 565,
+   "numbers": 13,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 565,
+   "numbers": 13,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p4",
+  "mode": "rag",
+  "layer_chars": 565,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 551,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 565,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 565,
+   "numbers": 13,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p5",
+  "mode": "chat",
+  "layer_chars": 535,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 531,
+   "numbers": 16,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 532,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 532,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p5",
+  "mode": "rag",
+  "layer_chars": 535,
+  "layer_numbers": 17,
+  "Hunyuan": {
+   "chars": 531,
+   "numbers": 16,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 532,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 530,
+   "numbers": 17,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p6",
+  "mode": "chat",
+  "layer_chars": 213,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 212,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 213,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 212,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai12",
+  "page": "メール送信設定マニュアル#p6",
+  "mode": "rag",
+  "layer_chars": 213,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 212,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 213,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 212,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai13",
+  "page": "BeSHOKUオーダー操作方法#p1",
+  "mode": "chat",
+  "layer_chars": 204,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 164,
+   "numbers": 8,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 190,
+   "numbers": 9,
+   "cut": false,
+   "img": 8,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 189,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai13",
+  "page": "BeSHOKUオーダー操作方法#p1",
+  "mode": "rag",
+  "layer_chars": 204,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 167,
+   "numbers": 8,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 190,
+   "numbers": 9,
+   "cut": false,
+   "img": 8,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 189,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai13",
+  "page": "BeSHOKUオーダー操作方法#p2",
+  "mode": "chat",
+  "layer_chars": 203,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 175,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 188,
+   "numbers": 6,
+   "cut": false,
+   "img": 7,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 197,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai13",
+  "page": "BeSHOKUオーダー操作方法#p2",
+  "mode": "rag",
+  "layer_chars": 203,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 175,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 187,
+   "numbers": 6,
+   "cut": false,
+   "img": 7,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 197,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p1",
+  "mode": "chat",
+  "layer_chars": 354,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 346,
+   "numbers": 8,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 351,
+   "numbers": 11,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 351,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p1",
+  "mode": "rag",
+  "layer_chars": 354,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 351,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 351,
+   "numbers": 11,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 351,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p2",
+  "mode": "chat",
+  "layer_chars": 240,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 194,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 237,
+   "numbers": 9,
+   "cut": false,
+   "img": 4,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 237,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p2",
+  "mode": "rag",
+  "layer_chars": 240,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 206,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 237,
+   "numbers": 9,
+   "cut": false,
+   "img": 4,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 237,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p3",
+  "mode": "chat",
+  "layer_chars": 208,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 205,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 205,
+   "numbers": 9,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 204,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p3",
+  "mode": "rag",
+  "layer_chars": 208,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 205,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 205,
+   "numbers": 9,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 204,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p4",
+  "mode": "chat",
+  "layer_chars": 178,
+  "layer_numbers": 8,
+  "Hunyuan": {
+   "chars": 131,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 174,
+   "numbers": 8,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 174,
+   "numbers": 8,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p4",
+  "mode": "rag",
+  "layer_chars": 178,
+  "layer_numbers": 8,
+  "Hunyuan": {
+   "chars": 131,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 174,
+   "numbers": 8,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 174,
+   "numbers": 8,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p5",
+  "mode": "chat",
+  "layer_chars": 187,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 140,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 184,
+   "numbers": 9,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 184,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p5",
+  "mode": "rag",
+  "layer_chars": 187,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 141,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 184,
+   "numbers": 9,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 184,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p6",
+  "mode": "chat",
+  "layer_chars": 152,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 119,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 149,
+   "numbers": 9,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 149,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai14",
+  "page": "MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113#p6",
+  "mode": "rag",
+  "layer_chars": 152,
+  "layer_numbers": 9,
+  "Hunyuan": {
+   "chars": 120,
+   "numbers": 7,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 149,
+   "numbers": 9,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 149,
+   "numbers": 9,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p1",
+  "mode": "chat",
+  "layer_chars": 26,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 26,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 26,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 26,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p1",
+  "mode": "rag",
+  "layer_chars": 26,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 26,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 26,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 26,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p2",
+  "mode": "chat",
+  "layer_chars": 389,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 389,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 389,
+   "numbers": 6,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 389,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p2",
+  "mode": "rag",
+  "layer_chars": 389,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 389,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 389,
+   "numbers": 6,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 389,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p3",
+  "mode": "chat",
+  "layer_chars": 15,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 15,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 15,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 15,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p3",
+  "mode": "rag",
+  "layer_chars": 15,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 15,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 15,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 15,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p5",
+  "mode": "chat",
+  "layer_chars": 16,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 15,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p5",
+  "mode": "rag",
+  "layer_chars": 16,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p6",
+  "mode": "chat",
+  "layer_chars": 17,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 17,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 17,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 17,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p6",
+  "mode": "rag",
+  "layer_chars": 17,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 17,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 17,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 17,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p9",
+  "mode": "chat",
+  "layer_chars": 16,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai15",
+  "page": "SWAN管理画面かんたんマニュアル#p9",
+  "mode": "rag",
+  "layer_chars": 16,
+  "layer_numbers": 0,
+  "Hunyuan": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 16,
+   "numbers": 0,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai16",
+  "page": "loai16__MOTHG+承認マニュアル__p2-21-22#p1",
+  "mode": "chat",
+  "layer_chars": 496,
+  "layer_numbers": 84,
+  "Hunyuan": {
+   "chars": 453,
+   "numbers": 82,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 496,
+   "numbers": 84,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 494,
+   "numbers": 84,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai16",
+  "page": "loai16__MOTHG+承認マニュアル__p2-21-22#p1",
+  "mode": "rag",
+  "layer_chars": 496,
+  "layer_numbers": 84,
+  "Hunyuan": {
+   "chars": 495,
+   "numbers": 83,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 496,
+   "numbers": 84,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 493,
+   "numbers": 84,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai16",
+  "page": "loai16__MOTHG+承認マニュアル__p2-21-22#p2",
+  "mode": "chat",
+  "layer_chars": 652,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 608,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 652,
+   "numbers": 11,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 652,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai16",
+  "page": "loai16__MOTHG+承認マニュアル__p2-21-22#p2",
+  "mode": "rag",
+  "layer_chars": 652,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 608,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 652,
+   "numbers": 11,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 652,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai16",
+  "page": "loai16__MOTHG+承認マニュアル__p2-21-22#p3",
+  "mode": "chat",
+  "layer_chars": 333,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 289,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 333,
+   "numbers": 7,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 333,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai16",
+  "page": "loai16__MOTHG+承認マニュアル__p2-21-22#p3",
+  "mode": "rag",
+  "layer_chars": 333,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 289,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 333,
+   "numbers": 7,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 333,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai17",
+  "page": "loai17__MOTHG+年末調整使い方ガイド__p2-13-14#p1",
+  "mode": "chat",
+  "layer_chars": 250,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 249,
+   "numbers": 13,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 250,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 248,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai17",
+  "page": "loai17__MOTHG+年末調整使い方ガイド__p2-13-14#p1",
+  "mode": "rag",
+  "layer_chars": 250,
+  "layer_numbers": 14,
+  "Hunyuan": {
+   "chars": 249,
+   "numbers": 13,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 250,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 249,
+   "numbers": 14,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai17",
+  "page": "loai17__MOTHG+年末調整使い方ガイド__p2-13-14#p2",
+  "mode": "chat",
+  "layer_chars": 105,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 103,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 105,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 105,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai17",
+  "page": "loai17__MOTHG+年末調整使い方ガイド__p2-13-14#p2",
+  "mode": "rag",
+  "layer_chars": 105,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 104,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 105,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 105,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai17",
+  "page": "loai17__MOTHG+年末調整使い方ガイド__p2-13-14#p3",
+  "mode": "chat",
+  "layer_chars": 325,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 323,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 219,
+   "numbers": 7,
+   "cut": false,
+   "img": 1,
+   "worse": true,
+   "better": true,
+   "missing": [
+    "控除対象となる項目で［追加する］ボタンを",
+    "選択すると、入力画面が表示されます。",
+    "［入力完了］ボタンをクリックした後、［前へ戻る］",
+    "［入力完了］ボタンをクリックせずに前へ戻ると、入",
+    "力内容は保存されません。"
+   ]
+  },
+  "LightOn": {
+   "chars": 323,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai17",
+  "page": "loai17__MOTHG+年末調整使い方ガイド__p2-13-14#p3",
+  "mode": "rag",
+  "layer_chars": 325,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 323,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 71,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": true,
+   "better": false,
+   "missing": [
+    "控除対象となる項目で［追加する］ボタンを",
+    "選択すると、入力画面が表示されます。",
+    "入力・確認が終わったら、",
+    "［入力完了］ボタンをクリックした後、［前へ戻る］",
+    "ボタンをクリックします。",
+    "［入力完了］ボタンをクリックせずに前へ戻ると、入"
+   ]
+  },
+  "LightOn": {
+   "chars": 323,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai19",
+  "page": "loai19__ウェアラブルカメラ_管理画面 ユーザーマニュアル 第1.0版__p2-31-32#p1",
+  "mode": "chat",
+  "layer_chars": 489,
+  "layer_numbers": 74,
+  "Hunyuan": {
+   "chars": 456,
+   "numbers": 72,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 489,
+   "numbers": 74,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 489,
+   "numbers": 74,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai19",
+  "page": "loai19__ウェアラブルカメラ_管理画面 ユーザーマニュアル 第1.0版__p2-31-32#p1",
+  "mode": "rag",
+  "layer_chars": 489,
+  "layer_numbers": 74,
+  "Hunyuan": {
+   "chars": 488,
+   "numbers": 73,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 489,
+   "numbers": 74,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 489,
+   "numbers": 74,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai19",
+  "page": "loai19__ウェアラブルカメラ_管理画面 ユーザーマニュアル 第1.0版__p2-31-32#p2",
+  "mode": "chat",
+  "layer_chars": 117,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 103,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 117,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 117,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai19",
+  "page": "loai19__ウェアラブルカメラ_管理画面 ユーザーマニュアル 第1.0版__p2-31-32#p2",
+  "mode": "rag",
+  "layer_chars": 117,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 86,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 117,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 117,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai19",
+  "page": "loai19__ウェアラブルカメラ_管理画面 ユーザーマニュアル 第1.0版__p2-31-32#p3",
+  "mode": "chat",
+  "layer_chars": 226,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 224,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 224,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 224,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai19",
+  "page": "loai19__ウェアラブルカメラ_管理画面 ユーザーマニュアル 第1.0版__p2-31-32#p3",
+  "mode": "rag",
+  "layer_chars": 226,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 191,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 224,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 224,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p1",
+  "mode": "chat",
+  "layer_chars": 176,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 176,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 176,
+   "numbers": 4,
+   "cut": false,
+   "img": 4,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 176,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p1",
+  "mode": "rag",
+  "layer_chars": 176,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 150,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 176,
+   "numbers": 4,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 176,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p2",
+  "mode": "chat",
+  "layer_chars": 708,
+  "layer_numbers": 96,
+  "Hunyuan": {
+   "chars": 708,
+   "numbers": 96,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 708,
+   "numbers": 96,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 708,
+   "numbers": 96,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p2",
+  "mode": "rag",
+  "layer_chars": 708,
+  "layer_numbers": 96,
+  "Hunyuan": {
+   "chars": 667,
+   "numbers": 94,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 708,
+   "numbers": 96,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 708,
+   "numbers": 96,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p3",
+  "mode": "chat",
+  "layer_chars": 244,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 197,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 244,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 244,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p3",
+  "mode": "rag",
+  "layer_chars": 244,
+  "layer_numbers": 7,
+  "Hunyuan": {
+   "chars": 197,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 244,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 244,
+   "numbers": 7,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p4",
+  "mode": "chat",
+  "layer_chars": 53,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 53,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 53,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 53,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p4",
+  "mode": "rag",
+  "layer_chars": 53,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 53,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 53,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 53,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p5",
+  "mode": "chat",
+  "layer_chars": 144,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 144,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 144,
+   "numbers": 3,
+   "cut": false,
+   "img": 7,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 144,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p5",
+  "mode": "rag",
+  "layer_chars": 144,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 144,
+   "numbers": 3,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 144,
+   "numbers": 3,
+   "cut": false,
+   "img": 7,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 144,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p6",
+  "mode": "chat",
+  "layer_chars": 221,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 204,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 221,
+   "numbers": 2,
+   "cut": false,
+   "img": 4,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 221,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p6",
+  "mode": "rag",
+  "layer_chars": 221,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 221,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 221,
+   "numbers": 2,
+   "cut": false,
+   "img": 2,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 221,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p7",
+  "mode": "chat",
+  "layer_chars": 270,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 270,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 270,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 270,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p7",
+  "mode": "rag",
+  "layer_chars": 270,
+  "layer_numbers": 5,
+  "Hunyuan": {
+   "chars": 270,
+   "numbers": 5,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 270,
+   "numbers": 5,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 270,
+   "numbers": 5,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p8",
+  "mode": "chat",
+  "layer_chars": 71,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 71,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 71,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 70,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p8",
+  "mode": "rag",
+  "layer_chars": 71,
+  "layer_numbers": 2,
+  "Hunyuan": {
+   "chars": 71,
+   "numbers": 2,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 71,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 70,
+   "numbers": 2,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p9",
+  "mode": "chat",
+  "layer_chars": 267,
+  "layer_numbers": 10,
+  "Hunyuan": {
+   "chars": 267,
+   "numbers": 10,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 267,
+   "numbers": 10,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 267,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p9",
+  "mode": "rag",
+  "layer_chars": 267,
+  "layer_numbers": 10,
+  "Hunyuan": {
+   "chars": 266,
+   "numbers": 9,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 267,
+   "numbers": 10,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 265,
+   "numbers": 10,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p10",
+  "mode": "chat",
+  "layer_chars": 139,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 139,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 139,
+   "numbers": 6,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 139,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p10",
+  "mode": "rag",
+  "layer_chars": 139,
+  "layer_numbers": 6,
+  "Hunyuan": {
+   "chars": 139,
+   "numbers": 6,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 139,
+   "numbers": 6,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 139,
+   "numbers": 6,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p11",
+  "mode": "chat",
+  "layer_chars": 132,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 132,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 132,
+   "numbers": 4,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 132,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p11",
+  "mode": "rag",
+  "layer_chars": 132,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 132,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 132,
+   "numbers": 4,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 132,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p12",
+  "mode": "chat",
+  "layer_chars": 156,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 156,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 156,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 156,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai20",
+  "page": "PasoRi　設定・操作マニュアル#p12",
+  "mode": "rag",
+  "layer_chars": 156,
+  "layer_numbers": 4,
+  "Hunyuan": {
+   "chars": 156,
+   "numbers": 4,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 156,
+   "numbers": 4,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 156,
+   "numbers": 4,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai21",
+  "page": "loai21__MOT経費精算 設定マニュアル ver.11.3_基幹アップ__p2-40-41#p1",
+  "mode": "chat",
+  "layer_chars": 440,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 415,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 440,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 437,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai21",
+  "page": "loai21__MOT経費精算 設定マニュアル ver.11.3_基幹アップ__p2-40-41#p1",
+  "mode": "rag",
+  "layer_chars": 440,
+  "layer_numbers": 3,
+  "Hunyuan": {
+   "chars": 409,
+   "numbers": 1,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 440,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 438,
+   "numbers": 3,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai21",
+  "page": "loai21__MOT経費精算 設定マニュアル ver.11.3_基幹アップ__p2-40-41#p2",
+  "mode": "chat",
+  "layer_chars": 344,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 343,
+   "numbers": 12,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 344,
+   "numbers": 12,
+   "cut": false,
+   "img": 4,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 344,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai21",
+  "page": "loai21__MOT経費精算 設定マニュアル ver.11.3_基幹アップ__p2-40-41#p2",
+  "mode": "rag",
+  "layer_chars": 344,
+  "layer_numbers": 12,
+  "Hunyuan": {
+   "chars": 302,
+   "numbers": 10,
+   "cut": true,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 344,
+   "numbers": 12,
+   "cut": false,
+   "img": 4,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 344,
+   "numbers": 12,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai21",
+  "page": "loai21__MOT経費精算 設定マニュアル ver.11.3_基幹アップ__p2-40-41#p3",
+  "mode": "chat",
+  "layer_chars": 348,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 348,
+   "numbers": 11,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 348,
+   "numbers": 11,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 345,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai21",
+  "page": "loai21__MOT経費精算 設定マニュアル ver.11.3_基幹アップ__p2-40-41#p3",
+  "mode": "rag",
+  "layer_chars": 348,
+  "layer_numbers": 11,
+  "Hunyuan": {
+   "chars": 348,
+   "numbers": 11,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 348,
+   "numbers": 11,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 345,
+   "numbers": 11,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai23",
+  "page": "loai23__MOTPhone_Windows_setup_manual__p2-40-41#p1",
+  "mode": "chat",
+  "layer_chars": 582,
+  "layer_numbers": 98,
+  "Hunyuan": {
+   "chars": 549,
+   "numbers": 96,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 582,
+   "numbers": 98,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 582,
+   "numbers": 98,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai23",
+  "page": "loai23__MOTPhone_Windows_setup_manual__p2-40-41#p1",
+  "mode": "rag",
+  "layer_chars": 582,
+  "layer_numbers": 98,
+  "Hunyuan": {
+   "chars": 582,
+   "numbers": 98,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 582,
+   "numbers": 98,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 582,
+   "numbers": 98,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai23",
+  "page": "loai23__MOTPhone_Windows_setup_manual__p2-40-41#p2",
+  "mode": "chat",
+  "layer_chars": 552,
+  "layer_numbers": 16,
+  "Hunyuan": {
+   "chars": 552,
+   "numbers": 16,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 552,
+   "numbers": 16,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 552,
+   "numbers": 16,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai23",
+  "page": "loai23__MOTPhone_Windows_setup_manual__p2-40-41#p2",
+  "mode": "rag",
+  "layer_chars": 552,
+  "layer_numbers": 16,
+  "Hunyuan": {
+   "chars": 518,
+   "numbers": 14,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 551,
+   "numbers": 16,
+   "cut": false,
+   "img": 3,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 552,
+   "numbers": 16,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ },
+ {
+  "set": "loai23",
+  "page": "loai23__MOTPhone_Windows_setup_manual__p2-40-41#p3",
+  "mode": "chat",
+  "layer_chars": 550,
+  "layer_numbers": 25,
+  "Hunyuan": {
+   "chars": 548,
+   "numbers": 25,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 550,
+   "numbers": 25,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": false
+  },
+  "LightOn": {
+   "chars": 550,
+   "numbers": 25,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": false
+  }
+ },
+ {
+  "set": "loai23",
+  "page": "loai23__MOTPhone_Windows_setup_manual__p2-40-41#p3",
+  "mode": "rag",
+  "layer_chars": 550,
+  "layer_numbers": 25,
+  "Hunyuan": {
+   "chars": 545,
+   "numbers": 24,
+   "cut": false,
+   "img": 0
+  },
+  "Ovis": {
+   "chars": 550,
+   "numbers": 25,
+   "cut": false,
+   "img": 1,
+   "worse": false,
+   "better": true
+  },
+  "LightOn": {
+   "chars": 550,
+   "numbers": 25,
+   "cut": false,
+   "img": 0,
+   "worse": false,
+   "better": true
+  }
+ }
+]

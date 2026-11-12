@@ -1,0 +1,431 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "SWAN管理画面かんたんマニュアル.pdf",
+ "dpi": 200,
+ "runs_asked": 2,
+ "started": 1794369554.0610406,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
+ "pages": 9,
+ "routes": [
+  {
+   "page": 1,
+   "route": "text",
+   "why": "trang có lớp chữ"
+  },
+  {
+   "page": 2,
+   "route": "both",
+   "why": "trang có lớp chữ và 1 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 3,
+   "route": "text",
+   "why": "trang có lớp chữ"
+  },
+  {
+   "page": 4,
+   "route": "image",
+   "why": "trang không có lớp chữ (ảnh scan, FAX, ảnh chụp)"
+  },
+  {
+   "page": 5,
+   "route": "both",
+   "why": "lớp chữ nằm trên một ảnh phủ 51% trang: đọc cả lớp chữ lẫn ảnh rồi so"
+  },
+  {
+   "page": 6,
+   "route": "text",
+   "why": "trang có lớp chữ"
+  },
+  {
+   "page": 7,
+   "route": "image",
+   "why": "trang không có lớp chữ (ảnh scan, FAX, ảnh chụp)"
+  },
+  {
+   "page": 8,
+   "route": "image",
+   "why": "trang không có lớp chữ (ảnh scan, FAX, ảnh chụp)"
+  },
+  {
+   "page": 9,
+   "route": "both",
+   "why": "lớp chữ nằm trên một ảnh phủ 68% trang: đọc cả lớp chữ lẫn ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"– SWANStor／VALTEC SWAN –\\n– 管理画面の開き方 –\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "– SWANStor／VALTEC SWAN –\n– 管理画面の開き方 –"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 2,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"VALTEC SWANの機器があるネットワークと同じネットワークにあるPCで、ブラウザを起動し、\\nhttp://SWANがインストールされている機器のIPアドレス：4443/\\nと、ブラウザのアドレスバーにご入力ください。\\n（例：http://192.168.10.225:4443/）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※ 参考 ※\\nSWANのIPアドレスの初期値は、基幹 ⇒ 顧客参照 ⇒ 受注伝票情報 で、\\n「VALTEC SWAN SWAN10」など、VALTEC SWANに関する一番初めの伝票を開くと、アップロード\\nされた「接続図」の中に、SWANのIPアドレスが記載された構成図があると思います。\\n（初期値のIPアドレスが変わっていた場合は、変更した方にお問い合わせください。）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"なおブラウザは、EdgeやGoogleChrome、Firefox、Safari始め、一般的なブラウザで構いません。\\nSWANがインストールされた機器で管理画面に直接アクセスする場合は、http://localhost:4443/と\\nブラウザに入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"●管理画面\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "VALTEC SWANの機器があるネットワークと同じネットワークにあるPCで、ブラウザを起動し、\nhttp://SWANがインストールされている機器のIPアドレス：4443/\nと、ブラウザのアドレスバーにご入力ください。\n（例：http://192.168.10.225:4443/）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※ 参考 ※\nSWANのIPアドレスの初期値は、基幹 ⇒ 顧客参照 ⇒ 受注伝票情報 で、\n「VALTEC SWAN SWAN10」など、VALTEC SWANに関する一番初めの伝票を開くと、アップロード\nされた「接続図」の中に、SWANのIPアドレスが記載された構成図があると思います。\n（初期値のIPアドレスが変わっていた場合は、変更した方にお問い合わせください。）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "なおブラウザは、EdgeやGoogleChrome、Firefox、Safari始め、一般的なブラウザで構いません。\nSWANがインストールされた機器で管理画面に直接アクセスする場合は、http://localhost:4443/と\nブラウザに入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "●管理画面"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"VALTEC SWAN の機器があるネットワークと同じネットワークにある PC で、ブラウザを起動し、http://SWAN がインストールされている機器の IP アドレス:4443/\"}, {\"type\": \"text\", \"title\": null, \"text\": \"と、ブラウザのアドレスバーにご入力ください。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(例:http://192.168.10.225:4443/)\"}, {\"type\": \"heading\", \"title\": null, \"text\": \"※ 参考 ※\"}, {\"type\": \"text\", \"title\": null, \"text\": \"SWAN の IP アドレスの初期値は、基幹 ⇒ 顧客参照 ⇒ 受注伝票情報で、\"}, {\"type\": \"text\", \"title\": null, \"text\": \"「VALTEC SWAN SWAN10」など、VALTEC SWAN に関する一番初めの伝票を開くと、アップロードされた「接続図」の中に、SWAN の IP アドレスが記載された構成図があると思います。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"(初期値の IP アドレスが変わっていた場合は、変更した方にお問い合わせください。)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"なおブラウザは、Edge や GoogleChrome、Firefox、Safari 始め、一般的なブラウザで構いません。SWAN がインストールされた機器で管理画面に直接アクセスする場合は、http://localhost:4443/とブラウザに入力します。\"}]}",
+     "sec": 2.6,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "VALTEC SWAN の機器があるネットワークと同じネットワークにある PC で、ブラウザを起動し、http://SWAN がインストールされている機器の IP アドレス:4443/"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "と、ブラウザのアドレスバーにご入力ください。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(例:http://192.168.10.225:4443/)"
+       },
+       {
+        "type": "heading",
+        "title": null,
+        "text": "※ 参考 ※"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "SWAN の IP アドレスの初期値は、基幹 ⇒ 顧客参照 ⇒ 受注伝票情報で、"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "「VALTEC SWAN SWAN10」など、VALTEC SWAN に関する一番初めの伝票を開くと、アップロードされた「接続図」の中に、SWAN の IP アドレスが記載された構成図があると思います。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "(初期値の IP アドレスが変わっていた場合は、変更した方にお問い合わせください。)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "なおブラウザは、Edge や GoogleChrome、Firefox、Safari 始め、一般的なブラウザで構いません。SWAN がインストールされた機器で管理画面に直接アクセスする場合は、http://localhost:4443/とブラウザに入力します。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 1,
+   "checks": [],
+   "diffs": [
+    {
+     "kind": "only_other",
+     "values": [
+      "●管理画面"
+     ],
+     "other": 0
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"– 管理画面上の設定 –\\n– 利用者を増やす –\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "– 管理画面上の設定 –\n– 利用者を増やす –"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 4,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"□\", \"ユーザ名\", \"ログイン名\", \"グループ\", \"無効\"], [\"□\", \"エリアビイ\", \"areabe\", \"defe\", \"グループを選択してくださいをプルダウンして、追加したいグループを選択し、「ユーザ追加」をクリックします。\"], [\"□\", \"ジャパン\", \"japan\", \"総務部\", \"\"], [\"□\", \"○×太郎\", \"sato\", \"システム部\", \"\"], [\"□\", \"□□□□□\", \"momose\", \"営業部\", \"\"], [\"□\", \"xxxxxxxx株式会社\", \"xxxxxx\", \"取引先(仕入れ先)\", \"\"], [\"□\", \"○×△□\", \"momose123\", \"default\", \"\"], [\"□\", \"株式会社○○○○○\", \"fujisan\", \"取引先(顧客)\", \"\"], [\"□\", \"緊急用\", \"kinkyuu\", \"default\", \"\"]]}]}",
+     "sec": 2.6,
+     "data": {
+      "blocks": [
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "□",
+          "ユーザ名",
+          "ログイン名",
+          "グループ",
+          "無効"
+         ],
+         [
+          "□",
+          "エリアビイ",
+          "areabe",
+          "defe",
+          "グループを選択してくださいをプルダウンして、追加したいグループを選択し、「ユーザ追加」をクリックします。"
+         ],
+         [
+          "□",
+          "ジャパン",
+          "japan",
+          "総務部",
+          ""
+         ],
+         [
+          "□",
+          "○×太郎",
+          "sato",
+          "システム部",
+          ""
+         ],
+         [
+          "□",
+          "□□□□□",
+          "momose",
+          "営業部",
+          ""
+         ],
+         [
+          "□",
+          "xxxxxxxx株式会社",
+          "xxxxxx",
+          "取引先(仕入れ先)",
+          ""
+         ],
+         [
+          "□",
+          "○×△□",
+          "momose123",
+          "default",
+          ""
+         ],
+         [
+          "□",
+          "株式会社○○○○○",
+          "fujisan",
+          "取引先(顧客)",
+          ""
+         ],
+         [
+          "□",
+          "緊急用",
+          "kinkyuu",
+          "default",
+          ""
+         ]
+        ],
+        "total_rows": []
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 5,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"管理画面上の設定は、以上になります。\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "管理画面上の設定は、以上になります。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"note\", \"title\": null, \"text\": \"管理画面上の設定は、以上になります。\"}]}",
+     "sec": 2.6,
+     "data": {
+      "blocks": [
+       {
+        "type": "note",
+        "title": null,
+        "text": "管理画面上の設定は、以上になります。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 6,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"– 管理画面上の設定 –\"}, {\"type\": \"text\", \"title\": null, \"text\": \"– 接続先端末を増やす –\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "– 管理画面上の設定 –"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "– 接続先端末を増やす –"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 7,
+   "runs": [
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 2.6,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 8,
+   "runs": [
+    {
+     "answer": "{\"blocks\": []}",
+     "sec": 2.6,
+     "data": {
+      "blocks": []
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 9,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"管理画面上の設定は、以上になります。\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "管理画面上の設定は、以上になります。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    },
+    {
+     "answer": "{\"blocks\": [{\"type\": \"note\", \"title\": null, \"text\": \"管理画面上の設定は、以上になります。\"}]}",
+     "sec": 2.6,
+     "data": {
+      "blocks": [
+       {
+        "type": "note",
+        "title": null,
+        "text": "管理画面上の設定は、以上になります。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Ảnh (MinerU)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  }
+ ],
+ "flagged": true,
+ "status": "done",
+ "finished": 1794369573.8313613
+}

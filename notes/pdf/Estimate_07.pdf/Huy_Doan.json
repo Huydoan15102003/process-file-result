@@ -49,8 +49,8 @@
  },
  {
   "id": "n1794126971895",
-  "key": "system|1|11|rows|0|6",
-  "where": "Hệ thống hiện tại, trang 1, mục 12 (Bảng), dòng 1 (メーカー), cột 7",
+  "key": "camelot|1|11|rows|0|6",
+  "where": "Camelot + pdfplumber, trang 1, mục 12 (Bảng), dòng 1 (メーカー), cột 7",
   "value": "内容",
   "kind": "wrong",
   "quote": "",

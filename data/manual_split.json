@@ -1,0 +1,274 @@
+{
+ "source": "/home/valtec/Downloads/3.Product manual",
+ "rule": "Split the product manual set into dev and holdout by product group, before anyone opens a file.\nGroup = top-level folder with at least one PDF; PDFs at the top level belong to no product group and are left out.\nRule fixed before looking at content: shuffle the groups with seed 20261110 (the date of the split), give groups to\nholdout in that order until holdout holds at least half of the PDFs, the rest are dev. Only folder names and file\ncounts are read. Writes data/manual_split.json.",
+ "holdout": {
+  "BeSALO WEB予約パッケージ": [
+   "BeSALO WEB予約パッケージ/1.店舗基本設定_WEB予約パッケージ.pdf",
+   "BeSALO WEB予約パッケージ/2.予約管理設定_WEB予約パッケージ.pdf",
+   "BeSALO WEB予約パッケージ/3.メール送信設定_WEB予約パッケージ.pdf",
+   "BeSALO WEB予約パッケージ/4.WEB予約メール内容設定_WEB予約パッケージ.pdf",
+   "BeSALO WEB予約パッケージ/5.よく使う機能_WEB予約パッケージ.pdf",
+   "BeSALO WEB予約パッケージ/6.出退勤管理_WEB予約パッケージ.pdf",
+   "BeSALO WEB予約パッケージ/7.予約操作_WEB予約パッケージ.pdf",
+   "BeSALO WEB予約パッケージ/8.他社予約システム連携機能_WEB予約パッケージ.pdf"
+  ],
+  "BeSALO（ビサロ）-": [
+   "BeSALO（ビサロ）-/A-2よく使う機能.pdf",
+   "BeSALO（ビサロ）-/A-8よく使う集計機能.pdf",
+   "BeSALO（ビサロ）-/BeSALO 新WEB予約 カスタマイズガイド/BeSALO 新WEB予約 カスタマイズガイド.pdf",
+   "BeSALO（ビサロ）-/BeSALO_ASP_予約操作.pdf",
+   "BeSALO（ビサロ）-/BeSALO_ASP_予約管理設定.pdf",
+   "BeSALO（ビサロ）-/BeSALO_ASP_店舗基本設定.pdf",
+   "BeSALO（ビサロ）-/BeSALO_他社予約システム連携.pdf",
+   "BeSALO（ビサロ）-/FreePOSサービス約款.pdf",
+   "BeSALO（ビサロ）-/P-1_1日の操作の流れ.pdf",
+   "BeSALO（ビサロ）-/P-2_役務管理マニュアル.pdf",
+   "BeSALO（ビサロ）-/P-9_打刻操作ガイド.pdf",
+   "BeSALO（ビサロ）-/POSサービス・保守約款（POS導入あり）.pdf",
+   "BeSALO（ビサロ）-/POSサービス・保守約款（POS導入なし）.pdf",
+   "BeSALO（ビサロ）-/POSマニュアル(出退勤).pdf",
+   "BeSALO（ビサロ）-/POSマニュアル.pdf",
+   "BeSALO（ビサロ）-/WEB予約マニュアル.pdf",
+   "BeSALO（ビサロ）-/WEB予約メール設定マニュアル.pdf",
+   "BeSALO（ビサロ）-/Webマニュアル(出退勤).pdf",
+   "BeSALO（ビサロ）-/Webマニュアル.pdf",
+   "BeSALO（ビサロ）-/クレジットカード決済操作マニュアル.pdf",
+   "BeSALO（ビサロ）-/スタッフ配分の仕様変更について.pdf",
+   "BeSALO（ビサロ）-/ハンディマニュアル.pdf",
+   "BeSALO（ビサロ）-/プリペイドマニュアル.pdf",
+   "BeSALO（ビサロ）-/ポイントマニュアル.pdf",
+   "BeSALO（ビサロ）-/メール送信設定マニュアル.pdf",
+   "BeSALO（ビサロ）-/ラベル印刷マニュアル.pdf",
+   "BeSALO（ビサロ）-/リライトカード操作マニュアル.pdf",
+   "BeSALO（ビサロ）-/単価一括変更マニュアル.pdf",
+   "BeSALO（ビサロ）-/在庫マニュアル.pdf",
+   "BeSALO（ビサロ）-/売掛入金の仕様変更について.pdf"
+  ],
+  "BeSHOKU（ビショク）-": [
+   "BeSHOKU（ビショク）-/BeSHOKUよく使う機能（スタンドアロン）20160915.pdf",
+   "BeSHOKU（ビショク）-/BeSHOKUオーダー操作方法.pdf",
+   "BeSHOKU（ビショク）-/TK-1930 操作説明書　第2.0版.pdf",
+   "BeSHOKU（ビショク）-/【操作説明書】BeSHOKU_ASP予約管理設定2版.pdf",
+   "BeSHOKU（ビショク）-/【操作説明書】BeSHOKU_ASP勤怠管理2版.pdf",
+   "BeSHOKU（ビショク）-/【操作説明書】BeSHOKU_ASP店舗基本設定2版.pdf",
+   "BeSHOKU（ビショク）-/【操作説明書】BeSHOKU_POSマニュアル_レシート編_第1.1版.pdf",
+   "BeSHOKU（ビショク）-/【操作説明書】BeSHOKU_POSマニュアル_第1.7版.pdf",
+   "BeSHOKU（ビショク）-/【操作説明書】BeSHOKU_管理サイトマニュアル_第2.3版.pdf",
+   "BeSHOKU（ビショク）-/モンステラ連動_サービス料設定マニュアル_1.1版.pdf"
+  ],
+  "MOT Cloud（MOT 勤怠）-": [
+   "MOT Cloud（MOT 勤怠）-/MOT勤怠管理 初期設定マニュアル【管理者用】_第8.0版.pdf",
+   "MOT Cloud（MOT 勤怠）-/MOT勤怠管理 基本操作マニュアル_第8.1版.pdf",
+   "MOT Cloud（MOT 勤怠）-/MOT勤怠管理 設定・操作マニュアル ～フレックス編～_第3.0版.pdf",
+   "MOT Cloud（MOT 勤怠）-/MOT勤怠管理 設定・操作マニュアル ～有休自動付与編～_第2.0版.pdf"
+  ],
+  "MOT-HG-": [
+   "MOT-HG-/MOTHG+マスタ登録用マニュアル.pdf",
+   "MOT-HG-/MOTHG+人事マニュアル.pdf",
+   "MOT-HG-/MOTHG+共通(申請)マニュアル.pdf",
+   "MOT-HG-/MOTHG+年末調整使い方ガイド.pdf",
+   "MOT-HG-/MOTHG+承認マニュアル.pdf",
+   "MOT-HG-/MOTHG+採用マニュアル.pdf",
+   "MOT-HG-/MOTHG+法務マニュアル.pdf",
+   "MOT-HG-/MOTHG+社労士マニュアル.pdf",
+   "MOT-HG-/MOTHG+簡易マニュアル.pdf",
+   "MOT-HG-/MOTHG+総務マニュアル.pdf",
+   "MOT-HG-/MOTHG+雇用契約書マニュアル.pdf",
+   "MOT-HG-/MOTHG内線設定・依頼マニュアル.pdf"
+  ],
+  "MOT-PBX-": [
+   "MOT-PBX-/MOT-Phone+(モットフォンプラス)【iPhoneアプリ】クイックマニュアル/iphone_plus_basic.pdf",
+   "MOT-PBX-/MOT-Phone+(モットフォンプラス)【iPhoneアプリ】クイックマニュアル/iphone_plus_initial.pdf",
+   "MOT-PBX-/MOT-Phone+(モットフォンプラス)【iPhoneアプリ】クイックマニュアル/iphone_plus_motcha_cloudchat.pdf",
+   "MOT-PBX-/MOT-Phone+(モットフォンプラス)【iPhoneアプリ】クイックマニュアル/iphone_plus_motcha_pbxchat.pdf",
+   "MOT-PBX-/MOT-Phone【Androidアプリ】クイックマニュアル/android_basic.pdf",
+   "MOT-PBX-/MOT-Phone【Androidアプリ】クイックマニュアル/android_initial.pdf",
+   "MOT-PBX-/MOT-Phone【Androidアプリ】クイックマニュアル/android_motcha_cloudchat.pdf",
+   "MOT-PBX-/MOT-Phone【Androidアプリ】クイックマニュアル/android_motcha_pbxchat.pdf",
+   "MOT-PBX-/MOT-Phone【Windows版】クイックマニュアル/motphone_windows_quick_manual_basic210618.pdf",
+   "MOT-PBX-/MOT-Phone【Windows版】クイックマニュアル/windows_initial.pdf",
+   "MOT-PBX-/MOT-Phone【Windows版】クイックマニュアル/windows_motcha.pdf",
+   "MOT-PBX-/MOT-Phone【iPhoneアプリ】クイックマニュアル/iphone_basic.pdf",
+   "MOT-PBX-/MOT-Phone【iPhoneアプリ】クイックマニュアル/iphone_initial.pdf",
+   "MOT-PBX-/MOT-Phone【iPhoneアプリ】クイックマニュアル/iphone_motcha_cloudchat.pdf",
+   "MOT-PBX-/MOT-Phone【iPhoneアプリ】クイックマニュアル/iphone_motcha_pbxchat.pdf",
+   "MOT-PBX-/MOT-Phoneオプションの操作方法/MOT-Cha Windows版マニュアル(Ver.3.2.0対応) (2023-08-28)/MOTCha_Windows_manual.pdf",
+   "MOT-PBX-/MOT-Phoneオプションの操作方法/MOT-Phone受付システム オプション_入退館管理ユーザマニュアル（2025-06-19）/MOTPhone_uketuke_manual_nyuutaikan_kanri.pdf",
+   "MOT-PBX-/MOT-Phoneオプションの操作方法/【Android版】MOT-Phone受付システムユーザマニュアル (2025-06-04)/MOTPhone_uketuke_manual_android.pdf",
+   "MOT-PBX-/MOT-Phoneオプションの操作方法/【iPad版】MOT-Phone受付システムユーザマニュアル(2025-06-19)/MOTPhone_uketuke_manual_iPad.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/MOT-PBX L-V2 取扱説明書/motpbx_l_v2.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/MOT-PBX L-V3 取扱説明書/motpbx_l_v3.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/MOT-PBX M-V3(+B) 取扱説明書/MOT_PBX_M-V3_Manual.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/MOT-PBX M-V3.1(+B) 取扱説明書/MOT_PBX_M-V3_1・M-V3_1+B.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/MOT-PBX M-V4 取扱説明書/MOTPBX_M-V4.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/MOT-PBX M-V5(+B) 取扱説明書 (1.0版)/motpbx_m_v5.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/MOT-PBX S-V2 取扱説明書/MOTPBX_S-V2_Manual.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/「MOT-CallCenter」「MOT-BrowserPhone＋PUSH」/callcenter_browserphone_+PUSHmanual.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/「MOT-DX Server」「VSS Ⅳ」 取扱説明書/VMS_MOTDX Server-VSS4.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/「MOT-Server V2」 取扱説明書/motserver.pdf",
+   "MOT-PBX-/MOTシリーズ取扱説明書/「入退館管理サーバ」 取扱説明書/entrance_server_manual.pdf",
+   "MOT-PBX-/【MOT-Callcenter】マニュアル/MOTCallCenter_manual_browser.pdf",
+   "MOT-PBX-/【MOT-Callcenter】マニュアル/MOTCallCenter_manual_sv.pdf",
+   "MOT-PBX-/【MOT-DX Server】マニュアル/Connect-Guard_manual.pdf",
+   "MOT-PBX-/【MOT-DX Server】マニュアル/MOTDXServer_manual.pdf",
+   "MOT-PBX-/【MOT-DX Server】マニュアル/face-recognition-system_manual.pdf",
+   "MOT-PBX-/【MOT-PBX】 ユーザ設定画面マニュアル/user_setting_manual.pdf",
+   "MOT-PBX-/【MOT-PBX】【MOT-TEL】 留守電・アナウンス 設定マニュアル/rusuden.pdf",
+   "MOT-PBX-/【MOT-Phone WEBブラウザ版】 ユーザマニュアル/browser_Phone.pdf",
+   "MOT-PBX-/【MOT-Phone Windows版】 POP-UP 操作・設定マニュアル/MOT_POPUP_setup_manual.pdf",
+   "MOT-PBX-/【MOT-Phone Windows版】 操作・設定マニュアル/MOTPhone_Windows_setup_manual.pdf",
+   "MOT-PBX-/【MOT-Phone iPhone版】 ユーザマニュアル/iphone.pdf",
+   "MOT-PBX-/【MOT-Phone iPhone版】 技術者マニュアル/iphone_technical.pdf",
+   "MOT-PBX-/【MOT-Phone+ Android版】 ユーザマニュアル （新レイアウト）/android_plus.pdf",
+   "MOT-PBX-/【MOT-Phone+ Android版】 ユーザマニュアル （旧レイアウト）/android.pdf",
+   "MOT-PBX-/【MOT-Phone+ iPhone版】 ユーザマニュアル/iphone_plus.pdf",
+   "MOT-PBX-/【MOT-Phone+】 設定移行マニュアル/MOTPhone_iPhone_migration_manual.pdf",
+   "MOT-PBX-/【MOT-REC】マニュアル/MOTREC_V3_user_manual.pdf",
+   "MOT-PBX-/【MOT-REC】マニュアル/MOTREC_V4_user_manual.pdf",
+   "MOT-PBX-/【MOT-REC】マニュアル/MOTREC_V5_user_manual.pdf",
+   "MOT-PBX-/【MOT-TEL プラチナ・プレミアムプラン】 ユーザ設定画面マニュアル/mottel_platinum_premium_user.pdf",
+   "MOT-PBX-/【MOTインカムサーバ】 取扱説明書・ユーザマニュアル/MOT_intercom_manual.pdf"
+  ],
+  "MOT経費精算（旧：ハイ！経費）-": [
+   "MOT経費精算（旧：ハイ！経費）-/PaSoRi　設定・操作マニュアル/PasoRi　設定・操作マニュアル.pdf",
+   "MOT経費精算（旧：ハイ！経費）-/ユーザーマニュアル/MOT経費精算 操作マニュアル ver.11.4_基幹アップ.pdf",
+   "MOT経費精算（旧：ハイ！経費）-/ユーザーマニュアル/MOT経費精算 設定マニュアル ver.11.3_基幹アップ.pdf"
+  ],
+  "MOT通知サーバ-": [
+   "MOT通知サーバ-/MOT通知サーバ  ユーザーマニュアル__20230106 第1.3版.pdf"
+  ],
+  "UTMアプライアンス（NISG9000Std）-": [
+   "UTMアプライアンス（NISG9000Std）-/NISG9000Std_マニュアル-1-142.pdf",
+   "UTMアプライアンス（NISG9000Std）-/NISG9000Std_マニュアル-143-268 .pdf",
+   "UTMアプライアンス（NISG9000Std）-/NISG9000Std_マニュアル-269-389.pdf",
+   "UTMアプライアンス（NISG9000Std）-/NISG9000Std_マニュアル-390-473.pdf",
+   "UTMアプライアンス（NISG9000Std）-/【旧】NISG6000Std_manual_JP_20220913.1-327.pdf",
+   "UTMアプライアンス（NISG9000Std）-/【旧】NISG6000Std_manual_JP_20220913.328-568.pdf"
+  ],
+  "VALTEC SWAN-": [
+   "VALTEC SWAN-/SWAN管理画面かんたんマニュアル/SWAN管理画面かんたんマニュアル.pdf"
+  ],
+  "meeting minutes": [
+   "meeting minutes/a041413d-807b-4790-a1c4-12f2043f930a_PCバル会議録音.mp3_文字起こし結果_ (1).pdf",
+   "meeting minutes/meetingminute_1.pdf"
+  ],
+  "ぱっとスル": [
+   "ぱっとスル/ぱっとスル-組版マニュアル-01-0720/ぱっとスル-組版マニュアル-01-0720.pdf",
+   "ぱっとスル/ユーザーマニュアル①　(会員登録・サプライ注文編) ※2018-5-31更新/ぱっとスル　マニュアル_180419-2s.pdf"
+  ],
+  "顔認証システム-": [
+   "顔認証システム-/1.STD-TTCX1200、STD-TACX1250・1270_顔認証デバイス操作説明書 第1.7版__valtec版_基幹アップ用.pdf",
+   "顔認証システム-/2.別紙 STD-TTCX1200_MicrosoftEdgeIEモード切り替え手順_valtec版.pdf",
+   "顔認証システム-/3.facetシリーズ 操作マニュアル ver4.5_基幹アップ用.pdf",
+   "顔認証システム-/4.facet on-premises【サーバー管理画面】 操作マニュアル_ver1.0.pdf"
+  ]
+ },
+ "dev": {
+  "MOT-Log（販売終了）-": [
+   "MOT-Log（販売終了）-/ユーザーマニュアル/MOTLog ユーザーマニュアル【管理画面】_20240712 第1.5版.pdf"
+  ],
+  "MOT-Shift シフト管理システム-": [
+   "MOT-Shift シフト管理システム-/MOTShiftユーザーマニュアル【スタッフ用】(PC版)_第1.4版_基幹アップ.pdf",
+   "MOT-Shift シフト管理システム-/MOTShiftユーザーマニュアル【管理者用】第1.5版_20240312_基幹アップ.pdf",
+   "MOT-Shift シフト管理システム-/シフト管理マニュアル_03スタッフ用（スマホ簡易版）fin.pdf"
+  ],
+  "MOT-WEB請求書-": [
+   "MOT-WEB請求書-/MOTWEB請求書 ユーザーマニュアル（発行事業者様向け） 第1.1版 20241113.pdf",
+   "MOT-WEB請求書-/MOTWEB請求書 操作説明（取引先様向け） 第1.1版 20241113.pdf"
+  ],
+  "MOTウェアラブルカメラ": [
+   "MOTウェアラブルカメラ/ウェアラブルカメラM530-V1 取扱説明書・操作マニュアル 第1.0版.pdf",
+   "MOTウェアラブルカメラ/ウェアラブルカメラM530-V1_クイック操作ガイド 第1.0版.pdf",
+   "MOTウェアラブルカメラ/ウェアラブルカメラ_管理画面 ユーザーマニュアル 第1.0版.pdf"
+  ],
+  "MOT勤怠管理(シフト管理込)-": [
+   "MOT勤怠管理(シフト管理込)-/MOT勤怠管理  設定マニュアル【管理者用】_第2.1版(シフト管理対応ver) 20241219.pdf",
+   "MOT勤怠管理(シフト管理込)-/MOT勤怠管理 操作マニュアル_第2.4版(シフト管理対応ver) 20240906.pdf",
+   "MOT勤怠管理(シフト管理込)-/《別紙 フレックス編 設定・操作マニュアル》_第1.3版(シフト管理対応ver).pdf",
+   "MOT勤怠管理(シフト管理込)-/《別紙 有休自動付与編 設定・操作マニュアル》_第1.2版(シフト管理対応ver).pdf"
+  ],
+  "MOT文書管理（電子化代行）-": [
+   "MOT文書管理（電子化代行）-/MOT文書管理  ユーザーマニュアル 第3.2版.pdf"
+  ],
+  "PCバルマニュアルPDF一式_202601版": [
+   "PCバルマニュアルPDF一式_202601版/Macグラフィック故障.pdf",
+   "PCバルマニュアルPDF一式_202601版/Mac修理の基本.pdf",
+   "PCバルマニュアルPDF一式_202601版/キーボード故障.pdf",
+   "PCバルマニュアルPDF一式_202601版/パソコンが起動しない.pdf",
+   "PCバルマニュアルPDF一式_202601版/パソコンの電源が入らない故障.pdf",
+   "PCバルマニュアルPDF一式_202601版/パソコン修理サービス申込書.pdf",
+   "PCバルマニュアルPDF一式_202601版/パソコン故障時の診断練習.pdf",
+   "PCバルマニュアルPDF一式_202601版/パソコン故障診断の基本.pdf",
+   "PCバルマニュアルPDF一式_202601版/マウスコンピューターPC修理運用マニュアルVer4.pdf",
+   "PCバルマニュアルPDF一式_202601版/マウスコンピューター正規修理_シリアルNoの確認方法.pdf",
+   "PCバルマニュアルPDF一式_202601版/代表的な修理事例_FAN故障・内部クリーニング.pdf",
+   "PCバルマニュアルPDF一式_202601版/代表的な修理事例まるごとお任せパック.pdf",
+   "PCバルマニュアルPDF一式_202601版/代表的な故障事例OS・ソフト不具合編.pdf",
+   "PCバルマニュアルPDF一式_202601版/修理・トラブル解決方法の情報収集.pdf",
+   "PCバルマニュアルPDF一式_202601版/参考WEBサイトの紹介.pdf",
+   "PCバルマニュアルPDF一式_202601版/受付時のトークスクリプト.pdf",
+   "PCバルマニュアルPDF一式_202601版/店舗接客の基本().pdf",
+   "PCバルマニュアルPDF一式_202601版/店頭受付時の概算費用案内.pdf",
+   "PCバルマニュアルPDF一式_202601版/店頭対応ロールプレイング.pdf",
+   "PCバルマニュアルPDF一式_202601版/水濡れ・水没故障.pdf",
+   "PCバルマニュアルPDF一式_202601版/液晶修理.pdf",
+   "PCバルマニュアルPDF一式_202601版/物理故障(液晶以外).pdf",
+   "PCバルマニュアルPDF一式_202601版/納品時のトークスプリクト.pdf",
+   "PCバルマニュアルPDF一式_202601版/見積り.pdf"
+  ],
+  "ReTELA（リテラ）-": [
+   "ReTELA（リテラ）-/Retela_Manual.pdf",
+   "ReTELA（リテラ）-/Retela_WebManual.pdf"
+  ],
+  "V-Warp-": [
+   "V-Warp-/V-Warp FAQ_第4.0版.pdf",
+   "V-Warp-/V-Warp 設定・操作ユーザーマニュアル【利用者用】_第5.1版.pdf",
+   "V-Warp-/V-Warp 設定・操作ユーザーマニュアル【管理者用】_第5.0版.pdf"
+  ],
+  "VALTEC PC（ノート・ミニ）-": [
+   "VALTEC PC（ノート・ミニ）-/【IPASS FREE】ユーザーマニュアル/アイパスフリー ユーザーマニュアル_第1.3版 20240301_基幹用.pdf",
+   "VALTEC PC（ノート・ミニ）-/【V-Warp】ユーザーマニュアル(VALTEC MiniPC利用者用)/V-Warp 設定・操作ユーザーマニュアル【VALTEC MiniPC利用者用】_第1.0版.pdf"
+  ],
+  "VALTEC SWAN2-": [
+   "VALTEC SWAN2-/VALTEC SWAN2利用者カ&#12441_イト&#12441_.pdf"
+  ],
+  "VALTEC 監視システム-": [
+   "VALTEC 監視システム-/ArobaViewClient_V5.pdf"
+  ],
+  "VALTEC商材一覧-": [
+   "VALTEC商材一覧-/マニュアル VSS_IV_20240202.pdf",
+   "VALTEC商材一覧-/マニュアル　APS200_220825.pdf",
+   "VALTEC商材一覧-/マニュアル　APS300_230529.pdf",
+   "VALTEC商材一覧-/マニュアル　Checkpoint_220727.pdf",
+   "VALTEC商材一覧-/マニュアル　DS2205UHD・DS2209UHD_220831.pdf",
+   "VALTEC商材一覧-/マニュアル　MOT Bridge_20221201.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTBRI・PRI・MG2500R_20221201.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTBrowserPhone+PUSH_220916.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTCallCenterLite.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTCallCenter_230404.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTDX Server_r4.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTLog_20231109.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTPBX_230323.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTREC・MRC_20231124.pdf",
+   "VALTEC商材一覧-/マニュアル　MOTTEL_221201.pdf",
+   "VALTEC商材一覧-/マニュアル　VALTEC UTM2023.pdf"
+  ],
+  "VSS Ⅳ-": [
+   "VSS Ⅳ-/アロバビュークライアント バージョン5.0（64bit 版）向け.pdf"
+  ],
+  "オフィスのでんわばん-": [
+   "オフィスのでんわばん-/電話番※情報シート記入例と登録方法のご案内.pdf"
+  ],
+  "カスハラ対策マニュアル作成サービス": [
+   "カスハラ対策マニュアル作成サービス/カスハラ対策マニュアルSAMPLE.pdf"
+  ],
+  "保守契約書式-": [
+   "保守契約書式-/CS保守マニュアル.pdf",
+   "保守契約書式-/CS保守マニュアル続き.pdf"
+  ],
+  "施設予約システム-": [
+   "施設予約システム-/施設予約システム 操作マニュアル【会員用】第3.6版_20230324.pdf",
+   "施設予約システム-/施設予約システム 設定・操作マニュアル【管理者用】第3.8版_20230619.pdf"
+  ]
+ }
+}

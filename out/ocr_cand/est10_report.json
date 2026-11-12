@@ -1,0 +1,1238 @@
+{
+ "Hunyuan chat": {
+  "total": {
+   "numbers": 672,
+   "numbers n": 783,
+   "rows": 159,
+   "rows n": 211,
+   "groups": 9,
+   "groups n": 13,
+   "cut": 5,
+   "pages": 11,
+   "sec": 229.10000000000002,
+   "retries": 0
+  },
+  "files": {
+   "Estimate_01": {
+    "numbers": [
+     36,
+     46
+    ],
+    "rows": [
+     9,
+     14
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 21.9,
+    "tokens": 1553,
+    "retries": 0
+   },
+   "Estimate_02 ": {
+    "numbers": [
+     17,
+     17
+    ],
+    "rows": [
+     4,
+     4
+    ],
+    "groups": [
+     0,
+     0
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 9.9,
+    "tokens": 647,
+    "retries": 0
+   },
+   "Estimate_03": {
+    "numbers": [
+     66,
+     74
+    ],
+    "rows": [
+     17,
+     24
+    ],
+    "groups": [
+     0,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 22.1,
+    "tokens": 1631,
+    "retries": 0
+   },
+   "Estimate_04": {
+    "numbers": [
+     35,
+     78
+    ],
+    "rows": [
+     9,
+     23
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 26.7,
+    "tokens": 1978,
+    "retries": 0
+   },
+   "Estimate_05": {
+    "numbers": [
+     68,
+     68
+    ],
+    "rows": [
+     16,
+     18
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 22.4,
+    "tokens": 1664,
+    "retries": 0
+   },
+   "Estimate_06(with discount)": {
+    "numbers": [
+     67,
+     73
+    ],
+    "rows": [
+     18,
+     21
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 26.3,
+    "tokens": 1978,
+    "retries": 0
+   },
+   "Estimate_07": {
+    "numbers": [
+     26,
+     51
+    ],
+    "rows": [
+     6,
+     13
+    ],
+    "groups": [
+     0,
+     1
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 27.0,
+    "tokens": 1978,
+    "retries": 0
+   },
+   "Estimate_08(with discount)": {
+    "numbers": [
+     119,
+     131
+    ],
+    "rows": [
+     31,
+     34
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 26.3,
+    "tokens": 1978,
+    "retries": 0
+   },
+   "Estimate_09(with branches)": {
+    "numbers": [
+     105,
+     112
+    ],
+    "rows": [
+     24,
+     27
+    ],
+    "groups": [
+     0,
+     1
+    ],
+    "cut": 1,
+    "pages": 2,
+    "sec": 27.6,
+    "tokens": 1986,
+    "retries": 0
+   },
+   "Estimate_10(with branches)": {
+    "numbers": [
+     133,
+     133
+    ],
+    "rows": [
+     25,
+     33
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 18.9,
+    "tokens": 1422,
+    "retries": 0
+   }
+  }
+ },
+ "Ovis chat": {
+  "total": {
+   "numbers": 778,
+   "numbers n": 783,
+   "rows": 202,
+   "rows n": 211,
+   "groups": 13,
+   "groups n": 13,
+   "cut": 0,
+   "pages": 11,
+   "sec": 386.40000000000003,
+   "retries": 0
+  },
+  "files": {
+   "Estimate_01": {
+    "numbers": [
+     46,
+     46
+    ],
+    "rows": [
+     13,
+     14
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 29.2,
+    "tokens": 1414,
+    "retries": 0
+   },
+   "Estimate_02 ": {
+    "numbers": [
+     17,
+     17
+    ],
+    "rows": [
+     3,
+     4
+    ],
+    "groups": [
+     0,
+     0
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 19.7,
+    "tokens": 562,
+    "retries": 0
+   },
+   "Estimate_03": {
+    "numbers": [
+     74,
+     74
+    ],
+    "rows": [
+     21,
+     24
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 38.3,
+    "tokens": 1420,
+    "retries": 0
+   },
+   "Estimate_04": {
+    "numbers": [
+     78,
+     78
+    ],
+    "rows": [
+     23,
+     23
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 41.7,
+    "tokens": 1972,
+    "retries": 0
+   },
+   "Estimate_05": {
+    "numbers": [
+     68,
+     68
+    ],
+    "rows": [
+     16,
+     18
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 37.4,
+    "tokens": 1506,
+    "retries": 0
+   },
+   "Estimate_06(with discount)": {
+    "numbers": [
+     73,
+     73
+    ],
+    "rows": [
+     20,
+     21
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 37.1,
+    "tokens": 1885,
+    "retries": 0
+   },
+   "Estimate_07": {
+    "numbers": [
+     51,
+     51
+    ],
+    "rows": [
+     13,
+     13
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 38.7,
+    "tokens": 1484,
+    "retries": 0
+   },
+   "Estimate_08(with discount)": {
+    "numbers": [
+     127,
+     131
+    ],
+    "rows": [
+     33,
+     34
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 40.6,
+    "tokens": 2334,
+    "retries": 0
+   },
+   "Estimate_09(with branches)": {
+    "numbers": [
+     111,
+     112
+    ],
+    "rows": [
+     27,
+     27
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 2,
+    "sec": 53.1,
+    "tokens": 2146,
+    "retries": 0
+   },
+   "Estimate_10(with branches)": {
+    "numbers": [
+     133,
+     133
+    ],
+    "rows": [
+     33,
+     33
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 50.6,
+    "tokens": 2492,
+    "retries": 0
+   }
+  }
+ },
+ "LightOn chat": {
+  "total": {
+   "numbers": 782,
+   "numbers n": 783,
+   "rows": 177,
+   "rows n": 211,
+   "groups": 13,
+   "groups n": 13,
+   "cut": 0,
+   "pages": 11,
+   "sec": 361.90000000000003,
+   "retries": 0
+  },
+  "files": {
+   "Estimate_01": {
+    "numbers": [
+     46,
+     46
+    ],
+    "rows": [
+     13,
+     14
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 36.9,
+    "tokens": 2356,
+    "retries": 0
+   },
+   "Estimate_02 ": {
+    "numbers": [
+     16,
+     17
+    ],
+    "rows": [
+     3,
+     4
+    ],
+    "groups": [
+     0,
+     0
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 23.9,
+    "tokens": 1458,
+    "retries": 0
+   },
+   "Estimate_03": {
+    "numbers": [
+     74,
+     74
+    ],
+    "rows": [
+     21,
+     24
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 40.6,
+    "tokens": 2469,
+    "retries": 0
+   },
+   "Estimate_04": {
+    "numbers": [
+     78,
+     78
+    ],
+    "rows": [
+     20,
+     23
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 57.2,
+    "tokens": 2849,
+    "retries": 0
+   },
+   "Estimate_05": {
+    "numbers": [
+     68,
+     68
+    ],
+    "rows": [
+     16,
+     18
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 32.4,
+    "tokens": 2248,
+    "retries": 0
+   },
+   "Estimate_06(with discount)": {
+    "numbers": [
+     73,
+     73
+    ],
+    "rows": [
+     20,
+     21
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 27.6,
+    "tokens": 2734,
+    "retries": 0
+   },
+   "Estimate_07": {
+    "numbers": [
+     51,
+     51
+    ],
+    "rows": [
+     11,
+     13
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 27.3,
+    "tokens": 2409,
+    "retries": 0
+   },
+   "Estimate_08(with discount)": {
+    "numbers": [
+     131,
+     131
+    ],
+    "rows": [
+     28,
+     34
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 34.0,
+    "tokens": 3236,
+    "retries": 0
+   },
+   "Estimate_09(with branches)": {
+    "numbers": [
+     112,
+     112
+    ],
+    "rows": [
+     20,
+     27
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 2,
+    "sec": 42.3,
+    "tokens": 3077,
+    "retries": 0
+   },
+   "Estimate_10(with branches)": {
+    "numbers": [
+     133,
+     133
+    ],
+    "rows": [
+     25,
+     33
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 39.7,
+    "tokens": 3585,
+    "retries": 0
+   }
+  }
+ },
+ "Hunyuan rag": {
+  "total": {
+   "numbers": 569,
+   "numbers n": 783,
+   "rows": 141,
+   "rows n": 211,
+   "groups": 11,
+   "groups n": 13,
+   "cut": 5,
+   "pages": 11,
+   "sec": 499.9,
+   "retries": 9
+  },
+  "files": {
+   "Estimate_01": {
+    "numbers": [
+     45,
+     46
+    ],
+    "rows": [
+     13,
+     14
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 56.7,
+    "tokens": 2165,
+    "retries": 1
+   },
+   "Estimate_02 ": {
+    "numbers": [
+     16,
+     17
+    ],
+    "rows": [
+     3,
+     4
+    ],
+    "groups": [
+     0,
+     0
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 8.5,
+    "tokens": 582,
+    "retries": 0
+   },
+   "Estimate_03": {
+    "numbers": [
+     31,
+     74
+    ],
+    "rows": [
+     7,
+     24
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 56.8,
+    "tokens": 2213,
+    "retries": 1
+   },
+   "Estimate_04": {
+    "numbers": [
+     62,
+     78
+    ],
+    "rows": [
+     17,
+     23
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 57.1,
+    "tokens": 2213,
+    "retries": 1
+   },
+   "Estimate_05": {
+    "numbers": [
+     67,
+     68
+    ],
+    "rows": [
+     15,
+     18
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 43.4,
+    "tokens": 1700,
+    "retries": 1
+   },
+   "Estimate_06(with discount)": {
+    "numbers": [
+     71,
+     73
+    ],
+    "rows": [
+     19,
+     21
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 56.9,
+    "tokens": 2213,
+    "retries": 1
+   },
+   "Estimate_07": {
+    "numbers": [
+     33,
+     51
+    ],
+    "rows": [
+     8,
+     13
+    ],
+    "groups": [
+     0,
+     1
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 57.0,
+    "tokens": 2213,
+    "retries": 1
+   },
+   "Estimate_08(with discount)": {
+    "numbers": [
+     0,
+     131
+    ],
+    "rows": [
+     0,
+     34
+    ],
+    "groups": [
+     0,
+     1
+    ],
+    "cut": 1,
+    "pages": 1,
+    "sec": 58.6,
+    "tokens": 2213,
+    "retries": 1
+   },
+   "Estimate_09(with branches)": {
+    "numbers": [
+     112,
+     112
+    ],
+    "rows": [
+     27,
+     27
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 2,
+    "sec": 60.0,
+    "tokens": 2341,
+    "retries": 1
+   },
+   "Estimate_10(with branches)": {
+    "numbers": [
+     132,
+     133
+    ],
+    "rows": [
+     32,
+     33
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 44.9,
+    "tokens": 1769,
+    "retries": 1
+   }
+  }
+ },
+ "Ovis rag": {
+  "total": {
+   "numbers": 781,
+   "numbers n": 783,
+   "rows": 200,
+   "rows n": 211,
+   "groups": 13,
+   "groups n": 13,
+   "cut": 0,
+   "pages": 11,
+   "sec": 456.70000000000005,
+   "retries": 7
+  },
+  "files": {
+   "Estimate_01": {
+    "numbers": [
+     46,
+     46
+    ],
+    "rows": [
+     13,
+     14
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 64.2,
+    "tokens": 1426,
+    "retries": 1
+   },
+   "Estimate_02 ": {
+    "numbers": [
+     17,
+     17
+    ],
+    "rows": [
+     3,
+     4
+    ],
+    "groups": [
+     0,
+     0
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 10.9,
+    "tokens": 569,
+    "retries": 0
+   },
+   "Estimate_03": {
+    "numbers": [
+     74,
+     74
+    ],
+    "rows": [
+     21,
+     24
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 31.5,
+    "tokens": 1417,
+    "retries": 0
+   },
+   "Estimate_04": {
+    "numbers": [
+     78,
+     78
+    ],
+    "rows": [
+     23,
+     23
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 76.7,
+    "tokens": 1933,
+    "retries": 1
+   },
+   "Estimate_05": {
+    "numbers": [
+     67,
+     68
+    ],
+    "rows": [
+     15,
+     18
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 71.8,
+    "tokens": 1381,
+    "retries": 1
+   },
+   "Estimate_06(with discount)": {
+    "numbers": [
+     73,
+     73
+    ],
+    "rows": [
+     20,
+     21
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 36.7,
+    "tokens": 1632,
+    "retries": 0
+   },
+   "Estimate_07": {
+    "numbers": [
+     51,
+     51
+    ],
+    "rows": [
+     11,
+     13
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 68.4,
+    "tokens": 1556,
+    "retries": 1
+   },
+   "Estimate_08(with discount)": {
+    "numbers": [
+     131,
+     131
+    ],
+    "rows": [
+     34,
+     34
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 32.8,
+    "tokens": 2400,
+    "retries": 1
+   },
+   "Estimate_09(with branches)": {
+    "numbers": [
+     111,
+     112
+    ],
+    "rows": [
+     27,
+     27
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 2,
+    "sec": 29.8,
+    "tokens": 2159,
+    "retries": 1
+   },
+   "Estimate_10(with branches)": {
+    "numbers": [
+     133,
+     133
+    ],
+    "rows": [
+     33,
+     33
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 33.9,
+    "tokens": 2488,
+    "retries": 1
+   }
+  }
+ },
+ "LightOn rag": {
+  "total": {
+   "numbers": 782,
+   "numbers n": 783,
+   "rows": 176,
+   "rows n": 211,
+   "groups": 13,
+   "groups n": 13,
+   "cut": 0,
+   "pages": 11,
+   "sec": 622.9000000000001,
+   "retries": 10
+  },
+  "files": {
+   "Estimate_01": {
+    "numbers": [
+     46,
+     46
+    ],
+    "rows": [
+     13,
+     14
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 94.5,
+    "tokens": 2149,
+    "retries": 1
+   },
+   "Estimate_02 ": {
+    "numbers": [
+     17,
+     17
+    ],
+    "rows": [
+     4,
+     4
+    ],
+    "groups": [
+     0,
+     0
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 78.2,
+    "tokens": 1632,
+    "retries": 1
+   },
+   "Estimate_03": {
+    "numbers": [
+     74,
+     74
+    ],
+    "rows": [
+     21,
+     24
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 45.4,
+    "tokens": 2470,
+    "retries": 1
+   },
+   "Estimate_04": {
+    "numbers": [
+     78,
+     78
+    ],
+    "rows": [
+     20,
+     23
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 63.2,
+    "tokens": 2755,
+    "retries": 1
+   },
+   "Estimate_05": {
+    "numbers": [
+     67,
+     68
+    ],
+    "rows": [
+     15,
+     18
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 50.9,
+    "tokens": 2255,
+    "retries": 1
+   },
+   "Estimate_06(with discount)": {
+    "numbers": [
+     73,
+     73
+    ],
+    "rows": [
+     20,
+     21
+    ],
+    "groups": [
+     2,
+     2
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 55.5,
+    "tokens": 2730,
+    "retries": 1
+   },
+   "Estimate_07": {
+    "numbers": [
+     51,
+     51
+    ],
+    "rows": [
+     10,
+     13
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 49.0,
+    "tokens": 2415,
+    "retries": 1
+   },
+   "Estimate_08(with discount)": {
+    "numbers": [
+     131,
+     131
+    ],
+    "rows": [
+     28,
+     34
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 57.6,
+    "tokens": 3281,
+    "retries": 1
+   },
+   "Estimate_09(with branches)": {
+    "numbers": [
+     112,
+     112
+    ],
+    "rows": [
+     20,
+     27
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 2,
+    "sec": 59.9,
+    "tokens": 3075,
+    "retries": 1
+   },
+   "Estimate_10(with branches)": {
+    "numbers": [
+     133,
+     133
+    ],
+    "rows": [
+     25,
+     33
+    ],
+    "groups": [
+     1,
+     1
+    ],
+    "cut": 0,
+    "pages": 1,
+    "sec": 68.7,
+    "tokens": 3634,
+    "retries": 1
+   }
+  }
+ }
+}

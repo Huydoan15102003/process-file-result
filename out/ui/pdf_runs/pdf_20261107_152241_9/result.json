@@ -4,7 +4,7 @@
  "file": "Estimate_09(with branches).pdf",
  "dpi": 200,
  "runs_asked": 1,
- "started": 1794040587.2998607,
+ "started": 1794192506.803104,
  "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (standard, trên máy này)",
  "pages": 2,
  "routes": [
@@ -475,7 +475,7 @@
    "runs": [
     {
      "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"The image provided is completely blank, with no visible text, figures, or content to extract. Therefore, there is no OCR result to output.\"}]}",
-     "sec": 16.8,
+     "sec": 17.0,
      "data": {
       "blocks": [
        {
@@ -496,5 +496,5 @@
  ],
  "flagged": true,
  "status": "done",
- "finished": 1794040605.114637
+ "finished": 1794192524.8306367
 }

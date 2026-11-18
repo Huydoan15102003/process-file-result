@@ -7,6 +7,9 @@ out/*
 out/ui/*
 !out/ui/pdf_runs/
 !out/ui/readers/
+# what the /xlsx-tools screen shows (bench.xlsx_tools, bench.eval_xlsx_readers), so teammates who pull see the results
+!out/ui/xlsx_tools/
+!out/d3_excel_readers/
 out/ui/pdf_runs/*/log.txt
 out/ui/pdf_runs/*/progress.json
 llm.env

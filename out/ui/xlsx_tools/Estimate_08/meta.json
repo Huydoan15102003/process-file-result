@@ -1,0 +1,275 @@
+{
+ "file": "Estimate_08.xlsx",
+ "tools": {
+  "sheet": {
+   "seconds": 0.7,
+   "counts": {
+    "rows_kept": 80,
+    "rows_total": 98
+   },
+   "version": "0.6.4",
+   "ran": "2026-11-18T16:01:36"
+  },
+  "openpyxl": {
+   "seconds": 0.6,
+   "counts": {
+    "cells": 288,
+    "formulas": 116,
+    "merged": 325
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-18T16:01:37"
+  },
+  "exstruct_light": {
+   "seconds": 0.9,
+   "counts": {
+    "cells": 287,
+    "table_candidates": [
+     "F12:G15"
+    ],
+    "shapes": 5,
+    "merged": 0,
+    "formulas": 116
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-18T16:20:35"
+  },
+  "unstructured": {
+   "seconds": 2.8,
+   "counts": {
+    "Table": 27,
+    "Title": 6,
+    "UncategorizedText": 4
+   },
+   "version": "0.18.32",
+   "ran": "2026-11-18T16:01:40"
+  },
+  "markitdown": {
+   "seconds": 0.8,
+   "counts": {
+    "tables": 1
+   },
+   "version": "0.1.9",
+   "ran": "2026-11-18T16:01:41"
+  },
+  "docling": {
+   "seconds": 2.3,
+   "counts": {
+    "tables": 24,
+    "shapes": [
+     [
+      5,
+      42
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      3,
+      15
+     ],
+     [
+      8,
+      42
+     ],
+     [
+      3,
+      42
+     ],
+     [
+      37,
+      42
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      12,
+      11
+     ],
+     [
+      12,
+      11
+     ],
+     [
+      14,
+      11
+     ],
+     [
+      14,
+      11
+     ],
+     [
+      2,
+      42
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      2,
+      11
+     ]
+    ],
+    "texts": 0
+   },
+   "version": "2.150.1",
+   "ran": "2026-11-18T16:02:30"
+  },
+  "docling_tuned": {
+   "seconds": 2.3,
+   "counts": {
+    "tables": 6,
+    "shapes": [
+     [
+      9,
+      42
+     ],
+     [
+      4,
+      21
+     ],
+     [
+      6,
+      15
+     ],
+     [
+      54,
+      66
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      11,
+      23
+     ]
+    ],
+    "texts": 0
+   },
+   "version": "2.150.1",
+   "ran": "2026-11-18T16:02:33"
+  },
+  "exstruct_lo": {
+   "seconds": 3.3,
+   "counts": {
+    "cells": 287,
+    "table_candidates": [
+     "F12:G15"
+    ],
+    "shapes": 5,
+    "merged": 325,
+    "formulas": 116
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-18T16:20:39"
+  },
+  "crosscheck": {
+   "seconds": 1.6,
+   "counts": {
+    "ok": 282,
+    "pdf_found": 175,
+    "differs": 5,
+    "calamine_differs": 1,
+    "libreoffice_differs": 1,
+    "pdf_missing": 4,
+    "only_others": 1,
+    "pdf_not_printed": 98,
+    "pdf_zero": 10,
+    "pdf": "Estimate_09(with branches).pdf"
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-18T16:32:59"
+  },
+  "pandas_openpyxl": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      78,
+      63
+     ]
+    ],
+    "cells": 288,
+    "numbers": 179,
+    "dates": 0
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-18T17:21:54"
+  },
+  "pandas_calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      78,
+      63
+     ]
+    ],
+    "cells": 288,
+    "numbers": 178,
+    "dates": 1
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-18T17:21:54"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "cells": 288,
+    "merged": 325,
+    "dates": 1
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-18T17:21:54"
+  }
+ },
+ "source": "/home/valtec/Downloads/estimate10_xlsx/Estimate_08.xlsx"
+}

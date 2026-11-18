@@ -11,5 +11,17 @@
   "created": 1794122757.629038,
   "changed": 1794122952.871372,
   "author": "Huy Doan"
+ },
+ {
+  "id": "Huy_Doan-1794555822972",
+  "author": "Huy Doan",
+  "key": "hy_chat|1|15|text||",
+  "where": "HunyuanOCR bản cũ (LocalAI chat), trang 1, mục 16 (Đoạn chữ)",
+  "value": "SIPフォン （賈取） 3 台 （レンタル） 台",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Bia sang chu Trung Quoc",
+  "right": "",
+  "created": 1794555822.972755
  }
 ]

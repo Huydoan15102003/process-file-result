@@ -60,6 +60,7 @@ class Cell:
     col_hidden: bool = False
     number_hint: str | None = None  # number found inside a text cell, as a Decimal string
     note_marks: list[str] = field(default_factory=list)
+    computed: bool = False  # uncached formula whose value code computed (ingest/evalxl.py); still flagged uncached
 
 
 @dataclass
@@ -100,6 +101,8 @@ class Sheet:
     cells: dict[str, Cell]
     blocks: list[Block]
     notes: list[Note]
+    print_area: str | None = None
+    text_boxes: list[dict] = field(default_factory=list)  # {"anchor": "A1" or None, "text": ...}: shapes drawn on the sheet
 
 
 @dataclass
@@ -172,11 +175,88 @@ def _cached_formulas(path: Path) -> dict[str, set[str]]:
             if name not in z.namelist():
                 continue
             root = ET.fromstring(z.read(name))
+            # Excel writes an empty-string result as <v></v> with t="str"; a program that never computed the
+            # formula (openpyxl) writes <v></v> without a type: that is no result
             out[sh.get("name")] = {
                 c.get("r") for c in root.iter(f"{{{ns['m']}}}c")
                 if c.find("m:f", ns) is not None and c.find("m:v", ns) is not None
+                and (c.find("m:v", ns).text or c.get("t") in ("str", "s", "inlineStr"))
             }
     return out
+
+
+def _sheet_parts(z: zipfile.ZipFile) -> dict[str, str]:
+    """Sheet name -> its XML part, from the workbook's own relationships (not from sheet order)."""
+    rel_ns = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+    rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+    target = {r.get("Id"): r.get("Target") for r in rels}
+    book = ET.fromstring(z.read("xl/workbook.xml"))
+    out = {}
+    for sh in book.iterfind("m:sheets/m:sheet", {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}):
+        t = target.get(sh.get(rel_ns), "")
+        out[sh.get("name")] = t.lstrip("/") if t.startswith("/") else f"xl/{t}"
+    return out
+
+
+def _resolve(base: str, target: str) -> str:
+    """A relationship target relative to the part that holds the relationship."""
+    if target.startswith("/"):
+        return target.lstrip("/")
+    parts = base.split("/")[:-1]
+    for p in target.split("/"):
+        if p == "..":
+            parts.pop()
+        elif p and p != ".":
+            parts.append(p)
+    return "/".join(parts)
+
+
+def _text_boxes(path: Path) -> dict[str, list[dict]]:
+    """Sheet name -> text of the shapes drawn on it (text boxes, callouts, grouped shapes), with the anchor cell.
+    openpyxl does not read them; a name or a note can live only there."""
+    xdr = "{http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing}"
+    a = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+    out: dict[str, list[dict]] = {}
+    with zipfile.ZipFile(path) as z:
+        names = set(z.namelist())
+        for sheet, part in _sheet_parts(z).items():
+            rels = "/".join(part.split("/")[:-1]) + "/_rels/" + part.split("/")[-1] + ".rels"
+            if rels not in names:
+                continue
+            for rel in ET.fromstring(z.read(rels)):
+                if not rel.get("Type", "").endswith("/drawing"):
+                    continue
+                drawing = _resolve(part, rel.get("Target"))
+                if drawing not in names:
+                    continue
+                for anchor in ET.fromstring(z.read(drawing)):
+                    frm = anchor.find(f"{xdr}from")
+                    cell = None
+                    if frm is not None:
+                        cell = f"{get_column_letter(int(frm.find(f'{xdr}col').text) + 1)}{int(frm.find(f'{xdr}row').text) + 1}"
+                    for sp in anchor.iter(f"{xdr}sp"):
+                        paras = ["".join(t.text or "" for t in p.iter(f"{a}t")) for p in sp.iter(f"{a}p")]
+                        text = "\n".join(p for p in paras if p.strip())
+                        if text.strip():
+                            out.setdefault(sheet, []).append({"anchor": cell, "text": text})
+    return out
+
+
+def _compute_uncached(wb: "Workbook", wb_f, wb_v) -> None:
+    """Values for formulas without a saved result (files written by a program and never opened in Excel),
+    computed by code in Decimal. A formula the evaluator does not support keeps no value."""
+    from ingest.evalxl import Book
+
+    if not any(c.uncached for s in wb.sheets for c in s.cells.values()):
+        return
+    grid = lambda ws: {(c.row, c.column): c.value for row in ws.iter_rows() for c in row if c.value is not None}
+    book = Book({ws.title: grid(ws) for ws in wb_v.worksheets}, {ws.title: grid(ws) for ws in wb_f.worksheets})
+    for s in wb.sheets:
+        for c in s.cells.values():
+            if c.uncached:
+                v = book.value(s.name, (c.row, c.col))
+                if v is not None:
+                    c.value, c.computed = v, True
 
 
 def _is_empty(v) -> bool:
@@ -252,6 +332,8 @@ def _parse_sheet(ws_f, ws_v, index: int, cached: set[str], totals: re.Pattern = 
         cells=cells,
         blocks=blocks,
         notes=notes,
+        print_area=str(ws_f.print_area).replace("$", "").replace(f"'{ws_f.title}'!", "").replace(f"{ws_f.title}!", "")
+        if ws_f.print_area else None,
     )
 
 
@@ -482,7 +564,12 @@ def parse_xlsx(path: str | Path, total_labels: list[str] | tuple[str, ...] = ())
     names = {n: d.attr_text for n, d in wb_f.defined_names.items()}
     for ws in wb_f.worksheets:
         names.update({f"{ws.title}!{n}": d.attr_text for n, d in ws.defined_names.items()})
-    return Workbook(source=path.name, kind="xlsx", sheets=sheets, defined_names=names)
+    boxes = _text_boxes(path)
+    for sh in sheets:
+        sh.text_boxes = boxes.get(sh.name, [])
+    wb = Workbook(source=path.name, kind="xlsx", sheets=sheets, defined_names=names)
+    _compute_uncached(wb, wb_f, wb_v)
+    return wb
 
 
 if __name__ == "__main__":

@@ -66,7 +66,9 @@ Model đọc file (OCR, VLM, LLM) có thể sai, không ổn định giữa các
   - file chưa ai mở, tốt nhất của công ty và ngành khác;
   - chạy 1 lần, với code và prompt đã khoá (ghi commit hash);
   - rubric viết trước khi chạy, do agent khác chấm.
-- **LLM không xác định.** Mỗi cấu hình chạy ≥ 3 lần. Cải thiện nhỏ hơn mức dao động giữa các lần thì không tính.
+- **Mỗi cấu hình chạy 1 lần, trên bộ khoảng 30 câu** (người dùng quyết định 2026-11-17, để đo nhanh).
+  - Bộ 30 câu chọn trước khi xem câu trả lời (bốc ngẫu nhiên, hạt giống cố định, ghi lại danh sách).
+  - LLM không xác định, nên 1 lần chạy không cho biết mức dao động. Chênh lệch vài câu giữa hai cấu hình không đủ để kết luận; khi báo số phải ghi rõ điều này.
 - **So trong cùng điều kiện.**
   - Khi so nguồn đầu vào (ảnh, OCR, lớp chữ) thì bước LLM dùng cùng một model.
   - Giữ cùng prompt và cùng số lần chạy.

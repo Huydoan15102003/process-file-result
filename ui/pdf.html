@@ -263,13 +263,13 @@ function render(keep) {
 
 // ---------- home ----------
 function viewHome() {
-  return `<div class="top"><h1 class="brand">Đọc báo giá PDF<small>Tải báo giá, đơn đặt hàng dạng PDF lên, xem hệ thống đọc ra những gì</small></h1>
-    <a class="nav" href="/">Đọc hồ sơ Excel</a></div>
+  return `<div class="top"><h1 class="brand">Đọc báo giá PDF<small>Tải báo giá, đơn đặt hàng dạng PDF hoặc Excel lên, xem hệ thống đọc ra những gì</small></h1>
+    <span><a class="nav" href="/">Đọc hồ sơ Excel</a> · <a class="nav" href="/xlsx-tools">Công cụ đọc Excel</a></span></div>
   <section class="paper">
     <h2>Đọc file mới</h2>
-    <p class="lead">PDF xuất từ Excel, bản scan, FAX hay ảnh chụp đều được. Trang có lớp chữ đọc trong vài giây; trang scan mất khoảng 10–30 giây.</p>
-    <div class="drop" id="drop" tabindex="0" role="button"><strong>Kéo file PDF vào đây</strong><span>hoặc bấm để chọn file</span></div>
-    <input type="file" id="pick" accept=".pdf,application/pdf" multiple hidden>
+    <p class="lead">PDF xuất từ Excel, bản scan, FAX hay ảnh chụp đều được. Trang có lớp chữ đọc trong vài giây; trang scan mất khoảng 10–30 giây. File Excel (.xlsx) được đọc thẳng từ ô, không qua OCR, ra cùng dạng khối như PDF.</p>
+    <div class="drop" id="drop" tabindex="0" role="button"><strong>Kéo file PDF hoặc Excel vào đây</strong><span>hoặc bấm để chọn file</span></div>
+    <input type="file" id="pick" accept=".pdf,application/pdf,.xlsx,.xlsm" multiple hidden>
     <div class="files" id="files"></div>
     <div class="actions"><button class="go" id="goBtn" disabled>Đọc file</button><span class="muted" id="goHint">Chưa có file nào.</span></div>
     <div class="err" id="err"></div>
@@ -280,13 +280,13 @@ function drawPicked() {
   $("#files").innerHTML = picked.map((f, i) => `<span class="file">${esc(f.name)}<button aria-label="Bỏ file ${esc(f.name)}" data-x="${i}">×</button></span>`).join("");
   $("#files").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { picked.splice(+b.dataset.x, 1); drawPicked(); });
   $("#goBtn").disabled = !picked.length;
-  $("#goHint").textContent = picked.length ? `${picked.length} file PDF, mỗi file đọc riêng` : "Chưa có file nào.";
+  $("#goHint").textContent = picked.length ? `${picked.length} file, mỗi file đọc riêng` : "Chưa có file nào.";
 }
 function addFiles(fs) {
   let skipped = 0;
-  for (const f of fs) { if (/\.pdf$/i.test(f.name)) { if (!picked.some(p => p.name === f.name)) picked.push(f); } else skipped++; }
+  for (const f of fs) { if (/\.(pdf|xlsx|xlsm)$/i.test(f.name)) { if (!picked.some(p => p.name === f.name)) picked.push(f); } else skipped++; }
   drawPicked();
-  $("#err").textContent = skipped ? `Bỏ qua ${skipped} file không phải PDF.` : "";
+  $("#err").textContent = skipped ? `Bỏ qua ${skipped} file không phải PDF hay Excel.` : "";
 }
 const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f); });
 async function submit() {
@@ -495,6 +495,14 @@ document.addEventListener("mouseup", e => {
 });
 // What the current system is (ingest/pdf_pages.py), and how it read each page of this file.
 function viewSystem(r) {
+  if (r.reader === "excel_pages") return `<div class="box" style="margin-top:0"><b>File này được đọc thế nào</b>
+    <p style="margin:6px 0 4px">File Excel, đọc thẳng từ ô (<code>ingest/excel_pages.py</code>), <b>không OCR</b>, nên chữ và số là của chính file:</p>
+    <ul class="texts" style="margin:0 0 6px">
+      <li><b>Chữ như hiển thị</b>: LibreOffice mở file và ghi từng ô đúng như Excel tiếng Nhật hiện (định dạng số, ngày, làm tròn).</li>
+      <li><b>Bố cục</b>: ô gộp, đường kẻ, vùng in, dòng/cột ẩn (openpyxl). Vùng ô nối nhau bằng đường kẻ, có từ 2 dòng và 2 cột chữ, là <b>bảng</b>; cột của bảng là chỗ các ô bắt đầu và kết thúc, nên ô gộp qua nhiều cột lưới vẫn là một ô. “Nhãn : giá trị” là <b>cặp</b>; phần còn lại là <b>chữ</b>, theo thứ tự từ trên xuống, trái sang phải. Text box là khối chữ riêng.</li>
+      <li><b>Ảnh trang</b> bên cạnh là bản LibreOffice in ra PDF, mỗi sheet một trang, chỉ để nhìn, không đọc ảnh. Ảnh có cả phần ngoài vùng in; dữ liệu bên phải chỉ lấy trong vùng in, như bản in thật (sheet không đặt vùng in thì lấy cả sheet).</li>
+    </ul>
+    <p style="margin:0">Sau đó code kiểm phép nhân, cộng dòng tổng như với PDF. Mỗi sheet là một trang.${r.note ? ` <b>${esc(r.note)}</b>` : ""}</p></div>`;
   const how = {text: "lớp chữ: Camelot + pdfplumber", image: "ảnh: MinerU", both: "cả hai (Camelot + pdfplumber và MinerU), rồi so"};
   return `<div class="box" style="margin-top:0"><b>File này được đọc thế nào</b>
     <p style="margin:6px 0 4px">Cách đọc PDF đang dùng (<code>ingest/pdf_pages.py</code>), ghép các công cụ tốt nhất đã thử. Mỗi trang được xem trước, rồi đọc theo loại trang:</p>

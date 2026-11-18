@@ -4,7 +4,11 @@ again at once (M2 answers come from the cache, so no LLM call).
 
 A second screen (/pdf) reads PDF files (ingest.pdf_pages: the text layer with Camelot and pdfplumber, page
 images with MinerU on this machine): the page images next to the data read from them and the points the
-checks flag.
+checks flag. An Excel file put there is read from its cells into the same blocks (ingest.excel_pages, no OCR).
+
+A third screen (/xlsx-tools) shows, one tab per tool, what off-the-shelf Excel readers wrote for each file
+(bench.xlsx_tools runs them and keeps their output under out/ui/xlsx_tools/<file>/), and the D3 scoring of
+openpyxl, pandas and python-calamine (bench.eval_xlsx_readers); nothing is run from here.
 
 Notes on what was read are kept in git, one file per person and PDF (notes/pdf/<PDF name>/<person>.json,
 the person = NOTES_AUTHOR or `git config user.name`), so each one's notes are pushed and pulled without
@@ -41,6 +45,11 @@ READERS = ROOT / "out" / "ui" / "readers"
 NOTES = ROOT / "notes" / "pdf"  # notes on what a reader read: notes/pdf/<PDF name>/<person>.json, kept in git to share
 PAGE = Path(__file__).with_name("index.html")
 PDF_PAGE = Path(__file__).with_name("pdf.html")
+XLSX_TOOLS = ROOT / "out" / "ui" / "xlsx_tools"
+XLSX_TOOLS_PAGE = Path(__file__).with_name("xlsx_tools.html")
+XLSX_EVAL = ROOT / "out" / "d3_excel_readers" / "result.json"  # bench.eval_xlsx_readers: openpyxl / pandas / calamine scored
+XLSX_TOOL_FILE = re.compile(r"[a-z_]+\.(json|md|html)")
+KIND_OF = {"json": "application/json; charset=utf-8", "md": "text/plain; charset=utf-8", "html": "text/html; charset=utf-8"}
 M2_CACHE = ROOT / "out" / "store" / "llm_cache"
 FIXES = ROOT / "out" / "corrections.json"
 KINDS = {"route", "role", "value", "period", "relation", "point"}
@@ -136,7 +145,9 @@ def pdf_step(rid: str) -> None:
     m = update(rid, status="running", stage="", started=time.time())
     run = PDF_RUNS / rid
     with (run / "log.txt").open("a", encoding="utf-8") as fh:
-        p = subprocess.run([sys.executable, "-m", "ingest.pdf_pages", str(run / "input" / m["file"]), "--out", str(run)],
+        # an Excel file is read from its cells into the same page blocks (ingest.excel_pages), without OCR
+        reader = "ingest.excel_pages" if Path(m["file"]).suffix.lower() in EXCEL else "ingest.pdf_pages"
+        p = subprocess.run([sys.executable, "-m", reader, str(run / "input" / m["file"]), "--out", str(run)],
                            cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
     res = run / "result.json"
     ok = p.returncode == 0 and res.exists() and json.loads(res.read_text(encoding="utf-8")).get("status") == "done"
@@ -145,9 +156,9 @@ def pdf_step(rid: str) -> None:
 
 def new_pdf_runs(body: dict) -> list[dict]:
     """One run per PDF uploaded."""
-    files = [f for f in body.get("files", []) if Path(f["name"]).suffix.lower() == ".pdf"]
+    files = [f for f in body.get("files", []) if Path(f["name"]).suffix.lower() in {".pdf"} | EXCEL]
     if not files:
-        raise ValueError("Cần ít nhất 1 file PDF")
+        raise ValueError("Cần ít nhất 1 file PDF hoặc Excel")
     out = []
     for f in files:
         stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -328,10 +339,22 @@ def runs() -> list[dict]:
     return sorted(out, key=lambda m: -m["created"])
 
 
+def xlsx_tool_files() -> list[dict]:
+    """One entry per file bench.xlsx_tools has run on: its meta.json (tools, versions, counts, errors)."""
+    out = []
+    for p in sorted(XLSX_TOOLS.glob("*/meta.json")):
+        m = json.loads(p.read_text(encoding="utf-8"))
+        m["stem"] = p.parent.name
+        out.append(m)
+    return out
+
+
 class Handler(BaseHTTPRequestHandler):
-    def send(self, code: int, body: bytes, kind: str) -> None:
+    def send(self, code: int, body: bytes, kind: str, sandbox: bool = False) -> None:
         self.send_response(code)
         self.send_header("Content-Type", kind)
+        if sandbox:  # a tool's own HTML: shown in a frame, never allowed to run scripts
+            self.send_header("Content-Security-Policy", "sandbox")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -346,6 +369,21 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
         if path == "/pdf":
             return self.send(200, PDF_PAGE.read_bytes(), "text/html; charset=utf-8")
+        if path == "/xlsx-tools":
+            return self.send(200, XLSX_TOOLS_PAGE.read_bytes(), "text/html; charset=utf-8")
+        if path == "/api/xlsx-tools":
+            return self.json(xlsx_tool_files())
+        if path == "/api/xlsx-tools-eval":
+            if XLSX_EVAL.exists():
+                return self.send(200, XLSX_EVAL.read_bytes(), "application/json; charset=utf-8")
+            return self.send(404, b"run bench.eval_xlsx_readers first", "text/plain")
+        m = re.fullmatch(r"/api/xlsx-tools/([^/]+)/([^/]+)", path)
+        if m:
+            stem, name = urllib.parse.unquote(m[1]), m[2]
+            f = XLSX_TOOLS / stem / name
+            if XLSX_TOOL_FILE.fullmatch(name) and f.parent.parent == XLSX_TOOLS and f.exists():
+                ext = name.rsplit(".", 1)[1]
+                return self.send(200, f.read_bytes(), KIND_OF[ext], sandbox=ext == "html")
         if path == "/api/pdf/runs":
             return self.json(pdf_runs())
         m = re.fullmatch(r"/api/pdf/runs/(pdf_[\w-]+)/p(\d+)\.png", path)

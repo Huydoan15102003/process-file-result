@@ -1,0 +1,9 @@
+/home/valtec/Ai agent build/ingest/pdf_pages.py:96: UserWarning: camelot.read_pdf: auto-detected per-page flavors {1: 'lattice', 2: 'lattice', 3: 'lattice', 4: 'lattice', 5: 'lattice', 6: 'lattice', 7: 'lattice', 8: 'lattice', 9: 'lattice', 10: 'lattice', 11: 'network', 12: 'network', 13: 'lattice', 14: 'lattice', 15: 'lattice', 16: 'lattice', 17: 'lattice', 18: 'lattice', 19: 'lattice', 20: 'lattice', 21: 'lattice', 22: 'lattice', 23: 'lattice', 24: 'lattice', 25: 'lattice'}
+  for t in camelot.read_pdf(str(pdf), pages=",".join(map(str, pages)), flavor="auto"):
+/home/valtec/Ai agent build/.venv/lib/python3.14/site-packages/camelot/utils.py:1514: UserWarning:   (544.56, 547.3055999999999) does not lie in column range (51.33277773579202, 544.2402962515116)
+  warnings.warn(
+/home/valtec/Ai agent build/.venv/lib/python3.14/site-packages/camelot/utils.py:1514: UserWarning:   (544.56, 547.3055999999999) does not lie in column range (51.51836532648126, 544.0903264812575)
+  warnings.warn(
+/home/valtec/Ai agent build/.venv/lib/python3.14/site-packages/camelot/utils.py:1514: UserWarning:   (537.7, 540.4456) does not lie in column range (58.03080259975817, 537.581638452237)
+  warnings.warn(
+{"status": "error", "error": "RuntimeError: MinerU: t_call_main.h: No such file or directory\n⚠️ warning: 360\t../csu/libc-start.c: No such file or directory\n/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-o92q1v8n'}\n  warnings.warn(", "pages": 25, "flagged": null}

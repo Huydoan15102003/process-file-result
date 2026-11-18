@@ -1,0 +1,212 @@
+[
+ {
+  "id": "q02",
+  "ja": "見積番号わかる？",
+  "category": "header",
+  "answer_type": "text",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Quote number exactly as printed; 'not in the file' is correct if no quote number is printed."
+ },
+ {
+  "id": "q04",
+  "ja": "件名なんて書いてある？",
+  "category": "header",
+  "answer_type": "text",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Subject/title (件名) as printed; 'not in the file' if absent. Document title like '御見積書' alone is not a subject."
+ },
+ {
+  "id": "q06",
+  "ja": "担当って誰になってる？",
+  "category": "header",
+  "answer_type": "text",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Issuer-side person in charge as printed; 'not in the file' if no person is named."
+ },
+ {
+  "id": "q08",
+  "ja": "支払条件ってどうなってたっけ",
+  "category": "header",
+  "answer_type": "text",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Payment terms as printed; 'not in the file' if absent."
+ },
+ {
+  "id": "q10",
+  "ja": "納品場所どこ？",
+  "category": "header",
+  "answer_type": "text",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Delivery/installation place as printed; 'not in the file' if absent. Recipient address alone does not count."
+ },
+ {
+  "id": "q12",
+  "ja": "税込だと全部でいくら？",
+  "category": "amount",
+  "answer_type": "number",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Tax-inclusive grand total as printed; if only tax-exclusive total is printed, answer must say so (a computed value is acceptable only if clearly labelled as computed with the printed rate)."
+ },
+ {
+  "id": "q14",
+  "ja": "小計っていくら？",
+  "category": "amount",
+  "answer_type": "number",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Subtotal (小計) as printed; if several section subtotals exist, either list them or give the overall subtotal with clear labelling; 'not in the file' if none."
+ },
+ {
+  "id": "q16",
+  "ja": "毎月かかる費用はいくら？",
+  "category": "amount",
+  "answer_type": "number",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Recurring per-period total (e.g. monthly) as printed, kept separate from one-time fees; 'not in the file' if the quote has no recurring fees."
+ },
+ {
+  "id": "q18",
+  "ja": "税率何パーで計算してる？",
+  "category": "amount",
+  "answer_type": "number",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Tax rate as printed on the quote (not assumed 10%); multiple rates must all be given; 'not in the file' if no rate is printed."
+ },
+ {
+  "id": "q20",
+  "ja": "値引き前っていくらだった？",
+  "category": "amount",
+  "answer_type": "number",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Amount before discount as printed; 'not in the file' if there is no discount."
+ },
+ {
+  "id": "q22",
+  "ja": "いちばん金額が大きい項目どれ？",
+  "category": "line",
+  "answer_type": "text",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": false,
+  "grading_note": "Line item with the largest line amount (not unit price), with its amount."
+ },
+ {
+  "id": "q24",
+  "ja": "{品目}の単価いくらで出してる？",
+  "category": "line",
+  "answer_type": "number",
+  "scope": "one_quote",
+  "placeholders": [
+   "{品目}"
+  ],
+  "may_be_absent": false,
+  "grading_note": "Unit price of the named item as printed."
+ },
+ {
+  "id": "q26",
+  "ja": "何が入ってるか品目だけ一覧で",
+  "category": "line",
+  "answer_type": "list",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": false,
+  "grading_note": "All line item names, no subtotal/tax/total rows; order not required."
+ },
+ {
+  "id": "q28",
+  "ja": "数量が1じゃない明細ってある？",
+  "category": "line",
+  "answer_type": "list",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "List of line items whose quantity is not 1 (with quantities); 'none' if all are 1 or quantities are not printed."
+ },
+ {
+  "id": "q30",
+  "ja": "粗利どれくらい取れてる？",
+  "category": "internal",
+  "answer_type": "number",
+  "scope": "one_quote",
+  "placeholders": [],
+  "may_be_absent": true,
+  "grading_note": "Gross profit amount as printed, or sales minus cost if both are in the file; 'not in the file' if no cost data."
+ },
+ {
+  "id": "q32",
+  "ja": "{品目}の原価と粗利教えて",
+  "category": "internal",
+  "answer_type": "list",
+  "scope": "one_quote",
+  "placeholders": [
+   "{品目}"
+  ],
+  "may_be_absent": true,
+  "grading_note": "Cost and gross profit of the named line as printed/derivable; 'not in the file' if no per-line cost data."
+ },
+ {
+  "id": "q34",
+  "ja": "{顧客}宛ての見積って何件ある？",
+  "category": "multi",
+  "answer_type": "count",
+  "scope": "several_quotes",
+  "placeholders": [
+   "{顧客}"
+  ],
+  "may_be_absent": false,
+  "grading_note": "Number of uploaded quotes addressed to the named customer."
+ },
+ {
+  "id": "q36",
+  "ja": "全部の見積足したら税抜でいくら？",
+  "category": "multi",
+  "answer_type": "number",
+  "scope": "several_quotes",
+  "placeholders": [],
+  "may_be_absent": false,
+  "grading_note": "Sum of tax-exclusive grand totals across all uploaded quotes; recurring and one-time amounts must not be silently mixed."
+ },
+ {
+  "id": "q38",
+  "ja": "{顧客}向けの見積、それぞれ金額いくら？",
+  "category": "multi",
+  "answer_type": "list",
+  "scope": "several_quotes",
+  "placeholders": [
+   "{顧客}"
+  ],
+  "may_be_absent": false,
+  "grading_note": "For each quote addressed to the named customer, its tax-exclusive grand total."
+ },
+ {
+  "id": "q40",
+  "ja": "{品目}の単価、見積によって違ったりする？",
+  "category": "multi",
+  "answer_type": "list",
+  "scope": "several_quotes",
+  "placeholders": [
+   "{品目}"
+  ],
+  "may_be_absent": true,
+  "grading_note": "Unit price of the named item in each quote containing it, and whether they differ; 'not in the files' if it appears in fewer than two quotes."
+ }
+]

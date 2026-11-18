@@ -1,0 +1,14 @@
+[
+ {
+  "id": "Huy_Doan-1794449756932",
+  "author": "Huy Doan",
+  "key": "lighton_rag|3|0|text||",
+  "where": "LightOnOCR-3 1B (thay vào LocalAI RAG), trang 3, mục 1 (Đoạn chữ)",
+  "value": "MОT 經費精算\n2. マスタ管理\n2-4. 「4.銀行情報管理」／3.会社口座登録",
+  "kind": "wrong",
+  "quote": "經費",
+  "text": "Chu Han",
+  "right": "",
+  "created": 1794449756.9328804
+ }
+]

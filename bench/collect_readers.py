@@ -39,18 +39,39 @@ READERS = [
     ("hunyuan", "HunyuanOCR", "ảnh", "HunyuanOCR v1.0, prompt và cấu hình của LocalAI", "6,8 GB", "khoảng 14 giây/trang", "điều khoản riêng của Tencent", "Loại: cấu trúc kém, trang dày bị cắt"),
     ("hunyuan15", "HunyuanOCR 1.5", "ảnh", "HunyuanOCR 1.5 trên vLLM 0.32, cờ và ảnh của LocalAI; thêm max_pixels 4.194.304 (như v1.0), "
      "--enforce-eager, prompt doc_parse tiếng Trung chính thức", "khoảng 4,9 GB (giữ 0,4 GPU)", "khoảng 17 giây/trang (RTX 4060 Ti, không CUDA graph)", "điều khoản riêng của Tencent", "Thử 2026-11-10: cấu hình LocalAI nguyên vẹn thì lỗi hết (ảnh 8.752 token > 6.144), prompt tiếng Anh chỉ ra bố cục; với prompt chính thức thì 16/48 trang lặp hàng trống đến hết token, mất tổng (E04–E07, E10)"),
-    ("hy_chat", "HunyuanOCR (LocalAI chat)", "ảnh", "Code thật của LocalAI (chat/services/file_extractor.py) gọi HunyuanOCR v1.0 trên server localai-vllm: ảnh 300 dpi, max-model-len 6.144; câu trả lời thô từng trang",
+    ("hy_chat", "HunyuanOCR bản cũ (LocalAI chat)", "ảnh", "Code thật của LocalAI (chat/services/file_extractor.py) gọi HunyuanOCR v1.0 trên server localai-vllm: ảnh 300 dpi, max-model-len 6.144; câu trả lời thô từng trang",
      "khoảng 6,5 GB (giữ 0,4 GPU)", "khoảng 10 giây/trang (RTX 4060 Ti)", "điều khoản riêng của Tencent", "Thử 2026-11-10: 5/11 trang Estimate bị cắt ở giới hạn token mà LocalAI không báo; 2 lần chạy giống hệt"),
-    ("hy_rag", "HunyuanOCR (LocalAI RAG)", "ảnh", "Code thật của LocalAI (embedding/ai/utils_HunyanOCR.py): ảnh 200 dpi, chạy lại khi thấy lặp, rồi clean_text đổi bảng thành dòng chữ; đây là chữ RAG chia đoạn",
+    ("hy_rag", "HunyuanOCR bản cũ (LocalAI RAG)", "ảnh", "Code thật của LocalAI (embedding/ai/utils_HunyanOCR.py): ảnh 200 dpi, chạy lại khi thấy lặp, rồi clean_text đổi bảng thành dòng chữ; đây là chữ RAG chia đoạn",
      "khoảng 6,5 GB (giữ 0,4 GPU)", "khoảng 15 giây/trang (RTX 4060 Ti)", "điều khoản riêng của Tencent", "Thử 2026-11-10: 5/11 trang bị cắt; lần chạy lại cho câu trả lời giống hệt (9/9 trang), E08 chỉ còn một ô trống"),
+    ("hynew_chat", "HunyuanOCR bản cải thiện (LocalAI chat)", "ảnh", "Code LocalAI đã sửa (nhánh ocr-hunyuan-improve, chat/services/file_extractor.py): max-model-len 16.384, max_tokens 4.096; "
+     "trang bị cắt thì đọc lại 1 lần với repetition_penalty 1,1, vẫn bị cắt thì bỏ phần lặp ở cuối và ghi log", "khoảng 5,7 GB (giữ 0,35 GPU)", "", "điều khoản riêng của Tencent",
+     "Thử 2026-11-12, 1 lần chạy: Estimate còn 1/11 trang bị cắt (bản cũ 5/11), số đọc đúng 703/783 (bản cũ 672)"),
+    ("hynew_rag", "HunyuanOCR bản cải thiện (LocalAI RAG)", "ảnh", "Code LocalAI đã sửa (nhánh ocr-hunyuan-improve, embedding/ai/utils_HunyanOCR.py): như bản chat, thêm clean_text bỏ phần lặp ở cuối và thẻ rỗng",
+     "khoảng 5,7 GB (giữ 0,35 GPU)", "", "điều khoản riêng của Tencent", "Thử 2026-11-12, 1 lần chạy: Estimate không còn trang bị cắt (bản cũ 5/11), số đọc đúng 694/783 (bản cũ 569)"),
+    ("hy15cur_chat", "HunyuanOCR 1.5, cấu hình hiện tại (LocalAI chat)", "ảnh", "Code LocalAI hiện tại (nhánh ocr-hunyuan-improve: đọc stream, dừng khi lặp, đọc lại 1 lần với "
+     "repetition_penalty 1,1), chỉ thay model trên server bằng HunyuanOCR 1.5: prompt tiếng Anh và cờ vLLM của compose (max-model-len 16.384, max_new_tokens 4.096, "
+     "0,4 GPU, max-num-seqs 1), thêm --enforce-eager (chung GPU thì không chụp được CUDA graph); vLLM 0.32; ảnh 300 dpi", "khoảng 3,6 GB (giữ 0,4 GPU)",
+     "khoảng 16 giây/trang (RTX 4060 Ti, chung GPU)", "điều khoản riêng của Tencent",
+     "Thử 2026-11-13, 1 lần chạy: chỉ trả về khung bố cục (layout_type + bbox), không có chữ: 0/783 số. Không thay thẳng được vào LocalAI"),
+    ("hy15cur_rag", "HunyuanOCR 1.5, cấu hình hiện tại (LocalAI RAG)", "ảnh", "Như bản chat, với code RAG của LocalAI (embedding/ai/utils_HunyanOCR.py) và ảnh 300 dpi "
+     "của Reader.read_file như RAG thật", "khoảng 3,6 GB (giữ 0,4 GPU)", "khoảng 15 giây/trang (RTX 4060 Ti, chung GPU)", "điều khoản riêng của Tencent",
+     "Thử 2026-11-13, 1 lần chạy: chỉ trả về khung bố cục, không có chữ: 0/783 số"),
+    ("hy15zh_chat", "HunyuanOCR 1.5, prompt chính thức (LocalAI chat)", "ảnh", "Như bản cấu hình hiện tại, thêm 2 thay đổi tối thiểu để 1.5 ra chữ: prompt tiếng Trung "
+     "chính thức của 1.5 (cùng ý với prompt của LocalAI) và max_pixels 4.194.304 (như v1.0)", "khoảng 3,6 GB (giữ 0,4 GPU)",
+     "khoảng 29 giây/trang (RTX 4060 Ti, chung GPU)", "điều khoản riêng của Tencent",
+     "Thử 2026-11-13, 1 lần chạy: 624/783 số (HunyuanOCR 1.0 với code cải thiện: 724, OvisOCR3: 780); E04, E06, E07 lặp ở cả 2 lượt đọc"),
+    ("hy15zh_rag", "HunyuanOCR 1.5, prompt chính thức (LocalAI RAG)", "ảnh", "Như bản chat, với code RAG của LocalAI và ảnh 300 dpi của Reader.read_file như RAG thật",
+     "khoảng 3,6 GB (giữ 0,4 GPU)", "khoảng 30 giây/trang (RTX 4060 Ti, chung GPU)", "điều khoản riêng của Tencent",
+     "Thử 2026-11-13, 1 lần chạy: 624/783 số (HunyuanOCR 1.0 với code cải thiện: 676, OvisOCR3: 782); câu trả lời của model giống hệt bản chat "
+     "(cùng ảnh, cùng prompt); E04, E06, E07 lặp ở cả 2 lượt đọc"),
     ("ovis_chat", "OvisOCR3 (thay vào LocalAI chat)", "ảnh", "Code thật của LocalAI chat, chỉ thay HunyuanOCR bằng OvisOCR3: cùng ảnh 300 dpi xám LocalAI tạo; prompt và cài đặt của Ovis (model card); câu trả lời thô từng trang",
-     "dưới 4,7 GB (giữ 0,3 GPU)", "", "Apache 2.0", "Thử 2026-11-11 trên 3 file doc_types"),
+     "dưới 4,7 GB (giữ 0,3 GPU)", "", "Apache 2.0", "Thử 2026-11-11: Estimate không trang nào bị cắt, số và dòng bảng tốt nhất; 2 lần chạy giống hệt"),
     ("ovis_rag", "OvisOCR3 (thay vào LocalAI RAG)", "ảnh", "Code thật của LocalAI RAG, chỉ thay HunyuanOCR bằng OvisOCR3: cùng ảnh 200 dpi, cùng lần chạy lại khi lặp và clean_text của LocalAI",
-     "dưới 4,7 GB (giữ 0,3 GPU)", "", "Apache 2.0", "Thử 2026-11-11 trên 3 file doc_types"),
+     "dưới 4,7 GB (giữ 0,3 GPU)", "", "Apache 2.0", "Thử 2026-11-11: Estimate không trang nào bị cắt, số và dòng bảng tốt nhất; 2 lần chạy giống hệt"),
     ("lighton_chat", "LightOnOCR-3 1B (thay vào LocalAI chat)", "ảnh", "Code thật của LocalAI chat, chỉ thay HunyuanOCR bằng LightOnOCR-3 1B: cùng ảnh 300 dpi xám; chế độ chép chữ, temperature 0,2 (model card)",
-     "dưới 4,7 GB (giữ 0,3 GPU)", "", "Apache 2.0", "Thử 2026-11-11 trên 3 file doc_types; lấy mẫu ngẫu nhiên nên mỗi lần chạy khác nhau"),
+     "dưới 4,7 GB (giữ 0,3 GPU)", "", "Apache 2.0", "Thử 2026-11-11: Estimate đủ số nhưng vỡ dòng bảng nhiều hơn Ovis; sai chữ Hán nhiều hơn HunyuanOCR; lấy mẫu ngẫu nhiên nên mỗi lần chạy khác nhau"),
     ("lighton_rag", "LightOnOCR-3 1B (thay vào LocalAI RAG)", "ảnh", "Code thật của LocalAI RAG, chỉ thay HunyuanOCR bằng LightOnOCR-3 1B: cùng ảnh 200 dpi, cùng lần chạy lại khi lặp và clean_text của LocalAI",
-     "dưới 4,7 GB (giữ 0,3 GPU)", "", "Apache 2.0", "Thử 2026-11-11 trên 3 file doc_types; lấy mẫu ngẫu nhiên nên mỗi lần chạy khác nhau"),
+     "dưới 4,7 GB (giữ 0,3 GPU)", "", "Apache 2.0", "Thử 2026-11-11: Estimate đủ số nhưng vỡ dòng bảng nhiều hơn Ovis; sai chữ Hán nhiều hơn HunyuanOCR; lấy mẫu ngẫu nhiên nên mỗi lần chạy khác nhau"),
     ("ovis", "OvisOCR3", "ảnh", "OvisOCR3 0.8B trên vLLM 0.32, prompt document_markdown, temperature 0, như model card", "dưới 4,7 GB (giữ 0,3 GPU)",
      "khoảng 7 giây/trang (RTX 4060 Ti, chung GPU)", "Apache 2.0", "Thử 2026-11-10: tốt nhất (782/783 số, 201/211 dòng, 0 trang cắt); 2 lần chạy giống hệt"),
     ("lighton1b", "LightOnOCR-3 1B", "ảnh", "LightOnOCR-3 1B trên vLLM 0.32, chế độ chép chữ, temperature 0,2, như model card (lần chạy 1/3)", "dưới 4,7 GB (giữ 0,3 GPU)",
@@ -64,6 +85,11 @@ READERS = [
     ("qwen27b", "Qwen 27B", "ảnh", "Qwen3.6-27B FP8 đọc ảnh trang", "khoảng 28 GB", "vài phút/trang", "Apache", "Loại: vượt giới hạn GPU"),
     ("gemma31b", "Gemma 31B", "ảnh", "Gemma 4 31B QAT w4a16 đọc ảnh trang", "khoảng 17 GB", "vài phút/trang", "Apache", "Loại: vượt giới hạn GPU"),
 ]
+# The readers the screen shows, at the user's request (2026-11-12): HunyuanOCR as LocalAI runs it now, HunyuanOCR with the
+# edited LocalAI code, and OvisOCR3 and LightOnOCR-3 1B in its place, each for chat and RAG. The others stay in READERS and
+# LOAD (their outputs are kept) but are not gathered. Files: the ones with a run in out/ui/pdf_runs (the rest was moved to
+# out/ui/pdf_runs_trash the same day: the Estimate files and a few manual files are kept as evidence).
+SHOWN = ["hy_chat", "hy_rag", "hynew_chat", "hynew_rag", "hy15cur_chat", "hy15cur_rag", "hy15zh_chat", "hy15zh_rag", "ovis_chat", "ovis_rag", "lighton_chat", "lighton_rag"]
 # score.json of each reader (bench scorers: numbers, rows, total groups against the file's own truth)
 SCORES = {"camelot": "out/textlayer/camelot_auto", "plumber": "out/textlayer/plumber",
           "mineru": "out/mineru/mineru_std_ocr", "paddle_vl": "out/paddle/vl16_r1", "ppst": "out/paddle/ppst_v6_r1",
@@ -75,9 +101,14 @@ CAND = {"ovis": "out/ocr_cand/ovis_r1", "lighton1b": "out/ocr_cand/lighton1b_r1"
         "hy_chat": "out/localai_hy/run1/chat", "hy_rag": "out/localai_hy/run1/rag"}
 LOCALAI = {"est10": "out/localai_hy/run1", "pdf23": "out/localai_hy/pdf23_r1", "manual": "out/localai_hy/manual_dev_r1",
            "doctypes": "out/localai_hy/doctypes_r1", "manual50": "out/localai_hy/manual_dev_r1"}
-# other models put in HunyuanOCR's place inside LocalAI's own code (out/ocr_cand/run_doctypes.sh, run_manual_swap.sh)
-SWAPPED = {"ovis": {"doctypes": "out/localai_hy/doctypes_ovis", "manual50": "out/localai_hy/manual50_ovis_r1"},
-           "lighton": {"doctypes": "out/localai_hy/doctypes_lighton", "manual50": "out/localai_hy/manual50_lighton_r1"}}
+# other models put in HunyuanOCR's place inside LocalAI's own code (out/ocr_cand/run_doctypes.sh, run_manual_swap.sh,
+# run_pdf_screen.sh), and HunyuanOCR with the edited LocalAI code (hynew: run_pdf_screen.sh, with run_localai_patch.sh's files)
+SWAPPED = {m: {"est10": f"out/localai_hy/est10_{m}", "pdf23": f"out/localai_hy/pdf23_{m}", "manual": f"out/localai_hy/manual4_{m}",
+               "doctypes": f"out/localai_hy/doctypes_{m}", "manual50": f"out/localai_hy/manual50_{m}_r1"} for m in ("ovis", "lighton")}
+SWAPPED["hynew"] = {s: f"out/localai_hy/hynew_{'manual' if s == 'manual50' else s}" for s in ("est10", "pdf23", "manual", "doctypes", "manual50")}
+# HunyuanOCR 1.5 in v1.0's place under the current LocalAI code (2026-11-13, the LocalAI session's run_new3.sh): hy15cur with
+# LocalAI's prompt and compose flags as they are, hy15zh with 1.5's official prompt and max_pixels 4,194,304; Estimate only
+SWAPPED.update({m: {s: f"out/localai_hy/{m}_{s}" for s in ("est10", "pdf23", "manual", "doctypes", "manual50")} for m in ("hy15cur", "hy15zh")})
 
 
 # ---------- markdown → blocks ----------
@@ -279,8 +310,8 @@ def score(rid: str, key: str, stem: str = "", set_: str = "") -> dict | None:
         return {k: r[k] for k in ("numbers", "rows", "groups_in_one_row") if r and k in r} or None
     if set_ == "doctypes":
         return None
+    swapped = next((m for m in SWAPPED if rid.startswith(m + "_")), None)
     if set_ == "manual50":  # numbers of each page's text layer found, added up over the pages scored
-        swapped = next((m for m in SWAPPED if rid.startswith(m + "_")), None)
         d = (f"{SWAPPED[swapped][set_]}/{rid.split('_')[1]}" if swapped else f"{LOCALAI[set_]}/{rid[3:]}" if rid.startswith("hy_")
              else CAND.get(rid))
         f = ROOT / d / "score.json" if d else None
@@ -289,8 +320,8 @@ def score(rid: str, key: str, stem: str = "", set_: str = "") -> dict | None:
         files = json.loads(f.read_text(encoding="utf-8"))["files"]
         rs = [files[p] for p in PAGES50 if p in files and "numbers" in files[p]]
         return {"numbers": f"{sum(r['numbers_found'] for r in rs)}/{sum(r['numbers'] for r in rs)}"} if rs else None
-    if rid in CAND:
-        f = ROOT / (f"{LOCALAI[set_]}/{rid[3:]}" if rid.startswith("hy_") else CAND[rid]) / "score.json"
+    if rid in CAND or swapped:
+        f = ROOT / (f"{SWAPPED[swapped][set_]}/{rid.split('_')[1]}" if swapped else f"{LOCALAI[set_]}/{rid[3:]}" if rid.startswith("hy_") else CAND[rid]) / "score.json"
         r = json.loads(f.read_text(encoding="utf-8"))["files"].get(stem.removeprefix("manual_")) if f.exists() else None
         if set_ == "manual":  # truth: the page's own text layer, numbers only
             return {"numbers": f"{r['numbers_found']}/{r['numbers']}"} if r else None
@@ -305,15 +336,16 @@ def score(rid: str, key: str, stem: str = "", set_: str = "") -> dict | None:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    on_screen = {json.loads(p.read_text(encoding="utf-8"))["file"] for p in (ROOT / "out/ui/pdf_runs").glob("*/meta.json")}
     for set_, src in SETS.items():
         for i, pdf in enumerate(sorted(src.rglob("*.pdf")), 1):
-            if pdf.name == "h10_password.pdf":
+            if pdf.name == "h10_password.pdf" or pdf.name not in on_screen:  # only the files the screen lists
                 continue
             stem, key = pdf.stem, (f"E{i:02d}" if set_ == "est10" else pdf.stem)
             import pypdfium2 as pdfium
             pages = len(pdfium.PdfDocument(str(pdf)))
             readers = []
-            for rid, name, kind, model, gpu, speed, lic, verdict in READERS:
+            for rid, name, kind, model, gpu, speed, lic, verdict in sorted((r for r in READERS if r[0] in SHOWN), key=lambda r: SHOWN.index(r[0])):
                 try:
                     got = LOAD[rid](pdf, set_, stem, pages)
                 except Exception as e:  # a reader's output that cannot be taken in: said on the screen

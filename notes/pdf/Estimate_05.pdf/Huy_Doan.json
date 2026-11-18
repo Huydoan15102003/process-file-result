@@ -47,5 +47,17 @@
   "created": 1794124909.3543806,
   "changed": 1794125131.4395316,
   "author": "Huy Doan"
+ },
+ {
+  "id": "Huy_Doan-1794551971993",
+  "author": "Huy Doan",
+  "key": "hynew_chat|1|17|rows|17|0",
+  "where": "HunyuanOCR bản cải thiện (LocalAI chat), trang 1, mục 18 (Bảng), dòng 18, cột 1",
+  "value": "¥10,880",
+  "kind": "wrong",
+  "quote": "",
+  "text": "Lech o",
+  "right": "",
+  "created": 1794551971.9933987
  }
 ]

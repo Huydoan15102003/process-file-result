@@ -1,0 +1,1782 @@
+{
+ "format": "page_blocks",
+ "reader": "pages",
+ "file": "Ovis_loi_25_trang.pdf",
+ "dpi": 200,
+ "runs_asked": 1,
+ "started": 1794544696.3979363,
+ "model": "lớp chữ: Camelot + pdfplumber; ảnh: MinerU (không chạy: GPU đầy, trên máy này)",
+ "pages": 25,
+ "routes": [
+  {
+   "page": 1,
+   "route": "both",
+   "why": "lớp chữ nằm trên một ảnh phủ 59% trang: đọc cả lớp chữ lẫn ảnh rồi so"
+  },
+  {
+   "page": 2,
+   "route": "both",
+   "why": "trang có lớp chữ và 4 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 3,
+   "route": "both",
+   "why": "trang có lớp chữ và 5 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 4,
+   "route": "both",
+   "why": "trang có lớp chữ và 5 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 5,
+   "route": "both",
+   "why": "trang có lớp chữ và 9 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 6,
+   "route": "both",
+   "why": "trang có lớp chữ và 32 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 7,
+   "route": "both",
+   "why": "trang có lớp chữ và 3 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 8,
+   "route": "both",
+   "why": "trang có lớp chữ và 3 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 9,
+   "route": "both",
+   "why": "trang có lớp chữ và 2 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 10,
+   "route": "both",
+   "why": "trang có lớp chữ và 2 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 11,
+   "route": "text",
+   "why": "trang có lớp chữ"
+  },
+  {
+   "page": 12,
+   "route": "text",
+   "why": "trang có lớp chữ"
+  },
+  {
+   "page": 13,
+   "route": "both",
+   "why": "trang có lớp chữ và 3 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 14,
+   "route": "both",
+   "why": "trang có lớp chữ và 7 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 15,
+   "route": "both",
+   "why": "trang có lớp chữ và 1 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 16,
+   "route": "both",
+   "why": "lớp chữ nằm trên một ảnh phủ 51% trang: đọc cả lớp chữ lẫn ảnh rồi so"
+  },
+  {
+   "page": 17,
+   "route": "both",
+   "why": "trang có lớp chữ và 2 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 18,
+   "route": "both",
+   "why": "trang có lớp chữ và 2 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 19,
+   "route": "both",
+   "why": "trang có lớp chữ và 1 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 20,
+   "route": "both",
+   "why": "trang có lớp chữ và 8 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 21,
+   "route": "both",
+   "why": "trang có lớp chữ và 1 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  },
+  {
+   "page": 22,
+   "route": "both",
+   "why": "lớp chữ nằm trên một ảnh phủ 51% trang: đọc cả lớp chữ lẫn ảnh rồi so"
+  },
+  {
+   "page": 23,
+   "route": "both",
+   "why": "lớp chữ nằm trên một ảnh phủ 68% trang: đọc cả lớp chữ lẫn ảnh rồi so"
+  },
+  {
+   "page": 24,
+   "route": "both",
+   "why": "lớp chữ nằm trên một ảnh phủ 56% trang: đọc cả lớp chữ lẫn ảnh rồi so"
+  },
+  {
+   "page": 25,
+   "route": "both",
+   "why": "trang có lớp chữ và 4 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+  }
+ ],
+ "page_reads": [
+  {
+   "page": 1,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"④ 休日を選択したら、[設定]ボタンをクリックします。\\n「休日の追加が完了しました。」のメッセージが表示されたら、登録完了です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"クリック\"}, {\"type\": \"text\", \"title\": null, \"text\": \"[戻る]をクリックすると、「休日設定」のトップ画面に戻ります。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"クリック\"}, {\"type\": \"text\", \"title\": null, \"text\": \"© 2022 VALTEC Co.,Ltd.All Rights Reserved. p. 41\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "④ 休日を選択したら、[設定]ボタンをクリックします。\n「休日の追加が完了しました。」のメッセージが表示されたら、登録完了です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "クリック"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "[戻る]をクリックすると、「休日設定」のトップ画面に戻ります。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "クリック"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "© 2022 VALTEC Co.,Ltd.All Rights Reserved. p. 41"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 2,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"アクティベート\"}, {\"type\": \"text\", \"title\": null, \"text\": \"① デスクトップ上に登録されたV-Warpアイコンをクリックし起動すると、アクティベートウィンド\"}, {\"type\": \"text\", \"title\": null, \"text\": \"ウが表示されます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"アイコンを\\nダブルクリック\"}, {\"type\": \"text\", \"title\": null, \"text\": \"② 初回起動時は接続先のホストPC情報がないため、アクティベートのウィンドウが表示されます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"VALTEC MiniPC側のアクティベート時に使用したライセンス番号を入力し、[アクティベート]ボ\\nタンを押下してください。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"「ライセンス番号」を入力\"}, {\"type\": \"text\", \"title\": null, \"text\": \"[アクティベート]を押下\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※アクティベートとは、クライアントPCにホストPC（接続先PC）のアクセス情報を設定する\"}, {\"type\": \"text\", \"title\": null, \"text\": \"処理です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※ライセンス番号は、『マイページ』でご確認いただけます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※上記の「ライセンス番号」入力のアクティベート処理は初回起動時のみです。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"Copyright (C) 2021 AreaBe Japan, Inc. All Rights Reserved. p. 15\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "アクティベート"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "① デスクトップ上に登録されたV-Warpアイコンをクリックし起動すると、アクティベートウィンド"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "ウが表示されます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "アイコンを\nダブルクリック"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "② 初回起動時は接続先のホストPC情報がないため、アクティベートのウィンドウが表示されます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "VALTEC MiniPC側のアクティベート時に使用したライセンス番号を入力し、[アクティベート]ボ\nタンを押下してください。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "「ライセンス番号」を入力"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "[アクティベート]を押下"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※アクティベートとは、クライアントPCにホストPC（接続先PC）のアクセス情報を設定する"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "処理です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※ライセンス番号は、『マイページ』でご確認いただけます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※上記の「ライセンス番号」入力のアクティベート処理は初回起動時のみです。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "Copyright (C) 2021 AreaBe Japan, Inc. All Rights Reserved. p. 15"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 3,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"在籍状況が「在\\n席」の場合のみ、\\n指定の内線番号に\\n転送致します。\\n※その他の在\\n籍状況（外\\n出・離席中\\n等）は、折り\\n返しをご案内\\n致します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※個別対応指示は受けかね\\nますので、対応内容欄に記\\n入しないようご注意下さい。\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "在籍状況が「在\n席」の場合のみ、\n指定の内線番号に\n転送致します。\n※その他の在\n籍状況（外\n出・離席中\n等）は、折り\n返しをご案内\n致します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※個別対応指示は受けかね\nますので、対応内容欄に記\n入しないようご注意下さい。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 4,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"CCCCSSSS保保保保守守守守管管管管理理理理入入入入力力力力方方方方法法法法ママママニニニニュュュュアアアアルルルル\"}, {\"type\": \"text\", \"title\": null, \"text\": \"①\"}, {\"type\": \"text\", \"title\": null, \"text\": \"下から2番目（マスタ管理の上）の\\nCS保守契約をクリック\"}, {\"type\": \"text\", \"title\": null, \"text\": \"②\"}, {\"type\": \"text\", \"title\": null, \"text\": \"新規作成をクリック\"}, {\"type\": \"text\", \"title\": null, \"text\": \"③\\n顧客を入力して検索\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※同じ客先名がたくさん出てくる場合は設置した受注伝票の\\n顧客番号と必ず同じものを選択して下さい。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"④\"}, {\"type\": \"text\", \"title\": null, \"text\": \"申込書左上に記入の申込み日付\"}, {\"type\": \"text\", \"title\": null, \"text\": \"マーケはマーケ本部、本社は本社を選択\\n拠点は札幌支店なら札幌を選択\"}, {\"type\": \"text\", \"title\": null, \"text\": \"もっとも近いものを選択して下さい\"}, {\"type\": \"text\", \"title\": null, \"text\": \"無記入でOK\\nできるだけ型番で入力お願いします\"}, {\"type\": \"text\", \"title\": null, \"text\": \"申込書に記入の金額を税抜きで入力\"}, {\"type\": \"text\", \"title\": null, \"text\": \"申込書に記入の開始月を入力\"}, {\"type\": \"text\", \"title\": null, \"text\": \"回数は12回のみ※12回以外は基本不可\"}, {\"type\": \"text\", \"title\": null, \"text\": \"SMBC（もしくはアプラス）を選択（集金振込は選択不可）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"アプラス番号は ※会社の方針としてアプラスは極力無くす方向のため\\n選択番号が出ない→未登録 CS保守新規ユーザー及び口座変更はアプラス不可\\n選択番号が1つ→それを選択して下さい 既存ユーザーでも新しく別物件の申込みを頂く際は極\\n選択番号が2つ以上→口座が数件登録されて 力SMBCで取り直しして下さい。\\nいますのでどれを使用するか確認が必要\"}, {\"type\": \"text\", \"title\": null, \"text\": \"請求書発行、明細書発行をチェックして下さい。\\n※合算機能がないためCS保守契約数分発行されます。\\n※設置先記入機能がないため設置先の明記はされません。\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "CCCCSSSS保保保保守守守守管管管管理理理理入入入入力力力力方方方方法法法法ママママニニニニュュュュアアアアルルルル"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "①"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "下から2番目（マスタ管理の上）の\nCS保守契約をクリック"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "②"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "新規作成をクリック"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "③\n顧客を入力して検索"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※同じ客先名がたくさん出てくる場合は設置した受注伝票の\n顧客番号と必ず同じものを選択して下さい。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "④"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "申込書左上に記入の申込み日付"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "マーケはマーケ本部、本社は本社を選択\n拠点は札幌支店なら札幌を選択"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "もっとも近いものを選択して下さい"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "無記入でOK\nできるだけ型番で入力お願いします"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "申込書に記入の金額を税抜きで入力"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "申込書に記入の開始月を入力"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "回数は12回のみ※12回以外は基本不可"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "SMBC（もしくはアプラス）を選択（集金振込は選択不可）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "アプラス番号は ※会社の方針としてアプラスは極力無くす方向のため\n選択番号が出ない→未登録 CS保守新規ユーザー及び口座変更はアプラス不可\n選択番号が1つ→それを選択して下さい 既存ユーザーでも新しく別物件の申込みを頂く際は極\n選択番号が2つ以上→口座が数件登録されて 力SMBCで取り直しして下さい。\nいますのでどれを使用するか確認が必要"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "請求書発行、明細書発行をチェックして下さい。\n※合算機能がないためCS保守契約数分発行されます。\n※設置先記入機能がないため設置先の明記はされません。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 5,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"・MOTインカムの内線設定\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"\", \"\", \"\"], [\"■項目一覧    ＊は必須項目です\", \"\", \"\"], [\"項目名\", \"説明  現バージョンではご利用いただけません。\", \"\"], [\"内線番号  ＊\", \"内線番号を入力してください（指定の範囲内で入力）。  他の社員に付与していない未設定の番号で設定してください。  ※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要\", \"\"], [\"パスワード  ＊\", \"内線番号のパスワードを入力してください。  をクリックすると入力した値を表示することができます。  ※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要\", \"\"], [\"氏名  ＊\", \"内線番号を設定する社員名を選択します。  依頼対象の社員が選択されている状態です。\", \"\"]]}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"項目名\", \"説明  現バージョンではご利用いただけません。\"], [\"内線番号  ＊\", \"内線番号を入力してください（指定の範囲内で入力）。  他の社員に付与していない未設定の番号で設定してください。  ※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要\"], [\"パスワード  ＊\", \"内線番号のパスワードを入力してください。  をクリックすると入力した値を表示することができます。  ※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要\"], [\"氏名  ＊\", \"内線番号を設定する社員名を選択します。  依頼対象の社員が選択されている状態です。\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"（２）内線番号の設定を行ったら、画面下部の［登録]をクリックします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"（３）「更新しました。」のメッセージが表示されたら設定内容の保存が完了です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"Copyright (C) 2024 VALTEC Co.,Ltd.All Rights Reserved.\\n46\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "・MOTインカムの内線設定"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "■項目一覧    ＊は必須項目です",
+          "",
+          ""
+         ],
+         [
+          "項目名",
+          "説明  現バージョンではご利用いただけません。",
+          ""
+         ],
+         [
+          "内線番号  ＊",
+          "内線番号を入力してください（指定の範囲内で入力）。  他の社員に付与していない未設定の番号で設定してください。  ※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要",
+          ""
+         ],
+         [
+          "パスワード  ＊",
+          "内線番号のパスワードを入力してください。  をクリックすると入力した値を表示することができます。  ※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要",
+          ""
+         ],
+         [
+          "氏名  ＊",
+          "内線番号を設定する社員名を選択します。  依頼対象の社員が選択されている状態です。",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "項目名",
+          "説明  現バージョンではご利用いただけません。"
+         ],
+         [
+          "内線番号  ＊",
+          "内線番号を入力してください（指定の範囲内で入力）。  他の社員に付与していない未設定の番号で設定してください。  ※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要"
+         ],
+         [
+          "パスワード  ＊",
+          "内線番号のパスワードを入力してください。  をクリックすると入力した値を表示することができます。  ※「社員名」が空欄の内線番号を選択した場合はすでに入力済のため、入力不要"
+         ],
+         [
+          "氏名  ＊",
+          "内線番号を設定する社員名を選択します。  依頼対象の社員が選択されている状態です。"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "（２）内線番号の設定を行ったら、画面下部の［登録]をクリックします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "（３）「更新しました。」のメッセージが表示されたら設定内容の保存が完了です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "Copyright (C) 2024 VALTEC Co.,Ltd.All Rights Reserved.\n46"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 6,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"操作方法 《会計》\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"STEP3. 割り勘計算（目安）をしたい 場合は、 で人数を調整\", \"\", \"\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP1. STEP2. STEP3.\\n画面下部の［注文履歴］を 注文履歴・金額を確認 割り勘計算（目安）をしたい\\nタップ 場合は、 で人数を調整\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP4. STEP5.\\n［会計］をタップ 画面に表示された精算用のQRコードを、精算機にかざしてお支払い\"}, {\"type\": \"text\", \"title\": null, \"text\": \"サンプル\"}, {\"type\": \"text\", \"title\": null, \"text\": \"＜飲み放題をご利用の場合＞\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面右上で残り時間を表示し、時間が終了すると自動で\"}, {\"type\": \"text\", \"title\": null, \"text\": \"「ご利用ありがとうございます。」の画面に切り替わり、［注文履歴］画面へ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"時間終了で\"}, {\"type\": \"text\", \"title\": null, \"text\": \"画面切り替え\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※QRコードは株式会社デンソーウェーブの登録商標です 2\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "操作方法 《会計》"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "STEP3. 割り勘計算（目安）をしたい 場合は、 で人数を調整",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP1. STEP2. STEP3.\n画面下部の［注文履歴］を 注文履歴・金額を確認 割り勘計算（目安）をしたい\nタップ 場合は、 で人数を調整"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP4. STEP5.\n［会計］をタップ 画面に表示された精算用のQRコードを、精算機にかざしてお支払い"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "サンプル"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "＜飲み放題をご利用の場合＞"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面右上で残り時間を表示し、時間が終了すると自動で"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "「ご利用ありがとうございます。」の画面に切り替わり、［注文履歴］画面へ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "時間終了で"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "画面切り替え"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※QRコードは株式会社デンソーウェーブの登録商標です 2"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 7,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"［1］- 4. 申告書データを登録する\\n給与所得者の保険料控除申告書（１／２）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"前年に入力した情報があれば初期表示されます。今年度はじめて申告する場合は入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"控除対象となる項目で［追加する］ボタンを\\n選択すると、入力画面が表示されます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"入力・確認が終わったら、\\n［入力完了］ボタンをクリックした後、［前へ戻る］\\nボタンをクリックします。\\n［入力完了］ボタンをクリックせずに前へ戻ると、入\\n力内容は保存されません。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"入力・確認が終わったら、［次の書類へ］ボタンをクリックします。\\n複数の控除がある場合は、入力完了後に［前へ戻る］ボタンをク\"}, {\"type\": \"text\", \"title\": null, \"text\": \"【参考】 リックして保険料控除申告書画面へ戻り、再度［追加する］ボタン\\n住宅ローン控除を受ける方は、続いて［2］- 3. 給与所得者の をクリックして入力してください。\\n（特定増改築等）住宅借入金等特別控除申告書画面が\\n表示されます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"14\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "［1］- 4. 申告書データを登録する\n給与所得者の保険料控除申告書（１／２）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "前年に入力した情報があれば初期表示されます。今年度はじめて申告する場合は入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "控除対象となる項目で［追加する］ボタンを\n選択すると、入力画面が表示されます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "入力・確認が終わったら、\n［入力完了］ボタンをクリックした後、［前へ戻る］\nボタンをクリックします。\n［入力完了］ボタンをクリックせずに前へ戻ると、入\n力内容は保存されません。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "入力・確認が終わったら、［次の書類へ］ボタンをクリックします。\n複数の控除がある場合は、入力完了後に［前へ戻る］ボタンをク"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "【参考】 リックして保険料控除申告書画面へ戻り、再度［追加する］ボタン\n住宅ローン控除を受ける方は、続いて［2］- 3. 給与所得者の をクリックして入力してください。\n（特定増改築等）住宅借入金等特別控除申告書画面が\n表示されます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "14"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 8,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"3.3 時間選択単位の設定\\n予約時に使用する時間単位を設定します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"単位は5分、10分、15分、30分、60分より選択します。\\n例えば30分を選択した場合、予約時間を30分単位で指定できます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3.4 基本営業時間の設定\\n基本営業時間を入力し、曜日毎の営業時間を選択します。\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"\", \"\", \"\"], [\"\", \"①\", \"\"], [\"\", \"②\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"① 基本営業時間を設定します。4パターンまで設定が可能です。\\n② 各曜日に対して、どのパターンの基本営業時間を適用するのかを設定します。\\n上記画像の場合は以下のように設定されます。\\n・金曜日は基本営業時間②を適用⇒9時〜22時30分までの営業\\n・祝日は基本営業時間③を適用⇒9時〜18時までの営業\\n・その他の曜日は基本営業時間①を適用⇒9時〜19時までの営業\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3.5 税計算の設定\\n消費税を内税または外税に設定します。また、小数点以下処理方法を設定します。\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"\", \"\", \"\"], [\"\", \"①  ②  ③\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"① 税計算を内税とするか、外税とするかを選択します。\\n② 消費税を算出する際の小数点以下処理方法を選択します。\\n③ 割引額を算出する際の小数点以下処理方法を選択します。\\n※消費税の計算については付録「消費税の計算について」を参照ください。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※複数店舗でご利用されている場合、店舗によって税計算や小数点以下処理方法が異なると\\n全店舗の売上合計などを集計する際、集計結果にずれが生じる恐れがございます。\\n税計算に関する設定はどの店舗も同じ設定に統一してご利用ください。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"4\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "3.3 時間選択単位の設定\n予約時に使用する時間単位を設定します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "単位は5分、10分、15分、30分、60分より選択します。\n例えば30分を選択した場合、予約時間を30分単位で指定できます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3.4 基本営業時間の設定\n基本営業時間を入力し、曜日毎の営業時間を選択します。"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "①",
+          ""
+         ],
+         [
+          "",
+          "②",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "① 基本営業時間を設定します。4パターンまで設定が可能です。\n② 各曜日に対して、どのパターンの基本営業時間を適用するのかを設定します。\n上記画像の場合は以下のように設定されます。\n・金曜日は基本営業時間②を適用⇒9時〜22時30分までの営業\n・祝日は基本営業時間③を適用⇒9時〜18時までの営業\n・その他の曜日は基本営業時間①を適用⇒9時〜19時までの営業"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3.5 税計算の設定\n消費税を内税または外税に設定します。また、小数点以下処理方法を設定します。"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "①  ②  ③",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "① 税計算を内税とするか、外税とするかを選択します。\n② 消費税を算出する際の小数点以下処理方法を選択します。\n③ 割引額を算出する際の小数点以下処理方法を選択します。\n※消費税の計算については付録「消費税の計算について」を参照ください。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※複数店舗でご利用されている場合、店舗によって税計算や小数点以下処理方法が異なると\n全店舗の売上合計などを集計する際、集計結果にずれが生じる恐れがございます。\n税計算に関する設定はどの店舗も同じ設定に統一してご利用ください。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "4"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 9,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"《施術タイプカラー設定：予約種別 を選択した場合》\\n予約種別登録画面で登録された内容によって表示色を設定します。\\n※店舗基本設定画面での設定とは別に予約種別登録画面にて予約種別を登録する必要がございます。\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"\", \"\", \"\"], [\"\", \"①  ②\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"① 施術タイプカラー設定：施術タイプを選択します。\\n② 予約種別[その他]のタイムラインカラーを選択します。\\n※予約時に選んだ予約種別によってタイムシート画面での表示色が変化します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"7\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "《施術タイプカラー設定：予約種別 を選択した場合》\n予約種別登録画面で登録された内容によって表示色を設定します。\n※店舗基本設定画面での設定とは別に予約種別登録画面にて予約種別を登録する必要がございます。"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "①  ②",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "① 施術タイプカラー設定：施術タイプを選択します。\n② 予約種別[その他]のタイムラインカラーを選択します。\n※予約時に選んだ予約種別によってタイムシート画面での表示色が変化します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "7"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 10,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"《施術タイプカラー設定：個別選択 を選択した場合》\\n予約登録画面で登録された内容によって表示色を設定します。\\n※店舗基本設定画面での設定とは別に予約登録で表示色の指定をする必要がございます。\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"\", \"\", \"\"], [\"\", \"①  ②\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"① 施術タイプカラー設定：施術タイプを選択します。\\n② [その他]のタイムラインカラーを選択します。\\n※予約時に選んだ予約カラーによってタイムシート画面での表示色が変化します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"8\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "《施術タイプカラー設定：個別選択 を選択した場合》\n予約登録画面で登録された内容によって表示色を設定します。\n※店舗基本設定画面での設定とは別に予約登録で表示色の指定をする必要がございます。"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "①  ②",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "① 施術タイプカラー設定：施術タイプを選択します。\n② [その他]のタイムラインカラーを選択します。\n※予約時に選んだ予約カラーによってタイムシート画面での表示色が変化します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "8"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 11,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"《内税の場合の割引額 計算方法》\\n内税の場合は、割引額を以下の計算式で求めています。\\n商品代金（内税）＊割引率\"}, {\"type\": \"text\", \"title\": null, \"text\": \"例1：税抜き3333円の商品を明細割引で15％OFFした場合\\n3333×0.15＝499.95\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"3333×0.15＝499.95\", \"\", \"\"], [\"小数点以下処理方法（割引）\", \"\", \"\"], [\"切り捨ての場合  消費税\", \"499 円  商品代金\", \"2833 円（税込）\"], [\"四捨五入の場合  消費税\", \"500 円  商品代金\", \"2834 円（税込）\"], [\"切り上げの場合  消費税\", \"500 円  商品代金\", \"2834 円（税込）\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"小数点以下処理方法（割引）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※うち、消費税は内税時の消費税計算方法で算出\"}, {\"type\": \"text\", \"title\": null, \"text\": \"例2：複数の商品を注文、それぞれ明細割引を実施\\nさらに注文代金から伝票割引15％OFFの場合\\n（内税 / 消費税額は切り捨て / 割引額は切り捨て にて設定）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"A:3333円 15％OFF 割引金額（切り捨て）499円\\nB:4444円 20％OFF 割引金額（切り捨て）888円\\nC:333円 15％OFF 割引金額（切り捨て） 49円\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3点購入、注文計 6674円（税込）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"更に伝票割引で15％OFF\"}, {\"type\": \"text\", \"title\": null, \"text\": \"割引額：6674×0.15＝1001円（切り捨ての場合）\\n6674-1001＝5673\"}, {\"type\": \"text\", \"title\": null, \"text\": \"うち、消費税は内税計算方法で計算すると\"}, {\"type\": \"text\", \"title\": null, \"text\": \"5673-5673/1.08＝5673-5252.77・・・＝420円（切り捨ての場合）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"総額：5673円 うち 消費税420円 となる\"}, {\"type\": \"text\", \"title\": null, \"text\": \"13\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "《内税の場合の割引額 計算方法》\n内税の場合は、割引額を以下の計算式で求めています。\n商品代金（内税）＊割引率"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "例1：税抜き3333円の商品を明細割引で15％OFFした場合\n3333×0.15＝499.95"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "3333×0.15＝499.95",
+          "",
+          ""
+         ],
+         [
+          "小数点以下処理方法（割引）",
+          "",
+          ""
+         ],
+         [
+          "切り捨ての場合  消費税",
+          "499 円  商品代金",
+          "2833 円（税込）"
+         ],
+         [
+          "四捨五入の場合  消費税",
+          "500 円  商品代金",
+          "2834 円（税込）"
+         ],
+         [
+          "切り上げの場合  消費税",
+          "500 円  商品代金",
+          "2834 円（税込）"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "小数点以下処理方法（割引）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※うち、消費税は内税時の消費税計算方法で算出"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "例2：複数の商品を注文、それぞれ明細割引を実施\nさらに注文代金から伝票割引15％OFFの場合\n（内税 / 消費税額は切り捨て / 割引額は切り捨て にて設定）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "A:3333円 15％OFF 割引金額（切り捨て）499円\nB:4444円 20％OFF 割引金額（切り捨て）888円\nC:333円 15％OFF 割引金額（切り捨て） 49円"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3点購入、注文計 6674円（税込）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "更に伝票割引で15％OFF"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "割引額：6674×0.15＝1001円（切り捨ての場合）\n6674-1001＝5673"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "うち、消費税は内税計算方法で計算すると"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "5673-5673/1.08＝5673-5252.77・・・＝420円（切り捨ての場合）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "総額：5673円 うち 消費税420円 となる"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "13"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 12,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"《外税の場合の割引額 計算方法》\\n外税の場合は、割引額を以下の計算式で求めています。\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"《外税の場合の割引額  計算方法》\", \"\", \"\"], [\"外税の場合は、割引額を以下の計算式で求めています。\", \"\", \"\"], [\"\", \"商品代金（外税）＊割引率\", \"\"], [\"1：税抜き 3333 円の商品を明細割引で 15％OFF した場合\", \"\", \"\"], [\"3333×0.15＝499.95\", \"\", \"\"], [\"数点以下処理方法（割引）\", \"\", \"\"], [\"切り捨ての場合  割引額\", \"499 円  商品代金\", \"2834 円\"], [\"四捨五入の場合  割引額\", \"500 円  商品代金\", \"2833 円\"], [\"切り上げの場合  割引額\", \"500 円  商品代金\", \"2833 円\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"例1：税抜き3333円の商品を明細割引で15％OFFした場合\\n3333×0.15＝499.95\"}, {\"type\": \"text\", \"title\": null, \"text\": \"小数点以下処理方法（割引）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※総額は商品代金＋消費税\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※消費税は外税時の消費税計算方法で算出\"}, {\"type\": \"text\", \"title\": null, \"text\": \"例2：複数の商品を注文、それぞれ明細割引を実施\\nさらに注文代金から伝票割引15％OFFの場合\\n（外税 / 消費税額は切り捨て / 割引は切り捨て にて設定）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"A:3333円 15％OFF 割引金額（切り捨て）499円\\nB:4444円 20％OFF 割引金額（切り捨て）888円\\nC:333円 15％OFF 割引金額（切り捨て） 49円\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3点購入、注文計 6674円（税別）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"伝票割引でさらに15％引きした場合の割引額 6674×0.15＝1001.1≒1001円\\n6674-1001＝5673\"}, {\"type\": \"text\", \"title\": null, \"text\": \"注文代金合計（外税）5673円\"}, {\"type\": \"text\", \"title\": null, \"text\": \"消費税額（切り捨て） 453円 5673＋453＝6126円\\n総額：6126円 うち 消費税453円 となる\"}, {\"type\": \"text\", \"title\": null, \"text\": \"14\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "《外税の場合の割引額 計算方法》\n外税の場合は、割引額を以下の計算式で求めています。"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "《外税の場合の割引額  計算方法》",
+          "",
+          ""
+         ],
+         [
+          "外税の場合は、割引額を以下の計算式で求めています。",
+          "",
+          ""
+         ],
+         [
+          "",
+          "商品代金（外税）＊割引率",
+          ""
+         ],
+         [
+          "1：税抜き 3333 円の商品を明細割引で 15％OFF した場合",
+          "",
+          ""
+         ],
+         [
+          "3333×0.15＝499.95",
+          "",
+          ""
+         ],
+         [
+          "数点以下処理方法（割引）",
+          "",
+          ""
+         ],
+         [
+          "切り捨ての場合  割引額",
+          "499 円  商品代金",
+          "2834 円"
+         ],
+         [
+          "四捨五入の場合  割引額",
+          "500 円  商品代金",
+          "2833 円"
+         ],
+         [
+          "切り上げの場合  割引額",
+          "500 円  商品代金",
+          "2833 円"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "例1：税抜き3333円の商品を明細割引で15％OFFした場合\n3333×0.15＝499.95"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "小数点以下処理方法（割引）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※総額は商品代金＋消費税"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※消費税は外税時の消費税計算方法で算出"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "例2：複数の商品を注文、それぞれ明細割引を実施\nさらに注文代金から伝票割引15％OFFの場合\n（外税 / 消費税額は切り捨て / 割引は切り捨て にて設定）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "A:3333円 15％OFF 割引金額（切り捨て）499円\nB:4444円 20％OFF 割引金額（切り捨て）888円\nC:333円 15％OFF 割引金額（切り捨て） 49円"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3点購入、注文計 6674円（税別）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "伝票割引でさらに15％引きした場合の割引額 6674×0.15＝1001.1≒1001円\n6674-1001＝5673"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "注文代金合計（外税）5673円"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "消費税額（切り捨て） 453円 5673＋453＝6126円\n総額：6126円 うち 消費税453円 となる"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "14"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 13,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"⑥棚卸データを取込む\"}, {\"type\": \"text\", \"title\": null, \"text\": \"アプリから送信された棚卸データファイルを取込みます。\\n1、アプリから送信された棚卸データを【ハンディ棚卸データ取込】より取込みます。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※実棚数更新：現在数えている実棚数を取込した数字に更新します。\\n※実棚数加算：現在数えている実棚数に取込した数字を上乗せします。\\n[注意] 既に実棚反映を行った場合、数えられた実棚数は初期化されていますのでご注意ください。\\n●例（更新時）\\n数量3個の棚卸データ取込 -> 2個データの棚卸データ取込(更新) -> 実棚反映(=2個として反映)\\n●例（加算時）\\n数量3個の棚卸データ取込 -> 2個データの棚卸データ取込(加算) -> 実棚反映(=5個として反映)\\n●例（実棚反映後の再度取込）\\n数量3個の棚卸データ取込 -> 実棚反映(=3個として反映) ↓\\n-> 数量2個の棚卸データ取込 -> 実棚反映(=2個として反映)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"⑦棚卸データの確認\"}, {\"type\": \"text\", \"title\": null, \"text\": \"棚卸データの実棚数を確認します。\\n1、【棚卸差異表出力】でCSVファイルの出力を行い、反映させる棚卸データに間違いがないかを確認します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"⑧棚卸データの修正\"}, {\"type\": \"text\", \"title\": null, \"text\": \"取込んだ棚卸データの実棚数を修正します。\\n1、取込まれた棚卸データを【棚卸データ修正】より修正する。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※棚卸で数えた数がテキストに表示されています。\\n※追加の商品がある場合は、③～⑥まで行ってください。\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "⑥棚卸データを取込む"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "アプリから送信された棚卸データファイルを取込みます。\n1、アプリから送信された棚卸データを【ハンディ棚卸データ取込】より取込みます。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※実棚数更新：現在数えている実棚数を取込した数字に更新します。\n※実棚数加算：現在数えている実棚数に取込した数字を上乗せします。\n[注意] 既に実棚反映を行った場合、数えられた実棚数は初期化されていますのでご注意ください。\n●例（更新時）\n数量3個の棚卸データ取込 -> 2個データの棚卸データ取込(更新) -> 実棚反映(=2個として反映)\n●例（加算時）\n数量3個の棚卸データ取込 -> 2個データの棚卸データ取込(加算) -> 実棚反映(=5個として反映)\n●例（実棚反映後の再度取込）\n数量3個の棚卸データ取込 -> 実棚反映(=3個として反映) ↓\n-> 数量2個の棚卸データ取込 -> 実棚反映(=2個として反映)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "⑦棚卸データの確認"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "棚卸データの実棚数を確認します。\n1、【棚卸差異表出力】でCSVファイルの出力を行い、反映させる棚卸データに間違いがないかを確認します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "⑧棚卸データの修正"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "取込んだ棚卸データの実棚数を修正します。\n1、取込まれた棚卸データを【棚卸データ修正】より修正する。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※棚卸で数えた数がテキストに表示されています。\n※追加の商品がある場合は、③～⑥まで行ってください。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 14,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"（３）「削除してもよろしいですか？」のメッセージが表示されます。\\n問題がなければ[OK]をクリックすると、削除処理を実行します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"（４）削除結果を表示します。\\n以下のように、「対象データ数」と「シフト削除」に同じ件数が入力されていれば、対象データに\\n対して正常に削除処理が完了したことを表します。\\nエラーがある場合は、「エラー」に件数を表示します。\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"項目\", \"説明\"], [\"対象データ数\", \"指定した期間の対象となるシフト件数を表示します。\"], [\"シフト削除\", \"正常に削除した件数を表示します。\"], [\"エラー\", \"なんらかの問題があり、正常に削除処理ができなかった場合、エラー件数を表示し ます。  （例：MOT 勤怠管理側との通信エラーや、一括削除処理中に別のユーザーが同じ  シフトに対して削除処理を行った、など）\"]]}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"※確定シフトを削除した場合は、対象のスタッフに、      確定しているシフトの削除を伝えるメッセージを送信します。      ＜スタッフサイト  メッセージ画面のイメージ＞\", \"\", \"\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"©2022 VALTEC Co.,Ltd.All Rights Reserved.\\n46\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "（３）「削除してもよろしいですか？」のメッセージが表示されます。\n問題がなければ[OK]をクリックすると、削除処理を実行します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "（４）削除結果を表示します。\n以下のように、「対象データ数」と「シフト削除」に同じ件数が入力されていれば、対象データに\n対して正常に削除処理が完了したことを表します。\nエラーがある場合は、「エラー」に件数を表示します。"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "項目",
+          "説明"
+         ],
+         [
+          "対象データ数",
+          "指定した期間の対象となるシフト件数を表示します。"
+         ],
+         [
+          "シフト削除",
+          "正常に削除した件数を表示します。"
+         ],
+         [
+          "エラー",
+          "なんらかの問題があり、正常に削除処理ができなかった場合、エラー件数を表示し ます。  （例：MOT 勤怠管理側との通信エラーや、一括削除処理中に別のユーザーが同じ  シフトに対して削除処理を行った、など）"
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "※確定シフトを削除した場合は、対象のスタッフに、      確定しているシフトの削除を伝えるメッセージを送信します。      ＜スタッフサイト  メッセージ画面のイメージ＞",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2022 VALTEC Co.,Ltd.All Rights Reserved.\n46"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 15,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"◆依頼手順\\n※以下依頼条件をクリアの上、毎月末 17:30までにメールで依頼\"}, {\"type\": \"text\", \"title\": null, \"text\": \"＜\\n依\\n頼\\n条\\n件\\n＞\"}, {\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"伝票種別 原本確認 検収通過 仕入確定\", \"\", \"\", \"\"], [\"現金\", \"済\", \"-\", \"済※1\"], [\"リース\", \"\", \"済※2\", \"\"], [\"割賦\", \"\", \"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"※\\n1\\n工\\n事\\n費 の\\n入\\n力\\n待\\nち\\nで\\n仕\\n入\\n確\\n定\\nで\\nき\\nな\\nい\\n場\\n合\\nは\\n先\\n行\\n依\\n頼\\nO\\nK\"}, {\"type\": \"text\", \"title\": null, \"text\": \"し\\nか\\nし 、\\n契\\n約\\nに\\n関\\nわ\\nる\\n問\\n題\\n発\\n生\\nや\\n受\\n領\\n書\\n未\\n取\\n得\\nの\\nた\\nめ\\nに\\n仕\\n入\\n確\\n定\\nで\\nき\\nな\\nい\\n場\\n合\\nは\\nN G\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※\\n2\\n信\\n販\\n会 社\\nよ\\nり\\n検\\n収\\n通\\n過\\nF\\nA X\\nの\\n取\\n得\\nが\\nで\\nき\\nて\\nお\\nり\\n、\\nG\\nU P\\n処\\n理\\n待\\nち\\nや\\n※\\n1 に\\n該\\n当\\nの\\nた\\nめ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"後\\n確\\n処 理\\nが\\nで\\nき\\nな\\nい\\n場\\n合\\nは\\n先\\n行\\n依\\n頼\\nO\\nK\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※手元に「保守契約お申込書」を準備\"}, {\"type\": \"text\", \"title\": null, \"text\": \"1．「サービス契約登録」をクリック\\n※基幹TOP＞VPS/保守/レポート管理\\nメニュー\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2．顧客名称へ顧客名入力し、「検索」を\\nクリック\"}, {\"type\": \"text\", \"title\": null, \"text\": \"3．契約情報登録画面にて下記選択と入力\\nし、「登録」をクリック\\n※サービス→\\nﾊｰﾄﾞｳｪｱ保守→CS保守\"}, {\"type\": \"text\", \"title\": null, \"text\": \"社員番号→受注社員番号入力\\n申込日付→申込書のお申込日\\n支払方法→SMBC\\n請求先→申込書の請求書送付先欄参照\\n設置先→申込書の機器設置場所欄参照\\n備考→受注番号\"}, {\"type\": \"text\", \"title\": null, \"text\": \"10\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆依頼手順\n※以下依頼条件をクリアの上、毎月末 17:30までにメールで依頼"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "＜\n依\n頼\n条\n件\n＞"
+       },
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "伝票種別 原本確認 検収通過 仕入確定",
+          "",
+          "",
+          ""
+         ],
+         [
+          "現金",
+          "済",
+          "-",
+          "済※1"
+         ],
+         [
+          "リース",
+          "",
+          "済※2",
+          ""
+         ],
+         [
+          "割賦",
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※\n1\n工\n事\n費 の\n入\n力\n待\nち\nで\n仕\n入\n確\n定\nで\nき\nな\nい\n場\n合\nは\n先\n行\n依\n頼\nO\nK"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "し\nか\nし 、\n契\n約\nに\n関\nわ\nる\n問\n題\n発\n生\nや\n受\n領\n書\n未\n取\n得\nの\nた\nめ\nに\n仕\n入\n確\n定\nで\nき\nな\nい\n場\n合\nは\nN G"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※\n2\n信\n販\n会 社\nよ\nり\n検\n収\n通\n過\nF\nA X\nの\n取\n得\nが\nで\nき\nて\nお\nり\n、\nG\nU P\n処\n理\n待\nち\nや\n※\n1 に\n該\n当\nの\nた\nめ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "後\n確\n処 理\nが\nで\nき\nな\nい\n場\n合\nは\n先\n行\n依\n頼\nO\nK"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※手元に「保守契約お申込書」を準備"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1．「サービス契約登録」をクリック\n※基幹TOP＞VPS/保守/レポート管理\nメニュー"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2．顧客名称へ顧客名入力し、「検索」を\nクリック"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "3．契約情報登録画面にて下記選択と入力\nし、「登録」をクリック\n※サービス→\nﾊｰﾄﾞｳｪｱ保守→CS保守"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "社員番号→受注社員番号入力\n申込日付→申込書のお申込日\n支払方法→SMBC\n請求先→申込書の請求書送付先欄参照\n設置先→申込書の機器設置場所欄参照\n備考→受注番号"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "10"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 16,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"１-３機器概要 （最終更新日：2022/4/13） 社外秘\\n◆提供機能\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆機能イメージ\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※CheckPointの優位性\\nCheckPointはパケットのフルスキャン\\n競合他社はパケットの先頭スキャンが前提\\n(SonicWALL,paloalto,FORTINET,CISCO,WatchGuard等)\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆脆弱性と修正速度\"}, {\"type\": \"text\", \"title\": null, \"text\": \"2\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "１-３機器概要 （最終更新日：2022/4/13） 社外秘\n◆提供機能"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆機能イメージ"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※CheckPointの優位性\nCheckPointはパケットのフルスキャン\n競合他社はパケットの先頭スキャンが前提\n(SonicWALL,paloalto,FORTINET,CISCO,WatchGuard等)"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆脆弱性と修正速度"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "2"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 17,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"６-４機能別構成 （最終更新日：2022/07/28）\\n◆ MOT/Phone 連動\\nスマートフォンや PC端末に内線番号を付与し、MOT 収容済み外線番号で発信することができる\"}, {\"type\": \"text\", \"title\": null, \"text\": \"【利用条件】\\n・グローバル内線 を利用の場合 → 固定 IPｱﾄﾞﾚｽが必要\\n※1\"}, {\"type\": \"text\", \"title\": null, \"text\": \"・PC端末内線を利用の場合 → 別途USB端末が必要\\n但し、お客様にてご用意の端末の場合、サポート対象外となる\\n指示内容へ、端末がお客様用意の旨及びサポート対象外了承済みの旨記載にて進捗\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※1 グローバル内線とは、通話利用時に4G回線を利用し受発信する内線番号\\nローカル内線とは、通話利用時にMOT配下のネットワークに接続されたWi-Fiを利用し受発信する内線番号\"}, {\"type\": \"text\", \"title\": null, \"text\": \"◆ MOT/Cha\\nMOT/Phone を利用しビジネスチャットすることができる\\nまた MOT/FAXの送受信を MOT/Chaから行うことができる\"}, {\"type\": \"text\", \"title\": null, \"text\": \"【指示書記載項目】\\n・MOT/Chaシート\"}, {\"type\": \"text\", \"title\": null, \"text\": \"記入必須\"}, {\"type\": \"text\", \"title\": null, \"text\": \"17\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "６-４機能別構成 （最終更新日：2022/07/28）\n◆ MOT/Phone 連動\nスマートフォンや PC端末に内線番号を付与し、MOT 収容済み外線番号で発信することができる"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "【利用条件】\n・グローバル内線 を利用の場合 → 固定 IPｱﾄﾞﾚｽが必要\n※1"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "・PC端末内線を利用の場合 → 別途USB端末が必要\n但し、お客様にてご用意の端末の場合、サポート対象外となる\n指示内容へ、端末がお客様用意の旨及びサポート対象外了承済みの旨記載にて進捗"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※1 グローバル内線とは、通話利用時に4G回線を利用し受発信する内線番号\nローカル内線とは、通話利用時にMOT配下のネットワークに接続されたWi-Fiを利用し受発信する内線番号"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "◆ MOT/Cha\nMOT/Phone を利用しビジネスチャットすることができる\nまた MOT/FAXの送受信を MOT/Chaから行うことができる"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "【指示書記載項目】\n・MOT/Chaシート"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "記入必須"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "17"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 18,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"５おもな機能・機能差分\\n５-１おもな機能 （最終更新日：2022/09/20）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"５-２他メーカ UTMとの機能差分 （最終更新日：2022/09/20）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"7\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "５おもな機能・機能差分\n５-１おもな機能 （最終更新日：2022/09/20）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "５-２他メーカ UTMとの機能差分 （最終更新日：2022/09/20）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "7"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 19,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"⑨棚卸データの反映 　　※この作業をしないと棚卸の作業が確定されません。必ず行ってください。 　　※この作業を行いますと棚卸の結果は初期化されます。 　　棚卸データを反映します。実棚数が理論在庫に上書きされます。 　　1、棚卸データの実棚数を【実棚反映】より反映させます。\", \"\", \"\"], [\"\", \"\", \"\"], [\"\", \"\", \"\"]]}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "⑨棚卸データの反映 　　※この作業をしないと棚卸の作業が確定されません。必ず行ってください。 　　※この作業を行いますと棚卸の結果は初期化されます。 　　棚卸データを反映します。実棚数が理論在庫に上書きされます。 　　1、棚卸データの実棚数を【実棚反映】より反映させます。",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ],
+         [
+          "",
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 20,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"2024/11/13 更新\"}, {\"type\": \"text\", \"title\": null, \"text\": \"STEP5. 画面説明\\n画面上部の各ボタンの説明です。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"❶［ マ イ ペ ー ジ ］：ログイン後の請求情報一覧の画面を表示します。\\n❷［パスワード変更］：本画面にログインするパスワードを変更したい場合に利用します。\\n❸［ ロ グ ア ウ ト ］：本画面からログアウトします。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"1 2 3\"}, {\"type\": \"text\", \"title\": null, \"text\": \"6\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2024 V ALTEC Co.,Ltd.All Rights Reserved.\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "2024/11/13 更新"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "STEP5. 画面説明\n画面上部の各ボタンの説明です。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "❶［ マ イ ペ ー ジ ］：ログイン後の請求情報一覧の画面を表示します。\n❷［パスワード変更］：本画面にログインするパスワードを変更したい場合に利用します。\n❸［ ロ グ ア ウ ト ］：本画面からログアウトします。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "1 2 3"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "6"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2024 V ALTEC Co.,Ltd.All Rights Reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 21,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"VALTEC SWANの機器があるネットワークと同じネットワークにあるPCで、ブラウザを起動し、\\nhttp://SWANがインストールされている機器のIPアドレス：4443/\\nと、ブラウザのアドレスバーにご入力ください。\\n（例：http://192.168.10.225:4443/）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"※ 参考 ※\\nSWANのIPアドレスの初期値は、基幹 ⇒ 顧客参照 ⇒ 受注伝票情報 で、\\n「VALTEC SWAN SWAN10」など、VALTEC SWANに関する一番初めの伝票を開くと、アップロード\\nされた「接続図」の中に、SWANのIPアドレスが記載された構成図があると思います。\\n（初期値のIPアドレスが変わっていた場合は、変更した方にお問い合わせください。）\"}, {\"type\": \"text\", \"title\": null, \"text\": \"なおブラウザは、EdgeやGoogleChrome、Firefox、Safari始め、一般的なブラウザで構いません。\\nSWANがインストールされた機器で管理画面に直接アクセスする場合は、http://localhost:4443/と\\nブラウザに入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"●管理画面\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "VALTEC SWANの機器があるネットワークと同じネットワークにあるPCで、ブラウザを起動し、\nhttp://SWANがインストールされている機器のIPアドレス：4443/\nと、ブラウザのアドレスバーにご入力ください。\n（例：http://192.168.10.225:4443/）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "※ 参考 ※\nSWANのIPアドレスの初期値は、基幹 ⇒ 顧客参照 ⇒ 受注伝票情報 で、\n「VALTEC SWAN SWAN10」など、VALTEC SWANに関する一番初めの伝票を開くと、アップロード\nされた「接続図」の中に、SWANのIPアドレスが記載された構成図があると思います。\n（初期値のIPアドレスが変わっていた場合は、変更した方にお問い合わせください。）"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "なおブラウザは、EdgeやGoogleChrome、Firefox、Safari始め、一般的なブラウザで構いません。\nSWANがインストールされた機器で管理画面に直接アクセスする場合は、http://localhost:4443/と\nブラウザに入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "●管理画面"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 22,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"管理画面上の設定は、以上になります。\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "管理画面上の設定は、以上になります。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 23,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"管理画面上の設定は、以上になります。\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "管理画面上の設定は、以上になります。"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 24,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"text\", \"title\": null, \"text\": \"（２）現在地を表示したいカメラ端末を右クリックし、「地図上に表示」を選択します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"（３）地図上に、カメラ端末の位置を表示します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"にマウスオンすると、 現在地に を表示\"}, {\"type\": \"text\", \"title\": null, \"text\": \"カメラ端末のデバイス名を表示\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2025 VALTEC Co.,Ltd.All Rights Reserved.\\n31\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "text",
+        "title": null,
+        "text": "（２）現在地を表示したいカメラ端末を右クリックし、「地図上に表示」を選択します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "（３）地図上に、カメラ端末の位置を表示します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "にマウスオンすると、 現在地に を表示"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "カメラ端末のデバイス名を表示"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2025 VALTEC Co.,Ltd.All Rights Reserved.\n31"
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  },
+  {
+   "page": 25,
+   "runs": [
+    {
+     "answer": "{\"blocks\": [{\"type\": \"table\", \"title\": null, \"header\": [], \"rows\": [[\"2．マスタ管理\", \"\"], [\"\", \"2-4. 「4.銀行情報管理」／3.会社口座登録\"], [\"\", \"\"]]}, {\"type\": \"text\", \"title\": null, \"text\": \"マスタ管理＞「4.銀行情報管理」＞3.会社口座登録 画面\"}, {\"type\": \"text\", \"title\": null, \"text\": \"口座情報は、会社単位で登録します。\\n・ FBデータを作成する際に、「振込元口座」として選択する口座情報を登録します。\\n・ 現金支払処理を行う際に、「振込元口座」として選択する現金支払処理を行う口座情報を登録します。\\n※現金支払処理では口座の選択が必須となっております。\\nそのため、小口現金口座のご利用がない場合は、 「現金支払処理用」の架空の口座を1つ登録してください。\\n「勘定科目コード」「補助科目コード」「部門」項目には、現金支払いの仕訳データの貸方に出力する情報を\\nご入力いただく必要がございますが、その他の項目は、架空の情報で構いません 。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"①[会社口座を追加]ボタンを押下します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \">>次ページで\\n会社口座の各項目へ入力します。\"}, {\"type\": \"text\", \"title\": null, \"text\": \"40\"}, {\"type\": \"text\", \"title\": null, \"text\": \"©2017VALTEC CO., LTD. All rights reserved.\"}]}",
+     "sec": 0.5,
+     "data": {
+      "blocks": [
+       {
+        "type": "table",
+        "title": null,
+        "header": [],
+        "rows": [
+         [
+          "2．マスタ管理",
+          ""
+         ],
+         [
+          "",
+          "2-4. 「4.銀行情報管理」／3.会社口座登録"
+         ],
+         [
+          "",
+          ""
+         ]
+        ],
+        "total_rows": []
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "マスタ管理＞「4.銀行情報管理」＞3.会社口座登録 画面"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "口座情報は、会社単位で登録します。\n・ FBデータを作成する際に、「振込元口座」として選択する口座情報を登録します。\n・ 現金支払処理を行う際に、「振込元口座」として選択する現金支払処理を行う口座情報を登録します。\n※現金支払処理では口座の選択が必須となっております。\nそのため、小口現金口座のご利用がない場合は、 「現金支払処理用」の架空の口座を1つ登録してください。\n「勘定科目コード」「補助科目コード」「部門」項目には、現金支払いの仕訳データの貸方に出力する情報を\nご入力いただく必要がございますが、その他の項目は、架空の情報で構いません 。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "①[会社口座を追加]ボタンを押下します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": ">>次ページで\n会社口座の各項目へ入力します。"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "40"
+       },
+       {
+        "type": "text",
+        "title": null,
+        "text": "©2017VALTEC CO., LTD. All rights reserved."
+       }
+      ]
+     },
+     "checks": [],
+     "source": "Lớp chữ (Camelot + pdfplumber)"
+    }
+   ],
+   "chosen": 0,
+   "checks": [],
+   "diffs": []
+  }
+ ],
+ "flagged": false,
+ "status": "done",
+ "finished": 1794544711.4572253
+}

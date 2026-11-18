@@ -1,0 +1,41 @@
+{
+  "_note": "Generic concepts of a sales quote, for any company of the sales domain. No word, number or layout taken from any file. The labelling and Q&A prompts read them from here. Added 2026-11-17; sheet_role seen in 3 companies (several quotes in one file, a breakdown sheet, a blank template sheet).",
+  "sheet_role": {
+    "quote": "a quote addressed to a customer (it has lines or totals, and usually a customer)",
+    "breakdown": "a detail of a quote that is on another sheet of the same file",
+    "template": "a blank form: no customer and no amounts filled in",
+    "other": "anything else (price list, notes, rules)"
+  },
+  "period": {
+    "monthly": "charged every month",
+    "yearly": "charged every year",
+    "other_recurring": "charged repeatedly at another interval",
+    "one_time": "charged once",
+    "unknown": "the sheet does not say"
+  },
+  "price_kind": {
+    "selling": "what the customer is asked to pay",
+    "cost": "what the seller itself pays (purchase cost, internal cost)",
+    "other": "neither"
+  },
+  "total_kind": {
+    "selling": "a sum of selling amounts, before tax",
+    "cost": "a sum of cost amounts",
+    "tax": "a tax amount",
+    "selling_with_tax": "a selling amount with tax included",
+    "discount": "an amount taken off",
+    "profit": "selling minus cost",
+    "other": "anything else, or a mix of the kinds above"
+  },
+  "fields": {
+    "customer": "the company or person the quote is addressed to",
+    "quote_no": "the quote's number or identifier",
+    "quote_date": "the date the quote was made",
+    "subject": "the title or subject of the quote",
+    "issuer": "the company that issues the quote",
+    "sales_person": "the person in charge on the issuer's side",
+    "validity": "how long the quote is valid",
+    "payment_terms": "how and when the customer pays",
+    "delivery": "where or when the goods or service are delivered"
+  }
+}

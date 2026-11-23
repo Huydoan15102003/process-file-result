@@ -1,0 +1,1342 @@
+{
+ "file": "D5_福祉用具レンタル_料金表と規約.xlsx",
+ "group": "Mixed",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "福祉用具レンタル 料金表・ご利用規約（方眼紙）",
+ "description": "Bảng giá cho thuê dụng cụ hỗ trợ + quy định, trên 方眼紙: bảng giá header 2 tầng (利用者負担額 gộp ngang trên 1割 / 2割 / 3割), mỗi bản ghi cao 2 dòng, 品目 gộp dọc qua 1–3 bản ghi; điều khoản (第1条…) là khối chữ gộp nhiều dòng; bảng điều kiện huỷ có 区分 gộp dọc; điều kiện thuê (要介護2以上) nằm trong cột 備考 của bảng giá.",
+ "route": "DB (料金表) + RAG (規約) + Rules (解約条件)",
+ "features": [
+  "方眼紙 (cột rộng 2.3)",
+  "≈110 vùng gộp",
+  "header 2 tầng",
+  "品目 gộp dọc qua nhiều bản ghi",
+  "bản ghi cao 2 dòng",
+  "khối văn bản gộp nhiều dòng",
+  "bảng điều kiện có ô gộp dọc",
+  "quy tắc nằm trong cột 備考"
+ ],
+ "tool_notes": [
+  "品目 gộp dọc qua 2–6 dòng (車いす A8:F13 …), mỗi bản ghi cao 2 dòng: pandas / calamine có chữ 品目 ở dòng đầu, dòng thứ 2 của mỗi bản ghi trống hoàn toàn.",
+  "Header 2 tầng: '利用者負担額（月額）' chỉ ở X6, '1割 / 2割 / 3割' ở dòng 7; các cột khác gộp dọc 2 dòng.",
+  "Điều khoản: số điều (A:C) và nội dung (D:AP) gộp 3 dòng → mọi công cụ trả 1 dòng 2 ô + 2 dòng trống; nội dung là 1 chuỗi dài nằm ở cột D.",
+  "'要介護2以上' (điều kiện thuê) nằm trong cột 備考 cỡ chữ 8: đọc được như chữ thường, công cụ không biết đó là quy tắc.",
+  "解約手数料 là chữ ('半月分', '無料', '請求停止'): giữ nguyên ở mọi công cụ."
+ ],
+ "plan_days": [
+  "D3",
+  "D4"
+ ],
+ "named_ranges": [],
+ "format_meanings": [],
+ "sheets": [
+  {
+   "name": "料金表・規約",
+   "state": "visible",
+   "print_area": "A1:AP54",
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:AP2",
+    "A3:AP3",
+    "A6:F7",
+    "G6:K7",
+    "L6:R7",
+    "S6:W7",
+    "AM6:AP7",
+    "X6:AL6",
+    "X7:AB7",
+    "AC7:AG7",
+    "AH7:AL7",
+    "A8:F13",
+    "G8:K9",
+    "L8:R9",
+    "S8:W9",
+    "X8:AB9",
+    "AC8:AG9",
+    "AH8:AL9",
+    "AM8:AP9",
+    "G10:K11",
+    "L10:R11",
+    "S10:W11",
+    "X10:AB11",
+    "AC10:AG11",
+    "AH10:AL11",
+    "AM10:AP11",
+    "G12:K13",
+    "L12:R13",
+    "S12:W13",
+    "X12:AB13",
+    "AC12:AG13",
+    "AH12:AL13",
+    "AM12:AP13",
+    "A14:F17",
+    "G14:K15",
+    "L14:R15",
+    "S14:W15",
+    "X14:AB15",
+    "AC14:AG15",
+    "AH14:AL15",
+    "AM14:AP15",
+    "G16:K17",
+    "L16:R17",
+    "S16:W17",
+    "X16:AB17",
+    "AC16:AG17",
+    "AH16:AL17",
+    "AM16:AP17",
+    "A18:F21",
+    "G18:K19",
+    "L18:R19",
+    "S18:W19",
+    "X18:AB19",
+    "AC18:AG19",
+    "AH18:AL19",
+    "AM18:AP19",
+    "G20:K21",
+    "L20:R21",
+    "S20:W21",
+    "X20:AB21",
+    "AC20:AG21",
+    "AH20:AL21",
+    "AM20:AP21",
+    "A22:F23",
+    "G22:K23",
+    "L22:R23",
+    "S22:W23",
+    "X22:AB23",
+    "AC22:AG23",
+    "AH22:AL23",
+    "AM22:AP23",
+    "A24:F27",
+    "G24:K25",
+    "L24:R25",
+    "S24:W25",
+    "X24:AB25",
+    "AC24:AG25",
+    "AH24:AL25",
+    "AM24:AP25",
+    "G26:K27",
+    "L26:R27",
+    "S26:W27",
+    "X26:AB27",
+    "AC26:AG27",
+    "AH26:AL27",
+    "AM26:AP27",
+    "A30:C32",
+    "D30:AP32",
+    "A33:C35",
+    "D33:AP35",
+    "A36:C38",
+    "D36:AP38",
+    "A39:C41",
+    "D39:AP41",
+    "A44:H44",
+    "I44:Z44",
+    "AA44:AH44",
+    "AI44:AP44",
+    "A45:H48",
+    "I45:Z46",
+    "AA45:AH46",
+    "AI45:AP46",
+    "I47:Z48",
+    "AA47:AH48",
+    "AI47:AP48",
+    "A49:H52",
+    "I49:Z50",
+    "AA49:AH50",
+    "AI49:AP50",
+    "I51:Z52",
+    "AA51:AH52",
+    "AI51:AP52",
+    "A53:H54",
+    "I53:Z54",
+    "AA53:AH54",
+    "AI53:AP54"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "福祉用具レンタル　料金表・ご利用規約",
+     "display": "福祉用具レンタル　料金表・ご利用規約",
+     "merged": "A1:AP2"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "サンプル福祉サービス株式会社　2026年4月改定",
+     "display": "サンプル福祉サービス株式会社　2026年4月改定",
+     "merged": "A3:AP3"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "◎月額レンタル料金表（税込）",
+     "display": "◎月額レンタル料金表（税込）"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "品目",
+     "display": "品目",
+     "merged": "A6:F7"
+    },
+    {
+     "addr": "G6",
+     "type": "text",
+     "value": "型番",
+     "display": "型番",
+     "merged": "G6:K7"
+    },
+    {
+     "addr": "L6",
+     "type": "text",
+     "value": "仕様",
+     "display": "仕様",
+     "merged": "L6:R7"
+    },
+    {
+     "addr": "S6",
+     "type": "text",
+     "value": "月額レンタル料",
+     "display": "月額レンタル料",
+     "merged": "S6:W7"
+    },
+    {
+     "addr": "X6",
+     "type": "text",
+     "value": "利用者負担額（月額）",
+     "display": "利用者負担額（月額）",
+     "merged": "X6:AL6"
+    },
+    {
+     "addr": "AM6",
+     "type": "text",
+     "value": "備考",
+     "display": "備考",
+     "merged": "AM6:AP7"
+    },
+    {
+     "addr": "X7",
+     "type": "text",
+     "value": "1割",
+     "display": "1割",
+     "merged": "X7:AB7"
+    },
+    {
+     "addr": "AC7",
+     "type": "text",
+     "value": "2割",
+     "display": "2割",
+     "merged": "AC7:AG7"
+    },
+    {
+     "addr": "AH7",
+     "type": "text",
+     "value": "3割",
+     "display": "3割",
+     "merged": "AH7:AL7"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "車いす",
+     "display": "車いす",
+     "merged": "A8:F13"
+    },
+    {
+     "addr": "G8",
+     "type": "text",
+     "value": "WC-S01",
+     "display": "WC-S01",
+     "merged": "G8:K9"
+    },
+    {
+     "addr": "L8",
+     "type": "text",
+     "value": "自走式・標準",
+     "display": "自走式・標準",
+     "merged": "L8:R9"
+    },
+    {
+     "addr": "S8",
+     "type": "number",
+     "value": 6000,
+     "display": "6,000",
+     "number_format": "#,##0",
+     "merged": "S8:W9"
+    },
+    {
+     "addr": "X8",
+     "type": "number",
+     "value": 600,
+     "display": "600",
+     "number_format": "#,##0",
+     "formula": "=S8*0.1",
+     "refs": [
+      "料金表・規約!S8"
+     ],
+     "merged": "X8:AB9"
+    },
+    {
+     "addr": "AC8",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0",
+     "formula": "=S8*0.2",
+     "refs": [
+      "料金表・規約!S8"
+     ],
+     "merged": "AC8:AG9"
+    },
+    {
+     "addr": "AH8",
+     "type": "number",
+     "value": 1800,
+     "display": "1,800",
+     "number_format": "#,##0",
+     "formula": "=S8*0.3",
+     "refs": [
+      "料金表・規約!S8"
+     ],
+     "merged": "AH8:AL9"
+    },
+    {
+     "addr": "AM8",
+     "type": "text",
+     "value": "要介護2以上",
+     "display": "要介護2以上",
+     "merged": "AM8:AP9"
+    },
+    {
+     "addr": "G10",
+     "type": "text",
+     "value": "WC-L02",
+     "display": "WC-L02",
+     "merged": "G10:K11"
+    },
+    {
+     "addr": "L10",
+     "type": "text",
+     "value": "自走式・軽量",
+     "display": "自走式・軽量",
+     "merged": "L10:R11"
+    },
+    {
+     "addr": "S10",
+     "type": "number",
+     "value": 7000,
+     "display": "7,000",
+     "number_format": "#,##0",
+     "merged": "S10:W11"
+    },
+    {
+     "addr": "X10",
+     "type": "number",
+     "value": 700,
+     "display": "700",
+     "number_format": "#,##0",
+     "formula": "=S10*0.1",
+     "refs": [
+      "料金表・規約!S10"
+     ],
+     "merged": "X10:AB11"
+    },
+    {
+     "addr": "AC10",
+     "type": "number",
+     "value": 1400,
+     "display": "1,400",
+     "number_format": "#,##0",
+     "formula": "=S10*0.2",
+     "refs": [
+      "料金表・規約!S10"
+     ],
+     "merged": "AC10:AG11"
+    },
+    {
+     "addr": "AH10",
+     "type": "number",
+     "value": 2100,
+     "display": "2,100",
+     "number_format": "#,##0",
+     "formula": "=S10*0.3",
+     "refs": [
+      "料金表・規約!S10"
+     ],
+     "merged": "AH10:AL11"
+    },
+    {
+     "addr": "AM10",
+     "type": "text",
+     "value": "要介護2以上",
+     "display": "要介護2以上",
+     "merged": "AM10:AP11"
+    },
+    {
+     "addr": "G12",
+     "type": "text",
+     "value": "WC-A03",
+     "display": "WC-A03",
+     "merged": "G12:K13"
+    },
+    {
+     "addr": "L12",
+     "type": "text",
+     "value": "介助式",
+     "display": "介助式",
+     "merged": "L12:R13"
+    },
+    {
+     "addr": "S12",
+     "type": "number",
+     "value": 5000,
+     "display": "5,000",
+     "number_format": "#,##0",
+     "merged": "S12:W13"
+    },
+    {
+     "addr": "X12",
+     "type": "number",
+     "value": 500,
+     "display": "500",
+     "number_format": "#,##0",
+     "formula": "=S12*0.1",
+     "refs": [
+      "料金表・規約!S12"
+     ],
+     "merged": "X12:AB13"
+    },
+    {
+     "addr": "AC12",
+     "type": "number",
+     "value": 1000,
+     "display": "1,000",
+     "number_format": "#,##0",
+     "formula": "=S12*0.2",
+     "refs": [
+      "料金表・規約!S12"
+     ],
+     "merged": "AC12:AG13"
+    },
+    {
+     "addr": "AH12",
+     "type": "number",
+     "value": 1500,
+     "display": "1,500",
+     "number_format": "#,##0",
+     "formula": "=S12*0.3",
+     "refs": [
+      "料金表・規約!S12"
+     ],
+     "merged": "AH12:AL13"
+    },
+    {
+     "addr": "AM12",
+     "type": "text",
+     "value": "要介護2以上",
+     "display": "要介護2以上",
+     "merged": "AM12:AP13"
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "特殊寝台",
+     "display": "特殊寝台",
+     "merged": "A14:F17"
+    },
+    {
+     "addr": "G14",
+     "type": "text",
+     "value": "BD-2M",
+     "display": "BD-2M",
+     "merged": "G14:K15"
+    },
+    {
+     "addr": "L14",
+     "type": "text",
+     "value": "2モーター",
+     "display": "2モーター",
+     "merged": "L14:R15"
+    },
+    {
+     "addr": "S14",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0",
+     "merged": "S14:W15"
+    },
+    {
+     "addr": "X14",
+     "type": "number",
+     "value": 900,
+     "display": "900",
+     "number_format": "#,##0",
+     "formula": "=S14*0.1",
+     "refs": [
+      "料金表・規約!S14"
+     ],
+     "merged": "X14:AB15"
+    },
+    {
+     "addr": "AC14",
+     "type": "number",
+     "value": 1800,
+     "display": "1,800",
+     "number_format": "#,##0",
+     "formula": "=S14*0.2",
+     "refs": [
+      "料金表・規約!S14"
+     ],
+     "merged": "AC14:AG15"
+    },
+    {
+     "addr": "AH14",
+     "type": "number",
+     "value": 2700,
+     "display": "2,700",
+     "number_format": "#,##0",
+     "formula": "=S14*0.3",
+     "refs": [
+      "料金表・規約!S14"
+     ],
+     "merged": "AH14:AL15"
+    },
+    {
+     "addr": "AM14",
+     "type": "text",
+     "value": "要介護2以上",
+     "display": "要介護2以上",
+     "merged": "AM14:AP15"
+    },
+    {
+     "addr": "G16",
+     "type": "text",
+     "value": "BD-3M",
+     "display": "BD-3M",
+     "merged": "G16:K17"
+    },
+    {
+     "addr": "L16",
+     "type": "text",
+     "value": "3モーター",
+     "display": "3モーター",
+     "merged": "L16:R17"
+    },
+    {
+     "addr": "S16",
+     "type": "number",
+     "value": 11000,
+     "display": "11,000",
+     "number_format": "#,##0",
+     "merged": "S16:W17"
+    },
+    {
+     "addr": "X16",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0",
+     "formula": "=S16*0.1",
+     "refs": [
+      "料金表・規約!S16"
+     ],
+     "merged": "X16:AB17"
+    },
+    {
+     "addr": "AC16",
+     "type": "number",
+     "value": 2200,
+     "display": "2,200",
+     "number_format": "#,##0",
+     "formula": "=S16*0.2",
+     "refs": [
+      "料金表・規約!S16"
+     ],
+     "merged": "AC16:AG17"
+    },
+    {
+     "addr": "AH16",
+     "type": "number",
+     "value": 3300,
+     "display": "3,300",
+     "number_format": "#,##0",
+     "formula": "=S16*0.3",
+     "refs": [
+      "料金表・規約!S16"
+     ],
+     "merged": "AH16:AL17"
+    },
+    {
+     "addr": "AM16",
+     "type": "text",
+     "value": "要介護2以上",
+     "display": "要介護2以上",
+     "merged": "AM16:AP17"
+    },
+    {
+     "addr": "A18",
+     "type": "text",
+     "value": "床ずれ防止用具",
+     "display": "床ずれ防止用具",
+     "merged": "A18:F21"
+    },
+    {
+     "addr": "G18",
+     "type": "text",
+     "value": "MT-AIR",
+     "display": "MT-AIR",
+     "merged": "G18:K19"
+    },
+    {
+     "addr": "L18",
+     "type": "text",
+     "value": "エアマット",
+     "display": "エアマット",
+     "merged": "L18:R19"
+    },
+    {
+     "addr": "S18",
+     "type": "number",
+     "value": 6500,
+     "display": "6,500",
+     "number_format": "#,##0",
+     "merged": "S18:W19"
+    },
+    {
+     "addr": "X18",
+     "type": "number",
+     "value": 650,
+     "display": "650",
+     "number_format": "#,##0",
+     "formula": "=S18*0.1",
+     "refs": [
+      "料金表・規約!S18"
+     ],
+     "merged": "X18:AB19"
+    },
+    {
+     "addr": "AC18",
+     "type": "number",
+     "value": 1300,
+     "display": "1,300",
+     "number_format": "#,##0",
+     "formula": "=S18*0.2",
+     "refs": [
+      "料金表・規約!S18"
+     ],
+     "merged": "AC18:AG19"
+    },
+    {
+     "addr": "AH18",
+     "type": "number",
+     "value": 1950,
+     "display": "1,950",
+     "number_format": "#,##0",
+     "formula": "=S18*0.3",
+     "refs": [
+      "料金表・規約!S18"
+     ],
+     "merged": "AH18:AL19"
+    },
+    {
+     "addr": "AM18",
+     "type": "text",
+     "value": "要介護2以上",
+     "display": "要介護2以上",
+     "merged": "AM18:AP19"
+    },
+    {
+     "addr": "G20",
+     "type": "text",
+     "value": "MT-URE",
+     "display": "MT-URE",
+     "merged": "G20:K21"
+    },
+    {
+     "addr": "L20",
+     "type": "text",
+     "value": "ウレタンマット",
+     "display": "ウレタンマット",
+     "merged": "L20:R21"
+    },
+    {
+     "addr": "S20",
+     "type": "number",
+     "value": 4000,
+     "display": "4,000",
+     "number_format": "#,##0",
+     "merged": "S20:W21"
+    },
+    {
+     "addr": "X20",
+     "type": "number",
+     "value": 400,
+     "display": "400",
+     "number_format": "#,##0",
+     "formula": "=S20*0.1",
+     "refs": [
+      "料金表・規約!S20"
+     ],
+     "merged": "X20:AB21"
+    },
+    {
+     "addr": "AC20",
+     "type": "number",
+     "value": 800,
+     "display": "800",
+     "number_format": "#,##0",
+     "formula": "=S20*0.2",
+     "refs": [
+      "料金表・規約!S20"
+     ],
+     "merged": "AC20:AG21"
+    },
+    {
+     "addr": "AH20",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0",
+     "formula": "=S20*0.3",
+     "refs": [
+      "料金表・規約!S20"
+     ],
+     "merged": "AH20:AL21"
+    },
+    {
+     "addr": "AM20",
+     "type": "text",
+     "value": "要介護2以上",
+     "display": "要介護2以上",
+     "merged": "AM20:AP21"
+    },
+    {
+     "addr": "A22",
+     "type": "text",
+     "value": "歩行器",
+     "display": "歩行器",
+     "merged": "A22:F23"
+    },
+    {
+     "addr": "G22",
+     "type": "text",
+     "value": "WK-01",
+     "display": "WK-01",
+     "merged": "G22:K23"
+    },
+    {
+     "addr": "L22",
+     "type": "text",
+     "value": "固定型",
+     "display": "固定型",
+     "merged": "L22:R23"
+    },
+    {
+     "addr": "S22",
+     "type": "number",
+     "value": 2000,
+     "display": "2,000",
+     "number_format": "#,##0",
+     "merged": "S22:W23"
+    },
+    {
+     "addr": "X22",
+     "type": "number",
+     "value": 200,
+     "display": "200",
+     "number_format": "#,##0",
+     "formula": "=S22*0.1",
+     "refs": [
+      "料金表・規約!S22"
+     ],
+     "merged": "X22:AB23"
+    },
+    {
+     "addr": "AC22",
+     "type": "number",
+     "value": 400,
+     "display": "400",
+     "number_format": "#,##0",
+     "formula": "=S22*0.2",
+     "refs": [
+      "料金表・規約!S22"
+     ],
+     "merged": "AC22:AG23"
+    },
+    {
+     "addr": "AH22",
+     "type": "number",
+     "value": 600,
+     "display": "600",
+     "number_format": "#,##0",
+     "formula": "=S22*0.3",
+     "refs": [
+      "料金表・規約!S22"
+     ],
+     "merged": "AH22:AL23"
+    },
+    {
+     "addr": "A24",
+     "type": "text",
+     "value": "手すり",
+     "display": "手すり",
+     "merged": "A24:F27"
+    },
+    {
+     "addr": "G24",
+     "type": "text",
+     "value": "HR-01",
+     "display": "HR-01",
+     "merged": "G24:K25"
+    },
+    {
+     "addr": "L24",
+     "type": "text",
+     "value": "据置型",
+     "display": "据置型",
+     "merged": "L24:R25"
+    },
+    {
+     "addr": "S24",
+     "type": "number",
+     "value": 2500,
+     "display": "2,500",
+     "number_format": "#,##0",
+     "merged": "S24:W25"
+    },
+    {
+     "addr": "X24",
+     "type": "number",
+     "value": 250,
+     "display": "250",
+     "number_format": "#,##0",
+     "formula": "=S24*0.1",
+     "refs": [
+      "料金表・規約!S24"
+     ],
+     "merged": "X24:AB25"
+    },
+    {
+     "addr": "AC24",
+     "type": "number",
+     "value": 500,
+     "display": "500",
+     "number_format": "#,##0",
+     "formula": "=S24*0.2",
+     "refs": [
+      "料金表・規約!S24"
+     ],
+     "merged": "AC24:AG25"
+    },
+    {
+     "addr": "AH24",
+     "type": "number",
+     "value": 750,
+     "display": "750",
+     "number_format": "#,##0",
+     "formula": "=S24*0.3",
+     "refs": [
+      "料金表・規約!S24"
+     ],
+     "merged": "AH24:AL25"
+    },
+    {
+     "addr": "G26",
+     "type": "text",
+     "value": "HR-02",
+     "display": "HR-02",
+     "merged": "G26:K27"
+    },
+    {
+     "addr": "L26",
+     "type": "text",
+     "value": "突っ張り型",
+     "display": "突っ張り型",
+     "merged": "L26:R27"
+    },
+    {
+     "addr": "S26",
+     "type": "number",
+     "value": 3000,
+     "display": "3,000",
+     "number_format": "#,##0",
+     "merged": "S26:W27"
+    },
+    {
+     "addr": "X26",
+     "type": "number",
+     "value": 300,
+     "display": "300",
+     "number_format": "#,##0",
+     "formula": "=S26*0.1",
+     "refs": [
+      "料金表・規約!S26"
+     ],
+     "merged": "X26:AB27"
+    },
+    {
+     "addr": "AC26",
+     "type": "number",
+     "value": 600,
+     "display": "600",
+     "number_format": "#,##0",
+     "formula": "=S26*0.2",
+     "refs": [
+      "料金表・規約!S26"
+     ],
+     "merged": "AC26:AG27"
+    },
+    {
+     "addr": "AH26",
+     "type": "number",
+     "value": 900,
+     "display": "900",
+     "number_format": "#,##0",
+     "formula": "=S26*0.3",
+     "refs": [
+      "料金表・規約!S26"
+     ],
+     "merged": "AH26:AL27"
+    },
+    {
+     "addr": "AM26",
+     "type": "text",
+     "value": "設置工事不要",
+     "display": "設置工事不要",
+     "merged": "AM26:AP27"
+    },
+    {
+     "addr": "A29",
+     "type": "text",
+     "value": "◎ご利用規約",
+     "display": "◎ご利用規約"
+    },
+    {
+     "addr": "A30",
+     "type": "text",
+     "value": "第1条",
+     "display": "第1条",
+     "merged": "A30:C32"
+    },
+    {
+     "addr": "D30",
+     "type": "text",
+     "value": "（契約期間）契約期間は1ヶ月単位とし、利用者から解約の申し出がない限り自動更新とします。",
+     "display": "（契約期間）契約期間は1ヶ月単位とし、利用者から解約の申し出がない限り自動更新とします。",
+     "merged": "D30:AP32"
+    },
+    {
+     "addr": "A33",
+     "type": "text",
+     "value": "第2条",
+     "display": "第2条",
+     "merged": "A33:C35"
+    },
+    {
+     "addr": "D33",
+     "type": "text",
+     "value": "（料金）月額レンタル料は日割り計算を行いません。ただし月途中の解約は下表の解約条件によります。",
+     "display": "（料金）月額レンタル料は日割り計算を行いません。ただし月途中の解約は下表の解約条件によります。",
+     "merged": "D33:AP35"
+    },
+    {
+     "addr": "A36",
+     "type": "text",
+     "value": "第3条",
+     "display": "第3条",
+     "merged": "A36:C38"
+    },
+    {
+     "addr": "D36",
+     "type": "text",
+     "value": "（保守）通常使用による故障の修理・交換は無償とします。利用者の故意・過失による破損は実費をご負担いただきます。",
+     "display": "（保守）通常使用による故障の修理・交換は無償とします。利用者の故意・過失による破損は実費をご負担いただきます。",
+     "merged": "D36:AP38"
+    },
+    {
+     "addr": "A39",
+     "type": "text",
+     "value": "第4条",
+     "display": "第4条",
+     "merged": "A39:C41"
+    },
+    {
+     "addr": "D39",
+     "type": "text",
+     "value": "（介護保険）介護保険の適用を受ける場合、利用者負担額は負担割合証に記載の割合によります。",
+     "display": "（介護保険）介護保険の適用を受ける場合、利用者負担額は負担割合証に記載の割合によります。",
+     "merged": "D39:AP41"
+    },
+    {
+     "addr": "A43",
+     "type": "text",
+     "value": "◎解約条件",
+     "display": "◎解約条件"
+    },
+    {
+     "addr": "A44",
+     "type": "text",
+     "value": "区分",
+     "display": "区分",
+     "merged": "A44:H44"
+    },
+    {
+     "addr": "I44",
+     "type": "text",
+     "value": "条件",
+     "display": "条件",
+     "merged": "I44:Z44"
+    },
+    {
+     "addr": "AA44",
+     "type": "text",
+     "value": "解約手数料",
+     "display": "解約手数料",
+     "merged": "AA44:AH44"
+    },
+    {
+     "addr": "AI44",
+     "type": "text",
+     "value": "備考",
+     "display": "備考",
+     "merged": "AI44:AP44"
+    },
+    {
+     "addr": "A45",
+     "type": "text",
+     "value": "月途中の解約",
+     "display": "月途中の解約",
+     "merged": "A45:H48"
+    },
+    {
+     "addr": "I45",
+     "type": "text",
+     "value": "15日以前に解約",
+     "display": "15日以前に解約",
+     "merged": "I45:Z46"
+    },
+    {
+     "addr": "AA45",
+     "type": "text",
+     "value": "半月分",
+     "display": "半月分",
+     "merged": "AA45:AH46"
+    },
+    {
+     "addr": "I47",
+     "type": "text",
+     "value": "16日以降に解約",
+     "display": "16日以降に解約",
+     "merged": "I47:Z48"
+    },
+    {
+     "addr": "AA47",
+     "type": "text",
+     "value": "1ヶ月分",
+     "display": "1ヶ月分",
+     "merged": "AA47:AH48"
+    },
+    {
+     "addr": "A49",
+     "type": "text",
+     "value": "機種変更",
+     "display": "機種変更",
+     "merged": "A49:H52"
+    },
+    {
+     "addr": "I49",
+     "type": "text",
+     "value": "同一品目内",
+     "display": "同一品目内",
+     "merged": "I49:Z50"
+    },
+    {
+     "addr": "AA49",
+     "type": "text",
+     "value": "無料",
+     "display": "無料",
+     "merged": "AA49:AH50"
+    },
+    {
+     "addr": "AI49",
+     "type": "text",
+     "value": "月1回まで",
+     "display": "月1回まで",
+     "merged": "AI49:AP50"
+    },
+    {
+     "addr": "I51",
+     "type": "text",
+     "value": "品目をまたぐ変更",
+     "display": "品目をまたぐ変更",
+     "merged": "I51:Z52"
+    },
+    {
+     "addr": "AA51",
+     "type": "text",
+     "value": "新規契約扱い",
+     "display": "新規契約扱い",
+     "merged": "AA51:AH52"
+    },
+    {
+     "addr": "A53",
+     "type": "text",
+     "value": "長期入院",
+     "display": "長期入院",
+     "merged": "A53:H54"
+    },
+    {
+     "addr": "I53",
+     "type": "text",
+     "value": "連続30日以上",
+     "display": "連続30日以上",
+     "merged": "I53:Z54"
+    },
+    {
+     "addr": "AA53",
+     "type": "text",
+     "value": "請求停止",
+     "display": "請求停止",
+     "merged": "AA53:AH54"
+    },
+    {
+     "addr": "AI53",
+     "type": "text",
+     "value": "入院証明書が必要",
+     "display": "入院証明書が必要",
+     "merged": "AI53:AP54"
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "料金表・規約",
+   "range": "A6:AP27",
+   "header_rows": 2,
+   "columns": [
+    "品目",
+    "型番",
+    "仕様",
+    "月額レンタル料",
+    "利用者負担額（月額）/1割",
+    "利用者負担額（月額）/2割",
+    "利用者負担額（月額）/3割",
+    "備考"
+   ],
+   "data_rows": 10,
+   "title": "月額レンタル料金表",
+   "route": "DB",
+   "note": "品目 gộp dọc qua 3 / 2 / 2 / 1 / 2 bản ghi (mỗi bản ghi cao 2 dòng) → fill-down; header 2 tầng; 備考 '要介護2以上' là điều kiện thuê (Rules), không phải chú thích",
+   "records": [
+    {
+     "rows": "8:9",
+     "品目": "車いす",
+     "型番": "WC-S01",
+     "仕様": "自走式・標準",
+     "月額レンタル料": 6000,
+     "利用者負担額（月額）/1割": 600,
+     "利用者負担額（月額）/2割": 1200,
+     "利用者負担額（月額）/3割": 1800,
+     "備考": "要介護2以上"
+    },
+    {
+     "rows": "10:11",
+     "品目": "車いす",
+     "型番": "WC-L02",
+     "仕様": "自走式・軽量",
+     "月額レンタル料": 7000,
+     "利用者負担額（月額）/1割": 700,
+     "利用者負担額（月額）/2割": 1400,
+     "利用者負担額（月額）/3割": 2100,
+     "備考": "要介護2以上"
+    },
+    {
+     "rows": "12:13",
+     "品目": "車いす",
+     "型番": "WC-A03",
+     "仕様": "介助式",
+     "月額レンタル料": 5000,
+     "利用者負担額（月額）/1割": 500,
+     "利用者負担額（月額）/2割": 1000,
+     "利用者負担額（月額）/3割": 1500,
+     "備考": "要介護2以上"
+    },
+    {
+     "rows": "14:15",
+     "品目": "特殊寝台",
+     "型番": "BD-2M",
+     "仕様": "2モーター",
+     "月額レンタル料": 9000,
+     "利用者負担額（月額）/1割": 900,
+     "利用者負担額（月額）/2割": 1800,
+     "利用者負担額（月額）/3割": 2700,
+     "備考": "要介護2以上"
+    },
+    {
+     "rows": "16:17",
+     "品目": "特殊寝台",
+     "型番": "BD-3M",
+     "仕様": "3モーター",
+     "月額レンタル料": 11000,
+     "利用者負担額（月額）/1割": 1100,
+     "利用者負担額（月額）/2割": 2200,
+     "利用者負担額（月額）/3割": 3300,
+     "備考": "要介護2以上"
+    },
+    {
+     "rows": "18:19",
+     "品目": "床ずれ防止用具",
+     "型番": "MT-AIR",
+     "仕様": "エアマット",
+     "月額レンタル料": 6500,
+     "利用者負担額（月額）/1割": 650,
+     "利用者負担額（月額）/2割": 1300,
+     "利用者負担額（月額）/3割": 1950,
+     "備考": "要介護2以上"
+    },
+    {
+     "rows": "20:21",
+     "品目": "床ずれ防止用具",
+     "型番": "MT-URE",
+     "仕様": "ウレタンマット",
+     "月額レンタル料": 4000,
+     "利用者負担額（月額）/1割": 400,
+     "利用者負担額（月額）/2割": 800,
+     "利用者負担額（月額）/3割": 1200,
+     "備考": "要介護2以上"
+    },
+    {
+     "rows": "22:23",
+     "品目": "歩行器",
+     "型番": "WK-01",
+     "仕様": "固定型",
+     "月額レンタル料": 2000,
+     "利用者負担額（月額）/1割": 200,
+     "利用者負担額（月額）/2割": 400,
+     "利用者負担額（月額）/3割": 600,
+     "備考": ""
+    },
+    {
+     "rows": "24:25",
+     "品目": "手すり",
+     "型番": "HR-01",
+     "仕様": "据置型",
+     "月額レンタル料": 2500,
+     "利用者負担額（月額）/1割": 250,
+     "利用者負担額（月額）/2割": 500,
+     "利用者負担額（月額）/3割": 750,
+     "備考": ""
+    },
+    {
+     "rows": "26:27",
+     "品目": "手すり",
+     "型番": "HR-02",
+     "仕様": "突っ張り型",
+     "月額レンタル料": 3000,
+     "利用者負担額（月額）/1割": 300,
+     "利用者負担額（月額）/2割": 600,
+     "利用者負担額（月額）/3割": 900,
+     "備考": "設置工事不要"
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "sheet": "料金表・規約",
+   "range": "A44:AP54",
+   "header_rows": 1,
+   "columns": [
+    "区分",
+    "条件",
+    "解約手数料",
+    "備考"
+   ],
+   "data_rows": 5,
+   "title": "解約条件",
+   "route": "Rules",
+   "note": "区分 gộp dọc qua 2 / 2 / 1 bản ghi (mỗi bản ghi cao 2 dòng); 解約手数料 là chữ (半月分, 無料…), không phải số",
+   "records": [
+    {
+     "rows": "45:46",
+     "区分": "月途中の解約",
+     "条件": "15日以前に解約",
+     "解約手数料": "半月分",
+     "備考": ""
+    },
+    {
+     "rows": "47:48",
+     "区分": "月途中の解約",
+     "条件": "16日以降に解約",
+     "解約手数料": "1ヶ月分",
+     "備考": ""
+    },
+    {
+     "rows": "49:50",
+     "区分": "機種変更",
+     "条件": "同一品目内",
+     "解約手数料": "無料",
+     "備考": "月1回まで"
+    },
+    {
+     "rows": "51:52",
+     "区分": "機種変更",
+     "条件": "品目をまたぐ変更",
+     "解約手数料": "新規契約扱い",
+     "備考": ""
+    },
+    {
+     "rows": "53:54",
+     "区分": "長期入院",
+     "条件": "連続30日以上",
+     "解約手数料": "請求停止",
+     "備考": "入院証明書が必要"
+    }
+   ]
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "料金表・規約",
+   "range": "A1:AP3",
+   "kind": "header_block",
+   "route": "RAG",
+   "note": ""
+  },
+  {
+   "sheet": "料金表・規約",
+   "range": "A30:AP41",
+   "kind": "articles",
+   "route": "RAG",
+   "note": "mỗi điều khoản: số điều A:C và nội dung D:AP gộp 3 dòng"
+  }
+ ],
+ "relations": []
+}

@@ -1,0 +1,499 @@
+{
+ "file": "A4_ホテル客室清掃マニュアル.xlsx",
+ "group": "Knowledge/Text",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "ホテル客室清掃マニュアル",
+ "description": "Sổ tay dọn phòng khách sạn: luồng công việc chỉ có trong shape (4 hình chữ nhật có chữ, 3 mũi tên connector, 1 mũi tên khối), 1 nhóm shape (2 hình chứa điều kiện bắt đầu); bảng bước có các bước con được nhóm dòng (outline) và thu gọn; 1 ô gộp chứa giá trị ở ô không phải trái-trên (tiêu chuẩn cũ bị che); logo là ảnh trôi (không theo ô), ảnh bố trí khăn gắn theo ô, ảnh mẫu giường đặt trong ô (Place in cell).",
+ "route": "RAG",
+ "features": [
+  "shape hình chữ nhật có chữ",
+  "mũi tên connector",
+  "mũi tên khối",
+  "nhóm shape",
+  "nhóm dòng (outline) thu gọn",
+  "giá trị trong ô gộp không ở ô trái-trên",
+  "ảnh trôi",
+  "ảnh gắn theo ô",
+  "ảnh trong ô (Place in cell)",
+  "nội dung chỉ có trong shape / ảnh"
+ ],
+ "tool_notes": [
+  "Luồng công việc chỉ nằm trong shape (4 hình chữ nhật, 3 connector mũi tên, 1 mũi tên khối, 1 nhóm 2 shape): openpyxl, pandas, python-calamine đều không đọc shape. openpyxl load rồi save xoá toàn bộ shape và nhóm (đã thử). Chỉ đọc được từ XML drawing hoặc ảnh render.",
+  "Ô bị che E12 (tiêu chuẩn cũ): openpyxl chế độ thường trả None (MergedCell), nhưng openpyxl read_only, pandas (cả 2 engine) và python-calamine đều trả 「連泊時は3日ごとに交換（旧基準）」 như một ô bình thường cạnh D12 → lẫn tiêu chuẩn cũ với mới. LibreOffice cũng hiện và xuất giá trị này.",
+  "Ảnh trong ô G12 (Place in cell): openpyxl trả '#VALUE!', python-calamine trả '', pandas trả NaN; ảnh không có trong ws._images; LibreOffice 26.2 hiện '#VALUE!'. openpyxl save xoá phần richData (mất ảnh).",
+  "Ảnh logo (trôi) và ảnh bố trí khăn (gắn theo ô): openpyxl ws._images thấy cả 2, đều là TwoCellAnchor, phân biệt bằng editAs = 'absolute' / None; pandas / calamine không thấy ảnh. Bố trí khăn chỉ có trong ảnh → cần OCR / VLM.",
+  "Dòng con 10–11, 13–15, 17–18 đang thu gọn: openpyxl thấy hidden + outlineLevel = 1; pandas / calamine trả như dòng thường (chỉ cột C có chữ) → phải gắn vào bước cha ở dòng trên (tổng ở trên, outline summary above)."
+ ],
+ "plan_days": [
+  "D3"
+ ],
+ "named_ranges": [],
+ "format_meanings": [],
+ "sheets": [
+  {
+   "name": "客室清掃",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [
+    10,
+    11,
+    13,
+    14,
+    15,
+    17,
+    18
+   ],
+   "hidden_cols": [],
+   "merged": [
+    "A1:G1",
+    "D8:E8",
+    "D9:E9",
+    "D12:E12",
+    "D16:E16",
+    "D19:E19",
+    "D20:E20"
+   ],
+   "images": [
+    {
+     "anchor": "F1",
+     "content": "ロゴ: サンプルホテル",
+     "anchor_mode": "floating"
+    },
+    {
+     "anchor": "G16",
+     "content": "浴室のタオル配置: バスタオル2枚（棚の上段）・フェイスタオル2枚（洗面台横）・バスマット1枚（浴室出口）",
+     "anchor_mode": "move_and_size"
+    }
+   ],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "客室清掃マニュアル（スタンダードルーム）",
+     "display": "客室清掃マニュアル（スタンダードルーム）",
+     "merged": "A1:G1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "作業の流れ",
+     "display": "作業の流れ"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "手順",
+     "display": "手順"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "作業",
+     "display": "作業"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "基準",
+     "display": "基準",
+     "merged": "D8:E8"
+    },
+    {
+     "addr": "F8",
+     "type": "text",
+     "value": "目安(分)",
+     "display": "目安(分)"
+    },
+    {
+     "addr": "G8",
+     "type": "text",
+     "value": "見本",
+     "display": "見本"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "1",
+     "display": "1"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "入室・換気",
+     "display": "入室・換気"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "窓を開け5分換気する",
+     "display": "窓を開け5分換気する",
+     "merged": "D9:E9"
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "・ノック2回と声かけで在室を確認",
+     "display": "・ノック2回と声かけで在室を確認"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "・忘れ物は遺失物台帳に記録",
+     "display": "・忘れ物は遺失物台帳に記録"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "2",
+     "display": "2"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "ベッドメイク",
+     "display": "ベッドメイク"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "シーツは毎回交換する",
+     "display": "シーツは毎回交換する",
+     "merged": "D12:E12"
+    },
+    {
+     "addr": "E12",
+     "type": "text",
+     "value": null,
+     "display": "",
+     "stored_value": "連泊時は3日ごとに交換（旧基準）",
+     "stored_display": "連泊時は3日ごとに交換（旧基準）",
+     "covered_by_merge": "D12:E12",
+     "excel_shows": false,
+     "note": "ô bị che trong vùng gộp D12:E12: tiêu chuẩn cũ; Excel không hiển thị"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 15,
+     "display": "15"
+    },
+    {
+     "addr": "G12",
+     "type": "image_in_cell",
+     "value": null,
+     "display": "",
+     "stored_value": "#VALUE!",
+     "image_content": "ベッド見本: 枕2・デュベ1・ベッドスロー1（足元）"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "・シーツは角を三角に折り込む",
+     "display": "・シーツは角を三角に折り込む"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "・枕カバーの口は窓と反対側",
+     "display": "・枕カバーの口は窓と反対側"
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "・デュベのしわを伸ばす",
+     "display": "・デュベのしわを伸ばす"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "3",
+     "display": "3"
+    },
+    {
+     "addr": "C16",
+     "type": "text",
+     "value": "浴室清掃",
+     "display": "浴室清掃"
+    },
+    {
+     "addr": "D16",
+     "type": "text",
+     "value": "髪の毛・水滴を残さない",
+     "display": "髪の毛・水滴を残さない",
+     "merged": "D16:E16"
+    },
+    {
+     "addr": "F16",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "C17",
+     "type": "text",
+     "value": "・鏡は乾いたクロスで仕上げる",
+     "display": "・鏡は乾いたクロスで仕上げる"
+    },
+    {
+     "addr": "C18",
+     "type": "text",
+     "value": "・排水口の髪の毛を除去",
+     "display": "・排水口の髪の毛を除去"
+    },
+    {
+     "addr": "B19",
+     "type": "text",
+     "value": "4",
+     "display": "4"
+    },
+    {
+     "addr": "C19",
+     "type": "text",
+     "value": "アメニティ補充",
+     "display": "アメニティ補充"
+    },
+    {
+     "addr": "D19",
+     "type": "text",
+     "value": "客室タイプ別の数量表どおり",
+     "display": "客室タイプ別の数量表どおり",
+     "merged": "D19:E19"
+    },
+    {
+     "addr": "F19",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B20",
+     "type": "text",
+     "value": "5",
+     "display": "5"
+    },
+    {
+     "addr": "C20",
+     "type": "text",
+     "value": "最終点検",
+     "display": "最終点検"
+    },
+    {
+     "addr": "D20",
+     "type": "text",
+     "value": "照明・空調・テレビの動作確認",
+     "display": "照明・空調・テレビの動作確認",
+     "merged": "D20:E20"
+    },
+    {
+     "addr": "F20",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "C21",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "F21",
+     "type": "number",
+     "value": 40,
+     "display": "40",
+     "formula": "=SUM(F9:F20)",
+     "refs": [
+      "客室清掃!F9:F20"
+     ]
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [
+    {
+     "rows": "10:11",
+     "level": 1,
+     "collapsed": true,
+     "summary_row": 9,
+     "summary_position": "above"
+    },
+    {
+     "rows": "13:15",
+     "level": 1,
+     "collapsed": true,
+     "summary_row": 12,
+     "summary_position": "above"
+    },
+    {
+     "rows": "17:18",
+     "level": 1,
+     "collapsed": true,
+     "summary_row": 16,
+     "summary_position": "above"
+    }
+   ],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [
+    {
+     "addr": "G12",
+     "content": "ベッド見本: 枕2・デュベ1・ベッドスロー1（足元）"
+    }
+   ],
+   "shapes": [
+    {
+     "id": "SHAPE1",
+     "anchor": "B3",
+     "kind": "rect",
+     "text": "入室・換気",
+     "group": null
+    },
+    {
+     "id": "SHAPE2",
+     "anchor": "C3",
+     "kind": "connector",
+     "text": "",
+     "group": null
+    },
+    {
+     "id": "SHAPE3",
+     "anchor": "C3",
+     "kind": "rect",
+     "text": "ベッドメイク",
+     "group": null
+    },
+    {
+     "id": "SHAPE4",
+     "anchor": "C3",
+     "kind": "connector",
+     "text": "",
+     "group": null
+    },
+    {
+     "id": "SHAPE5",
+     "anchor": "D3",
+     "kind": "rect",
+     "text": "浴室清掃",
+     "group": null
+    },
+    {
+     "id": "SHAPE6",
+     "anchor": "E3",
+     "kind": "connector",
+     "text": "",
+     "group": null
+    },
+    {
+     "id": "SHAPE7",
+     "anchor": "E3",
+     "kind": "rect",
+     "text": "最終点検",
+     "group": null
+    },
+    {
+     "id": "SHAPE8",
+     "anchor": "F3",
+     "kind": "rightArrow",
+     "text": "",
+     "group": null
+    },
+    {
+     "id": "SHAPE9",
+     "anchor": "B5",
+     "kind": "rect",
+     "text": "開始: チェックアウト後30分以内",
+     "group": "G1"
+    },
+    {
+     "id": "SHAPE10",
+     "anchor": "D5",
+     "kind": "roundRect",
+     "text": "連泊の客室はベッドメイクのみ",
+     "group": "G1"
+    }
+   ],
+   "shape_groups": [
+    {
+     "id": "G1",
+     "members": [
+      "SHAPE9",
+      "SHAPE10"
+     ],
+     "meaning": "điều kiện bắt đầu dọn phòng (2 shape được nhóm)"
+    }
+   ],
+   "threaded_comments": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "客室清掃",
+   "range": "B8:G21",
+   "header_rows": 1,
+   "columns": [
+    "手順",
+    "作業",
+    "基準",
+    "目安(分)",
+    "見本"
+   ],
+   "data_rows": 5,
+   "title": "清掃手順",
+   "route": "RAG",
+   "note": "dòng 10–11, 13–15, 17–18 là bước con (outline level 1, đang thu gọn = ẩn); E12 có giá trị bị che; G12 là ảnh trong ô; dòng 21 là tổng"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "客室清掃",
+   "range": "B3:G6",
+   "kind": "flow_shapes",
+   "route": "RAG",
+   "note": "thứ tự: 入室・換気 → ベッドメイク → 浴室清掃 → 最終点検 → (mũi tên khối: sang phòng tiếp theo); nhóm shape: bắt đầu trong 30 phút sau check-out; phòng ở tiếp chỉ làm giường. Chỉ có trong shape."
+  },
+  {
+   "sheet": "客室清掃",
+   "range": "G16:G21",
+   "kind": "image_towels",
+   "route": "RAG",
+   "note": "ảnh gắn theo ô (move and size): bố trí khăn chỉ có trong ảnh"
+  },
+  {
+   "sheet": "客室清掃",
+   "range": "F1:G1",
+   "kind": "logo_floating",
+   "route": "ignore",
+   "note": "logo, ảnh trôi"
+  }
+ ],
+ "relations": [
+  {
+   "target": "客室清掃!F21",
+   "meaning": "合計目安時間 = 各手順の目安の合計",
+   "formula": "=SUM(F9:F20)",
+   "sources": [
+    "客室清掃!F9:F20"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,873 @@
+{
+ "file": "C3_造園工事見積書.xlsx",
+ "group": "Semi-structured",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "造園工事 見積書",
+ "description": "Báo giá thi công cảnh quan 1 sheet: khối đầu dùng ô gộp; 2 bảng xếp chồng (A. 植栽工事, B. 資材・運搬費) có cùng header 2 cấp và tiểu kế riêng; tên hạng mục gộp nhiều cột; dòng giảm giá là số âm; khối ghi chú gộp nhiều dòng; có vùng in.",
+ "route": "JSON",
+ "features": [
+  "ô gộp",
+  "header 2 cấp",
+  "2 bảng xếp chồng trong 1 sheet",
+  "tiểu kế từng bảng",
+  "giảm giá (số âm)",
+  "khối ghi chú gộp",
+  "vùng in"
+ ],
+ "tool_notes": [
+  "Hai bảng có cùng header, xếp chồng, cách nhau 1 dòng trống: công cụ đoán bảng hoặc gộp làm một, hoặc tách sai ở dòng trống; tiểu kế của bảng A dễ bị coi là hạng mục.",
+  "品名 gộp B:D, 規格 gộp E:F: pandas cho NaN ở cột C, D, F.",
+  "値引き là số âm có định dạng -¥: phải giữ dấu âm; tổng sau giảm giá = A + B + 値引き.",
+  "Khối 備考 gộp A:I qua 3 dòng chứa điều kiện (hiệu lực 30 ngày, không gồm cây chết sau bàn giao): là văn bản, không phải hạng mục."
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "見積書",
+   "state": "visible",
+   "print_area": "A1:J32",
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:J1",
+    "A3:E3",
+    "G3:H3",
+    "I3:J3",
+    "G4:H4",
+    "I4:J4",
+    "A5:B5",
+    "C5:J5",
+    "A7:J7",
+    "A8:A9",
+    "B8:D9",
+    "E8:F9",
+    "G8:G9",
+    "H8:H9",
+    "I8:J8",
+    "B10:D10",
+    "E10:F10",
+    "B11:D11",
+    "E11:F11",
+    "B12:D12",
+    "E12:F12",
+    "B13:D13",
+    "E13:F13",
+    "A14:I14",
+    "A16:J16",
+    "A17:A18",
+    "B17:D18",
+    "E17:F18",
+    "G17:G18",
+    "H17:H18",
+    "I17:J17",
+    "B19:D19",
+    "E19:F19",
+    "B20:D20",
+    "E20:F20",
+    "B21:D21",
+    "E21:F21",
+    "A22:I22",
+    "F24:I24",
+    "F25:I25",
+    "F26:I26",
+    "F27:I27",
+    "F28:I28",
+    "A30:I32"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "御　見　積　書",
+     "display": "御　見　積　書",
+     "merged": "A1:J1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "グリーンヒルズ管理組合　御中",
+     "display": "グリーンヒルズ管理組合　御中",
+     "merged": "A3:E3"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "見積番号",
+     "display": "見積番号",
+     "merged": "G3:H3"
+    },
+    {
+     "addr": "I3",
+     "type": "text",
+     "value": "L-2025-078",
+     "display": "L-2025-078",
+     "merged": "I3:J3"
+    },
+    {
+     "addr": "G4",
+     "type": "text",
+     "value": "発行日",
+     "display": "発行日",
+     "merged": "G4:H4"
+    },
+    {
+     "addr": "I4",
+     "type": "date",
+     "value": "2025-11-05",
+     "display": "2025/11/05",
+     "serial": 45966,
+     "number_format": "yyyy/mm/dd",
+     "merged": "I4:J4"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "工事名",
+     "display": "工事名",
+     "merged": "A5:B5"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "エントランス植栽改修工事",
+     "display": "エントランス植栽改修工事",
+     "merged": "C5:J5"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "A. 植栽工事",
+     "display": "A. 植栽工事",
+     "merged": "A7:J7"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "No",
+     "display": "No",
+     "merged": "A8:A9"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "品名",
+     "display": "品名",
+     "merged": "B8:D9"
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "規格",
+     "display": "規格",
+     "merged": "E8:F9"
+    },
+    {
+     "addr": "G8",
+     "type": "text",
+     "value": "数量",
+     "display": "数量",
+     "merged": "G8:G9"
+    },
+    {
+     "addr": "H8",
+     "type": "text",
+     "value": "単位",
+     "display": "単位",
+     "merged": "H8:H9"
+    },
+    {
+     "addr": "I8",
+     "type": "text",
+     "value": "金額（円）",
+     "display": "金額（円）",
+     "merged": "I8:J8"
+    },
+    {
+     "addr": "I9",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "J9",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A10",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "シマトネリコ",
+     "display": "シマトネリコ",
+     "merged": "B10:D10"
+    },
+    {
+     "addr": "E10",
+     "type": "text",
+     "value": "H2.5m",
+     "display": "H2.5m",
+     "merged": "E10:F10"
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "H10",
+     "type": "text",
+     "value": "本",
+     "display": "本"
+    },
+    {
+     "addr": "I10",
+     "type": "number",
+     "value": 28000,
+     "display": "28,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J10",
+     "type": "number",
+     "value": 84000,
+     "display": "84,000",
+     "number_format": "#,##0",
+     "formula": "=G10*I10",
+     "refs": [
+      "見積書!G10",
+      "見積書!I10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "ヤマボウシ",
+     "display": "ヤマボウシ",
+     "merged": "B11:D11"
+    },
+    {
+     "addr": "E11",
+     "type": "text",
+     "value": "H2.0m",
+     "display": "H2.0m",
+     "merged": "E11:F11"
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "H11",
+     "type": "text",
+     "value": "本",
+     "display": "本"
+    },
+    {
+     "addr": "I11",
+     "type": "number",
+     "value": 22000,
+     "display": "22,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J11",
+     "type": "number",
+     "value": 44000,
+     "display": "44,000",
+     "number_format": "#,##0",
+     "formula": "=G11*I11",
+     "refs": [
+      "見積書!G11",
+      "見積書!I11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "タマリュウ",
+     "display": "タマリュウ",
+     "merged": "B12:D12"
+    },
+    {
+     "addr": "E12",
+     "type": "text",
+     "value": "10ポット",
+     "display": "10ポット",
+     "merged": "E12:F12"
+    },
+    {
+     "addr": "G12",
+     "type": "number",
+     "value": 30,
+     "display": "30"
+    },
+    {
+     "addr": "H12",
+     "type": "text",
+     "value": "束",
+     "display": "束"
+    },
+    {
+     "addr": "I12",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J12",
+     "type": "number",
+     "value": 36000,
+     "display": "36,000",
+     "number_format": "#,##0",
+     "formula": "=G12*I12",
+     "refs": [
+      "見積書!G12",
+      "見積書!I12"
+     ]
+    },
+    {
+     "addr": "A13",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "既存樹木撤去",
+     "display": "既存樹木撤去",
+     "merged": "B13:D13"
+    },
+    {
+     "addr": "E13",
+     "type": "text",
+     "value": "根株含む",
+     "display": "根株含む",
+     "merged": "E13:F13"
+    },
+    {
+     "addr": "G13",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "H13",
+     "type": "text",
+     "value": "本",
+     "display": "本"
+    },
+    {
+     "addr": "I13",
+     "type": "number",
+     "value": 9500,
+     "display": "9,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J13",
+     "type": "number",
+     "value": 38000,
+     "display": "38,000",
+     "number_format": "#,##0",
+     "formula": "=G13*I13",
+     "refs": [
+      "見積書!G13",
+      "見積書!I13"
+     ]
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "A.小計",
+     "display": "A.小計",
+     "merged": "A14:I14"
+    },
+    {
+     "addr": "J14",
+     "type": "number",
+     "value": 202000,
+     "display": "202,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(J10:J13)",
+     "refs": [
+      "見積書!J10:J13"
+     ]
+    },
+    {
+     "addr": "A16",
+     "type": "text",
+     "value": "B. 資材・運搬費",
+     "display": "B. 資材・運搬費",
+     "merged": "A16:J16"
+    },
+    {
+     "addr": "A17",
+     "type": "text",
+     "value": "No",
+     "display": "No",
+     "merged": "A17:A18"
+    },
+    {
+     "addr": "B17",
+     "type": "text",
+     "value": "品名",
+     "display": "品名",
+     "merged": "B17:D18"
+    },
+    {
+     "addr": "E17",
+     "type": "text",
+     "value": "規格",
+     "display": "規格",
+     "merged": "E17:F18"
+    },
+    {
+     "addr": "G17",
+     "type": "text",
+     "value": "数量",
+     "display": "数量",
+     "merged": "G17:G18"
+    },
+    {
+     "addr": "H17",
+     "type": "text",
+     "value": "単位",
+     "display": "単位",
+     "merged": "H17:H18"
+    },
+    {
+     "addr": "I17",
+     "type": "text",
+     "value": "金額（円）",
+     "display": "金額（円）",
+     "merged": "I17:J17"
+    },
+    {
+     "addr": "I18",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "J18",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A19",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B19",
+     "type": "text",
+     "value": "改良土",
+     "display": "改良土",
+     "merged": "B19:D19"
+    },
+    {
+     "addr": "E19",
+     "type": "text",
+     "value": "15L袋",
+     "display": "15L袋",
+     "merged": "E19:F19"
+    },
+    {
+     "addr": "G19",
+     "type": "number",
+     "value": 40,
+     "display": "40"
+    },
+    {
+     "addr": "H19",
+     "type": "text",
+     "value": "袋",
+     "display": "袋"
+    },
+    {
+     "addr": "I19",
+     "type": "number",
+     "value": 850,
+     "display": "850",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J19",
+     "type": "number",
+     "value": 34000,
+     "display": "34,000",
+     "number_format": "#,##0",
+     "formula": "=G19*I19",
+     "refs": [
+      "見積書!G19",
+      "見積書!I19"
+     ]
+    },
+    {
+     "addr": "A20",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B20",
+     "type": "text",
+     "value": "バークチップ",
+     "display": "バークチップ",
+     "merged": "B20:D20"
+    },
+    {
+     "addr": "E20",
+     "type": "text",
+     "value": "40L",
+     "display": "40L",
+     "merged": "E20:F20"
+    },
+    {
+     "addr": "G20",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "H20",
+     "type": "text",
+     "value": "袋",
+     "display": "袋"
+    },
+    {
+     "addr": "I20",
+     "type": "number",
+     "value": 1600,
+     "display": "1,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J20",
+     "type": "number",
+     "value": 19200,
+     "display": "19,200",
+     "number_format": "#,##0",
+     "formula": "=G20*I20",
+     "refs": [
+      "見積書!G20",
+      "見積書!I20"
+     ]
+    },
+    {
+     "addr": "A21",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B21",
+     "type": "text",
+     "value": "運搬費",
+     "display": "運搬費",
+     "merged": "B21:D21"
+    },
+    {
+     "addr": "E21",
+     "type": "text",
+     "value": "2tダンプ",
+     "display": "2tダンプ",
+     "merged": "E21:F21"
+    },
+    {
+     "addr": "G21",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "H21",
+     "type": "text",
+     "value": "台",
+     "display": "台"
+    },
+    {
+     "addr": "I21",
+     "type": "number",
+     "value": 18000,
+     "display": "18,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J21",
+     "type": "number",
+     "value": 36000,
+     "display": "36,000",
+     "number_format": "#,##0",
+     "formula": "=G21*I21",
+     "refs": [
+      "見積書!G21",
+      "見積書!I21"
+     ]
+    },
+    {
+     "addr": "A22",
+     "type": "text",
+     "value": "B.小計",
+     "display": "B.小計",
+     "merged": "A22:I22"
+    },
+    {
+     "addr": "J22",
+     "type": "number",
+     "value": 89200,
+     "display": "89,200",
+     "number_format": "#,##0",
+     "formula": "=SUM(J19:J21)",
+     "refs": [
+      "見積書!J19:J21"
+     ]
+    },
+    {
+     "addr": "F24",
+     "type": "text",
+     "value": "工事費計（A+B）",
+     "display": "工事費計（A+B）",
+     "merged": "F24:I24"
+    },
+    {
+     "addr": "J24",
+     "type": "number",
+     "value": 291200,
+     "display": "291,200",
+     "number_format": "#,##0",
+     "formula": "=J14+J22",
+     "refs": [
+      "見積書!J14",
+      "見積書!J22"
+     ]
+    },
+    {
+     "addr": "F25",
+     "type": "text",
+     "value": "お値引き",
+     "display": "お値引き",
+     "merged": "F25:I25"
+    },
+    {
+     "addr": "J25",
+     "type": "number",
+     "value": -15000,
+     "display": "-¥15,000",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0"
+    },
+    {
+     "addr": "F26",
+     "type": "text",
+     "value": "税抜合計",
+     "display": "税抜合計",
+     "merged": "F26:I26"
+    },
+    {
+     "addr": "J26",
+     "type": "number",
+     "value": 276200,
+     "display": "276,200",
+     "number_format": "#,##0",
+     "formula": "=J24+J25",
+     "refs": [
+      "見積書!J24",
+      "見積書!J25"
+     ]
+    },
+    {
+     "addr": "F27",
+     "type": "text",
+     "value": "消費税（10%）",
+     "display": "消費税（10%）",
+     "merged": "F27:I27"
+    },
+    {
+     "addr": "J27",
+     "type": "number",
+     "value": 27620,
+     "display": "27,620",
+     "number_format": "#,##0",
+     "formula": "=ROUNDDOWN(J26*0.1,0)",
+     "refs": [
+      "見積書!J26"
+     ]
+    },
+    {
+     "addr": "F28",
+     "type": "text",
+     "value": "税込合計",
+     "display": "税込合計",
+     "merged": "F28:I28"
+    },
+    {
+     "addr": "J28",
+     "type": "number",
+     "value": 303820,
+     "display": "¥303,820",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=J26+J27",
+     "refs": [
+      "見積書!J26",
+      "見積書!J27"
+     ]
+    },
+    {
+     "addr": "A30",
+     "type": "text",
+     "value": "備考：本見積の有効期限は発行日より30日間です。植栽後の枯れ保証は引渡し後6か月とし、台風等の自然災害による損傷は対象外とします。",
+     "display": "備考：本見積の有効期限は発行日より30日間です。植栽後の枯れ保証は引渡し後6か月とし、台風等の自然災害による損傷は対象外とします。",
+     "merged": "A30:I32"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "見積書",
+   "range": "A8:J13",
+   "header_rows": 2,
+   "columns": [
+    "No",
+    "品名",
+    "規格",
+    "数量",
+    "単位",
+    "金額（円）/単価",
+    "金額（円）/金額"
+   ],
+   "data_rows": 4,
+   "title": "A. 植栽工事",
+   "route": "JSON",
+   "note": "tiểu kế ở dòng 14"
+  },
+  {
+   "id": "T2",
+   "sheet": "見積書",
+   "range": "A17:J21",
+   "header_rows": 2,
+   "columns": [
+    "No",
+    "品名",
+    "規格",
+    "数量",
+    "単位",
+    "金額（円）/単価",
+    "金額（円）/金額"
+   ],
+   "data_rows": 3,
+   "title": "B. 資材・運搬費",
+   "route": "JSON",
+   "note": "tiểu kế ở dòng 22"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "見積書",
+   "range": "A1:J5",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "見積書",
+   "range": "F24:J28",
+   "kind": "totals",
+   "route": "JSON",
+   "note": "tổng có giảm giá âm"
+  },
+  {
+   "sheet": "見積書",
+   "range": "A30:I32",
+   "kind": "notes",
+   "route": "RAG",
+   "note": "điều kiện báo giá"
+  }
+ ],
+ "relations": [
+  {
+   "target": "見積書!J14",
+   "meaning": "A. 植栽工事 の小計",
+   "formula": "=SUM(J10:J13)",
+   "sources": [
+    "見積書!J10:J13"
+   ]
+  },
+  {
+   "target": "見積書!J22",
+   "meaning": "B. 資材・運搬費 の小計",
+   "formula": "=SUM(J19:J21)",
+   "sources": [
+    "見積書!J19:J21"
+   ]
+  },
+  {
+   "target": "見積書!J24",
+   "meaning": "工事費計 = A小計 + B小計",
+   "formula": "=J14+J22",
+   "sources": [
+    "見積書!J14",
+    "見積書!J22"
+   ]
+  },
+  {
+   "target": "見積書!J26",
+   "meaning": "税抜合計 = 工事費計 + 値引き",
+   "formula": "=J24+J25",
+   "sources": [
+    "見積書!J24",
+    "見積書!J25"
+   ]
+  },
+  {
+   "target": "見積書!J27",
+   "meaning": "消費税 = 税抜合計 × 10%（切捨て）",
+   "formula": "=ROUNDDOWN(J26*0.1,0)",
+   "sources": [
+    "見積書!J26"
+   ]
+  },
+  {
+   "target": "見積書!J28",
+   "meaning": "税込合計",
+   "formula": "=J26+J27",
+   "sources": [
+    "見積書!J26",
+    "見積書!J27"
+   ]
+  }
+ ]
+}

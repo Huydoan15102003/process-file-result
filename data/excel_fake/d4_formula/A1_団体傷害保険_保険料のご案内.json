@@ -1,0 +1,665 @@
+{
+ "file": "A1_団体傷害保険_保険料のご案内.xlsx",
+ "group": "Knowledge/Text",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "団体傷害保険 保険料のご案内",
+ "description": "Tài liệu hướng dẫn phí bảo hiểm tai nạn tập thể: các câu văn trong sheet 「ご案内」 là công thức ghép chữ (=\"...\"&TEXT(...)&\"...\") lấy số từ sheet ẩn 「料率」 và hằng số đặt tên; bảng ví dụ tính có IFERROR che lỗi #N/A thành chữ 「要確認」 và cột bool là công thức so sánh.",
+ "route": "RAG (văn bản) + Rules (cách tính, bảng hệ số)",
+ "features": [
+  "công thức trả về chữ (câu văn ghép bằng &/TEXT)",
+  "named constant (=0.02)",
+  "named range",
+  "sheet ẩn chứa tham số",
+  "IFERROR che lỗi #N/A",
+  "công thức trả về bool",
+  "chữ so với số trong phép so sánh (\"要確認\">500000 = TRUE)"
+ ],
+ "tool_notes": [
+  "A4–A6, A16 là công thức trả về chữ: openpyxl(data_only=False) trả chuỗi công thức (=\"保険料は…\"&TEXT(基本保険料,\"#,##0\")&…); data_only=True, pandas, python-calamine trả câu hoàn chỉnh đã lưu. Cho RAG dùng câu đã lưu; quy tắc (số lấy từ đâu) chỉ có trong công thức.",
+  "事務手数料率 là named constant (refers_to = 0.02, không trỏ vào ô nào): openpyxl wb.defined_names['事務手数料率'].attr_text = '0.02'; pandas / calamine không đọc tên.",
+  "C14: VLOOKUP không thấy 区分 E → #N/A, IFERROR đổi thành chữ 「要確認」: mọi công cụ trả chuỗi '要確認', không ai biết đã có lỗi; cột 年間保険料 lẫn kiểu (số + chữ).",
+  "D14 = C14>500000 trả TRUE vì chữ luôn lớn hơn số (Excel và LibreOffice đều vậy; LibreOffice tính lại cũng ra TRUE): bool sai nghĩa nghiệp vụ, đúng theo công thức.",
+  "Sheet 「料率」 bị ẩn nhưng là nguồn của mọi số trong câu văn: openpyxl sheet_state='hidden', calamine sheets_metadata có visible; pandas không báo."
+ ],
+ "plan_days": [
+  "D4"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [
+  {
+   "name": "基本保険料",
+   "refers_to": "料率!$B$2"
+  },
+  {
+   "name": "事務手数料率",
+   "refers_to": "0.02"
+  }
+ ],
+ "names": [
+  {
+   "name": "基本保険料",
+   "scope": "workbook",
+   "refers_to": "料率!$B$2",
+   "kind": "range",
+   "depends_on": [
+    "料率!$B$2"
+   ],
+   "note": ""
+  },
+  {
+   "name": "事務手数料率",
+   "scope": "workbook",
+   "refers_to": "0.02",
+   "kind": "constant",
+   "depends_on": [],
+   "note": "hằng số đặt tên: không nằm trong ô nào"
+  }
+ ],
+ "external_links": [],
+ "shared_formulas": [],
+ "sheets": [
+  {
+   "name": "ご案内",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "団体傷害保険　保険料のご案内（2026年度）",
+     "display": "団体傷害保険　保険料のご案内（2026年度）"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "1. 保険料の計算方法",
+     "display": "1. 保険料の計算方法"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "保険料は、加入者1名あたりの基本保険料3,600円に、職種区分の係数と加入人数を掛けて計算します。",
+     "display": "保険料は、加入者1名あたりの基本保険料3,600円に、職種区分の係数と加入人数を掛けて計算します。",
+     "formula": "=\"保険料は、加入者1名あたりの基本保険料\"&TEXT(基本保険料,\"#,##0\")&\"円に、職種区分の係数と加入人数を掛けて計算します。\"",
+     "refs": [
+      "基本保険料"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "職種区分は4区分あり、係数は1.00〜2.20です。",
+     "display": "職種区分は4区分あり、係数は1.00〜2.20です。",
+     "formula": "=\"職種区分は\"&COUNTA(料率!A6:A9)&\"区分あり、係数は\"&TEXT(MIN(料率!C6:C9),\"0.00\")&\"〜\"&TEXT(MAX(料率!C6:C9),\"0.00\")&\"です。\"",
+     "refs": [
+      "料率!A6:A9",
+      "料率!C6:C9",
+      "料率!C6:C9"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "事務手数料として、保険料に2%を加算します（1円未満四捨五入）。",
+     "display": "事務手数料として、保険料に2%を加算します（1円未満四捨五入）。",
+     "formula": "=\"事務手数料として、保険料に\"&TEXT(事務手数料率,\"0%\")&\"を加算します（1円未満四捨五入）。\"",
+     "refs": [
+      "事務手数料率"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "区分表にない職種は個別審査となり、計算例では「要確認」と表示されます。",
+     "display": "区分表にない職種は個別審査となり、計算例では「要確認」と表示されます。"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "2. 計算例",
+     "display": "2. 計算例"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "職種区分",
+     "display": "職種区分"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "加入人数",
+     "display": "加入人数"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "年間保険料",
+     "display": "年間保険料"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "50万円超",
+     "display": "50万円超"
+    },
+    {
+     "addr": "E10",
+     "type": "text",
+     "value": "備考",
+     "display": "備考"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "A",
+     "display": "A"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 120,
+     "display": "120",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 440640,
+     "display": "440,640",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(ROUND(基本保険料*VLOOKUP(A11,料率!$A$6:$C$9,3,FALSE)*B11*(1+事務手数料率),0),\"要確認\")",
+     "refs": [
+      "基本保険料",
+      "事務手数料率",
+      "料率!A6:C9",
+      "ご案内!A11",
+      "ご案内!B11"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=C11>500000",
+     "refs": [
+      "ご案内!C11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "B",
+     "display": "B"
+    },
+    {
+     "addr": "B12",
+     "type": "number",
+     "value": 45,
+     "display": "45",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 206550,
+     "display": "206,550",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(ROUND(基本保険料*VLOOKUP(A12,料率!$A$6:$C$9,3,FALSE)*B12*(1+事務手数料率),0),\"要確認\")",
+     "refs": [
+      "基本保険料",
+      "事務手数料率",
+      "料率!A6:C9",
+      "ご案内!A12",
+      "ご案内!B12"
+     ]
+    },
+    {
+     "addr": "D12",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=C12>500000",
+     "refs": [
+      "ご案内!C12"
+     ]
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "D",
+     "display": "D"
+    },
+    {
+     "addr": "B13",
+     "type": "number",
+     "value": 80,
+     "display": "80",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C13",
+     "type": "number",
+     "value": 646272,
+     "display": "646,272",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(ROUND(基本保険料*VLOOKUP(A13,料率!$A$6:$C$9,3,FALSE)*B13*(1+事務手数料率),0),\"要確認\")",
+     "refs": [
+      "基本保険料",
+      "事務手数料率",
+      "料率!A6:C9",
+      "ご案内!A13",
+      "ご案内!B13"
+     ]
+    },
+    {
+     "addr": "D13",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=C13>500000",
+     "refs": [
+      "ご案内!C13"
+     ]
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "E",
+     "display": "E"
+    },
+    {
+     "addr": "B14",
+     "type": "number",
+     "value": 5,
+     "display": "5",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "要確認",
+     "display": "要確認",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(ROUND(基本保険料*VLOOKUP(A14,料率!$A$6:$C$9,3,FALSE)*B14*(1+事務手数料率),0),\"要確認\")",
+     "refs": [
+      "基本保険料",
+      "事務手数料率",
+      "料率!A6:C9",
+      "ご案内!A14",
+      "ご案内!B14"
+     ],
+     "note": "VLOOKUP không thấy 区分 E → #N/A bị IFERROR che thành chữ 「要確認」"
+    },
+    {
+     "addr": "D14",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=C14>500000",
+     "refs": [
+      "ご案内!C14"
+     ],
+     "note": "C14 là chữ 「要確認」; Excel / LibreOffice coi chữ lớn hơn mọi số nên kết quả TRUE dù không có số tiền"
+    },
+    {
+     "addr": "E14",
+     "type": "text",
+     "value": "区分表にない職種",
+     "display": "区分表にない職種"
+    },
+    {
+     "addr": "A16",
+     "type": "text",
+     "value": "計算例の保険料合計は1,293,462円です（要確認分を除く）。",
+     "display": "計算例の保険料合計は1,293,462円です（要確認分を除く）。",
+     "formula": "=\"計算例の保険料合計は\"&TEXT(SUM(C11:C14),\"#,##0\")&\"円です（要確認分を除く）。\"",
+     "refs": [
+      "ご案内!C11:C14"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "料率",
+   "state": "hidden",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "値",
+     "display": "値"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "基本保険料（1名・年額）",
+     "display": "基本保険料（1名・年額）"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 3600,
+     "display": "3,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "職種区分表",
+     "display": "職種区分表"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "区分",
+     "display": "区分"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "内容",
+     "display": "内容"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "係数",
+     "display": "係数"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "A",
+     "display": "A"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "事務・管理",
+     "display": "事務・管理"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1,
+     "display": "1.00",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "B",
+     "display": "B"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "営業・外回り",
+     "display": "営業・外回り"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1.25,
+     "display": "1.25",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "C",
+     "display": "C"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "軽作業",
+     "display": "軽作業"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 1.6,
+     "display": "1.60",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "D",
+     "display": "D"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "建設・高所作業",
+     "display": "建設・高所作業"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 2.2,
+     "display": "2.20",
+     "number_format": "0.00"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "料率",
+   "range": "A1:B2",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "値"
+   ],
+   "data_rows": 1,
+   "title": "基本保険料",
+   "route": "Rules",
+   "note": "tham số; named range 基本保険料"
+  },
+  {
+   "id": "T2",
+   "sheet": "料率",
+   "range": "A5:C9",
+   "header_rows": 1,
+   "columns": [
+    "区分",
+    "内容",
+    "係数"
+   ],
+   "data_rows": 4,
+   "title": "職種区分表",
+   "route": "Rules",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "sheet": "ご案内",
+   "range": "A10:E14",
+   "header_rows": 1,
+   "columns": [
+    "職種区分",
+    "加入人数",
+    "年間保険料",
+    "50万円超",
+    "備考"
+   ],
+   "data_rows": 4,
+   "title": "計算例",
+   "route": "Rules",
+   "note": "C14 = 「要確認」 (lỗi bị che), D14 = TRUE do so chữ với số"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "ご案内",
+   "range": "A3:A7",
+   "kind": "rule_text",
+   "route": "RAG",
+   "note": "A4–A6 là công thức trả về chữ: giá trị lưu là câu hoàn chỉnh; công thức chứa quy tắc"
+  }
+ ],
+ "relations": [
+  {
+   "target": "ご案内!A4",
+   "meaning": "câu văn ghép chữ: số 3,600 lấy từ named range 基本保険料 (料率!B2)",
+   "formula": "=\"保険料は、加入者1名あたりの基本保険料\"&TEXT(基本保険料,\"#,##0\")&\"円に、職種区分の係数と加入人数を掛けて計算します。\"",
+   "sources": [
+    "基本保険料"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "ご案内!A5",
+   "meaning": "câu văn: số区分 và khoảng hệ số lấy từ bảng 職種区分表",
+   "formula": "=\"職種区分は\"&COUNTA(料率!A6:A9)&\"区分あり、係数は\"&TEXT(MIN(料率!C6:C9),\"0.00\")&\"〜\"&TEXT(MAX(料率!C6:C9),\"0.00\")&\"です。\"",
+   "sources": [
+    "料率!A6:A9",
+    "料率!C6:C9",
+    "料率!C6:C9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "ご案内!A6",
+   "meaning": "câu văn: tỷ lệ phí lấy từ named constant 事務手数料率",
+   "formula": "=\"事務手数料として、保険料に\"&TEXT(事務手数料率,\"0%\")&\"を加算します（1円未満四捨五入）。\"",
+   "sources": [
+    "事務手数料率"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "ご案内!C11",
+   "meaning": "年間保険料 = 基本保険料 × 係数(VLOOKUP) × 人数 × (1+事務手数料率); IFERROR đổi #N/A thành 「要確認」",
+   "formula": "=IFERROR(ROUND(基本保険料*VLOOKUP(A11,料率!$A$6:$C$9,3,FALSE)*B11*(1+事務手数料率),0),\"要確認\")",
+   "sources": [
+    "基本保険料",
+    "事務手数料率",
+    "料率!A6:C9",
+    "ご案内!A11",
+    "ご案内!B11"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "ご案内!D11",
+   "meaning": "bool: 年間保険料 > 500,000",
+   "formula": "=C11>500000",
+   "sources": [
+    "ご案内!C11"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "ご案内!C12",
+   "meaning": "年間保険料 = 基本保険料 × 係数(VLOOKUP) × 人数 × (1+事務手数料率); IFERROR đổi #N/A thành 「要確認」",
+   "formula": "=IFERROR(ROUND(基本保険料*VLOOKUP(A12,料率!$A$6:$C$9,3,FALSE)*B12*(1+事務手数料率),0),\"要確認\")",
+   "sources": [
+    "基本保険料",
+    "事務手数料率",
+    "料率!A6:C9",
+    "ご案内!A12",
+    "ご案内!B12"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "ご案内!D12",
+   "meaning": "bool: 年間保険料 > 500,000",
+   "formula": "=C12>500000",
+   "sources": [
+    "ご案内!C12"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "ご案内!C13",
+   "meaning": "年間保険料 = 基本保険料 × 係数(VLOOKUP) × 人数 × (1+事務手数料率); IFERROR đổi #N/A thành 「要確認」",
+   "formula": "=IFERROR(ROUND(基本保険料*VLOOKUP(A13,料率!$A$6:$C$9,3,FALSE)*B13*(1+事務手数料率),0),\"要確認\")",
+   "sources": [
+    "基本保険料",
+    "事務手数料率",
+    "料率!A6:C9",
+    "ご案内!A13",
+    "ご案内!B13"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "ご案内!D13",
+   "meaning": "bool: 年間保険料 > 500,000",
+   "formula": "=C13>500000",
+   "sources": [
+    "ご案内!C13"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "ご案内!C14",
+   "meaning": "年間保険料 = 基本保険料 × 係数(VLOOKUP) × 人数 × (1+事務手数料率); IFERROR đổi #N/A thành 「要確認」",
+   "formula": "=IFERROR(ROUND(基本保険料*VLOOKUP(A14,料率!$A$6:$C$9,3,FALSE)*B14*(1+事務手数料率),0),\"要確認\")",
+   "sources": [
+    "基本保険料",
+    "事務手数料率",
+    "料率!A6:C9",
+    "ご案内!A14",
+    "ご案内!B14"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "ご案内!D14",
+   "meaning": "bool: 年間保険料 > 500,000",
+   "formula": "=C14>500000",
+   "sources": [
+    "ご案内!C14"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "ご案内!A16",
+   "meaning": "câu văn: tổng C11:C14 (SUM bỏ qua chữ 要確認)",
+   "formula": "=\"計算例の保険料合計は\"&TEXT(SUM(C11:C14),\"#,##0\")&\"円です（要確認分を除く）。\"",
+   "sources": [
+    "ご案内!C11:C14"
+   ],
+   "dependency_depth": 2
+  }
+ ],
+ "table_relations": []
+}

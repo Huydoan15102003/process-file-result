@@ -6,9 +6,10 @@ A second screen (/pdf) reads PDF files (ingest.pdf_pages: the text layer with Ca
 images with MinerU on this machine): the page images next to the data read from them and the points the
 checks flag. An Excel file put there is read from its cells into the same blocks (ingest.excel_pages, no OCR).
 
-A third screen (/xlsx-tools) shows, one tab per tool, what off-the-shelf Excel readers wrote for each file
+A third screen (/days) is the daily research log (D1-D10, notes kept in reports/days/days.json). Under D2 and D3 it shows, one tab per tool, what off-the-shelf Excel readers wrote for each file
 (bench.xlsx_tools runs them and keeps their output under out/ui/xlsx_tools/<file>/), and the D3 scoring of
-openpyxl, pandas and python-calamine (bench.eval_xlsx_readers); nothing is run from here.
+openpyxl, pandas and python-calamine (bench.eval_xlsx_readers); the D2 scoring of the same readers on basic
+fake workbooks, cell by cell against the answer file (bench.eval_excel_basic); nothing is run from here.
 
 Notes on what was read are kept in git, one file per person and PDF (notes/pdf/<PDF name>/<person>.json,
 the person = NOTES_AUTHOR or `git config user.name`), so each one's notes are pushed and pulled without
@@ -17,7 +18,8 @@ clashing; the screen shows everyone's, and only one's own can be changed.
 One job at a time: jobs wait in a queue, and a job also waits while a CLI run (store.link or
 agent.estimate_store started outside the UI) is still talking to the LLM. Standard library only.
 
-    python -m ui.server [--port 8765]   ->  http://127.0.0.1:8765
+    python -m ui.server [--port 8765] [--host 127.0.0.1]   ->  http://127.0.0.1:8765
+    (--host 0.0.0.0 opens it to other machines; there is no login, so only on a network you trust)
 """
 
 from __future__ import annotations
@@ -46,10 +48,13 @@ NOTES = ROOT / "notes" / "pdf"  # notes on what a reader read: notes/pdf/<PDF na
 PAGE = Path(__file__).with_name("index.html")
 PDF_PAGE = Path(__file__).with_name("pdf.html")
 XLSX_TOOLS = ROOT / "out" / "ui" / "xlsx_tools"
-XLSX_TOOLS_PAGE = Path(__file__).with_name("xlsx_tools.html")
 XLSX_EVAL = ROOT / "out" / "d3_excel_readers" / "result.json"  # bench.eval_xlsx_readers: openpyxl / pandas / calamine scored
-XLSX_TOOL_FILE = re.compile(r"[a-z_]+\.(json|md|html)")
-KIND_OF = {"json": "application/json; charset=utf-8", "md": "text/plain; charset=utf-8", "html": "text/html; charset=utf-8"}
+DAYS_PAGE = Path(__file__).with_name("days.html")
+XLSX_VIEW = ROOT / "out" / "d3_view"  # bench.build_d3_view: each D3 workbook's cells and what the tools drew as tables
+DAYS_FILE = ROOT / "reports" / "days" / "days.json"  # the daily research log: edited on /days, kept in git
+XLSX_D2 = ROOT / "out" / "d2_excel_readers" / "ui.json"  # bench.eval_excel_basic: every scored cell, answer next to each reader
+XLSX_TOOL_FILE = re.compile(r"[a-z_]+\.(json|md|html|png)")
+KIND_OF = {"json": "application/json; charset=utf-8", "md": "text/plain; charset=utf-8", "html": "text/html; charset=utf-8", "png": "image/png"}
 M2_CACHE = ROOT / "out" / "store" / "llm_cache"
 FIXES = ROOT / "out" / "corrections.json"
 KINDS = {"route", "role", "value", "period", "relation", "point"}
@@ -369,14 +374,25 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
         if path == "/pdf":
             return self.send(200, PDF_PAGE.read_bytes(), "text/html; charset=utf-8")
-        if path == "/xlsx-tools":
-            return self.send(200, XLSX_TOOLS_PAGE.read_bytes(), "text/html; charset=utf-8")
+        if path == "/api/xlsx-view":
+            return self.json([p.stem for p in sorted(XLSX_VIEW.glob("*.json"))])
+        m = re.fullmatch(r"/api/xlsx-view/([^/]+)", path)
+        if m and (XLSX_VIEW / (urllib.parse.unquote(m[1]) + ".json")).parent == XLSX_VIEW and (XLSX_VIEW / (urllib.parse.unquote(m[1]) + ".json")).exists():
+            return self.send(200, (XLSX_VIEW / (urllib.parse.unquote(m[1]) + ".json")).read_bytes(), "application/json; charset=utf-8")
+        if path == "/days":
+            return self.send(200, DAYS_PAGE.read_bytes(), "text/html; charset=utf-8")
+        if path == "/api/days":
+            return self.send(200, DAYS_FILE.read_bytes() if DAYS_FILE.exists() else b'{"days": []}', "application/json; charset=utf-8")
         if path == "/api/xlsx-tools":
             return self.json(xlsx_tool_files())
         if path == "/api/xlsx-tools-eval":
             if XLSX_EVAL.exists():
                 return self.send(200, XLSX_EVAL.read_bytes(), "application/json; charset=utf-8")
             return self.send(404, b"run bench.eval_xlsx_readers first", "text/plain")
+        if path == "/api/xlsx-tools-d2":
+            if XLSX_D2.exists():
+                return self.send(200, XLSX_D2.read_bytes(), "application/json; charset=utf-8")
+            return self.send(404, b"run bench.eval_excel_basic first", "text/plain")
         m = re.fullmatch(r"/api/xlsx-tools/([^/]+)/([^/]+)", path)
         if m:
             stem, name = urllib.parse.unquote(m[1]), m[2]
@@ -410,6 +426,17 @@ class Handler(BaseHTTPRequestHandler):
         self.send(404, b"not found", "text/plain")
 
     def do_POST(self) -> None:
+        if self.path == "/api/days":
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers["Content-Length"]), 2_000_000)))
+                if not isinstance(body, dict) or not isinstance(body.get("days"), list):
+                    raise ValueError("expected {days: [...]}")
+                tmp = DAYS_FILE.with_suffix(".tmp")
+                tmp.write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                tmp.replace(DAYS_FILE)
+                return self.json({"saved": True})
+            except Exception as e:
+                return self.json({"error": str(e)}, 400)
         m = re.fullmatch(r"/api/runs/([\w-]+)/translate", self.path)
         if m and meta_path(m[1]).exists():
             if load_meta(m[1]).get("translate") not in ("queued", "running"):
@@ -447,6 +474,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main(args: list[str]) -> None:
     port = int(args[args.index("--port") + 1]) if "--port" in args else 8765
+    host = args[args.index("--host") + 1] if "--host" in args else "127.0.0.1"
     RUNS.mkdir(parents=True, exist_ok=True)
     PDF_RUNS.mkdir(parents=True, exist_ok=True)
     for m in runs():  # a job cut off by a restart goes back in the queue
@@ -462,8 +490,8 @@ def main(args: list[str]) -> None:
             update(m["id"], status="queued", stage="")
             jobs.put(("pdf", m["id"]))
     threading.Thread(target=work, daemon=True).start()
-    print(f"http://127.0.0.1:{port}  (ghi chú đứng tên: {ME})")
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    print(f"http://{host}:{port}  (ghi chú đứng tên: {ME})")
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
 
 
 if __name__ == "__main__":

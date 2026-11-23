@@ -334,7 +334,7 @@ def main(args: list[str]) -> None:
                                 for k in sorted(ref) if judge(ref[k], got.get(k)) in ("wrong", "wrong_type", "missing")][:30]
                 res["extras"] = extras(r, xlsx).get(sheet, {})
                 sh["readers"][r] = res
-            # every reference cell with what each reader gave and the verdict, for the /xlsx-tools screen
+            # every reference cell with what each reader gave and the verdict, for the /days screen (D3)
             show = lambda v: v.isoformat() if isinstance(v, (dt.datetime, dt.date)) else v
             sh["cell_rows"] = [{"cell": f"{openpyxl.utils.get_column_letter(k[1])}{k[0]}", "kind": kind_of(s), "shown": s,
                                 "pdf": k in confirmed, "conflict": confl.get(k),

@@ -1,0 +1,1358 @@
+{
+ "file": "B3_園芸資材卸価格表.xlsx",
+ "group": "Structured",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "園芸資材 卸価格表",
+ "description": "Bảng giá sỉ vật tư làm vườn: header 2 cấp (価格 / 数量別単価), cột カテゴリ gộp dọc nhiều dòng, giá sỉ và giá hội viên là công thức nhân với hệ số đặt ở sheet 「設定」 qua named range.",
+ "route": "DB",
+ "features": [
+  "header 2 cấp",
+  "ô gộp dọc",
+  "công thức",
+  "named range",
+  "tham chiếu khác sheet",
+  "tiêu đề trên bảng"
+ ],
+ "tool_notes": [
+  "Cột カテゴリ gộp dọc: chỉ dòng đầu của mỗi nhóm có giá trị; pandas cho NaN ở các dòng sau, phải fill-down theo vùng gộp.",
+  "Header 2 cấp ở dòng 4–5: đọc 1 dòng header sẽ ra tên cột như 'Unnamed: 5' hoặc mất chữ 価格(円).",
+  "卸価格 = ROUND(定価*卸掛率,0) với 卸掛率 là named range trỏ sang 設定!B2: pandas / calamine chỉ có giá trị đã lưu; muốn biết quy tắc phải đọc công thức (openpyxl) và named range.",
+  "Sheet 「設定」 là tham số, không phải bảng giá: không nên nhập vào DB như sản phẩm."
+ ],
+ "named_ranges": [
+  {
+   "name": "卸掛率",
+   "refers_to": "設定!$B$2"
+  },
+  {
+   "name": "会員掛率",
+   "refers_to": "設定!$B$3"
+  }
+ ],
+ "sheets": [
+  {
+   "name": "設定",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "値",
+     "display": "値"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "説明",
+     "display": "説明"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "卸掛率",
+     "display": "卸掛率"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 0.7,
+     "display": "70%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "定価に対する卸価格の割合",
+     "display": "定価に対する卸価格の割合"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "会員掛率",
+     "display": "会員掛率"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 0.85,
+     "display": "85%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "定価に対する会員価格の割合",
+     "display": "定価に対する会員価格の割合"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "改定日",
+     "display": "改定日"
+    },
+    {
+     "addr": "B4",
+     "type": "date",
+     "value": "2025-10-01",
+     "display": "2025/10/01",
+     "serial": 45931,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "",
+     "display": ""
+    }
+   ]
+  },
+  {
+   "name": "価格表",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A4:A5",
+    "B4:B5",
+    "C4:C5",
+    "D4:D5",
+    "E4:G4",
+    "H4:J4",
+    "A6:A8",
+    "A9:A10",
+    "A11:A14"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "園芸資材 卸価格表（2025年10月改定）",
+     "display": "園芸資材 卸価格表（2025年10月改定）"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位: 円（税抜）",
+     "display": "単位: 円（税抜）"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "カテゴリ",
+     "display": "カテゴリ",
+     "merged": "A4:A5"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "品番",
+     "display": "品番",
+     "merged": "B4:B5"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "品名",
+     "display": "品名",
+     "merged": "C4:C5"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "規格",
+     "display": "規格",
+     "merged": "D4:D5"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "価格（円）",
+     "display": "価格（円）",
+     "merged": "E4:G4"
+    },
+    {
+     "addr": "H4",
+     "type": "text",
+     "value": "数量別単価（卸）",
+     "display": "数量別単価（卸）",
+     "merged": "H4:J4"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "定価",
+     "display": "定価"
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "卸価格",
+     "display": "卸価格"
+    },
+    {
+     "addr": "G5",
+     "type": "text",
+     "value": "会員価格",
+     "display": "会員価格"
+    },
+    {
+     "addr": "H5",
+     "type": "text",
+     "value": "1〜9",
+     "display": "1〜9"
+    },
+    {
+     "addr": "I5",
+     "type": "text",
+     "value": "10〜49",
+     "display": "10〜49"
+    },
+    {
+     "addr": "J5",
+     "type": "text",
+     "value": "50以上",
+     "display": "50以上"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "培養土",
+     "display": "培養土",
+     "merged": "A6:A8"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "GS-101",
+     "display": "GS-101"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "野菜用培養土",
+     "display": "野菜用培養土"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "25L",
+     "display": "25L"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 980,
+     "display": "980",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 686,
+     "display": "686",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E6"
+     ]
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 833,
+     "display": "833",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E6"
+     ]
+    },
+    {
+     "addr": "H6",
+     "type": "number",
+     "value": 686,
+     "display": "686",
+     "number_format": "#,##0",
+     "formula": "=F6",
+     "refs": [
+      "価格表!F6"
+     ]
+    },
+    {
+     "addr": "I6",
+     "type": "number",
+     "value": 652,
+     "display": "652",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F6*0.95,0)",
+     "refs": [
+      "価格表!F6"
+     ]
+    },
+    {
+     "addr": "J6",
+     "type": "number",
+     "value": 617,
+     "display": "617",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F6*0.9,0)",
+     "refs": [
+      "価格表!F6"
+     ]
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "GS-102",
+     "display": "GS-102"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "花用培養土",
+     "display": "花用培養土"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "25L",
+     "display": "25L"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 756,
+     "display": "756",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E7"
+     ]
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 918,
+     "display": "918",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E7"
+     ]
+    },
+    {
+     "addr": "H7",
+     "type": "number",
+     "value": 756,
+     "display": "756",
+     "number_format": "#,##0",
+     "formula": "=F7",
+     "refs": [
+      "価格表!F7"
+     ]
+    },
+    {
+     "addr": "I7",
+     "type": "number",
+     "value": 718,
+     "display": "718",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F7*0.95,0)",
+     "refs": [
+      "価格表!F7"
+     ]
+    },
+    {
+     "addr": "J7",
+     "type": "number",
+     "value": 680,
+     "display": "680",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F7*0.9,0)",
+     "refs": [
+      "価格表!F7"
+     ]
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "GS-103",
+     "display": "GS-103"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "多肉植物用土",
+     "display": "多肉植物用土"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "5L",
+     "display": "5L"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 650,
+     "display": "650",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 455,
+     "display": "455",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E8"
+     ]
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 553,
+     "display": "553",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E8"
+     ]
+    },
+    {
+     "addr": "H8",
+     "type": "number",
+     "value": 455,
+     "display": "455",
+     "number_format": "#,##0",
+     "formula": "=F8",
+     "refs": [
+      "価格表!F8"
+     ]
+    },
+    {
+     "addr": "I8",
+     "type": "number",
+     "value": 432,
+     "display": "432",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F8*0.95,0)",
+     "refs": [
+      "価格表!F8"
+     ]
+    },
+    {
+     "addr": "J8",
+     "type": "number",
+     "value": 410,
+     "display": "410",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F8*0.9,0)",
+     "refs": [
+      "価格表!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "肥料",
+     "display": "肥料",
+     "merged": "A9:A10"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "GF-201",
+     "display": "GF-201"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "緩効性化成肥料",
+     "display": "緩効性化成肥料"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "1kg",
+     "display": "1kg"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 720,
+     "display": "720",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 504,
+     "display": "504",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E9*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E9"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 612,
+     "display": "612",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E9*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E9"
+     ]
+    },
+    {
+     "addr": "H9",
+     "type": "number",
+     "value": 504,
+     "display": "504",
+     "number_format": "#,##0",
+     "formula": "=F9",
+     "refs": [
+      "価格表!F9"
+     ]
+    },
+    {
+     "addr": "I9",
+     "type": "number",
+     "value": 479,
+     "display": "479",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F9*0.95,0)",
+     "refs": [
+      "価格表!F9"
+     ]
+    },
+    {
+     "addr": "J9",
+     "type": "number",
+     "value": 454,
+     "display": "454",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F9*0.9,0)",
+     "refs": [
+      "価格表!F9"
+     ]
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "GF-202",
+     "display": "GF-202"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "液体肥料",
+     "display": "液体肥料"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "500ml",
+     "display": "500ml"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 560,
+     "display": "560",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 392,
+     "display": "392",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E10*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E10"
+     ]
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 476,
+     "display": "476",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E10*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E10"
+     ]
+    },
+    {
+     "addr": "H10",
+     "type": "number",
+     "value": 392,
+     "display": "392",
+     "number_format": "#,##0",
+     "formula": "=F10",
+     "refs": [
+      "価格表!F10"
+     ]
+    },
+    {
+     "addr": "I10",
+     "type": "number",
+     "value": 372,
+     "display": "372",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F10*0.95,0)",
+     "refs": [
+      "価格表!F10"
+     ]
+    },
+    {
+     "addr": "J10",
+     "type": "number",
+     "value": 353,
+     "display": "353",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F10*0.9,0)",
+     "refs": [
+      "価格表!F10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "鉢・プランター",
+     "display": "鉢・プランター",
+     "merged": "A11:A14"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "GP-301",
+     "display": "GP-301"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "プラ鉢 6号",
+     "display": "プラ鉢 6号"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "18cm",
+     "display": "18cm"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 240,
+     "display": "240",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 168,
+     "display": "168",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E11*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E11"
+     ]
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 204,
+     "display": "204",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E11*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E11"
+     ]
+    },
+    {
+     "addr": "H11",
+     "type": "number",
+     "value": 168,
+     "display": "168",
+     "number_format": "#,##0",
+     "formula": "=F11",
+     "refs": [
+      "価格表!F11"
+     ]
+    },
+    {
+     "addr": "I11",
+     "type": "number",
+     "value": 160,
+     "display": "160",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F11*0.95,0)",
+     "refs": [
+      "価格表!F11"
+     ]
+    },
+    {
+     "addr": "J11",
+     "type": "number",
+     "value": 151,
+     "display": "151",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F11*0.9,0)",
+     "refs": [
+      "価格表!F11"
+     ]
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "GP-302",
+     "display": "GP-302"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "長方形プランター",
+     "display": "長方形プランター"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "65cm",
+     "display": "65cm"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 1480,
+     "display": "1,480",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 1036,
+     "display": "1,036",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E12*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E12"
+     ]
+    },
+    {
+     "addr": "G12",
+     "type": "number",
+     "value": 1258,
+     "display": "1,258",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E12*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E12"
+     ]
+    },
+    {
+     "addr": "H12",
+     "type": "number",
+     "value": 1036,
+     "display": "1,036",
+     "number_format": "#,##0",
+     "formula": "=F12",
+     "refs": [
+      "価格表!F12"
+     ]
+    },
+    {
+     "addr": "I12",
+     "type": "number",
+     "value": 984,
+     "display": "984",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F12*0.95,0)",
+     "refs": [
+      "価格表!F12"
+     ]
+    },
+    {
+     "addr": "J12",
+     "type": "number",
+     "value": 932,
+     "display": "932",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F12*0.9,0)",
+     "refs": [
+      "価格表!F12"
+     ]
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "GP-303",
+     "display": "GP-303"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "素焼き鉢 5号",
+     "display": "素焼き鉢 5号"
+    },
+    {
+     "addr": "D13",
+     "type": "text",
+     "value": "15cm",
+     "display": "15cm"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 390,
+     "display": "390",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F13",
+     "type": "number",
+     "value": 273,
+     "display": "273",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E13*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E13"
+     ]
+    },
+    {
+     "addr": "G13",
+     "type": "number",
+     "value": 332,
+     "display": "332",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E13*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E13"
+     ]
+    },
+    {
+     "addr": "H13",
+     "type": "number",
+     "value": 273,
+     "display": "273",
+     "number_format": "#,##0",
+     "formula": "=F13",
+     "refs": [
+      "価格表!F13"
+     ]
+    },
+    {
+     "addr": "I13",
+     "type": "number",
+     "value": 259,
+     "display": "259",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F13*0.95,0)",
+     "refs": [
+      "価格表!F13"
+     ]
+    },
+    {
+     "addr": "J13",
+     "type": "number",
+     "value": 246,
+     "display": "246",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F13*0.9,0)",
+     "refs": [
+      "価格表!F13"
+     ]
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "GP-304",
+     "display": "GP-304"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "ハンギングバスケット",
+     "display": "ハンギングバスケット"
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "25cm",
+     "display": "25cm"
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 1250,
+     "display": "1,250",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 875,
+     "display": "875",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E14*卸掛率,0)",
+     "refs": [
+      "卸掛率",
+      "価格表!E14"
+     ]
+    },
+    {
+     "addr": "G14",
+     "type": "number",
+     "value": 1063,
+     "display": "1,063",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E14*会員掛率,0)",
+     "refs": [
+      "会員掛率",
+      "価格表!E14"
+     ]
+    },
+    {
+     "addr": "H14",
+     "type": "number",
+     "value": 875,
+     "display": "875",
+     "number_format": "#,##0",
+     "formula": "=F14",
+     "refs": [
+      "価格表!F14"
+     ]
+    },
+    {
+     "addr": "I14",
+     "type": "number",
+     "value": 831,
+     "display": "831",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F14*0.95,0)",
+     "refs": [
+      "価格表!F14"
+     ]
+    },
+    {
+     "addr": "J14",
+     "type": "number",
+     "value": 788,
+     "display": "788",
+     "number_format": "#,##0",
+     "formula": "=ROUND(F14*0.9,0)",
+     "refs": [
+      "価格表!F14"
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "設定",
+   "range": "A1:C4",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "値",
+    "説明"
+   ],
+   "data_rows": 3,
+   "title": "設定",
+   "route": "Rules",
+   "note": "tham số dùng trong công thức"
+  },
+  {
+   "id": "T1",
+   "sheet": "価格表",
+   "range": "A4:J14",
+   "header_rows": 2,
+   "columns": [
+    "カテゴリ",
+    "品番",
+    "品名",
+    "規格",
+    "価格（円）/定価",
+    "価格（円）/卸価格",
+    "価格（円）/会員価格",
+    "数量別単価（卸）/1〜9",
+    "数量別単価（卸）/10〜49",
+    "数量別単価（卸）/50以上"
+   ],
+   "data_rows": 9,
+   "title": "卸価格表",
+   "route": "DB",
+   "note": "カテゴリ gộp dọc: mỗi dòng dữ liệu thuộc nhóm của vùng gộp chứa nó"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "価格表",
+   "range": "A1:A2",
+   "kind": "title",
+   "route": "ignore",
+   "note": ""
+  }
+ ],
+ "relations": [
+  {
+   "target": "価格表!F6",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E6*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E6"
+   ]
+  },
+  {
+   "target": "価格表!G6",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E6*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E6"
+   ]
+  },
+  {
+   "target": "価格表!I6",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F6*0.95,0)",
+   "sources": [
+    "価格表!F6"
+   ]
+  },
+  {
+   "target": "価格表!J6",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F6*0.9,0)",
+   "sources": [
+    "価格表!F6"
+   ]
+  },
+  {
+   "target": "価格表!F7",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E7*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E7"
+   ]
+  },
+  {
+   "target": "価格表!G7",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E7*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E7"
+   ]
+  },
+  {
+   "target": "価格表!I7",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F7*0.95,0)",
+   "sources": [
+    "価格表!F7"
+   ]
+  },
+  {
+   "target": "価格表!J7",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F7*0.9,0)",
+   "sources": [
+    "価格表!F7"
+   ]
+  },
+  {
+   "target": "価格表!F8",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E8*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E8"
+   ]
+  },
+  {
+   "target": "価格表!G8",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E8*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E8"
+   ]
+  },
+  {
+   "target": "価格表!I8",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F8*0.95,0)",
+   "sources": [
+    "価格表!F8"
+   ]
+  },
+  {
+   "target": "価格表!J8",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F8*0.9,0)",
+   "sources": [
+    "価格表!F8"
+   ]
+  },
+  {
+   "target": "価格表!F9",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E9*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E9"
+   ]
+  },
+  {
+   "target": "価格表!G9",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E9*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E9"
+   ]
+  },
+  {
+   "target": "価格表!I9",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F9*0.95,0)",
+   "sources": [
+    "価格表!F9"
+   ]
+  },
+  {
+   "target": "価格表!J9",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F9*0.9,0)",
+   "sources": [
+    "価格表!F9"
+   ]
+  },
+  {
+   "target": "価格表!F10",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E10*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E10"
+   ]
+  },
+  {
+   "target": "価格表!G10",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E10*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E10"
+   ]
+  },
+  {
+   "target": "価格表!I10",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F10*0.95,0)",
+   "sources": [
+    "価格表!F10"
+   ]
+  },
+  {
+   "target": "価格表!J10",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F10*0.9,0)",
+   "sources": [
+    "価格表!F10"
+   ]
+  },
+  {
+   "target": "価格表!F11",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E11*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E11"
+   ]
+  },
+  {
+   "target": "価格表!G11",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E11*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E11"
+   ]
+  },
+  {
+   "target": "価格表!I11",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F11*0.95,0)",
+   "sources": [
+    "価格表!F11"
+   ]
+  },
+  {
+   "target": "価格表!J11",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F11*0.9,0)",
+   "sources": [
+    "価格表!F11"
+   ]
+  },
+  {
+   "target": "価格表!F12",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E12*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E12"
+   ]
+  },
+  {
+   "target": "価格表!G12",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E12*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E12"
+   ]
+  },
+  {
+   "target": "価格表!I12",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F12*0.95,0)",
+   "sources": [
+    "価格表!F12"
+   ]
+  },
+  {
+   "target": "価格表!J12",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F12*0.9,0)",
+   "sources": [
+    "価格表!F12"
+   ]
+  },
+  {
+   "target": "価格表!F13",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E13*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E13"
+   ]
+  },
+  {
+   "target": "価格表!G13",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E13*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E13"
+   ]
+  },
+  {
+   "target": "価格表!I13",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F13*0.95,0)",
+   "sources": [
+    "価格表!F13"
+   ]
+  },
+  {
+   "target": "価格表!J13",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F13*0.9,0)",
+   "sources": [
+    "価格表!F13"
+   ]
+  },
+  {
+   "target": "価格表!F14",
+   "meaning": "卸価格 = 定価 × 卸掛率",
+   "formula": "=ROUND(E14*卸掛率,0)",
+   "sources": [
+    "卸掛率",
+    "価格表!E14"
+   ]
+  },
+  {
+   "target": "価格表!G14",
+   "meaning": "会員価格 = 定価 × 会員掛率",
+   "formula": "=ROUND(E14*会員掛率,0)",
+   "sources": [
+    "会員掛率",
+    "価格表!E14"
+   ]
+  },
+  {
+   "target": "価格表!I14",
+   "meaning": "10〜49個 = 卸価格 × 95%",
+   "formula": "=ROUND(F14*0.95,0)",
+   "sources": [
+    "価格表!F14"
+   ]
+  },
+  {
+   "target": "価格表!J14",
+   "meaning": "50個以上 = 卸価格 × 90%",
+   "formula": "=ROUND(F14*0.9,0)",
+   "sources": [
+    "価格表!F14"
+   ]
+  }
+ ]
+}

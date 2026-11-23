@@ -1,0 +1,747 @@
+{
+ "file": "C3_貸会議室利用明細.xlsx",
+ "group": "Semi-structured",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "貸会議室 ご利用明細書",
+ "description": "Bảng kê thuê phòng họp (giả): sheet bị khoá; ngày-giờ phát hành; mỗi lượt có ngày, giờ bắt đầu/kết thúc (h:mm), thời lượng [h]:mm bằng công thức, tiền = ROUND(thời lượng×24×đơn giá); 1 dòng hoàn tiền huỷ (−) hiển thị (5,000); tổng giờ > 24 ([h]:mm); tiêu đề và ghi chú gộp ô; comment.",
+ "route": "JSON",
+ "features": [
+  "sheet bị khoá",
+  "ngày-giờ",
+  "thời gian h:mm",
+  "thời lượng [h]:mm",
+  "giờ × 24 × đơn giá",
+  "số âm (5,000)",
+  "ô gộp",
+  "comment",
+  "tổng giờ > 24"
+ ],
+ "tool_notes": [
+  "Sheet bị khoá: đọc bình thường ở mọi công cụ; chỉ openpyxl thấy ws.protection.sheet=True.",
+  "発行日時: datetime(2025, 11, 12, 17, 45) ở cả 3 công cụ. 開始 / 終了 (h:mm): datetime.time.",
+  "利用時間 (=D−C, [h]:mm): datetime.timedelta (3:30:00); 合計利用時間 E14 = timedelta(days=1, seconds=27000), Excel hiện '31:30'.",
+  "金額 =ROUND(E×24×F): thời lượng là phân số của ngày nên phải ×24 mới ra giờ — bộ đọc trả timedelta thì phải đổi đơn vị trước khi kiểm phép nhân. openpyxl / calamine đọc 15400.0 (float), pandas 15400 (int64).",
+  "Hoàn tiền −5000 hiển thị (5,000): mọi công cụ trả -5000.",
+  "openpyxl dimensions 'A1:G19' (vùng gộp ghi chú A18:G19) nhưng python-calamine end (17, 6): calamine không tính phần trống của ô gộp. Comment G12 chỉ openpyxl đọc được."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "利用明細",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:G1",
+    "A18:G19"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "G12",
+     "text": "前日キャンセルのため利用料の50%を返金"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "ご利用明細書",
+     "display": "ご利用明細書",
+     "merged": "A1:G1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "合同会社ルミナ企画 御中",
+     "display": "合同会社ルミナ企画 御中"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "発行日時",
+     "display": "発行日時"
+    },
+    {
+     "addr": "G3",
+     "type": "datetime",
+     "value": "2025-11-12T17:45:00",
+     "display": "2025/11/12 17:45",
+     "serial": 45973.739583333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "明細No.",
+     "display": "明細No."
+    },
+    {
+     "addr": "G4",
+     "type": "text",
+     "value": "MR-2511-034",
+     "display": "MR-2511-034"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "利用日",
+     "display": "利用日"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "部屋",
+     "display": "部屋"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "開始",
+     "display": "開始"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "終了",
+     "display": "終了"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "利用時間",
+     "display": "利用時間"
+    },
+    {
+     "addr": "F6",
+     "type": "text",
+     "value": "時間単価",
+     "display": "時間単価"
+    },
+    {
+     "addr": "G6",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A7",
+     "type": "date",
+     "value": "2025-10-03",
+     "display": "2025/10/03",
+     "serial": 45933,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "会議室A（12名）",
+     "display": "会議室A（12名）"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "9:30",
+     "serial": 0.3958333333333333,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333333331,
+     "number_format": "[h]:mm",
+     "formula": "=D7-C7",
+     "refs": [
+      "利用明細!D7",
+      "利用明細!C7"
+     ]
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 4400,
+     "display": "4,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 15400,
+     "display": "15,400",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "利用明細!E7",
+      "利用明細!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "date",
+     "value": "2025-10-09",
+     "display": "2025/10/09",
+     "serial": 45939,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "会議室B（30名）",
+     "display": "会議室B（30名）"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "05:30:00",
+     "display": "5:30",
+     "serial": 0.22916666666666674,
+     "number_format": "[h]:mm",
+     "formula": "=D8-C8",
+     "refs": [
+      "利用明細!D8",
+      "利用明細!C8"
+     ]
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 8800,
+     "display": "8,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 48400,
+     "display": "48,400",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "利用明細!E8",
+      "利用明細!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "date",
+     "value": "2025-10-17",
+     "display": "2025/10/17",
+     "serial": 45947,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "会議室A（12名）",
+     "display": "会議室A（12名）"
+    },
+    {
+     "addr": "C9",
+     "type": "time",
+     "value": "10:00:00",
+     "display": "10:00",
+     "serial": 0.4166666666666667,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D9",
+     "type": "time",
+     "value": "17:30:00",
+     "display": "17:30",
+     "serial": 0.7291666666666666,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "07:30:00",
+     "display": "7:30",
+     "serial": 0.31249999999999994,
+     "number_format": "[h]:mm",
+     "formula": "=D9-C9",
+     "refs": [
+      "利用明細!D9",
+      "利用明細!C9"
+     ]
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 4400,
+     "display": "4,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 33000,
+     "display": "33,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=ROUND(E9*24*F9,0)",
+     "refs": [
+      "利用明細!E9",
+      "利用明細!F9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "date",
+     "value": "2025-10-24",
+     "display": "2025/10/24",
+     "serial": 45954,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "ホール（80名）",
+     "display": "ホール（80名）"
+    },
+    {
+     "addr": "C10",
+     "type": "time",
+     "value": "08:30:00",
+     "display": "8:30",
+     "serial": 0.3541666666666667,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D10",
+     "type": "time",
+     "value": "20:00:00",
+     "display": "20:00",
+     "serial": 0.8333333333333334,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E10",
+     "type": "duration",
+     "value": "11:30:00",
+     "display": "11:30",
+     "serial": 0.4791666666666667,
+     "number_format": "[h]:mm",
+     "formula": "=D10-C10",
+     "refs": [
+      "利用明細!D10",
+      "利用明細!C10"
+     ]
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 16000,
+     "display": "16,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 184000,
+     "display": "184,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=ROUND(E10*24*F10,0)",
+     "refs": [
+      "利用明細!E10",
+      "利用明細!F10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "date",
+     "value": "2025-10-30",
+     "display": "2025/10/30",
+     "serial": 45960,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "会議室B（30名）",
+     "display": "会議室B（30名）"
+    },
+    {
+     "addr": "C11",
+     "type": "time",
+     "value": "09:00:00",
+     "display": "9:00",
+     "serial": 0.375,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D11",
+     "type": "time",
+     "value": "12:30:00",
+     "display": "12:30",
+     "serial": 0.5208333333333334,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E11",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333333337,
+     "number_format": "[h]:mm",
+     "formula": "=D11-C11",
+     "refs": [
+      "利用明細!D11",
+      "利用明細!C11"
+     ]
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 8800,
+     "display": "8,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 30800,
+     "display": "30,800",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=ROUND(E11*24*F11,0)",
+     "refs": [
+      "利用明細!E11",
+      "利用明細!F11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "date",
+     "value": "2025-10-31",
+     "display": "2025/10/31",
+     "serial": 45961,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "キャンセル返金（10/31分）",
+     "display": "キャンセル返金（10/31分）"
+    },
+    {
+     "addr": "C12",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "D12",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E12",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "F12",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "G12",
+     "type": "number",
+     "value": -5000,
+     "display": "(5,000)",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "合計利用時間",
+     "display": "合計利用時間"
+    },
+    {
+     "addr": "E14",
+     "type": "duration",
+     "value": "31:30:00",
+     "display": "31:30",
+     "serial": 1.3125,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E7:E12)",
+     "refs": [
+      "利用明細!E7:E12"
+     ]
+    },
+    {
+     "addr": "F14",
+     "type": "text",
+     "value": "小計",
+     "display": "小計"
+    },
+    {
+     "addr": "G14",
+     "type": "number",
+     "value": 306600,
+     "display": "306,600",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM(G7:G12)",
+     "refs": [
+      "利用明細!G7:G12"
+     ]
+    },
+    {
+     "addr": "F15",
+     "type": "text",
+     "value": "消費税10%",
+     "display": "消費税10%"
+    },
+    {
+     "addr": "G15",
+     "type": "number",
+     "value": 30660,
+     "display": "30,660",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=ROUNDDOWN(G14*0.1,0)",
+     "refs": [
+      "利用明細!G14"
+     ]
+    },
+    {
+     "addr": "F16",
+     "type": "text",
+     "value": "ご請求額",
+     "display": "ご請求額"
+    },
+    {
+     "addr": "G16",
+     "type": "number",
+     "value": 337260,
+     "display": "337,260",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=G14+G15",
+     "refs": [
+      "利用明細!G14",
+      "利用明細!G15"
+     ]
+    },
+    {
+     "addr": "A18",
+     "type": "text",
+     "value": "※利用時間は30分単位で計算しています。キャンセル料は利用日の前日50%、当日100%です。",
+     "display": "※利用時間は30分単位で計算しています。キャンセル料は利用日の前日50%、当日100%です。",
+     "merged": "A18:G19"
+    }
+   ],
+   "protection": {
+    "sheet": true,
+    "password": "room-lock",
+    "note": "mật khẩu do bộ sinh đặt, ghi ra để kiểm; không cần đoán"
+   },
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "利用明細",
+   "range": "A6:G12",
+   "header_rows": 1,
+   "columns": [
+    "利用日",
+    "部屋",
+    "開始",
+    "終了",
+    "利用時間",
+    "時間単価",
+    "金額"
+   ],
+   "data_rows": 6,
+   "title": "利用明細",
+   "route": "JSON",
+   "note": "dòng 12 là hoàn tiền (số âm, không có giờ); E là thời lượng [h]:mm (số thập phân của ngày)"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "利用明細",
+   "range": "A1:G4",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": "宛先・発行日時（ngày-giờ）・明細No."
+  },
+  {
+   "sheet": "利用明細",
+   "range": "D14:G16",
+   "kind": "totals",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "利用明細",
+   "range": "A18:G19",
+   "kind": "note_merged",
+   "route": "Rules",
+   "note": "quy tắc tính giờ và phí huỷ"
+  }
+ ],
+ "relations": [
+  {
+   "target": "利用明細!E7",
+   "meaning": "利用時間 = 終了 − 開始",
+   "formula": "=D7-C7",
+   "sources": [
+    "利用明細!D7",
+    "利用明細!C7"
+   ]
+  },
+  {
+   "target": "利用明細!G7",
+   "meaning": "金額 = ROUND(利用時間 × 24 × 時間単価)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "利用明細!E7",
+    "利用明細!F7"
+   ]
+  },
+  {
+   "target": "利用明細!E8",
+   "meaning": "利用時間 = 終了 − 開始",
+   "formula": "=D8-C8",
+   "sources": [
+    "利用明細!D8",
+    "利用明細!C8"
+   ]
+  },
+  {
+   "target": "利用明細!G8",
+   "meaning": "金額 = ROUND(利用時間 × 24 × 時間単価)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "利用明細!E8",
+    "利用明細!F8"
+   ]
+  },
+  {
+   "target": "利用明細!E9",
+   "meaning": "利用時間 = 終了 − 開始",
+   "formula": "=D9-C9",
+   "sources": [
+    "利用明細!D9",
+    "利用明細!C9"
+   ]
+  },
+  {
+   "target": "利用明細!G9",
+   "meaning": "金額 = ROUND(利用時間 × 24 × 時間単価)",
+   "formula": "=ROUND(E9*24*F9,0)",
+   "sources": [
+    "利用明細!E9",
+    "利用明細!F9"
+   ]
+  },
+  {
+   "target": "利用明細!E10",
+   "meaning": "利用時間 = 終了 − 開始",
+   "formula": "=D10-C10",
+   "sources": [
+    "利用明細!D10",
+    "利用明細!C10"
+   ]
+  },
+  {
+   "target": "利用明細!G10",
+   "meaning": "金額 = ROUND(利用時間 × 24 × 時間単価)",
+   "formula": "=ROUND(E10*24*F10,0)",
+   "sources": [
+    "利用明細!E10",
+    "利用明細!F10"
+   ]
+  },
+  {
+   "target": "利用明細!E11",
+   "meaning": "利用時間 = 終了 − 開始",
+   "formula": "=D11-C11",
+   "sources": [
+    "利用明細!D11",
+    "利用明細!C11"
+   ]
+  },
+  {
+   "target": "利用明細!G11",
+   "meaning": "金額 = ROUND(利用時間 × 24 × 時間単価)",
+   "formula": "=ROUND(E11*24*F11,0)",
+   "sources": [
+    "利用明細!E11",
+    "利用明細!F11"
+   ]
+  },
+  {
+   "target": "利用明細!E14",
+   "meaning": "合計利用時間 (>24h)",
+   "formula": "=SUM(E7:E12)",
+   "sources": [
+    "利用明細!E7:E12"
+   ]
+  },
+  {
+   "target": "利用明細!G14",
+   "meaning": "小計 = 金額の合計（返金を含む）",
+   "formula": "=SUM(G7:G12)",
+   "sources": [
+    "利用明細!G7:G12"
+   ]
+  },
+  {
+   "target": "利用明細!G15",
+   "meaning": "消費税 = ROUNDDOWN(小計 × 10%)",
+   "formula": "=ROUNDDOWN(G14*0.1,0)",
+   "sources": [
+    "利用明細!G14"
+   ]
+  },
+  {
+   "target": "利用明細!G16",
+   "meaning": "ご請求額 = 小計 + 消費税",
+   "formula": "=G14+G15",
+   "sources": [
+    "利用明細!G14",
+    "利用明細!G15"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

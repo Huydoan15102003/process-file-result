@@ -1,5 +1,5 @@
 """Run the off-the-shelf Excel readers on .xlsx files and keep what each one writes, untouched, for the
-/xlsx-tools screen: out/ui/xlsx_tools/<file stem>/<tool>.<ext> plus meta.json (versions, time, errors, counts).
+/days screen (D2, D3): out/ui/xlsx_tools/<file stem>/<tool>.<ext> plus meta.json (versions, time, errors, counts).
 
 Tools (none of them is ours; no LLM):
     sheet           xlsx2html: the sheet drawn as an HTML table (merges, colours), to look at the file itself

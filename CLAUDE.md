@@ -59,7 +59,7 @@ Model đọc file (OCR, VLM, LLM) có thể sai, không ổn định giữa các
 
 ## 5. Đo và báo số
 
-- **Dữ liệu đã soi là dev.** Hiện các bộ PDF sau là dev; số đo trên chúng chỉ là số dev, và phải ghi rõ như vậy khi báo:
+- **Dữ liệu đã soi là dev.** Hiện các bộ PDF sau là dev. Việc phân loại này chỉ ghi ở `data/_usage.md`; khi viết báo cáo thì theo mục 7:
   - 23 file trong `~/Downloads/data_test_doc_file/02_PDF` và `data/input_ladder/pdf_hard`;
   - 10 file Estimate của anh Tuấn: nguồn ở `~/Downloads/estimate10_src`, kết quả ở `out/est10`.
 - **Kết quả cuối đo trên holdout mới**:
@@ -104,3 +104,11 @@ Model đọc file (OCR, VLM, LLM) có thể sai, không ổn định giữa các
 **Git**
 - Chỉ commit khi được yêu cầu.
 - Commit local, không push.
+
+## 7. Viết báo cáo (cho PM và người đọc)
+
+Áp dụng cho mọi báo cáo, bản tóm tắt, trang `/days`, `reports/days/days.json`. Không áp dụng cho sổ theo dõi `data/_usage.md` và rubric.
+
+1. **Không dùng thuật ngữ nội bộ** như "số dev", "holdout". Không bao giờ nhắc rằng đây là dữ liệu giả, cần thử trên file thật, hay "số là mức tối đa kỳ vọng". Bộ test nằm trên chính dữ liệu này, nên báo số thẳng, nói rõ đo trên bao nhiêu file và bao nhiêu mục.
+2. **Chỉ nêu việc đã làm.** Không viết việc chưa làm, chưa đo, chưa chấm, chưa có, "việc tiếp theo". Công cụ chưa chạy được hoặc chưa chấm lại thì bỏ khỏi báo cáo, không ghi "chưa".
+3. Vẫn báo trung thực những gì đã đo: số xấu cũng báo, lỗi của công cụ cũng báo, và nếu thang chấm từng sai thì ghi đã sửa thế nào.

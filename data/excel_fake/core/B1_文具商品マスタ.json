@@ -1,0 +1,1665 @@
+{
+ "file": "B1_文具商品マスタ.xlsx",
+ "group": "Structured",
+ "level": 1,
+ "level_rule": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+ "title": "文具 商品マスタ",
+ "description": "Danh mục sản phẩm văn phòng phẩm: 1 sheet, header ở dòng 1, 40 dòng dữ liệu.",
+ "route": "DB",
+ "features": [
+  "1 sheet",
+  "1 bảng từ A1",
+  "mã dạng chữ",
+  "số nguyên",
+  "ngày"
+ ],
+ "tool_notes": [
+  "Trường hợp dễ nhất: pandas.read_excel đọc thẳng thành DataFrame.",
+  "Cột 単価 có định dạng #,##0: giá trị là số (1200), chữ hiển thị là 1,200."
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "商品マスタ",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "商品コード",
+     "display": "商品コード"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "商品名",
+     "display": "商品名"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "カテゴリ",
+     "display": "カテゴリ"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "在庫数",
+     "display": "在庫数"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "登録日",
+     "display": "登録日"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "ST-0001",
+     "display": "ST-0001"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "ボールペン 0.5mm 黒",
+     "display": "ボールペン 0.5mm 黒"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 110,
+     "display": "110",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 46,
+     "display": "46"
+    },
+    {
+     "addr": "F2",
+     "type": "date",
+     "value": "2024-02-12",
+     "display": "2024/02/12",
+     "serial": 45334,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "ST-0002",
+     "display": "ST-0002"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "ボールペン 0.5mm 黒 (10個)",
+     "display": "ボールペン 0.5mm 黒 (10個)"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 1584,
+     "display": "1,584",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 376,
+     "display": "376"
+    },
+    {
+     "addr": "F3",
+     "type": "date",
+     "value": "2024-11-28",
+     "display": "2024/11/28",
+     "serial": 45624,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "ST-0003",
+     "display": "ST-0003"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "ボールペン 0.7mm 赤",
+     "display": "ボールペン 0.7mm 赤"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 350,
+     "display": "350",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 128,
+     "display": "128"
+    },
+    {
+     "addr": "F4",
+     "type": "date",
+     "value": "2024-10-07",
+     "display": "2024/10/07",
+     "serial": 45572,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "ST-0004",
+     "display": "ST-0004"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "ボールペン 0.7mm 赤 (10個)",
+     "display": "ボールペン 0.7mm 赤 (10個)"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 13200,
+     "display": "13,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "F5",
+     "type": "date",
+     "value": "2024-10-22",
+     "display": "2024/10/22",
+     "serial": 45587,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "ST-0005",
+     "display": "ST-0005"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "シャープペン 0.5mm",
+     "display": "シャープペン 0.5mm"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 198,
+     "display": "198",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 220,
+     "display": "220"
+    },
+    {
+     "addr": "F6",
+     "type": "date",
+     "value": "2024-11-13",
+     "display": "2024/11/13",
+     "serial": 45609,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "ST-0006",
+     "display": "ST-0006"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "シャープペン 0.5mm (10個)",
+     "display": "シャープペン 0.5mm (10個)"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 9600,
+     "display": "9,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 190,
+     "display": "190"
+    },
+    {
+     "addr": "F7",
+     "type": "date",
+     "value": "2024-09-15",
+     "display": "2024/09/15",
+     "serial": 45550,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "ST-0007",
+     "display": "ST-0007"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "蛍光ペン 黄",
+     "display": "蛍光ペン 黄"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 137,
+     "display": "137"
+    },
+    {
+     "addr": "F8",
+     "type": "date",
+     "value": "2024-01-28",
+     "display": "2024/01/28",
+     "serial": 45319,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "ST-0008",
+     "display": "ST-0008"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "蛍光ペン 黄 (10個)",
+     "display": "蛍光ペン 黄 (10個)"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 880,
+     "display": "880",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 186,
+     "display": "186"
+    },
+    {
+     "addr": "F9",
+     "type": "date",
+     "value": "2024-08-11",
+     "display": "2024/08/11",
+     "serial": 45515,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "ST-0009",
+     "display": "ST-0009"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "油性マーカー 太字",
+     "display": "油性マーカー 太字"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 650,
+     "display": "650",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 216,
+     "display": "216"
+    },
+    {
+     "addr": "F10",
+     "type": "date",
+     "value": "2024-09-06",
+     "display": "2024/09/06",
+     "serial": 45541,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "ST-0010",
+     "display": "ST-0010"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "油性マーカー 太字 (10個)",
+     "display": "油性マーカー 太字 (10個)"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "筆記具",
+     "display": "筆記具"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 9600,
+     "display": "9,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 90,
+     "display": "90"
+    },
+    {
+     "addr": "F11",
+     "type": "date",
+     "value": "2024-04-08",
+     "display": "2024/04/08",
+     "serial": 45390,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "ST-0011",
+     "display": "ST-0011"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "コピー用紙 A4 500枚",
+     "display": "コピー用紙 A4 500枚"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 110,
+     "display": "110",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 90,
+     "display": "90"
+    },
+    {
+     "addr": "F12",
+     "type": "date",
+     "value": "2024-06-06",
+     "display": "2024/06/06",
+     "serial": 45449,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "ST-0012",
+     "display": "ST-0012"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "コピー用紙 A4 500枚 (10個)",
+     "display": "コピー用紙 A4 500枚 (10個)"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 1584,
+     "display": "1,584",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 261,
+     "display": "261"
+    },
+    {
+     "addr": "F13",
+     "type": "date",
+     "value": "2024-09-12",
+     "display": "2024/09/12",
+     "serial": 45547,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "ST-0013",
+     "display": "ST-0013"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "ノート B5 30枚",
+     "display": "ノート B5 30枚"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 345,
+     "display": "345"
+    },
+    {
+     "addr": "F14",
+     "type": "date",
+     "value": "2024-09-06",
+     "display": "2024/09/06",
+     "serial": 45541,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A15",
+     "type": "text",
+     "value": "ST-0014",
+     "display": "ST-0014"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "ノート B5 30枚 (10個)",
+     "display": "ノート B5 30枚 (10個)"
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D15",
+     "type": "number",
+     "value": 7840,
+     "display": "7,840",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E15",
+     "type": "number",
+     "value": 212,
+     "display": "212"
+    },
+    {
+     "addr": "F15",
+     "type": "date",
+     "value": "2024-12-17",
+     "display": "2024/12/17",
+     "serial": 45643,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A16",
+     "type": "text",
+     "value": "ST-0015",
+     "display": "ST-0015"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "付箋 75mm角",
+     "display": "付箋 75mm角"
+    },
+    {
+     "addr": "C16",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D16",
+     "type": "number",
+     "value": 480,
+     "display": "480",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E16",
+     "type": "number",
+     "value": 303,
+     "display": "303"
+    },
+    {
+     "addr": "F16",
+     "type": "date",
+     "value": "2024-06-12",
+     "display": "2024/06/12",
+     "serial": 45455,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A17",
+     "type": "text",
+     "value": "ST-0016",
+     "display": "ST-0016"
+    },
+    {
+     "addr": "B17",
+     "type": "text",
+     "value": "付箋 75mm角 (10個)",
+     "display": "付箋 75mm角 (10個)"
+    },
+    {
+     "addr": "C17",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D17",
+     "type": "number",
+     "value": 7840,
+     "display": "7,840",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E17",
+     "type": "number",
+     "value": 82,
+     "display": "82"
+    },
+    {
+     "addr": "F17",
+     "type": "date",
+     "value": "2024-07-23",
+     "display": "2024/07/23",
+     "serial": 45496,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A18",
+     "type": "text",
+     "value": "ST-0017",
+     "display": "ST-0017"
+    },
+    {
+     "addr": "B18",
+     "type": "text",
+     "value": "封筒 長形3号 100枚",
+     "display": "封筒 長形3号 100枚"
+    },
+    {
+     "addr": "C18",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D18",
+     "type": "number",
+     "value": 980,
+     "display": "980",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E18",
+     "type": "number",
+     "value": 335,
+     "display": "335"
+    },
+    {
+     "addr": "F18",
+     "type": "date",
+     "value": "2024-09-08",
+     "display": "2024/09/08",
+     "serial": 45543,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A19",
+     "type": "text",
+     "value": "ST-0018",
+     "display": "ST-0018"
+    },
+    {
+     "addr": "B19",
+     "type": "text",
+     "value": "封筒 長形3号 100枚 (10個)",
+     "display": "封筒 長形3号 100枚 (10個)"
+    },
+    {
+     "addr": "C19",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D19",
+     "type": "number",
+     "value": 7840,
+     "display": "7,840",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E19",
+     "type": "number",
+     "value": 142,
+     "display": "142"
+    },
+    {
+     "addr": "F19",
+     "type": "date",
+     "value": "2024-08-17",
+     "display": "2024/08/17",
+     "serial": 45521,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A20",
+     "type": "text",
+     "value": "ST-0019",
+     "display": "ST-0019"
+    },
+    {
+     "addr": "B20",
+     "type": "text",
+     "value": "方眼ノート A5",
+     "display": "方眼ノート A5"
+    },
+    {
+     "addr": "C20",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D20",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E20",
+     "type": "number",
+     "value": 181,
+     "display": "181"
+    },
+    {
+     "addr": "F20",
+     "type": "date",
+     "value": "2024-11-15",
+     "display": "2024/11/15",
+     "serial": 45611,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A21",
+     "type": "text",
+     "value": "ST-0020",
+     "display": "ST-0020"
+    },
+    {
+     "addr": "B21",
+     "type": "text",
+     "value": "方眼ノート A5 (10個)",
+     "display": "方眼ノート A5 (10個)"
+    },
+    {
+     "addr": "C21",
+     "type": "text",
+     "value": "紙製品",
+     "display": "紙製品"
+    },
+    {
+     "addr": "D21",
+     "type": "number",
+     "value": 7840,
+     "display": "7,840",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E21",
+     "type": "number",
+     "value": 179,
+     "display": "179"
+    },
+    {
+     "addr": "F21",
+     "type": "date",
+     "value": "2024-10-24",
+     "display": "2024/10/24",
+     "serial": 45589,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A22",
+     "type": "text",
+     "value": "ST-0021",
+     "display": "ST-0021"
+    },
+    {
+     "addr": "B22",
+     "type": "text",
+     "value": "ホッチキス 10号",
+     "display": "ホッチキス 10号"
+    },
+    {
+     "addr": "C22",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D22",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E22",
+     "type": "number",
+     "value": 370,
+     "display": "370"
+    },
+    {
+     "addr": "F22",
+     "type": "date",
+     "value": "2024-08-16",
+     "display": "2024/08/16",
+     "serial": 45520,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A23",
+     "type": "text",
+     "value": "ST-0022",
+     "display": "ST-0022"
+    },
+    {
+     "addr": "B23",
+     "type": "text",
+     "value": "ホッチキス 10号 (10個)",
+     "display": "ホッチキス 10号 (10個)"
+    },
+    {
+     "addr": "C23",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D23",
+     "type": "number",
+     "value": 2240,
+     "display": "2,240",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E23",
+     "type": "number",
+     "value": 166,
+     "display": "166"
+    },
+    {
+     "addr": "F23",
+     "type": "date",
+     "value": "2024-12-27",
+     "display": "2024/12/27",
+     "serial": 45653,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A24",
+     "type": "text",
+     "value": "ST-0023",
+     "display": "ST-0023"
+    },
+    {
+     "addr": "B24",
+     "type": "text",
+     "value": "ステープル針 10号",
+     "display": "ステープル針 10号"
+    },
+    {
+     "addr": "C24",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D24",
+     "type": "number",
+     "value": 198,
+     "display": "198",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E24",
+     "type": "number",
+     "value": 315,
+     "display": "315"
+    },
+    {
+     "addr": "F24",
+     "type": "date",
+     "value": "2024-05-25",
+     "display": "2024/05/25",
+     "serial": 45437,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A25",
+     "type": "text",
+     "value": "ST-0024",
+     "display": "ST-0024"
+    },
+    {
+     "addr": "B25",
+     "type": "text",
+     "value": "ステープル針 10号 (10個)",
+     "display": "ステープル針 10号 (10個)"
+    },
+    {
+     "addr": "C25",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D25",
+     "type": "number",
+     "value": 7840,
+     "display": "7,840",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E25",
+     "type": "number",
+     "value": 158,
+     "display": "158"
+    },
+    {
+     "addr": "F25",
+     "type": "date",
+     "value": "2024-05-26",
+     "display": "2024/05/26",
+     "serial": 45438,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A26",
+     "type": "text",
+     "value": "ST-0025",
+     "display": "ST-0025"
+    },
+    {
+     "addr": "B26",
+     "type": "text",
+     "value": "クリップ 大",
+     "display": "クリップ 大"
+    },
+    {
+     "addr": "C26",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D26",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E26",
+     "type": "number",
+     "value": 287,
+     "display": "287"
+    },
+    {
+     "addr": "F26",
+     "type": "date",
+     "value": "2024-09-17",
+     "display": "2024/09/17",
+     "serial": 45552,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A27",
+     "type": "text",
+     "value": "ST-0026",
+     "display": "ST-0026"
+    },
+    {
+     "addr": "B27",
+     "type": "text",
+     "value": "クリップ 大 (10個)",
+     "display": "クリップ 大 (10個)"
+    },
+    {
+     "addr": "C27",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D27",
+     "type": "number",
+     "value": 13200,
+     "display": "13,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E27",
+     "type": "number",
+     "value": 301,
+     "display": "301"
+    },
+    {
+     "addr": "F27",
+     "type": "date",
+     "value": "2024-07-10",
+     "display": "2024/07/10",
+     "serial": 45483,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A28",
+     "type": "text",
+     "value": "ST-0027",
+     "display": "ST-0027"
+    },
+    {
+     "addr": "B28",
+     "type": "text",
+     "value": "はさみ 170mm",
+     "display": "はさみ 170mm"
+    },
+    {
+     "addr": "C28",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D28",
+     "type": "number",
+     "value": 280,
+     "display": "280",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E28",
+     "type": "number",
+     "value": 250,
+     "display": "250"
+    },
+    {
+     "addr": "F28",
+     "type": "date",
+     "value": "2024-09-12",
+     "display": "2024/09/12",
+     "serial": 45547,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A29",
+     "type": "text",
+     "value": "ST-0028",
+     "display": "ST-0028"
+    },
+    {
+     "addr": "B29",
+     "type": "text",
+     "value": "はさみ 170mm (10個)",
+     "display": "はさみ 170mm (10個)"
+    },
+    {
+     "addr": "C29",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D29",
+     "type": "number",
+     "value": 13200,
+     "display": "13,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E29",
+     "type": "number",
+     "value": 38,
+     "display": "38"
+    },
+    {
+     "addr": "F29",
+     "type": "date",
+     "value": "2024-06-24",
+     "display": "2024/06/24",
+     "serial": 45467,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A30",
+     "type": "text",
+     "value": "ST-0029",
+     "display": "ST-0029"
+    },
+    {
+     "addr": "B30",
+     "type": "text",
+     "value": "テープのり",
+     "display": "テープのり"
+    },
+    {
+     "addr": "C30",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D30",
+     "type": "number",
+     "value": 110,
+     "display": "110",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E30",
+     "type": "number",
+     "value": 97,
+     "display": "97"
+    },
+    {
+     "addr": "F30",
+     "type": "date",
+     "value": "2024-12-04",
+     "display": "2024/12/04",
+     "serial": 45630,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A31",
+     "type": "text",
+     "value": "ST-0030",
+     "display": "ST-0030"
+    },
+    {
+     "addr": "B31",
+     "type": "text",
+     "value": "テープのり (10個)",
+     "display": "テープのり (10個)"
+    },
+    {
+     "addr": "C31",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "D31",
+     "type": "number",
+     "value": 880,
+     "display": "880",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E31",
+     "type": "number",
+     "value": 294,
+     "display": "294"
+    },
+    {
+     "addr": "F31",
+     "type": "date",
+     "value": "2024-11-02",
+     "display": "2024/11/02",
+     "serial": 45598,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A32",
+     "type": "text",
+     "value": "ST-0031",
+     "display": "ST-0031"
+    },
+    {
+     "addr": "B32",
+     "type": "text",
+     "value": "クリアファイル A4 10枚",
+     "display": "クリアファイル A4 10枚"
+    },
+    {
+     "addr": "C32",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D32",
+     "type": "number",
+     "value": 350,
+     "display": "350",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E32",
+     "type": "number",
+     "value": 302,
+     "display": "302"
+    },
+    {
+     "addr": "F32",
+     "type": "date",
+     "value": "2024-04-22",
+     "display": "2024/04/22",
+     "serial": 45404,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A33",
+     "type": "text",
+     "value": "ST-0032",
+     "display": "ST-0032"
+    },
+    {
+     "addr": "B33",
+     "type": "text",
+     "value": "クリアファイル A4 10枚 (10個)",
+     "display": "クリアファイル A4 10枚 (10個)"
+    },
+    {
+     "addr": "C33",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D33",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E33",
+     "type": "number",
+     "value": 386,
+     "display": "386"
+    },
+    {
+     "addr": "F33",
+     "type": "date",
+     "value": "2024-09-05",
+     "display": "2024/09/05",
+     "serial": 45540,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A34",
+     "type": "text",
+     "value": "ST-0033",
+     "display": "ST-0033"
+    },
+    {
+     "addr": "B34",
+     "type": "text",
+     "value": "フラットファイル A4",
+     "display": "フラットファイル A4"
+    },
+    {
+     "addr": "C34",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D34",
+     "type": "number",
+     "value": 350,
+     "display": "350",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E34",
+     "type": "number",
+     "value": 125,
+     "display": "125"
+    },
+    {
+     "addr": "F34",
+     "type": "date",
+     "value": "2024-04-02",
+     "display": "2024/04/02",
+     "serial": 45384,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A35",
+     "type": "text",
+     "value": "ST-0034",
+     "display": "ST-0034"
+    },
+    {
+     "addr": "B35",
+     "type": "text",
+     "value": "フラットファイル A4 (10個)",
+     "display": "フラットファイル A4 (10個)"
+    },
+    {
+     "addr": "C35",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D35",
+     "type": "number",
+     "value": 5200,
+     "display": "5,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E35",
+     "type": "number",
+     "value": 367,
+     "display": "367"
+    },
+    {
+     "addr": "F35",
+     "type": "date",
+     "value": "2024-01-02",
+     "display": "2024/01/02",
+     "serial": 45293,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A36",
+     "type": "text",
+     "value": "ST-0035",
+     "display": "ST-0035"
+    },
+    {
+     "addr": "B36",
+     "type": "text",
+     "value": "リングファイル 2穴",
+     "display": "リングファイル 2穴"
+    },
+    {
+     "addr": "C36",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D36",
+     "type": "number",
+     "value": 480,
+     "display": "480",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E36",
+     "type": "number",
+     "value": 184,
+     "display": "184"
+    },
+    {
+     "addr": "F36",
+     "type": "date",
+     "value": "2024-03-08",
+     "display": "2024/03/08",
+     "serial": 45359,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A37",
+     "type": "text",
+     "value": "ST-0036",
+     "display": "ST-0036"
+    },
+    {
+     "addr": "B37",
+     "type": "text",
+     "value": "リングファイル 2穴 (10個)",
+     "display": "リングファイル 2穴 (10個)"
+    },
+    {
+     "addr": "C37",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D37",
+     "type": "number",
+     "value": 880,
+     "display": "880",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E37",
+     "type": "number",
+     "value": 42,
+     "display": "42"
+    },
+    {
+     "addr": "F37",
+     "type": "date",
+     "value": "2024-02-03",
+     "display": "2024/02/03",
+     "serial": 45325,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A38",
+     "type": "text",
+     "value": "ST-0037",
+     "display": "ST-0037"
+    },
+    {
+     "addr": "B38",
+     "type": "text",
+     "value": "ドキュメントボックス",
+     "display": "ドキュメントボックス"
+    },
+    {
+     "addr": "C38",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D38",
+     "type": "number",
+     "value": 110,
+     "display": "110",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E38",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "F38",
+     "type": "date",
+     "value": "2024-12-01",
+     "display": "2024/12/01",
+     "serial": 45627,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A39",
+     "type": "text",
+     "value": "ST-0038",
+     "display": "ST-0038"
+    },
+    {
+     "addr": "B39",
+     "type": "text",
+     "value": "ドキュメントボックス (10個)",
+     "display": "ドキュメントボックス (10個)"
+    },
+    {
+     "addr": "C39",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D39",
+     "type": "number",
+     "value": 3840,
+     "display": "3,840",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E39",
+     "type": "number",
+     "value": 130,
+     "display": "130"
+    },
+    {
+     "addr": "F39",
+     "type": "date",
+     "value": "2024-03-27",
+     "display": "2024/03/27",
+     "serial": 45378,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A40",
+     "type": "text",
+     "value": "ST-0039",
+     "display": "ST-0039"
+    },
+    {
+     "addr": "B40",
+     "type": "text",
+     "value": "バインダー A4",
+     "display": "バインダー A4"
+    },
+    {
+     "addr": "C40",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D40",
+     "type": "number",
+     "value": 198,
+     "display": "198",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E40",
+     "type": "number",
+     "value": 376,
+     "display": "376"
+    },
+    {
+     "addr": "F40",
+     "type": "date",
+     "value": "2024-03-17",
+     "display": "2024/03/17",
+     "serial": 45368,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A41",
+     "type": "text",
+     "value": "ST-0040",
+     "display": "ST-0040"
+    },
+    {
+     "addr": "B41",
+     "type": "text",
+     "value": "バインダー A4 (10個)",
+     "display": "バインダー A4 (10個)"
+    },
+    {
+     "addr": "C41",
+     "type": "text",
+     "value": "ファイル",
+     "display": "ファイル"
+    },
+    {
+     "addr": "D41",
+     "type": "number",
+     "value": 880,
+     "display": "880",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E41",
+     "type": "number",
+     "value": 197,
+     "display": "197"
+    },
+    {
+     "addr": "F41",
+     "type": "date",
+     "value": "2024-10-02",
+     "display": "2024/10/02",
+     "serial": 45567,
+     "number_format": "yyyy/mm/dd"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "商品マスタ",
+   "range": "A1:F41",
+   "header_rows": 1,
+   "columns": [
+    "商品コード",
+    "商品名",
+    "カテゴリ",
+    "単価",
+    "在庫数",
+    "登録日"
+   ],
+   "data_rows": 40,
+   "title": "商品マスタ",
+   "route": "DB",
+   "note": ""
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "商品マスタ",
+   "range": "A1:F41",
+   "kind": "master_table",
+   "route": "DB",
+   "note": ""
+  }
+ ],
+ "relations": []
+}

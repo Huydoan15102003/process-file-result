@@ -1,0 +1,67 @@
+{
+ "file": "A1_社内FAQ.xlsx",
+ "tools": {
+  "sheet": {
+   "seconds": 0.2,
+   "counts": {},
+   "version": "0.6.4",
+   "ran": "2026-11-20T11:38:12"
+  },
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 65,
+    "formulas": 0,
+    "merged": 0
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T11:38:13"
+  },
+  "pandas_openpyxl": {
+   "seconds": 0.4,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      13,
+      5
+     ]
+    ],
+    "cells": 65,
+    "numbers": 12,
+    "dates": 12
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:13"
+  },
+  "pandas_calamine": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      13,
+      5
+     ]
+    ],
+    "cells": 65,
+    "numbers": 12,
+    "dates": 12
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:13"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "cells": 65,
+    "merged": 0,
+    "dates": 12
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T11:38:13"
+  }
+ },
+ "source": "data/excel_fake/core/A1_社内FAQ.xlsx"
+}

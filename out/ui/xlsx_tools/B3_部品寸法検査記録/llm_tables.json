@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "raw_reply": "{\"tables\":[{\"sheet\":\"寸法検査\",\"range\":\"A1:K16\"}]}",
+ "tables_found_complete": 0,
+ "tables_clean": 0,
+ "tables_expected": 1,
+ "flags": {
+  "uncovered_cells": 0,
+  "overlap_cells": 0
+ },
+ "seconds": 7.0
+}

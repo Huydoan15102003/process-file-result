@@ -1,0 +1,328 @@
+{
+ "file": "B6_古い日付と年号境界.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "記念日・改元日一覧",
+ "description": "Danh sách ngày kỷ niệm (giả): ngày quanh biên 1900 (28/2/1900 serial 59, 1/3/1900 serial 61; serial 60 là ngày 29/2/1900 không có thật), ngày thập niên 50, ngày trước và sau khi đổi niên hiệu 平成 → 令和 và 昭和 → 平成, ngày sinh nhật dạng chữ trước 1900.",
+ "route": "DB",
+ "features": [
+  "ngày sát biên 1900",
+  "ngày trước 1989",
+  "ngày sát đổi niên hiệu",
+  "ngày trước 1900 gõ dạng chữ"
+ ],
+ "tool_notes": [],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "日付",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "日付",
+     "display": "日付"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "和暦",
+     "display": "和暦"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "メモ",
+     "display": "メモ"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "date",
+     "value": "1900-02-28",
+     "display": "1900/02/28",
+     "serial": 59,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C2",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "serial 59 (1900-02-28)",
+     "display": "serial 59 (1900-02-28)"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "date",
+     "value": "1900-03-01",
+     "display": "1900/03/01",
+     "serial": 61,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C3",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "serial 61: serial 60 là ngày không có thật",
+     "display": "serial 61: serial 60 là ngày không có thật"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "date",
+     "value": "1950-05-05",
+     "display": "1950/05/05",
+     "serial": 18388,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C4",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "ngày thập niên 50",
+     "display": "ngày thập niên 50"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "date",
+     "value": "1989-01-07",
+     "display": "1989/01/07",
+     "serial": 32515,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C5",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "昭和64年最終日（和暦は未対応で空白）",
+     "display": "昭和64年最終日（和暦は未対応で空白）"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B6",
+     "type": "date",
+     "value": "1989-01-08",
+     "display": "1989/01/08",
+     "serial": 32516,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C6",
+     "type": "date",
+     "value": "1989-01-08",
+     "display": "平成1年1月8日",
+     "serial": 32516,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "平成元日",
+     "display": "平成元日"
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "B7",
+     "type": "date",
+     "value": "2019-04-30",
+     "display": "2019/04/30",
+     "serial": 43585,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C7",
+     "type": "date",
+     "value": "2019-04-30",
+     "display": "平成31年4月30日",
+     "serial": 43585,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "平成31年最終日",
+     "display": "平成31年最終日"
+    },
+    {
+     "addr": "A8",
+     "type": "number",
+     "value": 7,
+     "display": "7"
+    },
+    {
+     "addr": "B8",
+     "type": "date",
+     "value": "2019-05-01",
+     "display": "2019/05/01",
+     "serial": 43586,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C8",
+     "type": "date",
+     "value": "2019-05-01",
+     "display": "令和1年5月1日",
+     "serial": 43586,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "令和元日（和暦書式は 令和1年）",
+     "display": "令和元日（和暦書式は 令和1年）"
+    },
+    {
+     "addr": "A9",
+     "type": "number",
+     "value": 8,
+     "display": "8"
+    },
+    {
+     "addr": "B9",
+     "type": "date",
+     "value": "2025-11-12",
+     "display": "2025/11/12",
+     "serial": 45973,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C9",
+     "type": "date",
+     "value": "2025-11-12",
+     "display": "令和7年11月12日",
+     "serial": 45973,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "令和7年",
+     "display": "令和7年"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "文字の日付:",
+     "display": "文字の日付:"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "1899-12-31",
+     "display": "1899-12-31",
+     "means": "gõ dạng chữ: Excel không có ngày trước 1900"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "1850/03/15",
+     "display": "1850/03/15",
+     "means": "chữ: ngày trước 1900"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "00:00:00",
+     "display": "00:00:00",
+     "means": "chữ trông như giờ"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "日付",
+   "range": "A1:D9",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "日付",
+    "和暦",
+    "メモ"
+   ],
+   "data_rows": 8,
+   "title": "記念日・改元日一覧",
+   "route": "DB",
+   "note": "B1:B2 là biên 1900; C để trống ở các ngày trước 1989-01-08 (không có năm hiệu trong bộ quy tắc hiển thị của bộ sinh)"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": null
+}

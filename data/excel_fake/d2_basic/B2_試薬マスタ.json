@@ -1,0 +1,1244 @@
+{
+ "file": "B2_試薬マスタ.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "研究棟 試薬マスタ",
+ "description": "Danh mục hoá chất phòng thí nghiệm (giả): bảng bắt đầu ở B4 (không phải A1), mã quản lý 16 chữ số dạng chữ và dạng số (số mất chữ số cuối), JAN 13 chữ số dạng số (1 dòng dạng chữ), nồng độ dạng khoa học, độ tinh khiết 0.00%, tên có katakana nửa góc và khoảng trắng đầu/cuối, tồn kho có ô trống thật và ô chuỗi rỗng, công thức trả \"\" và ISBLANK; sheet 調製記録 có 0.1+0.2 và 1/3.",
+ "route": "DB",
+ "features": [
+  "bảng không bắt đầu ở A1",
+  "số 16 chữ số mất độ chính xác",
+  "JAN 13 chữ số: số và chữ",
+  "dạng khoa học 0.00E+00",
+  "% có 2 số lẻ",
+  "katakana nửa góc",
+  "khoảng trắng đầu/cuối",
+  "chuỗi rỗng vs ô trống",
+  "công thức trả \"\"",
+  "ISBLANK",
+  "0.1+0.2",
+  "1/3 hiển thị làm tròn",
+  "so sánh số thực trong công thức"
+ ],
+ "tool_notes": [
+  "Bảng bắt đầu ở B4: python-calamine to_python() bỏ cột A trống (sheet.start = (0, 1)) nên chỉ số cột lệch 1 so với địa chỉ Excel; openpyxl và pandas (2 engine) giữ cột A (pandas: cột 'Unnamed: 0' toàn NaN). pandas mặc định lấy dòng 1 (tiêu đề) làm header; cần header=3.",
+  "管理ID là CHỮ 16 chữ số: openpyxl / python-calamine trả str, nhưng pandas (2 engine) tự đổi cả cột chữ toàn chữ số thành int64. Ở đây int64 còn đủ 16 chữ số, nhưng mã có số 0 đầu sẽ mất; dtype=str giữ được chữ.",
+  "管理ID(数値) là số đã mất chữ số cuối (2025110100000010 thay vì …017, như khi gõ 16 chữ số vào Excel): mọi công cụ trả đúng số đã lưu, không công cụ nào biết số gốc; python-calamine trả float 2025110100000010.0.",
+  "JANコード số định dạng '0': openpyxl / pandas int, python-calamine float (4512345000011.0). D10 là CHỮ '4512345000066': openpyxl / calamine trả str, pandas đổi thành int (cả cột int64) nên không còn biết ô này là chữ.",
+  "濃度 0.00E+00 và 純度 0.00%: mọi công cụ trả số thô (0.001, 6e-06, 0.9999); chữ '1.00E-03', '99.99%' mất. pandas dtype=str cho '6e-06' (repr Python), không phải '6.00E-06'.",
+  "品名 katakana nửa góc và khoảng trắng đầu/cuối (' 塩化ナトリウム', 'グルコース\\u3000') giữ nguyên ở mọi công cụ.",
+  "I7 là chuỗi rỗng, I8 là ô trống: openpyxl trả '' và None (phân biệt được); python-calamine trả '' cho cả hai; pandas NaN cho cả hai.",
+  "K7 =ISBLANK(I7) lưu FALSE, K8 lưu TRUE: mọi công cụ đọc giá trị lưu nên đúng; nhưng LibreOffice khi tính lại cho K7 = TRUE (mất chuỗi rỗng lúc mở) — khác Excel.",
+  "J7 / J8 công thức trả \"\": openpyxl data_only=True trả None (giống ô trống, không phải ''), python-calamine '', pandas NaN.",
+  "調製記録: D2 =0.1+0.2 → mọi công cụ trả 0.30000000000000004 (Excel hiện 0.3), D4 3.3000000000000003, D5 0.7999999999999999; F (=D=E) lưu TRUE vì Excel so 15 chữ số, còn so float trong Python ra False. G =D/3 trả 0.10000000000000002 (Excel hiện 0.100)."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "試薬一覧",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "試薬マスタ（研究棟B・架空）",
+     "display": "試薬マスタ（研究棟B・架空）"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "最終更新：2025/10/31　担当：試薬管理係",
+     "display": "最終更新：2025/10/31　担当：試薬管理係",
+     "means": "2025-10-31 (ngày nằm trong chữ)"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "管理ID",
+     "display": "管理ID"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "管理ID(数値)",
+     "display": "管理ID(数値)"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "JANコード",
+     "display": "JANコード"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "品名",
+     "display": "品名"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "濃度(mol/L)",
+     "display": "濃度(mol/L)"
+    },
+    {
+     "addr": "G4",
+     "type": "text",
+     "value": "純度",
+     "display": "純度"
+    },
+    {
+     "addr": "H4",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "I4",
+     "type": "text",
+     "value": "在庫数",
+     "display": "在庫数"
+    },
+    {
+     "addr": "J4",
+     "type": "text",
+     "value": "在庫金額",
+     "display": "在庫金額"
+    },
+    {
+     "addr": "K4",
+     "type": "text",
+     "value": "未入力",
+     "display": "未入力"
+    },
+    {
+     "addr": "L4",
+     "type": "text",
+     "value": "備考",
+     "display": "備考"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "2025110100000017",
+     "display": "2025110100000017"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 2025110100000010,
+     "display": "2025110100000010",
+     "number_format": "0",
+     "means": "gõ 2025110100000017 dạng số; Excel chỉ giữ 15 chữ số có nghĩa"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 4512345000011,
+     "display": "4512345000011",
+     "number_format": "0"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "ｴﾀﾉｰﾙ(99.5)",
+     "display": "ｴﾀﾉｰﾙ(99.5)"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 0.001,
+     "display": "1.00E-03",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 0.995,
+     "display": "99.50%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "H5",
+     "type": "number",
+     "value": 1800,
+     "display": "1,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I5",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J5",
+     "type": "number",
+     "value": 21600,
+     "display": "21,600",
+     "number_format": "#,##0",
+     "formula": "=IF(I5=\"\",\"\",H5*I5)",
+     "refs": [
+      "試薬一覧!I5",
+      "試薬一覧!H5",
+      "試薬一覧!I5"
+     ]
+    },
+    {
+     "addr": "K5",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=ISBLANK(I5)",
+     "refs": [
+      "試薬一覧!I5"
+     ]
+    },
+    {
+     "addr": "L5",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "2025110100000025",
+     "display": "2025110100000025"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2025110100000020,
+     "display": "2025110100000020",
+     "number_format": "0",
+     "means": "gõ 2025110100000025 dạng số; Excel chỉ giữ 15 chữ số có nghĩa"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 4512345000028,
+     "display": "4512345000028",
+     "number_format": "0"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": " 塩化ナトリウム",
+     "display": " 塩化ナトリウム"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 0.05,
+     "display": "5.00E-02",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 0.9999,
+     "display": "99.99%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "H6",
+     "type": "number",
+     "value": 950,
+     "display": "950",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I6",
+     "type": "number",
+     "value": 30,
+     "display": "30",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J6",
+     "type": "number",
+     "value": 28500,
+     "display": "28,500",
+     "number_format": "#,##0",
+     "formula": "=IF(I6=\"\",\"\",H6*I6)",
+     "refs": [
+      "試薬一覧!I6",
+      "試薬一覧!H6",
+      "試薬一覧!I6"
+     ]
+    },
+    {
+     "addr": "K6",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=ISBLANK(I6)",
+     "refs": [
+      "試薬一覧!I6"
+     ]
+    },
+    {
+     "addr": "L6",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "2025110100000033",
+     "display": "2025110100000033"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 2025110100000030,
+     "display": "2025110100000030",
+     "number_format": "0",
+     "means": "gõ 2025110100000033 dạng số; Excel chỉ giữ 15 chữ số có nghĩa"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 4512345000035,
+     "display": "4512345000035",
+     "number_format": "0"
+    },
+    {
+     "addr": "E7",
+     "type": "text",
+     "value": "炭酸水素ナトリウム ",
+     "display": "炭酸水素ナトリウム "
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 0.00025,
+     "display": "2.50E-04",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 0.98,
+     "display": "98.00%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "H7",
+     "type": "number",
+     "value": 720,
+     "display": "720",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I7",
+     "type": "text",
+     "value": "",
+     "display": "",
+     "means": "chuỗi rỗng (không phải ô trống)"
+    },
+    {
+     "addr": "J7",
+     "type": "text",
+     "value": "",
+     "display": "",
+     "number_format": "#,##0",
+     "formula": "=IF(I7=\"\",\"\",H7*I7)",
+     "refs": [
+      "試薬一覧!I7",
+      "試薬一覧!H7",
+      "試薬一覧!I7"
+     ]
+    },
+    {
+     "addr": "K7",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=ISBLANK(I7)",
+     "refs": [
+      "試薬一覧!I7"
+     ]
+    },
+    {
+     "addr": "L7",
+     "type": "text",
+     "value": "棚卸中（在庫数は空文字）",
+     "display": "棚卸中（在庫数は空文字）"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "2025110100000041",
+     "display": "2025110100000041"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 2025110100000040,
+     "display": "2025110100000040",
+     "number_format": "0",
+     "means": "gõ 2025110100000041 dạng số; Excel chỉ giữ 15 chữ số có nghĩa"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 4512345000042,
+     "display": "4512345000042",
+     "number_format": "0"
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "ｱｾﾄﾝ",
+     "display": "ｱｾﾄﾝ"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1.2,
+     "display": "1.20E+00",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 0.995,
+     "display": "99.50%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "H8",
+     "type": "number",
+     "value": 2400,
+     "display": "2,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I8",
+     "type": "empty",
+     "value": null,
+     "display": "",
+     "means": "ô trống thật"
+    },
+    {
+     "addr": "J8",
+     "type": "text",
+     "value": "",
+     "display": "",
+     "number_format": "#,##0",
+     "formula": "=IF(I8=\"\",\"\",H8*I8)",
+     "refs": [
+      "試薬一覧!I8",
+      "試薬一覧!H8",
+      "試薬一覧!I8"
+     ]
+    },
+    {
+     "addr": "K8",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=ISBLANK(I8)",
+     "refs": [
+      "試薬一覧!I8"
+     ]
+    },
+    {
+     "addr": "L8",
+     "type": "text",
+     "value": "在庫数は未入力（空セル）",
+     "display": "在庫数は未入力（空セル）"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "2025110100000058",
+     "display": "2025110100000058"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 2025110100000050,
+     "display": "2025110100000050",
+     "number_format": "0",
+     "means": "gõ 2025110100000058 dạng số; Excel chỉ giữ 15 chữ số có nghĩa"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 4512345000059,
+     "display": "4512345000059",
+     "number_format": "0"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "グルコース　",
+     "display": "グルコース　"
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 0.0001,
+     "display": "1.00E-04",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 0.9995,
+     "display": "99.95%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "H9",
+     "type": "number",
+     "value": 3100,
+     "display": "3,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I9",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J9",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=IF(I9=\"\",\"\",H9*I9)",
+     "refs": [
+      "試薬一覧!I9",
+      "試薬一覧!H9",
+      "試薬一覧!I9"
+     ]
+    },
+    {
+     "addr": "K9",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=ISBLANK(I9)",
+     "refs": [
+      "試薬一覧!I9"
+     ]
+    },
+    {
+     "addr": "L9",
+     "type": "text",
+     "value": "在庫なし",
+     "display": "在庫なし"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "2025110100000066",
+     "display": "2025110100000066"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 2025110100000060,
+     "display": "2025110100000060",
+     "number_format": "0",
+     "means": "gõ 2025110100000066 dạng số; Excel chỉ giữ 15 chữ số có nghĩa"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "4512345000066",
+     "display": "4512345000066"
+    },
+    {
+     "addr": "E10",
+     "type": "text",
+     "value": "ﾘﾝ酸緩衝液 pH7.4",
+     "display": "ﾘﾝ酸緩衝液 pH7.4"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 6e-06,
+     "display": "6.00E-06",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 0.9,
+     "display": "90.00%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "H10",
+     "type": "number",
+     "value": 5600,
+     "display": "5,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I10",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J10",
+     "type": "number",
+     "value": 22400,
+     "display": "22,400",
+     "number_format": "#,##0",
+     "formula": "=IF(I10=\"\",\"\",H10*I10)",
+     "refs": [
+      "試薬一覧!I10",
+      "試薬一覧!H10",
+      "試薬一覧!I10"
+     ]
+    },
+    {
+     "addr": "K10",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=ISBLANK(I10)",
+     "refs": [
+      "試薬一覧!I10"
+     ]
+    },
+    {
+     "addr": "L10",
+     "type": "text",
+     "value": "JANは文字で入力",
+     "display": "JANは文字で入力"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "2025110100000074",
+     "display": "2025110100000074"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 2025110100000070,
+     "display": "2025110100000070",
+     "number_format": "0",
+     "means": "gõ 2025110100000074 dạng số; Excel chỉ giữ 15 chữ số có nghĩa"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 4512345000073,
+     "display": "4512345000073",
+     "number_format": "0"
+    },
+    {
+     "addr": "E11",
+     "type": "text",
+     "value": "クエン酸",
+     "display": "クエン酸"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 0.1,
+     "display": "1.00E-01",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 0.995,
+     "display": "99.50%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "H11",
+     "type": "number",
+     "value": 1300,
+     "display": "1,300",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I11",
+     "type": "number",
+     "value": 7,
+     "display": "7",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J11",
+     "type": "number",
+     "value": 9100,
+     "display": "9,100",
+     "number_format": "#,##0",
+     "formula": "=IF(I11=\"\",\"\",H11*I11)",
+     "refs": [
+      "試薬一覧!I11",
+      "試薬一覧!H11",
+      "試薬一覧!I11"
+     ]
+    },
+    {
+     "addr": "K11",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=ISBLANK(I11)",
+     "refs": [
+      "試薬一覧!I11"
+     ]
+    },
+    {
+     "addr": "L11",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "調製記録",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "記録No",
+     "display": "記録No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "試薬A(L)",
+     "display": "試薬A(L)"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "試薬B(L)",
+     "display": "試薬B(L)"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "合計(L)",
+     "display": "合計(L)"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "規定量(L)",
+     "display": "規定量(L)"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "規定量と一致",
+     "display": "規定量と一致"
+    },
+    {
+     "addr": "G1",
+     "type": "text",
+     "value": "3等分(L)",
+     "display": "3等分(L)"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 0.1,
+     "display": "0.1"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 0.2,
+     "display": "0.2"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 0.30000000000000004,
+     "display": "0.3",
+     "formula": "=B2+C2",
+     "refs": [
+      "調製記録!B2",
+      "調製記録!C2"
+     ]
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 0.3,
+     "display": "0.3"
+    },
+    {
+     "addr": "F2",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=D2=E2",
+     "refs": [
+      "調製記録!D2",
+      "調製記録!E2"
+     ]
+    },
+    {
+     "addr": "G2",
+     "type": "number",
+     "value": 0.10000000000000002,
+     "display": "0.100",
+     "number_format": "0.000",
+     "formula": "=D2/3",
+     "refs": [
+      "調製記録!D2"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 0.25,
+     "display": "0.25"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 0.5,
+     "display": "0.5"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 0.75,
+     "display": "0.75",
+     "formula": "=B3+C3",
+     "refs": [
+      "調製記録!B3",
+      "調製記録!C3"
+     ]
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 0.75,
+     "display": "0.75"
+    },
+    {
+     "addr": "F3",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=D3=E3",
+     "refs": [
+      "調製記録!D3",
+      "調製記録!E3"
+     ]
+    },
+    {
+     "addr": "G3",
+     "type": "number",
+     "value": 0.25,
+     "display": "0.250",
+     "number_format": "0.000",
+     "formula": "=D3/3",
+     "refs": [
+      "調製記録!D3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 1.1,
+     "display": "1.1"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 2.2,
+     "display": "2.2"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 3.3000000000000003,
+     "display": "3.3",
+     "formula": "=B4+C4",
+     "refs": [
+      "調製記録!B4",
+      "調製記録!C4"
+     ]
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 3.3,
+     "display": "3.3"
+    },
+    {
+     "addr": "F4",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=D4=E4",
+     "refs": [
+      "調製記録!D4",
+      "調製記録!E4"
+     ]
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 1.1,
+     "display": "1.100",
+     "number_format": "0.000",
+     "formula": "=D4/3",
+     "refs": [
+      "調製記録!D4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 0.7,
+     "display": "0.7"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 0.1,
+     "display": "0.1"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 0.7999999999999999,
+     "display": "0.8",
+     "formula": "=B5+C5",
+     "refs": [
+      "調製記録!B5",
+      "調製記録!C5"
+     ]
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 0.8,
+     "display": "0.8"
+    },
+    {
+     "addr": "F5",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=D5=E5",
+     "refs": [
+      "調製記録!D5",
+      "調製記録!E5"
+     ]
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 0.26666666666666666,
+     "display": "0.267",
+     "number_format": "0.000",
+     "formula": "=D5/3",
+     "refs": [
+      "調製記録!D5"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "試薬一覧",
+   "range": "B4:L11",
+   "header_rows": 1,
+   "columns": [
+    "管理ID",
+    "管理ID(数値)",
+    "JANコード",
+    "品名",
+    "濃度(mol/L)",
+    "純度",
+    "単価",
+    "在庫数",
+    "在庫金額",
+    "未入力",
+    "備考"
+   ],
+   "data_rows": 7,
+   "title": "試薬マスタ",
+   "route": "DB",
+   "note": "C là số đã mất chữ số cuối (khác B); D10 là chữ; I7 là chuỗi rỗng, I8 là ô trống: J cho \"\" ở cả hai, K (ISBLANK) phân biệt"
+  },
+  {
+   "id": "T2",
+   "sheet": "調製記録",
+   "range": "A1:G5",
+   "header_rows": 1,
+   "columns": [
+    "記録No",
+    "試薬A(L)",
+    "試薬B(L)",
+    "合計(L)",
+    "規定量(L)",
+    "規定量と一致",
+    "3等分(L)"
+   ],
+   "data_rows": 4,
+   "title": "調製記録",
+   "route": "DB",
+   "note": "D2 = 0.30000000000000004, D4 = 3.3000000000000003, D5 = 0.7999999999999999 (General hiện 0.3 / 3.3 / 0.8); F (D=E) là TRUE trong Excel nhưng Python so float ra False ở cả 3 dòng; G hiện 3 số lẻ"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "試薬一覧",
+   "range": "B1:B2",
+   "kind": "title_note",
+   "route": "ignore",
+   "note": "tiêu đề + ngày cập nhật nằm trong chữ"
+  }
+ ],
+ "relations": [
+  {
+   "target": "試薬一覧!J5",
+   "meaning": "在庫金額 = 単価 × 在庫数 (trống nếu 在庫数 trống)",
+   "formula": "=IF(I5=\"\",\"\",H5*I5)",
+   "sources": [
+    "試薬一覧!I5",
+    "試薬一覧!H5",
+    "試薬一覧!I5"
+   ]
+  },
+  {
+   "target": "試薬一覧!J6",
+   "meaning": "在庫金額 = 単価 × 在庫数 (trống nếu 在庫数 trống)",
+   "formula": "=IF(I6=\"\",\"\",H6*I6)",
+   "sources": [
+    "試薬一覧!I6",
+    "試薬一覧!H6",
+    "試薬一覧!I6"
+   ]
+  },
+  {
+   "target": "試薬一覧!J7",
+   "meaning": "在庫金額 = 単価 × 在庫数 (trống nếu 在庫数 trống)",
+   "formula": "=IF(I7=\"\",\"\",H7*I7)",
+   "sources": [
+    "試薬一覧!I7",
+    "試薬一覧!H7",
+    "試薬一覧!I7"
+   ]
+  },
+  {
+   "target": "試薬一覧!J8",
+   "meaning": "在庫金額 = 単価 × 在庫数 (trống nếu 在庫数 trống)",
+   "formula": "=IF(I8=\"\",\"\",H8*I8)",
+   "sources": [
+    "試薬一覧!I8",
+    "試薬一覧!H8",
+    "試薬一覧!I8"
+   ]
+  },
+  {
+   "target": "試薬一覧!J9",
+   "meaning": "在庫金額 = 単価 × 在庫数 (trống nếu 在庫数 trống)",
+   "formula": "=IF(I9=\"\",\"\",H9*I9)",
+   "sources": [
+    "試薬一覧!I9",
+    "試薬一覧!H9",
+    "試薬一覧!I9"
+   ]
+  },
+  {
+   "target": "試薬一覧!J10",
+   "meaning": "在庫金額 = 単価 × 在庫数 (trống nếu 在庫数 trống)",
+   "formula": "=IF(I10=\"\",\"\",H10*I10)",
+   "sources": [
+    "試薬一覧!I10",
+    "試薬一覧!H10",
+    "試薬一覧!I10"
+   ]
+  },
+  {
+   "target": "試薬一覧!J11",
+   "meaning": "在庫金額 = 単価 × 在庫数 (trống nếu 在庫数 trống)",
+   "formula": "=IF(I11=\"\",\"\",H11*I11)",
+   "sources": [
+    "試薬一覧!I11",
+    "試薬一覧!H11",
+    "試薬一覧!I11"
+   ]
+  },
+  {
+   "target": "調製記録!D2",
+   "meaning": "合計 = A + B",
+   "formula": "=B2+C2",
+   "sources": [
+    "調製記録!B2",
+    "調製記録!C2"
+   ]
+  },
+  {
+   "target": "調製記録!F2",
+   "meaning": "so sánh: Excel coi 0.30000000000000004 = 0.3 (so 15 chữ số)",
+   "formula": "=D2=E2",
+   "sources": [
+    "調製記録!D2",
+    "調製記録!E2"
+   ]
+  },
+  {
+   "target": "調製記録!G2",
+   "meaning": "3等分 = 合計 / 3, hiển thị 3 số lẻ",
+   "formula": "=D2/3",
+   "sources": [
+    "調製記録!D2"
+   ]
+  },
+  {
+   "target": "調製記録!D3",
+   "meaning": "合計 = A + B",
+   "formula": "=B3+C3",
+   "sources": [
+    "調製記録!B3",
+    "調製記録!C3"
+   ]
+  },
+  {
+   "target": "調製記録!F3",
+   "meaning": "so sánh: Excel coi 0.30000000000000004 = 0.3 (so 15 chữ số)",
+   "formula": "=D3=E3",
+   "sources": [
+    "調製記録!D3",
+    "調製記録!E3"
+   ]
+  },
+  {
+   "target": "調製記録!G3",
+   "meaning": "3等分 = 合計 / 3, hiển thị 3 số lẻ",
+   "formula": "=D3/3",
+   "sources": [
+    "調製記録!D3"
+   ]
+  },
+  {
+   "target": "調製記録!D4",
+   "meaning": "合計 = A + B",
+   "formula": "=B4+C4",
+   "sources": [
+    "調製記録!B4",
+    "調製記録!C4"
+   ]
+  },
+  {
+   "target": "調製記録!F4",
+   "meaning": "so sánh: Excel coi 0.30000000000000004 = 0.3 (so 15 chữ số)",
+   "formula": "=D4=E4",
+   "sources": [
+    "調製記録!D4",
+    "調製記録!E4"
+   ]
+  },
+  {
+   "target": "調製記録!G4",
+   "meaning": "3等分 = 合計 / 3, hiển thị 3 số lẻ",
+   "formula": "=D4/3",
+   "sources": [
+    "調製記録!D4"
+   ]
+  },
+  {
+   "target": "調製記録!D5",
+   "meaning": "合計 = A + B",
+   "formula": "=B5+C5",
+   "sources": [
+    "調製記録!B5",
+    "調製記録!C5"
+   ]
+  },
+  {
+   "target": "調製記録!F5",
+   "meaning": "so sánh: Excel coi 0.30000000000000004 = 0.3 (so 15 chữ số)",
+   "formula": "=D5=E5",
+   "sources": [
+    "調製記録!D5",
+    "調製記録!E5"
+   ]
+  },
+  {
+   "target": "調製記録!G5",
+   "meaning": "3等分 = 合計 / 3, hiển thị 3 số lẻ",
+   "formula": "=D5/3",
+   "sources": [
+    "調製記録!D5"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

@@ -1,0 +1,571 @@
+{
+ "file": "D1_部門別予算実績_2026年度上期.xlsx",
+ "group": "Mixed",
+ "level": 1,
+ "level_rule": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+ "title": "部門別 予算実績表（2026年度上期）",
+ "description": "Bảng ngân sách – thực tế theo phòng ban, dán dạng GIÁ TRỊ từ hệ thống kế toán (không có công thức): 差異, 達成率 và dòng 合計 chỉ là số; quan hệ (合計 = cộng, 差異 = 予算 − 実績, 達成率 = 実績 ÷ 予算) chỉ có trong nhãn và các dòng ghi chú bên dưới. 合計 của cột 実績 gõ tay lệch 50,000 so với tổng các dòng.",
+ "route": "DB (bảng) + RAG (ghi chú)",
+ "features": [
+  "quan hệ không có công thức (chỉ qua nhãn / ghi chú)",
+  "dòng tổng gõ tay",
+  "tổng gõ tay lệch với cộng dòng",
+  "bảng + ghi chú trong 1 sheet",
+  "%"
+ ],
+ "tool_notes": [
+  "Không có công thức nào: 差異, 達成率 và dòng 合計 là số dán từ hệ thống kế toán. Mọi công cụ đọc ra số; quan hệ giữa các cột chỉ có trong nhãn (合計) và ghi chú A10:A13.",
+  "C8 (合計 実績, gõ tay) = 248,525,000 nhưng cộng C2:C7 = 248,475,000 (lệch 50,000). D8 khớp với B8 − C8 gõ tay, không khớp cộng D2:D7. Phép kiểm tất định 'cộng dòng = tổng' phải dựa vào nhãn để chạy, và phải gắn cờ chứ không tự sửa.",
+  "達成率 là số đã làm tròn 3 chữ số (0.966) hiển thị 96.6%: so sánh 実績 ÷ 予算 cần dung sai."
+ ],
+ "plan_days": [
+  "D5"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [],
+ "names": [],
+ "external_links": [],
+ "shared_formulas": [],
+ "sheets": [
+  {
+   "name": "予算実績",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "部門",
+     "display": "部門"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "差異",
+     "display": "差異"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "達成率",
+     "display": "達成率"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "営業部",
+     "display": "営業部"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 48000000,
+     "display": "48,000,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 46350000,
+     "display": "46,350,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 1650000,
+     "display": "1,650,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 0.966,
+     "display": "96.6%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "製造部",
+     "display": "製造部"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 126000000,
+     "display": "126,000,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 129870000,
+     "display": "129,870,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": -3870000,
+     "display": "-3,870,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 1.031,
+     "display": "103.1%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "技術部",
+     "display": "技術部"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 35500000,
+     "display": "35,500,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 33120000,
+     "display": "33,120,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 2380000,
+     "display": "2,380,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 0.933,
+     "display": "93.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "品質保証部",
+     "display": "品質保証部"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 12800000,
+     "display": "12,800,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 12410000,
+     "display": "12,410,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 390000,
+     "display": "390,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 0.97,
+     "display": "97.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "総務部",
+     "display": "総務部"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 9600000,
+     "display": "9,600,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 9985000,
+     "display": "9,985,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -385000,
+     "display": "-385,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 1.04,
+     "display": "104.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "情報システム部",
+     "display": "情報システム部"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 18200000,
+     "display": "18,200,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 16740000,
+     "display": "16,740,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 1460000,
+     "display": "1,460,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 0.92,
+     "display": "92.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 250100000,
+     "display": "250,100,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 248525000,
+     "display": "248,525,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 1575000,
+     "display": "1,575,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 0.994,
+     "display": "99.4%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "※本表は会計システムから値で貼り付けています（数式はありません）。",
+     "display": "※本表は会計システムから値で貼り付けています（数式はありません）。"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "※差異＝予算－実績（マイナスは予算超過）。",
+     "display": "※差異＝予算－実績（マイナスは予算超過）。"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "※達成率＝実績÷予算（小数第3位で四捨五入）。",
+     "display": "※達成率＝実績÷予算（小数第3位で四捨五入）。"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "※合計行は経理担当者が手入力しています。",
+     "display": "※合計行は経理担当者が手入力しています。"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "予算実績",
+   "range": "A1:E7",
+   "header_rows": 1,
+   "columns": [
+    "部門",
+    "予算",
+    "実績",
+    "差異",
+    "達成率"
+   ],
+   "data_rows": 6,
+   "title": "予算実績",
+   "route": "DB",
+   "note": "dòng 8 là tổng gõ tay"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "予算実績",
+   "range": "A8:E8",
+   "kind": "total",
+   "route": "DB",
+   "note": "tổng gõ tay; C8 lệch 50,000 so với cộng dòng"
+  },
+  {
+   "sheet": "予算実績",
+   "range": "A10:A13",
+   "kind": "note_text",
+   "route": "RAG",
+   "note": "ghi chú là nơi duy nhất nói quan hệ giữa các cột"
+  }
+ ],
+ "relations": [
+  {
+   "target": "予算実績!D2",
+   "sources": [
+    "予算実績!B2",
+    "予算実績!C2"
+   ],
+   "meaning": "差異 = 予算 − 実績 (theo ghi chú A11; ô là số dán)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true
+  },
+  {
+   "target": "予算実績!E2",
+   "sources": [
+    "予算実績!C2",
+    "予算実績!B2"
+   ],
+   "meaning": "達成率 = 実績 ÷ 予算 (theo ghi chú A12; số dán đã làm tròn 3 chữ số)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true,
+   "tolerance": 0.0005
+  },
+  {
+   "target": "予算実績!D3",
+   "sources": [
+    "予算実績!B3",
+    "予算実績!C3"
+   ],
+   "meaning": "差異 = 予算 − 実績 (theo ghi chú A11; ô là số dán)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true
+  },
+  {
+   "target": "予算実績!E3",
+   "sources": [
+    "予算実績!C3",
+    "予算実績!B3"
+   ],
+   "meaning": "達成率 = 実績 ÷ 予算 (theo ghi chú A12; số dán đã làm tròn 3 chữ số)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true,
+   "tolerance": 0.0005
+  },
+  {
+   "target": "予算実績!D4",
+   "sources": [
+    "予算実績!B4",
+    "予算実績!C4"
+   ],
+   "meaning": "差異 = 予算 − 実績 (theo ghi chú A11; ô là số dán)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true
+  },
+  {
+   "target": "予算実績!E4",
+   "sources": [
+    "予算実績!C4",
+    "予算実績!B4"
+   ],
+   "meaning": "達成率 = 実績 ÷ 予算 (theo ghi chú A12; số dán đã làm tròn 3 chữ số)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true,
+   "tolerance": 0.0005
+  },
+  {
+   "target": "予算実績!D5",
+   "sources": [
+    "予算実績!B5",
+    "予算実績!C5"
+   ],
+   "meaning": "差異 = 予算 − 実績 (theo ghi chú A11; ô là số dán)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true
+  },
+  {
+   "target": "予算実績!E5",
+   "sources": [
+    "予算実績!C5",
+    "予算実績!B5"
+   ],
+   "meaning": "達成率 = 実績 ÷ 予算 (theo ghi chú A12; số dán đã làm tròn 3 chữ số)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true,
+   "tolerance": 0.0005
+  },
+  {
+   "target": "予算実績!D6",
+   "sources": [
+    "予算実績!B6",
+    "予算実績!C6"
+   ],
+   "meaning": "差異 = 予算 − 実績 (theo ghi chú A11; ô là số dán)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true
+  },
+  {
+   "target": "予算実績!E6",
+   "sources": [
+    "予算実績!C6",
+    "予算実績!B6"
+   ],
+   "meaning": "達成率 = 実績 ÷ 予算 (theo ghi chú A12; số dán đã làm tròn 3 chữ số)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true,
+   "tolerance": 0.0005
+  },
+  {
+   "target": "予算実績!D7",
+   "sources": [
+    "予算実績!B7",
+    "予算実績!C7"
+   ],
+   "meaning": "差異 = 予算 − 実績 (theo ghi chú A11; ô là số dán)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true
+  },
+  {
+   "target": "予算実績!E7",
+   "sources": [
+    "予算実績!C7",
+    "予算実績!B7"
+   ],
+   "meaning": "達成率 = 実績 ÷ 予算 (theo ghi chú A12; số dán đã làm tròn 3 chữ số)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true,
+   "tolerance": 0.0005
+  },
+  {
+   "target": "予算実績!B8",
+   "sources": [
+    "予算実績!B2:B7"
+   ],
+   "meaning": "合計 予算 = cộng B2:B7 (chỉ qua nhãn 「合計」)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true
+  },
+  {
+   "target": "予算実績!C8",
+   "sources": [
+    "予算実績!C2:C7"
+   ],
+   "meaning": "合計 実績 = cộng C2:C7 (chỉ qua nhãn 「合計」) — KHÔNG khớp: gõ tay 248,525,000, cộng dòng 248,475,000",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": false,
+   "difference": {
+    "typed": 248525000,
+    "sum_of_rows": 248475000,
+    "diff": 50000
+   },
+   "expected_action": "gắn cờ cho người kiểm, không tự sửa"
+  },
+  {
+   "target": "予算実績!D8",
+   "sources": [
+    "予算実績!B8",
+    "予算実績!C8"
+   ],
+   "meaning": "合計 差異 = 合計予算 − 合計実績 (khớp với số gõ tay ở C8, không khớp với cộng D2:D7)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "holds": true,
+   "note": "cộng D2:D7 = 1,625,000"
+  }
+ ],
+ "table_relations": []
+}

@@ -1,0 +1,402 @@
+{
+ "file": "B4_拠点別売上_ずれた表.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "拠点別売上（表がA1にない）",
+ "description": "Bảng doanh thu (giả) bắt đầu ở E10 (9 dòng và 4 cột trống phía trên / bên trái), có 1 dòng trống và 1 cột trống nằm GIỮA bảng, ghi chú một ô ở A1, một ô lẻ ở Z60, và vùng định dạng kéo dài tới dòng 80.",
+ "route": "DB",
+ "features": [
+  "bảng bắt đầu ở E10",
+  "dòng trống giữa bảng",
+  "cột trống giữa bảng",
+  "ô lẻ ở xa bảng",
+  "vùng định dạng dài (used range)"
+ ],
+ "tool_notes": [],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "売上",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "※ 2025年度上期（単位：千円）",
+     "display": "※ 2025年度上期（単位：千円）"
+    },
+    {
+     "addr": "E10",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "F10",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "G10",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "I10",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "J10",
+     "type": "text",
+     "value": "7月",
+     "display": "7月"
+    },
+    {
+     "addr": "E11",
+     "type": "text",
+     "value": "札幌",
+     "display": "札幌"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 120,
+     "display": "120",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 135,
+     "display": "135",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I11",
+     "type": "number",
+     "value": 128,
+     "display": "128",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J11",
+     "type": "number",
+     "value": 140,
+     "display": "140",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E12",
+     "type": "text",
+     "value": "仙台",
+     "display": "仙台"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 98,
+     "display": "98",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G12",
+     "type": "number",
+     "value": 102,
+     "display": "102",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I12",
+     "type": "number",
+     "value": 110,
+     "display": "110",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J12",
+     "type": "number",
+     "value": 99,
+     "display": "99",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E14",
+     "type": "text",
+     "value": "東京",
+     "display": "東京"
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 310,
+     "display": "310",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G14",
+     "type": "number",
+     "value": 295,
+     "display": "295",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I14",
+     "type": "number",
+     "value": 330,
+     "display": "330",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J14",
+     "type": "number",
+     "value": 342,
+     "display": "342",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E15",
+     "type": "text",
+     "value": "名古屋",
+     "display": "名古屋"
+    },
+    {
+     "addr": "F15",
+     "type": "number",
+     "value": 150,
+     "display": "150",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G15",
+     "type": "number",
+     "value": 160,
+     "display": "160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I15",
+     "type": "number",
+     "value": 155,
+     "display": "155",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J15",
+     "type": "number",
+     "value": 162,
+     "display": "162",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E16",
+     "type": "text",
+     "value": "大阪",
+     "display": "大阪"
+    },
+    {
+     "addr": "F16",
+     "type": "number",
+     "value": 220,
+     "display": "220",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G16",
+     "type": "number",
+     "value": 231,
+     "display": "231",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I16",
+     "type": "number",
+     "value": 240,
+     "display": "240",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J16",
+     "type": "number",
+     "value": 236,
+     "display": "236",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E60",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "Z60",
+     "type": "text",
+     "value": "末尾メモ",
+     "display": "末尾メモ",
+     "means": "ô lẻ ở xa bảng"
+    },
+    {
+     "addr": "E61",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E62",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E63",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E64",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E65",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E66",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E67",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E68",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E69",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E70",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E71",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E72",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E73",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E74",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E75",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E76",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E77",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E78",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E79",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E80",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "売上",
+   "range": "E10:J16",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "4月",
+    "5月",
+    "6月",
+    "7月"
+   ],
+   "data_rows": 5,
+   "title": "拠点別売上",
+   "route": "DB",
+   "note": "bảng E10:J16, dòng 13 trống và cột H trống nằm giữa bảng; cột H là ranh giới nhóm 4–5月 / 6–7月"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": null
+}

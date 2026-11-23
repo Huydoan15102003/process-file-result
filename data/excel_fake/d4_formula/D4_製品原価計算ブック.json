@@ -1,0 +1,1182 @@
+{
+ "file": "D4_製品原価計算ブック.xlsx",
+ "group": "Mixed",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "製品原価計算ブック",
+ "description": "Sổ tính giá thành sản phẩm: 部品単価 (bảng tra cứu) → BOM (giao dịch) → 原価計算: chọn sản phẩm, FILTER lấy các dòng BOM (spill 2 cột), VLOOKUP đơn giá trên các dòng spill, 加工費 bằng LET, giá bán tham khảo bằng LAMBDA (LibreOffice không hỗ trợ), danh sách linh kiện SORT theo đơn giá; sheet 「計算ルール」 viết cùng quy tắc bằng chữ.",
+ "route": "DB (đơn giá, BOM) + Rules (cách tính) + RAG (quy tắc chữ)",
+ "features": [
+  "mảng động FILTER / SORT (spill nhiều cột)",
+  "LET",
+  "LAMBDA (LibreOffice không hỗ trợ)",
+  "bảng tra cứu → bảng giao dịch (VLOOKUP)",
+  "công thức tham chiếu ô trong vùng spill",
+  "data validation",
+  "quy tắc vừa ở dạng chữ vừa ở công thức"
+ ],
+ "tool_notes": [
+  "原価計算!A6 = FILTER(BOM!B2:C10,BOM!A2:A10=B3) spill A6:B10 (2 cột): openpyxl trả ArrayFormula(ref='A6:B10') ở A6, các ô khác trong vùng là giá trị thường; C6:C10 là VLOOKUP thường trỏ vào ô spill. Đổi B3 sang P-200 thì vùng spill đổi kích thước (4 dòng), các công thức C/D ở dòng 10 sẽ trỏ vào ô trống.",
+  "D15 = LAMBDA(x,ROUNDUP(x*1.4,-2))(D14): xlsxwriter ghi như mảng động (cm=\"1\"), openpyxl trả ArrayFormula(ref='D15'); giá trị lưu 24,800 đọc được ở data_only / pandas / calamine. LibreOffice 26.2 không hỗ trợ LAMBDA: ra Err:509 ở cả chế độ tính lại lẫn 'không tính lại' (công thức mảng luôn được tính khi mở).",
+  "D13 = LET(mat,D12,rate,0.35,…): LibreOffice tính đúng; openpyxl trả chuỗi có tiền tố _xlfn.LET / _xlpm.",
+  "F6 = SORT(部品単価!B2:C9,2,-1) spill F6:G13: là bản sắp xếp lại của bảng 部品単価, không phải dữ liệu mới; nhập cả sheet vào DB sẽ nhân đôi danh mục.",
+  "Quy tắc tính có ở 2 dạng: chữ (sheet 計算ルール) và công thức (D12–D15); hai dạng khớp nhau."
+ ],
+ "plan_days": [
+  "D4",
+  "D5"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [],
+ "names": [],
+ "external_links": [],
+ "shared_formulas": [],
+ "sheets": [
+  {
+   "name": "部品単価",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "部品コード",
+     "display": "部品コード"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "部品名",
+     "display": "部品名"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "PT-01",
+     "display": "PT-01"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "アルミフレーム",
+     "display": "アルミフレーム"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 1850,
+     "display": "1,850",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "PT-02",
+     "display": "PT-02"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "駆動モーター",
+     "display": "駆動モーター"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 6400,
+     "display": "6,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "PT-03",
+     "display": "PT-03"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "制御ユニット",
+     "display": "制御ユニット"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 9200,
+     "display": "9,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "PT-04",
+     "display": "PT-04"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "樹脂カバー",
+     "display": "樹脂カバー"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 720,
+     "display": "720",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "PT-05",
+     "display": "PT-05"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "ベアリング",
+     "display": "ベアリング"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 340,
+     "display": "340",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "PT-06",
+     "display": "PT-06"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "配線キット",
+     "display": "配線キット"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 480,
+     "display": "480",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "PT-07",
+     "display": "PT-07"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "センサー",
+     "display": "センサー"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 2650,
+     "display": "2,650",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "PT-08",
+     "display": "PT-08"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "固定金具",
+     "display": "固定金具"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 95,
+     "display": "95",
+     "number_format": "#,##0"
+    }
+   ]
+  },
+  {
+   "name": "BOM",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "製品",
+     "display": "製品"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "部品コード",
+     "display": "部品コード"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "員数",
+     "display": "員数"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "P-100",
+     "display": "P-100"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "PT-01",
+     "display": "PT-01"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "P-100",
+     "display": "P-100"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "PT-02",
+     "display": "PT-02"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "P-100",
+     "display": "P-100"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "PT-05",
+     "display": "PT-05"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "P-100",
+     "display": "P-100"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "PT-06",
+     "display": "PT-06"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "P-100",
+     "display": "P-100"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "PT-08",
+     "display": "PT-08"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "P-200",
+     "display": "P-200"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "PT-01",
+     "display": "PT-01"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 3,
+     "display": "3",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "P-200",
+     "display": "P-200"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "PT-03",
+     "display": "PT-03"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "P-200",
+     "display": "P-200"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "PT-04",
+     "display": "PT-04"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "P-200",
+     "display": "P-200"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "PT-07",
+     "display": "PT-07"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "number_format": "#,##0"
+    }
+   ]
+  },
+  {
+   "name": "原価計算",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [
+    {
+     "range": "B3",
+     "list": [
+      "P-100",
+      "P-200"
+     ]
+    }
+   ],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "製品原価計算",
+     "display": "製品原価計算"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "製品",
+     "display": "製品"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "P-100",
+     "display": "P-100"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "部品コード",
+     "display": "部品コード"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "員数",
+     "display": "員数"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "部品（単価の高い順）",
+     "display": "部品（単価の高い順）"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "PT-01",
+     "display": "PT-01",
+     "formula": "=_xlfn._xlws.FILTER(BOM!B2:C10,BOM!A2:A10=B3)",
+     "formula_as_shown_in_excel": "=FILTER(BOM!B2:C10,BOM!A2:A10=B3)",
+     "refs": [
+      "BOM!B2:C10",
+      "BOM!A2:A10",
+      "原価計算!B3"
+     ],
+     "dynamic_array": {
+      "spill_range": "A6:B10"
+     }
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1850,
+     "display": "1,850",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP(A6,部品単価!$A$2:$C$9,3,FALSE),0)",
+     "refs": [
+      "部品単価!A2:C9",
+      "原価計算!A6"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 3700,
+     "display": "3,700",
+     "number_format": "#,##0",
+     "formula": "=B6*C6",
+     "refs": [
+      "原価計算!B6",
+      "原価計算!C6"
+     ]
+    },
+    {
+     "addr": "F6",
+     "type": "text",
+     "value": "制御ユニット",
+     "display": "制御ユニット",
+     "formula": "=_xlfn._xlws.SORT(部品単価!B2:C9,2,-1)",
+     "formula_as_shown_in_excel": "=SORT(部品単価!B2:C9,2,-1)",
+     "refs": [
+      "部品単価!B2:C9"
+     ],
+     "dynamic_array": {
+      "spill_range": "F6:G13"
+     },
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 9200,
+     "display": "9,200",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "PT-02",
+     "display": "PT-02",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 6400,
+     "display": "6,400",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP(A7,部品単価!$A$2:$C$9,3,FALSE),0)",
+     "refs": [
+      "部品単価!A2:C9",
+      "原価計算!A7"
+     ]
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 6400,
+     "display": "6,400",
+     "number_format": "#,##0",
+     "formula": "=B7*C7",
+     "refs": [
+      "原価計算!B7",
+      "原価計算!C7"
+     ]
+    },
+    {
+     "addr": "F7",
+     "type": "text",
+     "value": "駆動モーター",
+     "display": "駆動モーター",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 6400,
+     "display": "6,400",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "PT-05",
+     "display": "PT-05",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 340,
+     "display": "340",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP(A8,部品単価!$A$2:$C$9,3,FALSE),0)",
+     "refs": [
+      "部品単価!A2:C9",
+      "原価計算!A8"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 1360,
+     "display": "1,360",
+     "number_format": "#,##0",
+     "formula": "=B8*C8",
+     "refs": [
+      "原価計算!B8",
+      "原価計算!C8"
+     ]
+    },
+    {
+     "addr": "F8",
+     "type": "text",
+     "value": "センサー",
+     "display": "センサー",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 2650,
+     "display": "2,650",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "PT-06",
+     "display": "PT-06",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 480,
+     "display": "480",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP(A9,部品単価!$A$2:$C$9,3,FALSE),0)",
+     "refs": [
+      "部品単価!A2:C9",
+      "原価計算!A9"
+     ]
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 480,
+     "display": "480",
+     "number_format": "#,##0",
+     "formula": "=B9*C9",
+     "refs": [
+      "原価計算!B9",
+      "原価計算!C9"
+     ]
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "アルミフレーム",
+     "display": "アルミフレーム",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 1850,
+     "display": "1,850",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "PT-08",
+     "display": "PT-08",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "spilled_from": "A6"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 95,
+     "display": "95",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP(A10,部品単価!$A$2:$C$9,3,FALSE),0)",
+     "refs": [
+      "部品単価!A2:C9",
+      "原価計算!A10"
+     ]
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 1140,
+     "display": "1,140",
+     "number_format": "#,##0",
+     "formula": "=B10*C10",
+     "refs": [
+      "原価計算!B10",
+      "原価計算!C10"
+     ]
+    },
+    {
+     "addr": "F10",
+     "type": "text",
+     "value": "樹脂カバー",
+     "display": "樹脂カバー",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 720,
+     "display": "720",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "text",
+     "value": "配線キット",
+     "display": "配線キット",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 480,
+     "display": "480",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "材料費",
+     "display": "材料費"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 13080,
+     "display": "13,080",
+     "number_format": "#,##0",
+     "formula": "=SUM(D6:D10)",
+     "refs": [
+      "原価計算!D6:D10"
+     ]
+    },
+    {
+     "addr": "F12",
+     "type": "text",
+     "value": "ベアリング",
+     "display": "ベアリング",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G12",
+     "type": "number",
+     "value": 340,
+     "display": "340",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "加工費",
+     "display": "加工費"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 4578,
+     "display": "4,578",
+     "number_format": "#,##0",
+     "formula": "=_xlfn.LET(_xlpm.mat,D12,_xlpm.rate,0.35,ROUND(_xlpm.mat*_xlpm.rate,0))",
+     "refs": [
+      "原価計算!D12"
+     ]
+    },
+    {
+     "addr": "F13",
+     "type": "text",
+     "value": "固定金具",
+     "display": "固定金具",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G13",
+     "type": "number",
+     "value": 95,
+     "display": "95",
+     "spilled_from": "F6",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "製造原価",
+     "display": "製造原価"
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 17658,
+     "display": "17,658",
+     "number_format": "#,##0",
+     "formula": "=D12+D13",
+     "refs": [
+      "原価計算!D12",
+      "原価計算!D13"
+     ]
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "販売価格の目安",
+     "display": "販売価格の目安"
+    },
+    {
+     "addr": "D15",
+     "type": "number",
+     "value": 24800,
+     "display": "24,800",
+     "number_format": "#,##0",
+     "formula": "=_xlfn.LAMBDA(_xlpm.x,ROUNDUP(_xlpm.x*1.4,-2))(D14)",
+     "refs": [
+      "原価計算!D14"
+     ],
+     "libreoffice_recalc_display": "Err:509",
+     "note": "LibreOffice 26.2 không hỗ trợ LAMBDA: tính lại ra Err:509; Excel 365 ra giá trị lưu"
+    }
+   ]
+  },
+  {
+   "name": "計算ルール",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "1. 材料費は、BOMの員数×部品単価の合計とします。",
+     "display": "1. 材料費は、BOMの員数×部品単価の合計とします。"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "2. 加工費は、材料費の35%とします（1円未満四捨五入）。",
+     "display": "2. 加工費は、材料費の35%とします（1円未満四捨五入）。"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "3. 製造原価＝材料費＋加工費。",
+     "display": "3. 製造原価＝材料費＋加工費。"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "4. 販売価格の目安は、製造原価×1.4を百円単位に切り上げた額とします。",
+     "display": "4. 販売価格の目安は、製造原価×1.4を百円単位に切り上げた額とします。"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "5. 部品単価は購買部が四半期ごとに見直します。",
+     "display": "5. 部品単価は購買部が四半期ごとに見直します。"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "部品単価",
+   "range": "A1:C9",
+   "header_rows": 1,
+   "columns": [
+    "部品コード",
+    "部品名",
+    "単価"
+   ],
+   "data_rows": 8,
+   "title": "部品単価",
+   "route": "DB",
+   "note": "bảng tra cứu"
+  },
+  {
+   "id": "T1",
+   "sheet": "BOM",
+   "range": "A1:C10",
+   "header_rows": 1,
+   "columns": [
+    "製品",
+    "部品コード",
+    "員数"
+   ],
+   "data_rows": 9,
+   "title": "BOM",
+   "route": "DB",
+   "note": ""
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "原価計算",
+   "range": "A5:D15",
+   "kind": "calculation",
+   "route": "Rules",
+   "note": "A6 spill (FILTER); D13 LET; D15 LAMBDA"
+  },
+  {
+   "sheet": "原価計算",
+   "range": "F5:G13",
+   "kind": "dynamic_array",
+   "route": "ignore",
+   "note": "bản sắp xếp lại của 部品単価 (không phải dữ liệu mới)"
+  },
+  {
+   "sheet": "計算ルール",
+   "range": "A1:A5",
+   "kind": "rule_text",
+   "route": "RAG",
+   "note": "cùng quy tắc với công thức D12–D15 của 原価計算"
+  }
+ ],
+ "relations": [
+  {
+   "target": "原価計算!A6",
+   "meaning": "FILTER: các dòng BOM của sản phẩm ở B3 (spill 2 cột)",
+   "formula": "=_xlfn._xlws.FILTER(BOM!B2:C10,BOM!A2:A10=B3)",
+   "sources": [
+    "BOM!B2:C10",
+    "BOM!A2:A10",
+    "原価計算!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "原価計算!C6",
+   "meaning": "単価 = 部品単価 から検索 (A6 là ô trong vùng spill)",
+   "formula": "=IFERROR(VLOOKUP(A6,部品単価!$A$2:$C$9,3,FALSE),0)",
+   "sources": [
+    "部品単価!A2:C9",
+    "原価計算!A6"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "原価計算!D6",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=B6*C6",
+   "sources": [
+    "原価計算!B6",
+    "原価計算!C6"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "原価計算!F6",
+   "meaning": "SORT 部品単価 theo đơn giá giảm dần (spill 2 cột)",
+   "formula": "=_xlfn._xlws.SORT(部品単価!B2:C9,2,-1)",
+   "sources": [
+    "部品単価!B2:C9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "原価計算!C7",
+   "meaning": "単価 = 部品単価 から検索 (A7 là ô trong vùng spill)",
+   "formula": "=IFERROR(VLOOKUP(A7,部品単価!$A$2:$C$9,3,FALSE),0)",
+   "sources": [
+    "部品単価!A2:C9",
+    "原価計算!A7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "原価計算!D7",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=B7*C7",
+   "sources": [
+    "原価計算!B7",
+    "原価計算!C7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "原価計算!C8",
+   "meaning": "単価 = 部品単価 から検索 (A8 là ô trong vùng spill)",
+   "formula": "=IFERROR(VLOOKUP(A8,部品単価!$A$2:$C$9,3,FALSE),0)",
+   "sources": [
+    "部品単価!A2:C9",
+    "原価計算!A8"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "原価計算!D8",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=B8*C8",
+   "sources": [
+    "原価計算!B8",
+    "原価計算!C8"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "原価計算!C9",
+   "meaning": "単価 = 部品単価 から検索 (A9 là ô trong vùng spill)",
+   "formula": "=IFERROR(VLOOKUP(A9,部品単価!$A$2:$C$9,3,FALSE),0)",
+   "sources": [
+    "部品単価!A2:C9",
+    "原価計算!A9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "原価計算!D9",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=B9*C9",
+   "sources": [
+    "原価計算!B9",
+    "原価計算!C9"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "原価計算!C10",
+   "meaning": "単価 = 部品単価 から検索 (A10 là ô trong vùng spill)",
+   "formula": "=IFERROR(VLOOKUP(A10,部品単価!$A$2:$C$9,3,FALSE),0)",
+   "sources": [
+    "部品単価!A2:C9",
+    "原価計算!A10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "原価計算!D10",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=B10*C10",
+   "sources": [
+    "原価計算!B10",
+    "原価計算!C10"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "原価計算!D12",
+   "meaning": "材料費 = Σ金額",
+   "formula": "=SUM(D6:D10)",
+   "sources": [
+    "原価計算!D6:D10"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "原価計算!D13",
+   "meaning": "加工費 = LET(mat=材料費, rate=0.35, ROUND(mat×rate,0))",
+   "formula": "=_xlfn.LET(_xlpm.mat,D12,_xlpm.rate,0.35,ROUND(_xlpm.mat*_xlpm.rate,0))",
+   "sources": [
+    "原価計算!D12"
+   ],
+   "dependency_depth": 5,
+   "formula_as_shown_in_excel": "=LET(mat,D12,rate,0.35,ROUND(mat*rate,0))"
+  },
+  {
+   "target": "原価計算!D14",
+   "meaning": "製造原価 = 材料費 + 加工費",
+   "formula": "=D12+D13",
+   "sources": [
+    "原価計算!D12",
+    "原価計算!D13"
+   ],
+   "dependency_depth": 6
+  },
+  {
+   "target": "原価計算!D15",
+   "meaning": "販売価格の目安 = LAMBDA(x, ROUNDUP(x×1.4, −2))(製造原価)",
+   "formula": "=_xlfn.LAMBDA(_xlpm.x,ROUNDUP(_xlpm.x*1.4,-2))(D14)",
+   "sources": [
+    "原価計算!D14"
+   ],
+   "dependency_depth": 7,
+   "formula_as_shown_in_excel": "=LAMBDA(x,ROUNDUP(x*1.4,-2))(D14)"
+  }
+ ],
+ "table_relations": [
+  {
+   "lookup_table": "部品単価!A1:C9",
+   "key": "部品コード",
+   "transaction_table": "BOM!A1:C10",
+   "key_column": "BOM!B2:B10",
+   "via": "FILTER (原価計算!A6) + VLOOKUP (原価計算!C6:C10)",
+   "looked_up": [
+    "単価"
+   ],
+   "unmatched_keys": []
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "raw_reply": "{\"tables\":[{\"sheet\":\"御見積書\",\"range\":\"A15:AI21\"},{\"sheet\":\"御見積書\",\"range\":\"A24:AJ25\"},{\"sheet\":\"御見積書\",\"range\":\"A28:AR63\"}]}",
+ "tables_found_complete": 3,
+ "tables_clean": 0,
+ "tables_expected": 5,
+ "flags": {
+  "uncovered_cells": 114,
+  "overlap_cells": 0
+ },
+ "seconds": 9.5
+}

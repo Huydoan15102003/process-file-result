@@ -1,0 +1,839 @@
+{
+ "file": "D2_配送料ルール.xlsm",
+ "group": "Mixed",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "配送料ルール",
+ "description": "Quy tắc phí giao hàng: bảng ma trận khu vực × khoảng cân nặng, sheet quy tắc viết bằng chữ, sheet ví dụ tính phí bằng công thức INDEX/MATCH/COUNTIF + IF (quy tắc vừa có ở dạng chữ vừa ở dạng công thức).",
+ "route": "DB (ma trận) + Rules (quy tắc, công thức)",
+ "features": [
+  "bảng ma trận (cross table)",
+  "header là khoảng giá trị (〜5kg)",
+  "dòng ẩn (cận trên)",
+  "named range",
+  "INDEX/MATCH/COUNTIF",
+  "IF lồng",
+  "bool",
+  "quy tắc dạng chữ",
+  "nhiều sheet"
+ ],
+ "named_ranges": [
+  {
+   "name": "送料_本体",
+   "refers_to": "送料表!$B$3:$E$8"
+  },
+  {
+   "name": "送料_地域",
+   "refers_to": "送料表!$A$3:$A$8"
+  },
+  {
+   "name": "送料_上限",
+   "refers_to": "送料表!$B$2:$E$2"
+  }
+ ],
+ "sheets": [
+  {
+   "name": "送料表",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [
+    2
+   ],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "地域＼重量",
+     "display": "地域＼重量"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "〜2kg",
+     "display": "〜2kg"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "〜5kg",
+     "display": "〜5kg"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "〜10kg",
+     "display": "〜10kg"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "〜20kg",
+     "display": "〜20kg"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "上限(kg)",
+     "display": "上限(kg)"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "北海道",
+     "display": "北海道"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1500,
+     "display": "1,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 1900,
+     "display": "1,900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 2600,
+     "display": "2,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "東北",
+     "display": "東北"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 900,
+     "display": "900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 1500,
+     "display": "1,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 2100,
+     "display": "2,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "関東",
+     "display": "関東"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 700,
+     "display": "700",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 900,
+     "display": "900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 1700,
+     "display": "1,700",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "中部",
+     "display": "中部"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 750,
+     "display": "750",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 950,
+     "display": "950",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 1250,
+     "display": "1,250",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 1800,
+     "display": "1,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "近畿",
+     "display": "近畿"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 800,
+     "display": "800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1000,
+     "display": "1,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 1350,
+     "display": "1,350",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 1900,
+     "display": "1,900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "九州",
+     "display": "九州"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 1000,
+     "display": "1,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 1250,
+     "display": "1,250",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 1650,
+     "display": "1,650",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 2300,
+     "display": "2,300",
+     "number_format": "#,##0"
+    }
+   ]
+  },
+  {
+   "name": "ルール",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "ルール",
+     "display": "ルール"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "送料は「送料表」の地域と重量（上限以下の最初の欄）で決まる。",
+     "display": "送料は「送料表」の地域と重量（上限以下の最初の欄）で決まる。"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "商品金額が10,000円以上の場合、送料は無料とする。",
+     "display": "商品金額が10,000円以上の場合、送料は無料とする。"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "離島への配送は、送料無料の場合も含めて1,000円を加算する。",
+     "display": "離島への配送は、送料無料の場合も含めて1,000円を加算する。"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "クール便は300円を加算する。",
+     "display": "クール便は300円を加算する。"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "20kgを超える荷物は個別見積りとする。",
+     "display": "20kgを超える荷物は個別見積りとする。"
+    }
+   ]
+  },
+  {
+   "name": "計算例",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "地域",
+     "display": "地域"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "重量(kg)",
+     "display": "重量(kg)"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "商品金額",
+     "display": "商品金額"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "クール便",
+     "display": "クール便"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "離島",
+     "display": "離島"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "送料",
+     "display": "送料"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "関東",
+     "display": "関東"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 3.5,
+     "display": "3.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 6800,
+     "display": "6,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D2",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "E2",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "F2",
+     "type": "number",
+     "value": 900,
+     "display": "900",
+     "number_format": "#,##0",
+     "formula": "=IF(C2>=10000,0,INDEX(送料_本体,MATCH(A2,送料_地域,0),COUNTIF(送料_上限,\"<\"&B2)+1))+IF(D2,300,0)+IF(E2,1000,0)",
+     "refs": [
+      "送料_本体",
+      "送料_地域",
+      "送料_上限",
+      "計算例!C2",
+      "計算例!A2",
+      "計算例!B2",
+      "計算例!D2",
+      "計算例!E2"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "北海道",
+     "display": "北海道"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 1.2,
+     "display": "1.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 12500,
+     "display": "12,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D3",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "E3",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "F3",
+     "type": "number",
+     "value": 300,
+     "display": "300",
+     "number_format": "#,##0",
+     "formula": "=IF(C3>=10000,0,INDEX(送料_本体,MATCH(A3,送料_地域,0),COUNTIF(送料_上限,\"<\"&B3)+1))+IF(D3,300,0)+IF(E3,1000,0)",
+     "refs": [
+      "送料_本体",
+      "送料_地域",
+      "送料_上限",
+      "計算例!C3",
+      "計算例!A3",
+      "計算例!B3",
+      "計算例!D3",
+      "計算例!E3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "九州",
+     "display": "九州"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 8,
+     "display": "8.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 4200,
+     "display": "4,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D4",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "E4",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 2950,
+     "display": "2,950",
+     "number_format": "#,##0",
+     "formula": "=IF(C4>=10000,0,INDEX(送料_本体,MATCH(A4,送料_地域,0),COUNTIF(送料_上限,\"<\"&B4)+1))+IF(D4,300,0)+IF(E4,1000,0)",
+     "refs": [
+      "送料_本体",
+      "送料_地域",
+      "送料_上限",
+      "計算例!C4",
+      "計算例!A4",
+      "計算例!B4",
+      "計算例!D4",
+      "計算例!E4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "近畿",
+     "display": "近畿"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 2,
+     "display": "2.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 9999,
+     "display": "9,999",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "E5",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 800,
+     "display": "800",
+     "number_format": "#,##0",
+     "formula": "=IF(C5>=10000,0,INDEX(送料_本体,MATCH(A5,送料_地域,0),COUNTIF(送料_上限,\"<\"&B5)+1))+IF(D5,300,0)+IF(E5,1000,0)",
+     "refs": [
+      "送料_本体",
+      "送料_地域",
+      "送料_上限",
+      "計算例!C5",
+      "計算例!A5",
+      "計算例!B5",
+      "計算例!D5",
+      "計算例!E5"
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "送料表",
+   "range": "A1:E8",
+   "header_rows": 1,
+   "columns": [
+    "地域",
+    "〜2kg",
+    "〜5kg",
+    "〜10kg",
+    "〜20kg"
+   ],
+   "data_rows": 6,
+   "title": "送料表",
+   "route": "DB",
+   "note": "bảng ma trận; dòng 2 ẩn chứa cận trên dùng cho công thức"
+  },
+  {
+   "id": "T1",
+   "sheet": "ルール",
+   "range": "A1:B6",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "ルール"
+   ],
+   "data_rows": 5,
+   "title": "配送ルール",
+   "route": "Rules",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "sheet": "計算例",
+   "range": "A1:F5",
+   "header_rows": 1,
+   "columns": [
+    "地域",
+    "重量(kg)",
+    "商品金額",
+    "クール便",
+    "離島",
+    "送料"
+   ],
+   "data_rows": 4,
+   "title": "計算例",
+   "route": "Rules",
+   "note": "cột F là công thức thể hiện quy tắc; B5 = 2kg đúng biên → cột 〜2kg"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": null,
+   "range": "VBA Module1.ShippingFee",
+   "kind": "vba_macro",
+   "route": "Rules",
+   "note": "quy tắc 'giao cuối tuần +500 yên' CHỈ có trong macro; các quy tắc khác trùng với sheet ルール / 計算例"
+  }
+ ],
+ "relations": [
+  {
+   "target": "計算例!F2",
+   "meaning": "送料 = 送料表(地域, 重量) / 1万円以上無料 + クール便 + 離島",
+   "formula": "=IF(C2>=10000,0,INDEX(送料_本体,MATCH(A2,送料_地域,0),COUNTIF(送料_上限,\"<\"&B2)+1))+IF(D2,300,0)+IF(E2,1000,0)",
+   "sources": [
+    "送料_本体",
+    "送料_地域",
+    "送料_上限",
+    "計算例!C2",
+    "計算例!A2",
+    "計算例!B2",
+    "計算例!D2",
+    "計算例!E2"
+   ]
+  },
+  {
+   "target": "計算例!F3",
+   "meaning": "送料 = 送料表(地域, 重量) / 1万円以上無料 + クール便 + 離島",
+   "formula": "=IF(C3>=10000,0,INDEX(送料_本体,MATCH(A3,送料_地域,0),COUNTIF(送料_上限,\"<\"&B3)+1))+IF(D3,300,0)+IF(E3,1000,0)",
+   "sources": [
+    "送料_本体",
+    "送料_地域",
+    "送料_上限",
+    "計算例!C3",
+    "計算例!A3",
+    "計算例!B3",
+    "計算例!D3",
+    "計算例!E3"
+   ]
+  },
+  {
+   "target": "計算例!F4",
+   "meaning": "送料 = 送料表(地域, 重量) / 1万円以上無料 + クール便 + 離島",
+   "formula": "=IF(C4>=10000,0,INDEX(送料_本体,MATCH(A4,送料_地域,0),COUNTIF(送料_上限,\"<\"&B4)+1))+IF(D4,300,0)+IF(E4,1000,0)",
+   "sources": [
+    "送料_本体",
+    "送料_地域",
+    "送料_上限",
+    "計算例!C4",
+    "計算例!A4",
+    "計算例!B4",
+    "計算例!D4",
+    "計算例!E4"
+   ]
+  },
+  {
+   "target": "計算例!F5",
+   "meaning": "送料 = 送料表(地域, 重量) / 1万円以上無料 + クール便 + 離島",
+   "formula": "=IF(C5>=10000,0,INDEX(送料_本体,MATCH(A5,送料_地域,0),COUNTIF(送料_上限,\"<\"&B5)+1))+IF(D5,300,0)+IF(E5,1000,0)",
+   "sources": [
+    "送料_本体",
+    "送料_地域",
+    "送料_上限",
+    "計算例!C5",
+    "計算例!A5",
+    "計算例!B5",
+    "計算例!D5",
+    "計算例!E5"
+   ]
+  }
+ ],
+ "vba_modules": [
+  {
+   "name": "Module1",
+   "type": "standard",
+   "source": "Attribute VB_Name = \"Module1\"\nOption Explicit\n\n' Shipping fee (fake data). Same rules as sheet 2 (rules text) and the formulas of sheet 3,\n' plus one rule that exists ONLY in this macro: weekend delivery adds 500 yen.\nPublic Function ShippingFee(region As String, weightKg As Double, amount As Long, _\n                            cool As Boolean, island As Boolean, weekend As Boolean) As Variant\n    Dim bounds As Variant, col As Long, i As Long, r As Variant, base As Long\n    If weightKg > 20 Then\n        ShippingFee = \"QUOTE\"          ' over 20 kg: individual quote\n        Exit Function\n    End If\n    bounds = Array(2, 5, 10, 20)\n    col = 0\n    For i = 0 To 3\n        If weightKg > bounds(i) Then col = i + 1\n    Next i\n    r = Application.Match(region, Worksheets(1).Range(\"A3:A8\"), 0)\n    If IsError(r) Then\n        ShippingFee = CVErr(xlErrNA)\n        Exit Function\n    End If\n    If amount >= 10000 Then\n        base = 0                       ' 10,000 yen or more: free\n    Else\n        base = Worksheets(1).Cells(2 + r, 2 + col).Value\n    End If\n    ShippingFee = base + IIf(cool, 300, 0) + IIf(island, 1000, 0) + IIf(weekend, 500, 0)\nEnd Function\n\nPublic Sub ShowRuleVersion()\n    MsgBox \"Shipping rules v2 (effective 2025-04-01)\"\nEnd Sub\n"
+  },
+  {
+   "name": "Sheet3",
+   "type": "document/class",
+   "source": "Attribute VB_Name = \"Sheet3\"\nAttribute VB_Base = \"0{00020820-0000-0000-C000-000000000046}\"\nAttribute VB_GlobalNameSpace = False\nAttribute VB_Creatable = False\nAttribute VB_PredeclaredId = True\nAttribute VB_Exposed = True\nAttribute VB_TemplateDerived = False\nAttribute VB_Customizable = True\n"
+  },
+  {
+   "name": "Sheet2",
+   "type": "document/class",
+   "source": "Attribute VB_Name = \"Sheet2\"\nAttribute VB_Base = \"0{00020820-0000-0000-C000-000000000046}\"\nAttribute VB_GlobalNameSpace = False\nAttribute VB_Creatable = False\nAttribute VB_PredeclaredId = True\nAttribute VB_Exposed = True\nAttribute VB_TemplateDerived = False\nAttribute VB_Customizable = True\n"
+  },
+  {
+   "name": "Sheet1",
+   "type": "document/class",
+   "source": "Attribute VB_Name = \"Sheet1\"\nAttribute VB_Base = \"0{00020820-0000-0000-C000-000000000046}\"\nAttribute VB_GlobalNameSpace = False\nAttribute VB_Creatable = False\nAttribute VB_PredeclaredId = True\nAttribute VB_Exposed = True\nAttribute VB_TemplateDerived = False\nAttribute VB_Customizable = True\n"
+  },
+  {
+   "name": "ThisWorkbook",
+   "type": "document/class",
+   "source": "Attribute VB_Name = \"ThisWorkbook\"\nAttribute VB_Base = \"0{00020820-0000-0000-C000-000000000046}\"\nAttribute VB_GlobalNameSpace = False\nAttribute VB_Creatable = False\nAttribute VB_PredeclaredId = True\nAttribute VB_Exposed = True\nAttribute VB_TemplateDerived = False\nAttribute VB_Customizable = True\n"
+  }
+ ],
+ "source_file": "D2_配送料ルール.xlsx",
+ "format": "xlsm (xlsx + VBA)",
+ "plan_days": [
+  "D2",
+  "D3"
+ ],
+ "format_notes": [
+  "Cùng nội dung ô với file gốc (dựng lại bằng chính hàm builder và xlsxwriter), thêm xl/vbaProject.bin.",
+  "vbaProject.bin do LibreOffice ghi (chế độ tương thích VBA, xuất module Basic thành VBA), sau đó gắn vào file bằng xlsxwriter add_vba_project; KHÔNG phải Excel ghi. Chưa mở được bằng Excel thật để kiểm macro chạy.",
+  "Module: ThisWorkbook, Sheet1–Sheet3 (module tài liệu, rỗng) và Module1 (hàm ShippingFee, Sub ShowRuleVersion). Mã nguồn đọc lại từ file (giải nén MS-OVBA) nằm ở `vba_modules`.",
+  "Macro chứa một quy tắc không có ở chỗ nào khác (giao cuối tuần +500 yên): công cụ chỉ đọc ô sẽ không thấy.",
+  "Hạn chế của bộ ghi LibreOffice đã thấy: ghi code page 0 trong dir stream (Excel thường ghi 932 / 1252); chữ không phải ASCII trong mã nguồn bị hỏng (chỉ giữ byte thấp), nên mã nguồn ở đây chỉ dùng ASCII; dòng 'Option VBASupport 1' bị bỏ; module tài liệu ThisWorkbook dùng VB_Base của worksheet (0{00020820-…}).",
+  "Không ô nào gọi ShippingFee: giá trị và công thức của ô không đổi so với file gốc.",
+  "workbook.xml có codeName=\"ThisWorkbook\" (xlsxwriter đặt khi gắn VBA)."
+ ],
+ "source_tool_notes": [
+  "Bảng ma trận: header cột là khoảng cân nặng (〜2kg …), header dòng là khu vực; muốn vào DB phải chuyển thành dạng dài (khu vực, cận trên, phí).",
+  "Dòng 2 (ẩn) chứa cận trên dạng số 2/5/10/20 mà công thức dùng; chữ 〜5kg chỉ để người đọc. Công cụ không báo dòng ẩn sẽ tưởng là một khu vực tên trống.",
+  "Quy tắc 'trên 10.000 yên miễn phí', 'đảo xa +1.000', 'hàng lạnh +300' có cả ở dạng chữ (sheet ルール) và trong công thức (sheet 計算例): chỉ đọc giá trị sẽ mất phần công thức.",
+  "Named range 送料_本体 / 送料_地域 / 送料_上限: chỉ openpyxl đọc được định nghĩa."
+ ],
+ "tool_notes": [
+  "openpyxl 3.1.5: mở được; sheet ['送料表', 'ルール', '計算例'].",
+  "python-calamine 0.9.1: mở được; sheet ['送料表', 'ルール', '計算例'].",
+  "xlrd: lỗi XLRDError: Excel xlsx file; not supported.",
+  "pandas 3.1.1 engine=openpyxl: đọc được 3 sheet (kích thước [(8, 5), (6, 2), (5, 6)]); không báo sheet ẩn.",
+  "pandas 3.1.1 engine=calamine: đọc được 3 sheet (kích thước [(8, 5), (6, 2), (5, 6)]); không báo sheet ẩn.",
+  "pandas engine=xlrd: lỗi XLRDError: Excel xlsx file; not supported.",
+  "Ô 計算例!D2 (bool): openpyxl False; calamine False.",
+  "openpyxl keep_vba=True: giữ phần VBA để ghi lại (True), nhưng không đọc / giải mã mã nguồn macro; keep_vba=False sẽ bỏ macro khi lưu.",
+  "pandas / python-calamine: chỉ đọc ô, không có API đọc macro. Muốn lấy mã nguồn cần đọc xl/vbaProject.bin (OLE + nén MS-OVBA), vd oletools/olevba hoặc hàm vba_modules() trong script này."
+ ]
+}

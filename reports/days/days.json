@@ -1,0 +1,551 @@
+{
+ "updated": "2026-11-23",
+ "days": [
+  {
+   "id": "D1",
+   "title": "Bộ dữ liệu test và đáp án",
+   "goal": "Tạo dữ liệu có đáp án để các ngày sau chấm tự động.",
+   "status": "xong",
+   "date": "2026-11-19",
+   "summary": "Đã tạo xong bộ dữ liệu: 77 file Excel (.xlsx), 56 PDF xuất từ Excel, 168 bản scan giả lập, 15 PDF phân loại. Đây là dữ liệu giả do agent tạo, holdout để riêng.",
+   "view": "",
+   "items": [
+    {
+     "id": "d1a",
+     "kind": "tool",
+     "name": "Bộ file Excel",
+     "version": "",
+     "reader": "",
+     "verdict": "tốt",
+     "comment": "Mỗi file có <file>.json đáp án ghi cùng lúc với file; mở từng file bằng LibreOffice, tính lại công thức, so từng ô với đáp án; script --check đều qua.",
+     "marks": [
+      {
+       "flag": "ok",
+       "text": "Đáp án ghi cùng lúc với file nên không lệch nhau",
+       "link": ""
+      },
+      {
+       "flag": "warn",
+       "text": "Phần tay khai (bảng / vùng / quan hệ) vẫn có thể sai; chỉ giá trị ô đã được máy kiểm",
+       "link": ""
+      }
+     ]
+    },
+    {
+     "id": "d1b",
+     "kind": "tool",
+     "name": "PDF và bản scan",
+     "version": "",
+     "reader": "",
+     "verdict": "lưu ý",
+     "comment": "56 PDF native, 168 bản scan giả lập ở 3 mức nhiễu (light / medium / heavy), 15 PDF phân loại 64 trang.",
+     "marks": [
+      {
+       "flag": "warn",
+       "text": "Bản scan là giả lập (nghiêng, nhiễu, nén JPEG); nên in và scan thật vài file khi tới D7",
+       "link": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "title": "Excel cơ bản: giá trị, kiểu dữ liệu, sheet",
+   "goal": "Đo openpyxl, pandas, python-calamine đọc đúng giá trị và kiểu trên file Excel cơ bản.",
+   "status": "xong",
+   "date": "2026-11-20",
+   "summary": "Đọc Excel cơ bản: cả 3 thư viện đọc đúng gần hết (openpyxl 99,6%, calamine 100%). Khác nhau ở ngày kiểu Nhật (令和), vị trí ô. Tốt nhất là kết hợp: giá trị từ python-calamine, công thức và ô ẩn từ openpyxl.",
+   "view": "d2",
+   "items": [
+    {
+     "id": "d2a",
+     "kind": "tool",
+     "name": "openpyxl",
+     "version": "3.1.5",
+     "reader": "openpyxl",
+     "verdict": "lưu ý",
+     "comment": "Đọc đúng gần như mọi ô, giữ nguyên ô lỗi (#N/A…). Lỗi duy nhất ở phạm vi chính: ngày có định dạng 令和 dựng sẵn (mã 58) bị trả thành số seri.",
+     "marks": [
+      {
+       "flag": "bad",
+       "text": "12 ô ngày 令和 ra số seri (ví dụ E5 trả 45523, đáng lẽ 2024-08-19)",
+       "link": "#D2/B2_顧客リスト~d2"
+      }
+     ]
+    },
+    {
+     "id": "d2b",
+     "kind": "tool",
+     "name": "pandas + openpyxl",
+     "version": "3.1.1",
+     "reader": "pandas+openpyxl",
+     "verdict": "lưu ý",
+     "comment": "Kết quả giống openpyxl vì dùng chính nó. Chậm nhất trong 5 cách. Không có thông tin sheet ẩn / dòng ẩn / cột ẩn vì DataFrame không chứa.",
+     "marks": [
+      {
+       "flag": "bad",
+       "text": "Cùng 12 ô ngày 令和 ra số seri",
+       "link": "#D2/B2_顧客リスト~d2"
+      },
+      {
+       "flag": "warn",
+       "text": "Không cho biết sheet / dòng / cột ẩn",
+       "link": ""
+      }
+     ]
+    },
+    {
+     "id": "d2c",
+     "kind": "tool",
+     "name": "pandas + calamine",
+     "version": "0.9.1",
+     "reader": "pandas+calamine",
+     "verdict": "tốt",
+     "comment": "Đúng cả 2.928 ô ở phạm vi chính, kể cả ngày 令和. Nhanh gấp khoảng 3 lần pandas + openpyxl. Nhắc: ô lỗi và chữ như \"NA\" có thể bị đổi thành rỗng (đã thấy ở bộ bẫy, ngoài phạm vi trang này).",
+     "marks": [
+      {
+       "flag": "ok",
+       "text": "Ngày 令和 đúng",
+       "link": ""
+      },
+      {
+       "flag": "warn",
+       "text": "Ô lỗi (#N/A) không còn là lỗi sau khi qua pandas",
+       "link": ""
+      }
+     ]
+    },
+    {
+     "id": "d2d",
+     "kind": "tool",
+     "name": "python-calamine (skip_empty_area=False)",
+     "version": "0.9.1",
+     "reader": "python-calamine",
+     "verdict": "tốt",
+     "comment": "Đọc thẳng bằng python-calamine, đặt skip_empty_area=False để giữ địa chỉ ô. Đúng cả 2.928 ô và nhanh nhất (0,17 ms trung vị).",
+     "marks": [
+      {
+       "flag": "ok",
+       "text": "Địa chỉ ô giữ nguyên khi đặt skip_empty_area=False",
+       "link": ""
+      },
+      {
+       "flag": "star",
+       "text": "Ứng viên mạnh nhất cho lớp đọc ô cơ bản (nhanh, chính xác)",
+       "link": ""
+      }
+     ]
+    },
+    {
+     "id": "d2e",
+     "kind": "tool",
+     "name": "python-calamine (mặc định)",
+     "version": "0.9.1",
+     "reader": "python-calamine (mặc định)",
+     "verdict": "lỗi",
+     "comment": "Dùng to_python() mặc định: bỏ dòng / cột trống ở đầu sheet nên mọi địa chỉ bị lệch khi bảng không bắt đầu ở A1. Giá trị đúng nhưng nằm sai chỗ.",
+     "marks": [
+      {
+       "flag": "bad",
+       "text": "82 ô lệch địa chỉ ở 1 file (B2_試薬マスタ: cột A trống, dữ liệu bắt đầu ở cột B)",
+       "link": "#D2/B2_試薬マスタ~d2"
+      },
+      {
+       "flag": "warn",
+       "text": "Phải đặt skip_empty_area=False, nếu không cả đáp án đúng cũng sai chỗ",
+       "link": ""
+      }
+     ]
+    },
+    {
+     "id": "x1795159255093",
+     "kind": "tool",
+     "name": "Công cụ mới",
+     "version": "",
+     "reader": "",
+     "verdict": "chưa đo",
+     "comment": "",
+     "marks": []
+    },
+    {
+     "id": "x1795159255916",
+     "kind": "tool",
+     "name": "Công cụ mới",
+     "version": "",
+     "reader": "",
+     "verdict": "chưa đo",
+     "comment": "",
+     "marks": []
+    }
+   ],
+   "takeaways": {
+    "use": [
+     "Lấy giá trị ô bằng python-calamine (đặt skip_empty_area=False): đúng 100% ở phạm vi này, nhanh nhất (khoảng 15 lần so với openpyxl).",
+     "Dùng openpyxl khi cần công thức, ô gộp, định dạng số, vùng in. Các thứ này calamine không có."
+    ],
+    "care": [
+     "openpyxl trả số seri thay vì ngày với định dạng 令和: sai 12 trên 24 ô ngày kiểu Nhật.",
+     "python-calamine gọi to_python() mặc định sẽ làm lệch toạ độ ô khi bảng không bắt đầu ở A1.",
+     "pandas bỏ mất thông tin sheet ẩn, dòng / cột ẩn, và (đo ở phần mở rộng) ô lỗi như #N/A."
+    ],
+    "next": [
+     "Nếu dùng openpyxl: tự đổi số seri thành ngày khi định dạng ô là ngày, hoặc lấy giá trị từ calamine.",
+     "Chuyển sang D3: thử cùng ba bộ đọc trên file nhiều ô gộp / nhiều bảng.",
+     "Đo trên file giả tự tạo."
+    ]
+   },
+   "matrix": "live",
+   "stories": [
+    {
+     "title": "openpyxl trả số seri thay vì ngày",
+     "tools": "openpyxl, pandas + openpyxl",
+     "excel": "令和6年8月19日 (ô E5)",
+     "expected": "2024-08-19",
+     "got": "45523",
+     "why": "Excel lưu ngày là một con số (số ngày tính từ 1900). Muốn hiện thành ngày, thư viện phải biết định dạng của ô là ngày. openpyxl không nhận ra định dạng dựng sẵn mã 58 (ngày 令和 của Excel Nhật), nên trả nguyên con số.",
+     "fix": "Lấy giá trị bằng calamine, hoặc tự đổi số seri thành ngày khi định dạng ô là ngày.",
+     "link": "#D2/B2_顧客リスト~d2"
+    },
+    {
+     "title": "python-calamine (mặc định) đọc đúng giá trị nhưng sai chỗ",
+     "tools": "python-calamine với to_python() mặc định",
+     "excel": "管理ID (ô B4)",
+     "expected": "B4 = 管理ID",
+     "got": "B4 = 管理ID(数値) (giá trị của ô C4)",
+     "why": "Bảng này bắt đầu ở cột B (cột A trống). Mặc định calamine bỏ phần trống ở đầu sheet nên mọi toạ độ lùi một cột: giá trị vẫn đúng nhưng nằm ở ô khác. Ai tra theo toạ độ sẽ lấy nhầm.",
+     "fix": "Đặt skip_empty_area=False để giữ toạ độ.",
+     "link": "#D2/B2_試薬マスタ~d2"
+    }
+   ],
+   "ranking": [
+    {
+     "name": "calamine + openpyxl",
+     "sub": "kết hợp: giá trị từ calamine, phần còn lại từ openpyxl",
+     "score": 100,
+     "level": "Tốt",
+     "best": true,
+     "does": "Đúng mọi ô (2.928/2.928); thêm công thức (1.377/1.377), dòng/cột ẩn (21/21), sheet ẩn (6/6); tự gắn cờ 12/12 ngày openpyxl sai, 0 cờ thừa.",
+     "not": "Không có tên định dạng ngày kiểu Nhật (14 ô); chạy hai thư viện."
+    },
+    {
+     "name": "python-calamine",
+     "sub": "đặt skip_empty_area=False",
+     "score": 100,
+     "level": "Tốt",
+     "best": false,
+     "does": "Đọc đúng mọi ô (2.928/2.928), nhanh nhất.",
+     "not": "Không có công thức, định dạng, vùng in."
+    },
+    {
+     "name": "pandas + calamine",
+     "sub": "",
+     "score": 100,
+     "level": "Tốt",
+     "does": "Đọc đúng mọi ô, nhanh.",
+     "not": "Ô lỗi (#N/A) và sheet/dòng ẩn bị mất qua pandas.",
+     "best": false
+    },
+    {
+     "name": "openpyxl",
+     "sub": "",
+     "score": 99.6,
+     "level": "Khá",
+     "does": "Đúng 2.916/2.928 ô; có công thức, ô gộp, định dạng, vùng in.",
+     "not": "12 ngày kiểu Nhật (令和) ra số seri.",
+     "best": false
+    },
+    {
+     "name": "pandas + openpyxl",
+     "sub": "",
+     "score": 99.6,
+     "level": "Khá",
+     "does": "Như openpyxl, ra bảng DataFrame tiện dùng.",
+     "not": "Sai 12 ngày 令和, chậm nhất, mất thông tin ẩn.",
+     "best": false
+    },
+    {
+     "name": "python-calamine",
+     "sub": "cách gọi mặc định",
+     "score": 97.2,
+     "level": "Kém",
+     "does": "Giá trị đúng.",
+     "not": "Bảng không bắt đầu ở A1 thì cả bảng lệch vị trí (82 ô sai chỗ).",
+     "best": false
+    }
+   ],
+   "best": "calamine + openpyxl (giá trị từ python-calamine với skip_empty_area=False, công thức và ô ẩn từ openpyxl)"
+  },
+  {
+   "id": "D3",
+   "title": "Excel phức tạp: ô gộp, nhiều bảng, header nhiều cấp",
+   "goal": "Đo khả năng giữ cấu trúc ô gộp và tách nhiều bảng trong một sheet.",
+   "status": "xong",
+   "date": "2026-11-23",
+   "summary": "Excel phức tạp (13 file thử nghiệm, 935 vùng gộp, 29 bảng; mỗi cách chạy 1 lần): lấy nội dung đạt, chia bảng đạt một phần. Nội dung: calamine + openpyxl đọc đủ, ô 771/771, ô gộp 787/787, vùng gộp 935/935, comment 4/4. Chia bảng: ks-xlsx-parser tốt nhất, 21/29 bảng sạch (coi cả sheet là một bảng: 9/29); bảng đứng riêng hoặc xếp dọc tìm đúng vùng 17/19, hai bảng đặt cạnh nhau theo chiều ngang chỉ 2/10 (bị gộp): chỗ này cần người duyệt. Các công cụ đọc của ngày 2 (calamine, openpyxl, pandas) đọc đủ chữ nhưng không chia được bảng (9/29); pandas còn không trả ô gộp và comment.",
+   "view": "d3",
+   "items": [],
+   "takeaways": {
+    "use": [
+     "Lấy nội dung bằng calamine + openpyxl: ô 771/771, ô gộp 787/787, vùng gộp 935/935, comment 4/4.",
+     "Chia bảng bằng ks-xlsx-parser: 21/29 bảng sạch (mốc cả sheet một bảng: 9/29); bảng đứng riêng hoặc xếp dọc 17/19.",
+     "docling là phương án thay thế: 19/29 bảng sạch, không có địa chỉ ô."
+    ],
+    "care": [
+     "Hai bảng đặt cạnh nhau theo chiều ngang (không cột trống giữa): chỉ 2/10 được tách, ks gộp thành một khối (ví dụ B8:F20 và G8:J20 thành A8:J20). Cần người duyệt.",
+     "Công cụ làm được ở ngày 2 nhưng ngày 3 không làm được: chia bảng (calamine, openpyxl, pandas đều 9/29, bằng mốc coi cả sheet là một bảng); pandas không trả vùng ô gộp và comment (0/4); python-calamine dùng riêng không đọc comment (0/4).",
+     "Mỗi cách chạy 1 lần; chênh 1-3 bảng không đủ để xếp hạng."
+    ],
+    "next": []
+   },
+   "matrix": [
+    {
+     "label": "Chữ trong ô",
+     "hint": "771 ô",
+     "cells": [
+      [
+       "ok",
+       "771/771"
+      ],
+      [
+       "ok",
+       "771/771"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "ok",
+       "771/771"
+      ]
+     ]
+    },
+    {
+     "label": "Chữ trong ô gộp",
+     "hint": "787 ô trong vùng gộp",
+     "cells": [
+      [
+       "ok",
+       "787/787"
+      ],
+      [
+       "ok",
+       "787/787"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "ok",
+       "787/787"
+      ]
+     ]
+    },
+    {
+     "label": "Vùng ô gộp (cấu trúc)",
+     "hint": "935 vùng",
+     "cells": [
+      [
+       "ok",
+       "935/935"
+      ],
+      [
+       "bad",
+       "không trả"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "bad",
+       "không có"
+      ]
+     ]
+    },
+    {
+     "label": "Chữ trong comment",
+     "hint": "4 comment",
+     "cells": [
+      [
+       "ok",
+       "4/4"
+      ],
+      [
+       "bad",
+       "0/4"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "bad",
+       "0/4"
+      ]
+     ]
+    },
+    {
+     "label": "Tách bảng sạch",
+     "hint": "29 bảng; coi cả sheet là 1 bảng được 9",
+     "cells": [
+      [
+       "bad",
+       "9/29",
+       "bằng mốc"
+      ],
+      [
+       "bad",
+       "9/29",
+       "bằng mốc"
+      ],
+      [
+       "ok",
+       "21/29",
+       "tìm đủ 29; 19/29 khi so địa chỉ vùng"
+      ],
+      [
+       "ok",
+       "19/29",
+       "tìm đủ 27"
+      ]
+     ]
+    },
+    {
+     "label": "Tốc độ",
+     "hint": "trung vị / file",
+     "cells": [
+      [
+       "na",
+       "0,02 s"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       "0,3 s"
+      ],
+      [
+       "na",
+       "2,2 s"
+      ]
+     ]
+    }
+   ],
+   "matrix_cols": [
+    "calamine + openpyxl",
+    "pandas",
+    "ks-xlsx-parser",
+    "docling"
+   ],
+   "stories": [
+    {
+     "title": "Hai bảng đặt cạnh nhau theo chiều ngang bị gộp",
+     "tools": "ks-xlsx-parser, docling",
+     "excel": "C4_設備定期点検見積書: bảng 作業費 (B8:F20) và bảng 部品費 (G8:J20) liền nhau, không cột trống; mỗi bảng có bộ tiêu đề riêng và hàng 合計（税込）riêng (F20 và J20). B4_生徒名簿_部活動: danh sách học sinh (A3:E15) và bảng câu lạc bộ (F3:H9) liền nhau",
+     "expected": "2 bảng tách riêng",
+     "got": "ks trả một khối A8:J20 (C4) và A1:H15 (B4); docling cũng đưa hai bảng của C4 vào một bảng. Cả bộ ghép: bảng cạnh nhau ngang chỉ 2/10 sạch, bảng còn lại 17/19",
+     "why": "Excel chỉ lưu ô, không lưu 'đây là bảng'. Giữa hai bảng không có cột trống, hàng tiêu đề và hàng tổng nằm cùng dòng nên công cụ coi là một khối.",
+     "fix": "Người duyệt kiểm các khối lớn; không giải bằng luật viết tay theo bố cục.",
+     "link": ""
+    },
+    {
+     "title": "Công cụ đọc của ngày 2 không chia được bảng",
+     "tools": "calamine, openpyxl, pandas",
+     "excel": "29 bảng trên 13 file: nhiều file có 2-5 bảng trên cùng một sheet",
+     "expected": "mỗi bảng tách riêng (làm được ở ngày 2: đọc đúng giá trị từng ô)",
+     "got": "đọc đủ chữ (771/771) nhưng coi cả sheet là một bảng: 9/29 sạch. pandas không trả vùng ô gộp và comment 0/4; python-calamine dùng riêng comment 0/4",
+     "why": "Các công cụ đọc ô chỉ trả ô; pandas coi mỗi sheet là một DataFrame, không có khái niệm bảng.",
+     "fix": "Ghép calamine + openpyxl (nội dung) với ks-xlsx-parser (chia bảng).",
+     "link": ""
+    },
+    {
+     "title": "Thang chấm lần đầu chấm sai",
+     "tools": "thang chấm bảng lần đầu",
+     "excel": "29 bảng: tên cột nhiều tầng, ô gộp, cột chung như 単価 / 小計 / 合計",
+     "expected": "đáp án hoàn hảo (đúng vùng từng bảng) đạt 29/29",
+     "got": "thang cũ chỉ 14/29 sạch (19/29 tìm đủ); sau khi sửa đạt 29/29 sạch và 29/29 tìm đủ",
+     "why": "Ba lỗi của thang: tên cột nhiều tầng ghép bằng '/' không có trong file; giá trị đáp án đã điền xuống ô gộp; tên cột chung bị tính là 'lẫn bảng khác'.",
+     "fix": "Viết lại thang (phụ lục 7 của rubric), kiểm bằng đáp án hoàn hảo (29/29), chấm lại mọi công cụ từ đầu ra đã lưu; kết luận cũ 'tốt nhất 10/29' bỏ.",
+     "link": ""
+    }
+   ],
+   "best": "Lấy nội dung bằng calamine + openpyxl; chia bảng bằng ks-xlsx-parser (21/29 sạch; bảng cạnh nhau ngang chỉ 2/10, cần người duyệt); docling là phương án thay thế.",
+   "note": "Mỗi cách chạy 1 lần; chênh vài bảng không đủ kết luận. Thang chấm bảng đã sửa sau lần đo đầu (đáp án hoàn hảo của thang cũ chỉ được 14/29); tiêu chí viết trước: reports/d3_complex_rubric.md phụ lục 7, 8, 9."
+  },
+  {
+   "id": "D4",
+   "title": "Công thức: công thức gốc, giá trị lưu, tính lại",
+   "goal": "Đo việc lấy công thức, giá trị lưu và kết quả tính lại.",
+   "status": "chưa",
+   "date": "",
+   "summary": "",
+   "view": "",
+   "items": []
+  },
+  {
+   "id": "D5",
+   "title": "Quan hệ giữa ô, bảng, sheet",
+   "goal": "Đo việc phát hiện tham chiếu giữa ô, bảng, sheet.",
+   "status": "chưa",
+   "date": "",
+   "summary": "",
+   "view": "",
+   "items": []
+  },
+  {
+   "id": "D6",
+   "title": "PDF có lớp chữ",
+   "goal": "Đo công cụ đọc PDF có lớp chữ.",
+   "status": "chưa",
+   "date": "",
+   "summary": "",
+   "view": "",
+   "items": []
+  },
+  {
+   "id": "D7",
+   "title": "PDF scan",
+   "goal": "Đo OCR trên bản scan.",
+   "status": "chưa",
+   "date": "",
+   "summary": "",
+   "view": "",
+   "items": []
+  },
+  {
+   "id": "D8",
+   "title": "Bộ ba Excel / PDF / scan",
+   "goal": "So cùng một nội dung qua ba dạng.",
+   "status": "chưa",
+   "date": "",
+   "summary": "",
+   "view": "",
+   "items": []
+  },
+  {
+   "id": "D9",
+   "title": "Phân loại PDF",
+   "goal": "Phân loại từng trang PDF (native, scan, trống…).",
+   "status": "chưa",
+   "date": "",
+   "summary": "",
+   "view": "",
+   "items": []
+  },
+  {
+   "id": "D10",
+   "title": "Tổng hợp",
+   "goal": "Tổng hợp kết quả D2–D9 cho báo cáo.",
+   "status": "chưa",
+   "date": "",
+   "summary": "",
+   "view": "",
+   "items": []
+  }
+ ]
+}

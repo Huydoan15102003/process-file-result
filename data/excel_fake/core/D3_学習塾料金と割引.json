@@ -1,0 +1,1111 @@
+{
+ "file": "D3_学習塾料金と割引.xlsx",
+ "group": "Mixed",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "学習塾 料金・割引ルール",
+ "description": "Học phí trung tâm luyện thi: bảng học phí header 2 cấp và cột 学年 gộp dọc; sheet quy tắc giảm giá (bảng + đoạn giải thích gộp + comment ngoại lệ); sheet tính mẫu dùng INDEX/MATCH qua sheet trợ giúp ẩn, IF lồng và MIN để giới hạn tổng giảm giá.",
+ "route": "DB (học phí) + Rules (giảm giá, cách tính) + RAG (giải thích)",
+ "features": [
+  "header 2 cấp",
+  "ô gộp dọc",
+  "comment chứa ngoại lệ",
+  "đoạn văn gộp",
+  "sheet trợ giúp ẩn",
+  "INDEX/MATCH",
+  "IF lồng / MIN",
+  "công thức khác sheet",
+  "%"
+ ],
+ "tool_notes": [
+  "Bảng 月謝: 学年 gộp dọc (小学生 / 中学生 / 高校生) và header 2 cấp (月謝（税込）→ 週1/週2/週3): cần fill-down và ghép header.",
+  "Quy tắc giảm giá nằm ở 3 nơi: bảng 割引 (tỷ lệ), đoạn giải thích gộp (chỉ áp cho 月謝, không áp cho 教材費), comment ở C4 (ngoại lệ: anh chị em chỉ tính từ người thứ hai). Chỉ đọc giá trị ô sẽ mất comment.",
+  "Sheet 「_lookup」 ẩn là bảng trợ giúp (khoá 学年+コース) cho MATCH, không phải dữ liệu nghiệp vụ.",
+  "Tổng giảm giá bị giới hạn 15% bằng MIN trong công thức, không có chữ nào ghi điều này ngoài công thức → chỉ công cụ đọc công thức (openpyxl) mới thấy."
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "月謝",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:A2",
+    "B1:B2",
+    "C1:E1",
+    "F1:F2",
+    "A3:A4",
+    "A5:A6",
+    "A7:A8"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "学年",
+     "display": "学年",
+     "merged": "A1:A2"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "コース",
+     "display": "コース",
+     "merged": "B1:B2"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "月謝（税込）",
+     "display": "月謝（税込）",
+     "merged": "C1:E1"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "教材費（年額）",
+     "display": "教材費（年額）",
+     "merged": "F1:F2"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "週1回",
+     "display": "週1回"
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "週2回",
+     "display": "週2回"
+    },
+    {
+     "addr": "E2",
+     "type": "text",
+     "value": "週3回",
+     "display": "週3回"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "小学生",
+     "display": "小学生",
+     "merged": "A3:A4"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "算数・国語",
+     "display": "算数・国語"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 9900,
+     "display": "9,900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 17600,
+     "display": "17,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 24200,
+     "display": "24,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F3",
+     "type": "number",
+     "value": 12000,
+     "display": "12,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "中学受験",
+     "display": "中学受験"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 15400,
+     "display": "15,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 28600,
+     "display": "28,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 39600,
+     "display": "39,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 24000,
+     "display": "24,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "中学生",
+     "display": "中学生",
+     "merged": "A5:A6"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "5教科",
+     "display": "5教科"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 14300,
+     "display": "14,300",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 26400,
+     "display": "26,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 36300,
+     "display": "36,300",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 18000,
+     "display": "18,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "高校受験",
+     "display": "高校受験"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 16500,
+     "display": "16,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 30800,
+     "display": "30,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 42900,
+     "display": "42,900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 22000,
+     "display": "22,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "高校生",
+     "display": "高校生",
+     "merged": "A7:A8"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "英数",
+     "display": "英数"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 17600,
+     "display": "17,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 33000,
+     "display": "33,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 45100,
+     "display": "45,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 20000,
+     "display": "20,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "大学受験",
+     "display": "大学受験"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 19800,
+     "display": "19,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 37400,
+     "display": "37,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 51700,
+     "display": "51,700",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 28000,
+     "display": "28,000",
+     "number_format": "#,##0"
+    }
+   ]
+  },
+  {
+   "name": "割引",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A6:D8"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "B2",
+     "text": "2人目以降のみ対象。1人目は通常料金。"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "割引名",
+     "display": "割引名"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "条件",
+     "display": "条件"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "割引率",
+     "display": "割引率"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "併用",
+     "display": "併用"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "兄弟割引",
+     "display": "兄弟割引"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "兄弟姉妹が同時に在籍している",
+     "display": "兄弟姉妹が同時に在籍している"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 0.1,
+     "display": "10%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "可",
+     "display": "可"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "早期申込割引",
+     "display": "早期申込割引"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "前月15日までに申込",
+     "display": "前月15日までに申込"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 0.05,
+     "display": "5%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "可",
+     "display": "可"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "特待生割引",
+     "display": "特待生割引"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "入塾テストで上位5%",
+     "display": "入塾テストで上位5%"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 0.3,
+     "display": "30%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "不可",
+     "display": "不可"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "割引は月謝のみに適用し、教材費には適用しません。複数の割引を併用する場合も、合計の割引率は15%を上限とします。特待生割引は他の割引と併用できません。",
+     "display": "割引は月謝のみに適用し、教材費には適用しません。複数の割引を併用する場合も、合計の割引率は15%を上限とします。特待生割引は他の割引と併用できません。",
+     "merged": "A6:D8"
+    }
+   ]
+  },
+  {
+   "name": "_lookup",
+   "state": "hidden",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "キー",
+     "display": "キー"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "行",
+     "display": "行"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "小学生算数・国語",
+     "display": "小学生算数・国語"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "小学生中学受験",
+     "display": "小学生中学受験"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "中学生5教科",
+     "display": "中学生5教科"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "中学生高校受験",
+     "display": "中学生高校受験"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "高校生英数",
+     "display": "高校生英数"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "高校生大学受験",
+     "display": "高校生大学受験"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    }
+   ]
+  },
+  {
+   "name": "計算",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "学年",
+     "display": "学年"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "コース",
+     "display": "コース"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "週回数",
+     "display": "週回数"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "兄弟",
+     "display": "兄弟"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "早期申込",
+     "display": "早期申込"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "基本月謝",
+     "display": "基本月謝"
+    },
+    {
+     "addr": "G1",
+     "type": "text",
+     "value": "割引率",
+     "display": "割引率"
+    },
+    {
+     "addr": "H1",
+     "type": "text",
+     "value": "請求月謝",
+     "display": "請求月謝"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "中学生",
+     "display": "中学生"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "高校受験",
+     "display": "高校受験"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "D2",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "E2",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "F2",
+     "type": "number",
+     "value": 30800,
+     "display": "30,800",
+     "number_format": "#,##0",
+     "formula": "=INDEX(月謝!$C$3:$E$8,INDEX(_lookup!$B$2:$B$7,MATCH(A2&B2,_lookup!$A$2:$A$7,0)),C2)",
+     "refs": [
+      "月謝!C3:E8",
+      "_lookup!B2:B7",
+      "計算!A2",
+      "計算!B2",
+      "_lookup!A2:A7",
+      "計算!C2"
+     ]
+    },
+    {
+     "addr": "G2",
+     "type": "number",
+     "value": 0.15,
+     "display": "15%",
+     "number_format": "0%",
+     "formula": "=MIN(IF(D2,割引!$C$2,0)+IF(E2,割引!$C$3,0),0.15)",
+     "refs": [
+      "計算!D2",
+      "割引!C2",
+      "計算!E2",
+      "割引!C3"
+     ]
+    },
+    {
+     "addr": "H2",
+     "type": "number",
+     "value": 26180,
+     "display": "26,180",
+     "number_format": "#,##0",
+     "formula": "=ROUNDDOWN(F2*(1-G2),0)",
+     "refs": [
+      "計算!F2",
+      "計算!G2"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "小学生",
+     "display": "小学生"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "算数・国語",
+     "display": "算数・国語"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D3",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "E3",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "F3",
+     "type": "number",
+     "value": 9900,
+     "display": "9,900",
+     "number_format": "#,##0",
+     "formula": "=INDEX(月謝!$C$3:$E$8,INDEX(_lookup!$B$2:$B$7,MATCH(A3&B3,_lookup!$A$2:$A$7,0)),C3)",
+     "refs": [
+      "月謝!C3:E8",
+      "_lookup!B2:B7",
+      "計算!A3",
+      "計算!B3",
+      "_lookup!A2:A7",
+      "計算!C3"
+     ]
+    },
+    {
+     "addr": "G3",
+     "type": "number",
+     "value": 0.05,
+     "display": "5%",
+     "number_format": "0%",
+     "formula": "=MIN(IF(D3,割引!$C$2,0)+IF(E3,割引!$C$3,0),0.15)",
+     "refs": [
+      "計算!D3",
+      "割引!C2",
+      "計算!E3",
+      "割引!C3"
+     ]
+    },
+    {
+     "addr": "H3",
+     "type": "number",
+     "value": 9405,
+     "display": "9,405",
+     "number_format": "#,##0",
+     "formula": "=ROUNDDOWN(F3*(1-G3),0)",
+     "refs": [
+      "計算!F3",
+      "計算!G3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高校生",
+     "display": "高校生"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "大学受験",
+     "display": "大学受験"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "D4",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "E4",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 51700,
+     "display": "51,700",
+     "number_format": "#,##0",
+     "formula": "=INDEX(月謝!$C$3:$E$8,INDEX(_lookup!$B$2:$B$7,MATCH(A4&B4,_lookup!$A$2:$A$7,0)),C4)",
+     "refs": [
+      "月謝!C3:E8",
+      "_lookup!B2:B7",
+      "計算!A4",
+      "計算!B4",
+      "_lookup!A2:A7",
+      "計算!C4"
+     ]
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 0.1,
+     "display": "10%",
+     "number_format": "0%",
+     "formula": "=MIN(IF(D4,割引!$C$2,0)+IF(E4,割引!$C$3,0),0.15)",
+     "refs": [
+      "計算!D4",
+      "割引!C2",
+      "計算!E4",
+      "割引!C3"
+     ]
+    },
+    {
+     "addr": "H4",
+     "type": "number",
+     "value": 46530,
+     "display": "46,530",
+     "number_format": "#,##0",
+     "formula": "=ROUNDDOWN(F4*(1-G4),0)",
+     "refs": [
+      "計算!F4",
+      "計算!G4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "高校生",
+     "display": "高校生"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "英数",
+     "display": "英数"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "D5",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "E5",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 33000,
+     "display": "33,000",
+     "number_format": "#,##0",
+     "formula": "=INDEX(月謝!$C$3:$E$8,INDEX(_lookup!$B$2:$B$7,MATCH(A5&B5,_lookup!$A$2:$A$7,0)),C5)",
+     "refs": [
+      "月謝!C3:E8",
+      "_lookup!B2:B7",
+      "計算!A5",
+      "計算!B5",
+      "_lookup!A2:A7",
+      "計算!C5"
+     ]
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 0,
+     "display": "0%",
+     "number_format": "0%",
+     "formula": "=MIN(IF(D5,割引!$C$2,0)+IF(E5,割引!$C$3,0),0.15)",
+     "refs": [
+      "計算!D5",
+      "割引!C2",
+      "計算!E5",
+      "割引!C3"
+     ]
+    },
+    {
+     "addr": "H5",
+     "type": "number",
+     "value": 33000,
+     "display": "33,000",
+     "number_format": "#,##0",
+     "formula": "=ROUNDDOWN(F5*(1-G5),0)",
+     "refs": [
+      "計算!F5",
+      "計算!G5"
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "月謝",
+   "range": "A1:F8",
+   "header_rows": 2,
+   "columns": [
+    "学年",
+    "コース",
+    "月謝（税込）/週1回",
+    "月謝（税込）/週2回",
+    "月謝（税込）/週3回",
+    "教材費（年額）"
+   ],
+   "data_rows": 6,
+   "title": "月謝",
+   "route": "DB",
+   "note": "学年 gộp dọc"
+  },
+  {
+   "id": "T1",
+   "sheet": "割引",
+   "range": "A1:D4",
+   "header_rows": 1,
+   "columns": [
+    "割引名",
+    "条件",
+    "割引率",
+    "併用"
+   ],
+   "data_rows": 3,
+   "title": "割引",
+   "route": "Rules",
+   "note": "comment ở B2 là ngoại lệ"
+  },
+  {
+   "id": "T1",
+   "sheet": "計算",
+   "range": "A1:H5",
+   "header_rows": 1,
+   "columns": [
+    "学年",
+    "コース",
+    "週回数",
+    "兄弟",
+    "早期申込",
+    "基本月謝",
+    "割引率",
+    "請求月謝"
+   ],
+   "data_rows": 4,
+   "title": "計算例",
+   "route": "Rules",
+   "note": "F–H là công thức: quy tắc tính"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "割引",
+   "range": "A6:D8",
+   "kind": "rule_text",
+   "route": "RAG",
+   "note": "giải thích phạm vi áp dụng và giới hạn 15%"
+  },
+  {
+   "sheet": "_lookup",
+   "range": "A1:B7",
+   "kind": "helper",
+   "route": "ignore",
+   "note": "sheet ẩn: khoá cho MATCH"
+  }
+ ],
+ "relations": [
+  {
+   "target": "計算!F2",
+   "meaning": "基本月謝 = 月謝表(学年+コース, 週回数)",
+   "formula": "=INDEX(月謝!$C$3:$E$8,INDEX(_lookup!$B$2:$B$7,MATCH(A2&B2,_lookup!$A$2:$A$7,0)),C2)",
+   "sources": [
+    "月謝!C3:E8",
+    "_lookup!B2:B7",
+    "計算!A2",
+    "計算!B2",
+    "_lookup!A2:A7",
+    "計算!C2"
+   ]
+  },
+  {
+   "target": "計算!G2",
+   "meaning": "割引率 = 兄弟 + 早期（上限15%）",
+   "formula": "=MIN(IF(D2,割引!$C$2,0)+IF(E2,割引!$C$3,0),0.15)",
+   "sources": [
+    "計算!D2",
+    "割引!C2",
+    "計算!E2",
+    "割引!C3"
+   ]
+  },
+  {
+   "target": "計算!H2",
+   "meaning": "請求月謝 = 基本月謝 × (1 − 割引率)",
+   "formula": "=ROUNDDOWN(F2*(1-G2),0)",
+   "sources": [
+    "計算!F2",
+    "計算!G2"
+   ]
+  },
+  {
+   "target": "計算!F3",
+   "meaning": "基本月謝 = 月謝表(学年+コース, 週回数)",
+   "formula": "=INDEX(月謝!$C$3:$E$8,INDEX(_lookup!$B$2:$B$7,MATCH(A3&B3,_lookup!$A$2:$A$7,0)),C3)",
+   "sources": [
+    "月謝!C3:E8",
+    "_lookup!B2:B7",
+    "計算!A3",
+    "計算!B3",
+    "_lookup!A2:A7",
+    "計算!C3"
+   ]
+  },
+  {
+   "target": "計算!G3",
+   "meaning": "割引率 = 兄弟 + 早期（上限15%）",
+   "formula": "=MIN(IF(D3,割引!$C$2,0)+IF(E3,割引!$C$3,0),0.15)",
+   "sources": [
+    "計算!D3",
+    "割引!C2",
+    "計算!E3",
+    "割引!C3"
+   ]
+  },
+  {
+   "target": "計算!H3",
+   "meaning": "請求月謝 = 基本月謝 × (1 − 割引率)",
+   "formula": "=ROUNDDOWN(F3*(1-G3),0)",
+   "sources": [
+    "計算!F3",
+    "計算!G3"
+   ]
+  },
+  {
+   "target": "計算!F4",
+   "meaning": "基本月謝 = 月謝表(学年+コース, 週回数)",
+   "formula": "=INDEX(月謝!$C$3:$E$8,INDEX(_lookup!$B$2:$B$7,MATCH(A4&B4,_lookup!$A$2:$A$7,0)),C4)",
+   "sources": [
+    "月謝!C3:E8",
+    "_lookup!B2:B7",
+    "計算!A4",
+    "計算!B4",
+    "_lookup!A2:A7",
+    "計算!C4"
+   ]
+  },
+  {
+   "target": "計算!G4",
+   "meaning": "割引率 = 兄弟 + 早期（上限15%）",
+   "formula": "=MIN(IF(D4,割引!$C$2,0)+IF(E4,割引!$C$3,0),0.15)",
+   "sources": [
+    "計算!D4",
+    "割引!C2",
+    "計算!E4",
+    "割引!C3"
+   ]
+  },
+  {
+   "target": "計算!H4",
+   "meaning": "請求月謝 = 基本月謝 × (1 − 割引率)",
+   "formula": "=ROUNDDOWN(F4*(1-G4),0)",
+   "sources": [
+    "計算!F4",
+    "計算!G4"
+   ]
+  },
+  {
+   "target": "計算!F5",
+   "meaning": "基本月謝 = 月謝表(学年+コース, 週回数)",
+   "formula": "=INDEX(月謝!$C$3:$E$8,INDEX(_lookup!$B$2:$B$7,MATCH(A5&B5,_lookup!$A$2:$A$7,0)),C5)",
+   "sources": [
+    "月謝!C3:E8",
+    "_lookup!B2:B7",
+    "計算!A5",
+    "計算!B5",
+    "_lookup!A2:A7",
+    "計算!C5"
+   ]
+  },
+  {
+   "target": "計算!G5",
+   "meaning": "割引率 = 兄弟 + 早期（上限15%）",
+   "formula": "=MIN(IF(D5,割引!$C$2,0)+IF(E5,割引!$C$3,0),0.15)",
+   "sources": [
+    "計算!D5",
+    "割引!C2",
+    "計算!E5",
+    "割引!C3"
+   ]
+  },
+  {
+   "target": "計算!H5",
+   "meaning": "請求月謝 = 基本月謝 × (1 − 割引率)",
+   "formula": "=ROUNDDOWN(F5*(1-G5),0)",
+   "sources": [
+    "計算!F5",
+    "計算!G5"
+   ]
+  }
+ ]
+}

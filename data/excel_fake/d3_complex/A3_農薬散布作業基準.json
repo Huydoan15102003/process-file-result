@@ -1,0 +1,445 @@
+{
+ "file": "A3_農薬散布作業基準.xlsx",
+ "group": "Knowledge/Text",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "農薬散布 作業基準",
+ "description": "Tiêu chuẩn phun thuốc BVTV: cột 区分 là ô gộp dọc viết chữ dọc (縦書き); ô gộp không đều (項目 gộp 2 dòng, 基準 gộp 3 cột hoặc 2 cột × 2 dòng, dòng 13–14 chia 2+1 cột); màu nền có chú giải ở dòng 2 (vàng = sửa đổi năm 2025, xám = khuyến nghị, không bắt buộc); 1 dòng gạch ngang = quy định đã bỏ (không có chú giải); 1 ghi chú (legacy note).",
+ "route": "RAG (+ Rules)",
+ "features": [
+  "chữ dọc 縦書き",
+  "ô gộp không đều / lồng nhau",
+  "màu nền mang nghĩa + chú giải trong sheet",
+  "gạch ngang = dòng đã huỷ",
+  "ghi chú (legacy note)"
+ ],
+ "tool_notes": [
+  "python-calamine trả 21 vùng gộp (merged_cell_ranges) nhưng giá trị chỉ ở ô trái-trên; pandas không có thông tin gộp: A6–A9, A11–A14, A16–A17 (区分) trống → phải fill-down theo vùng gộp.",
+  "Chữ dọc 縦書き: openpyxl alignment.textRotation = 255; giá trị chữ giống nhau ở mọi công cụ (chỉ là hiển thị).",
+  "Màu nền vàng / xám chỉ openpyxl thấy (fill.fgColor.rgb = 'FFFFFF00' / 'FFD9D9D9'). Gạch ngang dòng 11 chỉ openpyxl thấy (font.strike = True): pandas / calamine đọc 「散布は早朝5時以前に行う。」 như quy định hiện hành, mâu thuẫn với dòng 12 cùng mục 時間帯.",
+  "Ghi chú C10 (tiêu chuẩn cũ 5m/s) chỉ openpyxl đọc được (author 担当者)."
+ ],
+ "plan_days": [
+  "D3"
+ ],
+ "named_ranges": [],
+ "format_meanings": [
+  {
+   "style": {
+    "fill": "#FFFF00"
+   },
+   "meaning": "2025年度改訂",
+   "legend_cell": "散布作業基準!B2",
+   "note": ""
+  },
+  {
+   "style": {
+    "fill": "#D9D9D9"
+   },
+   "meaning": "任意（推奨・必須ではない）",
+   "legend_cell": "散布作業基準!C2",
+   "note": ""
+  },
+  {
+   "style": {
+    "strike": true
+   },
+   "meaning": "廃止された基準（参考として残っている）",
+   "legend_cell": null,
+   "note": "không có chú giải trong sheet; chỉ là quy ước"
+  }
+ ],
+ "sheets": [
+  {
+   "name": "散布作業基準",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:F1",
+    "C4:E4",
+    "A5:A9",
+    "A10:A14",
+    "A15:A17",
+    "B5:B6",
+    "C5:E5",
+    "C6:E6",
+    "C7:E7",
+    "B8:B9",
+    "C8:E9",
+    "F8:F9",
+    "C10:E10",
+    "C11:E11",
+    "C12:E12",
+    "B13:B14",
+    "C13:D13",
+    "C14:D14",
+    "C15:E15",
+    "C16:E16",
+    "C17:E17"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "C10",
+     "text": "2025年4月改訂。旧基準は風速5m/s以上で中止。"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "農薬散布 作業基準（露地野菜）",
+     "display": "農薬散布 作業基準（露地野菜）",
+     "merged": "A1:F1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "凡例",
+     "display": "凡例"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "2025年度改訂",
+     "display": "2025年度改訂",
+     "style": {
+      "fill": "#FFFF00"
+     },
+     "style_meaning": "凡例: 黄色 = 2025年度改訂"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "任意（推奨）",
+     "display": "任意（推奨）",
+     "style": {
+      "fill": "#D9D9D9"
+     },
+     "style_meaning": "凡例: 灰色 = 任意（推奨）"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "区分",
+     "display": "区分"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "基準",
+     "display": "基準",
+     "merged": "C4:E4"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "備考",
+     "display": "備考"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "準備",
+     "display": "準備",
+     "style": {
+      "rotation": "vertical (縦書き, textRotation=255)"
+     },
+     "style_meaning": "縦書きの区分見出し",
+     "merged": "A5:A9"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "保護具",
+     "display": "保護具",
+     "merged": "B5:B6"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "防除用マスク・保護メガネ・不浸透性手袋を着用する。",
+     "display": "防除用マスク・保護メガネ・不浸透性手袋を着用する。",
+     "merged": "C5:E5"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "長袖・長ズボンの作業着を着用し、肌の露出をなくす。",
+     "display": "長袖・長ズボンの作業着を着用し、肌の露出をなくす。",
+     "style": {
+      "fill": "#FFFF00"
+     },
+     "style_meaning": "2025年度改訂",
+     "merged": "C6:E6"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "薬剤の確認",
+     "display": "薬剤の確認"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "ラベルで適用作物・希釈倍数・使用回数を確認する。",
+     "display": "ラベルで適用作物・希釈倍数・使用回数を確認する。",
+     "merged": "C7:E7"
+    },
+    {
+     "addr": "F7",
+     "type": "text",
+     "value": "使用回数は防除記録簿で確認",
+     "display": "使用回数は防除記録簿で確認"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "調合",
+     "display": "調合",
+     "merged": "B8:B9"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "調合は屋外の風通しのよい場所で行い、計量カップは薬剤ごとに使い分ける。",
+     "display": "調合は屋外の風通しのよい場所で行い、計量カップは薬剤ごとに使い分ける。",
+     "merged": "C8:E9"
+    },
+    {
+     "addr": "F8",
+     "type": "text",
+     "value": "子どもの手の届かない場所で行う",
+     "display": "子どもの手の届かない場所で行う",
+     "merged": "F8:F9"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "散布",
+     "display": "散布",
+     "style": {
+      "rotation": "vertical (縦書き, textRotation=255)"
+     },
+     "style_meaning": "縦書きの区分見出し",
+     "merged": "A10:A14"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "天候",
+     "display": "天候"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "風速3m/s以上、または降雨が予想される場合は散布しない。",
+     "display": "風速3m/s以上、または降雨が予想される場合は散布しない。",
+     "style": {
+      "fill": "#FFFF00"
+     },
+     "style_meaning": "2025年度改訂",
+     "merged": "C10:E10"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "時間帯",
+     "display": "時間帯",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "廃止（取消線、凡例なし）"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "散布は早朝5時以前に行う。",
+     "display": "散布は早朝5時以前に行う。",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "廃止（取消線、凡例なし）",
+     "merged": "C11:E11"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "時間帯",
+     "display": "時間帯"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "散布は気温の低い朝夕に行い、日中の高温時を避ける。",
+     "display": "散布は気温の低い朝夕に行い、日中の高温時を避ける。",
+     "merged": "C12:E12"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "周辺への配慮",
+     "display": "周辺への配慮",
+     "merged": "B13:B14"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "隣接する圃場・住宅",
+     "display": "隣接する圃場・住宅",
+     "merged": "C13:D13"
+    },
+    {
+     "addr": "E13",
+     "type": "text",
+     "value": "前日までに散布日時を連絡する。",
+     "display": "前日までに散布日時を連絡する。"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "養蜂場（半径2km以内）",
+     "display": "養蜂場（半径2km以内）",
+     "style": {
+      "fill": "#D9D9D9"
+     },
+     "style_meaning": "任意（推奨）",
+     "merged": "C14:D14"
+    },
+    {
+     "addr": "E14",
+     "type": "text",
+     "value": "2日前までに連絡する。",
+     "display": "2日前までに連絡する。",
+     "style": {
+      "fill": "#D9D9D9"
+     },
+     "style_meaning": "任意（推奨）"
+    },
+    {
+     "addr": "A15",
+     "type": "text",
+     "value": "片付け",
+     "display": "片付け",
+     "style": {
+      "rotation": "vertical (縦書き, textRotation=255)"
+     },
+     "style_meaning": "縦書きの区分見出し",
+     "merged": "A15:A17"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "器具洗浄",
+     "display": "器具洗浄"
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "散布器具は当日中に洗浄し、洗浄水は散布した圃場内にまく。",
+     "display": "散布器具は当日中に洗浄し、洗浄水は散布した圃場内にまく。",
+     "merged": "C15:E15"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "残液",
+     "display": "残液"
+    },
+    {
+     "addr": "C16",
+     "type": "text",
+     "value": "希釈液は使い切る量だけ調合し、残った液は保管しない。",
+     "display": "希釈液は使い切る量だけ調合し、残った液は保管しない。",
+     "merged": "C16:E16"
+    },
+    {
+     "addr": "B17",
+     "type": "text",
+     "value": "記録",
+     "display": "記録"
+    },
+    {
+     "addr": "C17",
+     "type": "text",
+     "value": "散布日・薬剤名・希釈倍数・散布量を防除記録簿に記入する。",
+     "display": "散布日・薬剤名・希釈倍数・散布量を防除記録簿に記入する。",
+     "style": {
+      "fill": "#FFFF00"
+     },
+     "style_meaning": "2025年度改訂",
+     "merged": "C17:E17"
+    },
+    {
+     "addr": "F17",
+     "type": "text",
+     "value": "記録は3年間保存",
+     "display": "記録は3年間保存"
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "散布作業基準",
+   "range": "A4:F17",
+   "header_rows": 1,
+   "columns": [
+    "区分",
+    "項目",
+    "基準",
+    "備考"
+   ],
+   "data_rows": 13,
+   "title": "散布作業基準",
+   "route": "RAG",
+   "note": "A: 区分 gộp dọc chữ dọc → fill-down; B gộp 2 dòng ở 5–6, 8–9, 13–14; C:E gộp ngang (13–14 chỉ C:D, E riêng); dòng 11 gạch ngang = đã bỏ, không phải quy định hiện hành; màu vàng = sửa đổi 2025, xám = không bắt buộc"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "散布作業基準",
+   "range": "A2:C2",
+   "kind": "legend",
+   "route": "Rules",
+   "note": "chú giải màu: vàng = sửa đổi 2025, xám = không bắt buộc"
+  },
+  {
+   "sheet": "散布作業基準",
+   "range": "B11:E11",
+   "kind": "cancelled_rule",
+   "route": "ignore",
+   "note": "gạch ngang: quy định đã bỏ (không có chú giải)"
+  }
+ ],
+ "relations": []
+}

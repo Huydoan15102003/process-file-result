@@ -1,0 +1,229 @@
+{
+ "files": [
+  {
+   "file": "A3_コーヒーマシンお手入れガイド.xls",
+   "format": "xls (BIFF8, Excel 97–2003)",
+   "source_file": "A3_コーヒーマシンお手入れガイド.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Knowledge/Text",
+   "level": 3,
+   "format_notes": [
+    "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+    "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+    "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+    "Giữ được (đọc lại xác nhận): 18 vùng gộp, 2 comment."
+   ]
+  },
+  {
+   "file": "B2_顧客リスト.xls",
+   "format": "xls (BIFF8, Excel 97–2003)",
+   "source_file": "B2_顧客リスト.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Structured",
+   "level": 2,
+   "format_notes": [
+    "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+    "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+    "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+    "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日: 12 ô (vd ['顧客一覧!E5', '顧客一覧!E6', '顧客一覧!E7', '顧客一覧!E8']).",
+    "giá trị bool lưu thành công thức =TRUE(): 10 ô (vd ['顧客一覧!H5', '顧客一覧!H6', '顧客一覧!H7', '顧客一覧!H9']).",
+    "giá trị bool lưu thành công thức =FALSE(): 2 ô (vd ['顧客一覧!H8', '顧客一覧!H13']).",
+    "Tên do bộ ghi file tự thêm: ['_FilterDatabase'].",
+    "Giữ được (đọc lại xác nhận): 1 sheet ẩn, 1 cột ẩn, 12 ô công thức."
+   ]
+  },
+  {
+   "file": "B4_アパレル在庫表.xls",
+   "format": "xls (BIFF8, Excel 97–2003)",
+   "source_file": "B4_アパレル在庫表.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Structured",
+   "level": 4,
+   "format_notes": [
+    "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+    "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+    "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+    "công thức bị thay bằng hằng lỗi #N/A (giá trị đã lưu vẫn còn): 35 ô (vd ['在庫!G4', '在庫!K4', '在庫!L4', '在庫!G5']).",
+    "1 công thức được ghi lại khác chữ so với gốc (xem `formula_in_file`), vd 価格改定!C4: =VLOOKUP(A4,在庫表[[SKU]:[単価]],5,FALSE) → =NA().",
+    "「在庫」: mất Excel Table ['在庫表'] (vùng dữ liệu còn, không còn tên bảng / dòng tổng kiểu Table / structured reference).",
+    "Tên do bộ ghi file tự thêm: ['_xlfn.SUMIFS'].",
+    "Giữ được (đọc lại xác nhận): 1 data validation, 36 ô công thức."
+   ]
+  },
+  {
+   "file": "C4_空調保守見積書_方眼紙.xls",
+   "format": "xls (BIFF8, Excel 97–2003)",
+   "source_file": "C4_空調保守見積書_方眼紙.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Semi-structured",
+   "level": 4,
+   "format_notes": [
+    "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+    "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+    "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+    "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日: 1 ô (vd ['御見積書!AG5']).",
+    "công thức không có giá trị lưu → LibreOffice tính và lưu giá trị khi ghi file: 1 ô (vd ['御見積書!BG31']).",
+    "Tên do bộ ghi file tự thêm: ['Print_Area', '_xlnm.Print_Area'].",
+    "Giữ được (đọc lại xác nhận): 177 vùng gộp, 1 comment, 1 text box, 1 ảnh, 66 ô công thức."
+   ]
+  },
+  {
+   "file": "D3_学習塾料金と割引.xls",
+   "format": "xls (BIFF8, Excel 97–2003)",
+   "source_file": "D3_学習塾料金と割引.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Mixed",
+   "level": 3,
+   "format_notes": [
+    "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+    "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+    "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+    "giá trị bool lưu thành công thức =TRUE(): 4 ô (vd ['計算!D2', '計算!E2', '計算!E3', '計算!D4']).",
+    "giá trị bool lưu thành công thức =FALSE(): 4 ô (vd ['計算!D3', '計算!E4', '計算!D5', '計算!E5']).",
+    "Giữ được (đọc lại xác nhận): 8 vùng gộp, 1 comment, 1 sheet ẩn, 20 ô công thức."
+   ]
+  },
+  {
+   "file": "D4_家具製作見積ルールブック.xls",
+   "format": "xls (BIFF8, Excel 97–2003)",
+   "source_file": "D4_家具製作見積ルールブック.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Mixed",
+   "level": 4,
+   "format_notes": [
+    "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+    "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+    "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+    "Tên do bộ ghi file tự thêm: ['Print_Area', '_xlnm.Print_Area'].",
+    "Giữ được (đọc lại xác nhận): 5 vùng gộp, 1 text box, 1 ảnh, 1 data validation, 4 dòng ẩn, 9 ô công thức."
+   ]
+  },
+  {
+   "file": "F1_店舗別日次売上_300列.xlsx",
+   "format": "xlsx (xlsxwriter)",
+   "source_file": null,
+   "plan_days": [
+    "D2"
+   ],
+   "group": "Structured",
+   "level": 2,
+   "format_notes": [
+    "File nguồn mới (không có trong 16 file chính), chỉ để làm bản .xls vượt giới hạn BIFF8."
+   ]
+  },
+  {
+   "file": "F1_店舗別日次売上_300列.xls",
+   "format": "xls (BIFF8, Excel 97–2003)",
+   "source_file": "F1_店舗別日次売上_300列.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Structured",
+   "level": 2,
+   "format_notes": [
+    "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+    "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+    "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+    "Công thức 合計 =SUM(C3:KP3) … bị LibreOffice ghi vào .xls với chỉ số cột cắt còn 8 bit (cột 302 'KP' → 46 'AT'): đọc lại thành =SUM(C3:AT3). Giá trị đã lưu vẫn là tổng 300 ngày, tính lại chỉ ra tổng 44 ngày, không có báo lỗi. =SUM(B2:B70000) thành =SUM(#REF!). Đây là hành vi của bộ ghi LibreOffice; Excel lưu .xls sẽ cảnh báo mất dữ liệu.",
+    "Mất 296 ô nằm ngoài giới hạn 65536 dòng × 256 cột (vd ['日次売上!IW2', '日次売上!IX2', '日次売上!IY2']).",
+    "5 công thức được ghi lại khác chữ so với gốc (xem `formula_in_file`), vd 日次売上!B3: =SUM(C3:KP3) → =SUM(C3:AT3); 日次売上!B4: =SUM(C4:KP4) → =SUM(C4:AT4); 日次売上!B5: =SUM(C5:KP5) → =SUM(C5:AT5).",
+    "Giữ được (đọc lại xác nhận): 260 ô công thức."
+   ]
+  },
+  {
+   "file": "D2_配送料ルール.xlsm",
+   "format": "xlsm (xlsx + VBA)",
+   "source_file": "D2_配送料ルール.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Mixed",
+   "level": 2,
+   "format_notes": [
+    "Cùng nội dung ô với file gốc (dựng lại bằng chính hàm builder và xlsxwriter), thêm xl/vbaProject.bin.",
+    "vbaProject.bin do LibreOffice ghi (chế độ tương thích VBA, xuất module Basic thành VBA), sau đó gắn vào file bằng xlsxwriter add_vba_project; KHÔNG phải Excel ghi. Chưa mở được bằng Excel thật để kiểm macro chạy.",
+    "Module: ThisWorkbook, Sheet1–Sheet3 (module tài liệu, rỗng) và Module1 (hàm ShippingFee, Sub ShowRuleVersion). Mã nguồn đọc lại từ file (giải nén MS-OVBA) nằm ở `vba_modules`.",
+    "Macro chứa một quy tắc không có ở chỗ nào khác (giao cuối tuần +500 yên): công cụ chỉ đọc ô sẽ không thấy.",
+    "Hạn chế của bộ ghi LibreOffice đã thấy: ghi code page 0 trong dir stream (Excel thường ghi 932 / 1252); chữ không phải ASCII trong mã nguồn bị hỏng (chỉ giữ byte thấp), nên mã nguồn ở đây chỉ dùng ASCII; dòng 'Option VBASupport 1' bị bỏ; module tài liệu ThisWorkbook dùng VB_Base của worksheet (0{00020820-…}).",
+    "Không ô nào gọi ShippingFee: giá trị và công thức của ô không đổi so với file gốc.",
+    "workbook.xml có codeName=\"ThisWorkbook\" (xlsxwriter đặt khi gắn VBA)."
+   ]
+  },
+  {
+   "file": "B4_アパレル在庫表_lo-roundtrip.xlsx",
+   "format": "xlsx (LibreOffice lưu lại)",
+   "source_file": "B4_アパレル在庫表.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Structured",
+   "level": 4,
+   "format_notes": [
+    "Mở file gốc (xlsxwriter) bằng LibreOffice rồi lưu lại thành .xlsx ('Calc MS Excel 2007 XML'), không tính lại. Gần với 'file do một bộ office ghi', nhưng KHÔNG giống Excel thật (Excel ghi styles, calcChain, công thức dùng chung theo cách riêng).",
+    "application: xlsxwriter 'Microsoft Excel' → LibreOffice 'LibreOffice/26.2.7.3$Linux_X86_64 LibreOffice_project/08dfbf04dcac895fc3a8d30dbf5a00de1b9dda5e'.",
+    "cellXfs: xlsxwriter 7 → LibreOffice 9.",
+    "fullCalcOnLoad: xlsxwriter True → LibreOffice False.",
+    "Không đổi: calcChain=False, shared_formulas=0, array_formulas=0, inline_strings=0, table_parts=['xl/tables/table1.xml'], drawing_parts=[].",
+    "Phần trong gói: thêm ['docProps/custom.xml']; bỏ [].",
+    "Định dạng số tự khai báo: ['164: #,##0'] → ['164: General', '165: #,##0'].",
+    "4 công thức được ghi lại khác chữ so với gốc (xem `formula_in_file`), vd 価格改定!C2: =VLOOKUP(A2,在庫表[[SKU]:[単価]],5,FALSE) → =VLOOKUP(A2,在庫表[[SKU]:[単価]],5,FALSE()); 価格改定!C3: =VLOOKUP(A3,在庫表[[SKU]:[単価]],5,FALSE) → =VLOOKUP(A3,在庫表[[SKU]:[単価]],5,FALSE()); 価格改定!C4: =VLOOKUP(A4,在庫表[[SKU]:[単価]],5,FALSE) → =VLOOKUP(A4,在庫表[[SKU]:[単価]],5,FALSE()).",
+    "Giữ được (đọc lại xác nhận): 1 data validation, 1 Excel Table, 36 ô công thức."
+   ]
+  },
+  {
+   "file": "C4_空調保守見積書_方眼紙_lo-roundtrip.xlsx",
+   "format": "xlsx (LibreOffice lưu lại)",
+   "source_file": "C4_空調保守見積書_方眼紙.xlsx",
+   "plan_days": [
+    "D2",
+    "D3"
+   ],
+   "group": "Semi-structured",
+   "level": 4,
+   "format_notes": [
+    "Mở file gốc (xlsxwriter) bằng LibreOffice rồi lưu lại thành .xlsx ('Calc MS Excel 2007 XML'), không tính lại. Gần với 'file do một bộ office ghi', nhưng KHÔNG giống Excel thật (Excel ghi styles, calcChain, công thức dùng chung theo cách riêng).",
+    "application: xlsxwriter 'Microsoft Excel' → LibreOffice 'LibreOffice/26.2.7.3$Linux_X86_64 LibreOffice_project/08dfbf04dcac895fc3a8d30dbf5a00de1b9dda5e'.",
+    "fullCalcOnLoad: xlsxwriter True → LibreOffice False.",
+    "Không đổi: calcChain=False, shared_formulas=0, array_formulas=0, inline_strings=0, table_parts=[], drawing_parts=['xl/drawings/drawing1.xml'].",
+    "Phần trong gói: thêm ['docProps/custom.xml']; bỏ [].",
+    "Định dạng số tự khai báo: ['164: \"¥\"#,##0;\"-¥\"#,##0', '165: #,##0', '166: 0.0%'] → ['164: General', '165: [$-1030411]ggge\\\\年mm\\\\月dd\\\\日', '166: \\\\¥#,##0;\"-¥\"#,##0', '167: #,##0', '168: 0.0%'].",
+    "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日: 1 ô (vd ['御見積書!AG5']).",
+    "công thức không có giá trị lưu → LibreOffice tính và lưu giá trị khi ghi file: 1 ô (vd ['御見積書!BG31']).",
+    "Giữ được (đọc lại xác nhận): 177 vùng gộp, 1 comment, 1 text box, 1 ảnh, 66 ô công thức."
+   ]
+  }
+ ],
+ "not_produced": [
+  {
+   "format": "xlsb (Excel Binary Workbook)",
+   "reason": "Không có công cụ nào ở đây GHI được .xlsb: LibreOffice 26.2 chỉ có bộ lọc nhập 'Calc MS Excel 2007 Binary' (--convert-to xlsb báo 'no export filter'; chỉ định thẳng bộ lọc thì lỗi lưu 0x81a); openpyxl, xlsxwriter không hỗ trợ; pyxlsb / python-calamine chỉ đọc.",
+   "needed": "Excel thật (Windows / Mac: Lưu thành 'Excel Binary Workbook') để lưu vài file chính thành .xlsb, rồi đo python-calamine (đọc được xlsb) và pandas engine='calamine' / 'pyxlsb'. Thư viện thương mại (Aspose.Cells) cũng ghi được nhưng không dùng ở đây."
+  },
+  {
+   "format": "xls / xlsx do Excel thật ghi",
+   "reason": "Mọi file ở đây do xlsxwriter hoặc LibreOffice ghi. Excel ghi khác: calcChain, công thức dùng chung, styles, định dạng 58 giữ nguyên số dựng sẵn, bool là kiểu riêng trong .xls.",
+   "needed": "Mở các file chính bằng Excel, lưu lại (.xlsx, .xls, .xlsm) để có bản 'Excel ghi' thật."
+  }
+ ]
+}

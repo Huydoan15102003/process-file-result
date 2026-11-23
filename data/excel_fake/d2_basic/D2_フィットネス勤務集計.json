@@ -1,0 +1,6579 @@
+{
+ "file": "D2_フィットネス勤務集計.xlsx",
+ "group": "Mixed",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "フィットネスクラブ 月次勤務集計",
+ "description": "Tổng hợp giờ làm hằng tháng của câu lạc bộ thể hình (giả): sheet ルール (quy tắc dạng chữ), 12 sheet tháng 2025-04 … 2026-03 cùng mẫu (giờ ca hh:mm, tổng giờ [h]:mm, lương = ROUND(giờ×24×đơn giá)), sheet 年間 lấy dòng tổng của từng tháng.",
+ "route": "Rules (ルール) + DB (12 sheet tháng)",
+ "features": [
+  "12 sheet cùng mẫu",
+  "thời gian hh:mm",
+  "thời lượng [h]:mm",
+  "giờ × 24 × đơn giá",
+  "quy tắc dạng chữ",
+  "tham chiếu sang sheet tên có dấu -",
+  "header không ở dòng 1"
+ ],
+ "tool_notes": [
+  "14 sheet (ルール, 12 tháng, 年間): pandas sheet_name=None trả 14 DataFrame; không công cụ nào báo 12 sheet cùng mẫu.",
+  "基本開始 / 基本終了 hh:mm: datetime.time ở mọi công cụ; pandas cột object, in '06:00:00'.",
+  "総勤務時間 [h]:mm (giá trị nhập): openpyxl / python-calamine trả timedelta(days=3, seconds=48600) = 85:30; pandas dtype timedelta64, in '3 days 13:30:00'. Không công cụ nào trả '85:30' như Excel hiện.",
+  "時給 trong pandas thành float64 (1200.0) vì dòng 合計 để trống ô 時給 (NaN).",
+  "年間!A '2025-04' là chữ; pandas giữ là chữ (không đổi thành ngày)."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "ルール",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "ルール",
+     "display": "ルール"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "支給額は「総勤務時間 × 時給」を円未満四捨五入する。",
+     "display": "支給額は「総勤務時間 × 時給」を円未満四捨五入する。"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "総勤務時間は15分単位で集計する（タイムカードの端数は切り捨て）。",
+     "display": "総勤務時間は15分単位で集計する（タイムカードの端数は切り捨て）。"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "基本シフトは目安であり、実際の勤務時間は総勤務時間欄で管理する。",
+     "display": "基本シフトは目安であり、実際の勤務時間は総勤務時間欄で管理する。"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "時給は4円単位で設定する。",
+     "display": "時給は4円単位で設定する。"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "月をまたぐ夜間勤務は開始日の月に計上する。",
+     "display": "月をまたぐ夜間勤務は開始日の月に計上する。"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-04",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年4月",
+     "display": "勤務集計 2025年4月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "85:30:00",
+     "display": "85:30",
+     "serial": 3.5625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 102600,
+     "display": "102,600",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-04!E4",
+      "2025-04!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 8,
+     "display": "8"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "48:00:00",
+     "display": "48:00",
+     "serial": 2.0,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 55680,
+     "display": "55,680",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-04!E5",
+      "2025-04!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "63:15:00",
+     "display": "63:15",
+     "serial": 2.6354166666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 69575,
+     "display": "69,575",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-04!E6",
+      "2025-04!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "47:30:00",
+     "display": "47:30",
+     "serial": 1.9791666666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 52250,
+     "display": "52,250",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-04!E7",
+      "2025-04!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "81:00:00",
+     "display": "81:00",
+     "serial": 3.375,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 87480,
+     "display": "87,480",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-04!E8",
+      "2025-04!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 65,
+     "display": "65",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-04!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "325:15:00",
+     "display": "325:15",
+     "serial": 13.552083333333332,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-04!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 367585,
+     "display": "367,585",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-04!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-05",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年5月",
+     "display": "勤務集計 2025年5月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 17,
+     "display": "17"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "123:15:00",
+     "display": "123:15",
+     "serial": 5.135416666666667,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 147900,
+     "display": "147,900",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-05!E4",
+      "2025-05!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 8,
+     "display": "8"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "32:00:00",
+     "display": "32:00",
+     "serial": 1.3333333333333333,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 37120,
+     "display": "37,120",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-05!E5",
+      "2025-05!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "49:30:00",
+     "display": "49:30",
+     "serial": 2.0625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 54450,
+     "display": "54,450",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-05!E6",
+      "2025-05!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "88:00:00",
+     "display": "88:00",
+     "serial": 3.6666666666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 96800,
+     "display": "96,800",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-05!E7",
+      "2025-05!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 17,
+     "display": "17"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "68:00:00",
+     "display": "68:00",
+     "serial": 2.8333333333333335,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 73440,
+     "display": "73,440",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-05!E8",
+      "2025-05!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 62,
+     "display": "62",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-05!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "360:45:00",
+     "display": "360:45",
+     "serial": 15.03125,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-05!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 409710,
+     "display": "409,710",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-05!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-06",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年6月",
+     "display": "勤務集計 2025年6月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "88:00:00",
+     "display": "88:00",
+     "serial": 3.6666666666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 105600,
+     "display": "105,600",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-06!E4",
+      "2025-06!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 19,
+     "display": "19"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "137:45:00",
+     "display": "137:45",
+     "serial": 5.739583333333333,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 159790,
+     "display": "159,790",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-06!E5",
+      "2025-06!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "82:30:00",
+     "display": "82:30",
+     "serial": 3.4375,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 90750,
+     "display": "90,750",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-06!E6",
+      "2025-06!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 17,
+     "display": "17"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "102:00:00",
+     "display": "102:00",
+     "serial": 4.25,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 112200,
+     "display": "112,200",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-06!E7",
+      "2025-06!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "80:00:00",
+     "display": "80:00",
+     "serial": 3.3333333333333335,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 86400,
+     "display": "86,400",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-06!E8",
+      "2025-06!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 83,
+     "display": "83",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-06!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "490:15:00",
+     "display": "490:15",
+     "serial": 20.427083333333332,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-06!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 554740,
+     "display": "554,740",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-06!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-07",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年7月",
+     "display": "勤務集計 2025年7月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "105:00:00",
+     "display": "105:00",
+     "serial": 4.375,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 126000,
+     "display": "126,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-07!E4",
+      "2025-07!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 19,
+     "display": "19"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "137:45:00",
+     "display": "137:45",
+     "serial": 5.739583333333333,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 159790,
+     "display": "159,790",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-07!E5",
+      "2025-07!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 13,
+     "display": "13"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "78:00:00",
+     "display": "78:00",
+     "serial": 3.25,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 85800,
+     "display": "85,800",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-07!E6",
+      "2025-07!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "55:00:00",
+     "display": "55:00",
+     "serial": 2.2916666666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 60500,
+     "display": "60,500",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-07!E7",
+      "2025-07!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "130:00:00",
+     "display": "130:00",
+     "serial": 5.416666666666667,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 140400,
+     "display": "140,400",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-07!E8",
+      "2025-07!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 82,
+     "display": "82",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-07!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "505:45:00",
+     "display": "505:45",
+     "serial": 21.072916666666664,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-07!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 572490,
+     "display": "572,490",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-07!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-08",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年8月",
+     "display": "勤務集計 2025年8月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "40:30:00",
+     "display": "40:30",
+     "serial": 1.6875,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 48600,
+     "display": "48,600",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-08!E4",
+      "2025-08!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "66:30:00",
+     "display": "66:30",
+     "serial": 2.7708333333333335,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 77140,
+     "display": "77,140",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-08!E5",
+      "2025-08!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 13,
+     "display": "13"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "87:45:00",
+     "display": "87:45",
+     "serial": 3.65625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 96525,
+     "display": "96,525",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-08!E6",
+      "2025-08!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 17,
+     "display": "17"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "102:00:00",
+     "display": "102:00",
+     "serial": 4.25,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 112200,
+     "display": "112,200",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-08!E7",
+      "2025-08!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "85:00:00",
+     "display": "85:00",
+     "serial": 3.5416666666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 91800,
+     "display": "91,800",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-08!E8",
+      "2025-08!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 73,
+     "display": "73",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-08!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "381:45:00",
+     "display": "381:45",
+     "serial": 15.90625,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-08!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 426265,
+     "display": "426,265",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-08!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-09",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年9月",
+     "display": "勤務集計 2025年9月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 19,
+     "display": "19"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "142:30:00",
+     "display": "142:30",
+     "serial": 5.9375,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 171000,
+     "display": "171,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-09!E4",
+      "2025-09!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "76:00:00",
+     "display": "76:00",
+     "serial": 3.1666666666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 88160,
+     "display": "88,160",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-09!E5",
+      "2025-09!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 22,
+     "display": "22"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "154:00:00",
+     "display": "154:00",
+     "serial": 6.416666666666667,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 169400,
+     "display": "169,400",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-09!E6",
+      "2025-09!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "56:15:00",
+     "display": "56:15",
+     "serial": 2.34375,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 61875,
+     "display": "61,875",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-09!E7",
+      "2025-09!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "141:45:00",
+     "display": "141:45",
+     "serial": 5.90625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 153090,
+     "display": "153,090",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-09!E8",
+      "2025-09!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 87,
+     "display": "87",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-09!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "570:30:00",
+     "display": "570:30",
+     "serial": 23.770833333333332,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-09!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 643525,
+     "display": "643,525",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-09!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-10",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年10月",
+     "display": "勤務集計 2025年10月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 17,
+     "display": "17"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "93:30:00",
+     "display": "93:30",
+     "serial": 3.8958333333333335,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 112200,
+     "display": "112,200",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-10!E4",
+      "2025-10!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 19,
+     "display": "19"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "85:30:00",
+     "display": "85:30",
+     "serial": 3.5625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 99180,
+     "display": "99,180",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-10!E5",
+      "2025-10!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 8,
+     "display": "8"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "46:00:00",
+     "display": "46:00",
+     "serial": 1.9166666666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 50600,
+     "display": "50,600",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-10!E6",
+      "2025-10!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "125:00:00",
+     "display": "125:00",
+     "serial": 5.208333333333333,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 137500,
+     "display": "137,500",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-10!E7",
+      "2025-10!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "51:45:00",
+     "display": "51:45",
+     "serial": 2.15625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 55890,
+     "display": "55,890",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-10!E8",
+      "2025-10!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 73,
+     "display": "73",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-10!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "401:45:00",
+     "display": "401:45",
+     "serial": 16.739583333333332,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-10!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 455370,
+     "display": "455,370",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-10!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-11",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年11月",
+     "display": "勤務集計 2025年11月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "99:45:00",
+     "display": "99:45",
+     "serial": 4.15625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 119700,
+     "display": "119,700",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-11!E4",
+      "2025-11!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "84:00:00",
+     "display": "84:00",
+     "serial": 3.5,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 97440,
+     "display": "97,440",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-11!E5",
+      "2025-11!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 15,
+     "display": "15"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "101:15:00",
+     "display": "101:15",
+     "serial": 4.21875,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 111375,
+     "display": "111,375",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-11!E6",
+      "2025-11!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "67:30:00",
+     "display": "67:30",
+     "serial": 2.8125,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 74250,
+     "display": "74,250",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-11!E7",
+      "2025-11!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 13,
+     "display": "13"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "71:30:00",
+     "display": "71:30",
+     "serial": 2.9791666666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 77220,
+     "display": "77,220",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-11!E8",
+      "2025-11!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 73,
+     "display": "73",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-11!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "424:00:00",
+     "display": "424:00",
+     "serial": 17.666666666666668,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-11!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 479985,
+     "display": "479,985",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-11!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2025-12",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2025年12月",
+     "display": "勤務集計 2025年12月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "108:00:00",
+     "display": "108:00",
+     "serial": 4.5,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 129600,
+     "display": "129,600",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2025-12!E4",
+      "2025-12!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 19,
+     "display": "19"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "85:30:00",
+     "display": "85:30",
+     "serial": 3.5625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 99180,
+     "display": "99,180",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2025-12!E5",
+      "2025-12!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 17,
+     "display": "17"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "89:15:00",
+     "display": "89:15",
+     "serial": 3.71875,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 98175,
+     "display": "98,175",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2025-12!E6",
+      "2025-12!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "92:00:00",
+     "display": "92:00",
+     "serial": 3.8333333333333335,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 101200,
+     "display": "101,200",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2025-12!E7",
+      "2025-12!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "75:00:00",
+     "display": "75:00",
+     "serial": 3.125,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 81000,
+     "display": "81,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2025-12!E8",
+      "2025-12!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 80,
+     "display": "80",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2025-12!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "449:45:00",
+     "display": "449:45",
+     "serial": 18.739583333333336,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2025-12!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 509155,
+     "display": "509,155",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2025-12!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2026-01",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2026年1月",
+     "display": "勤務集計 2026年1月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "84:00:00",
+     "display": "84:00",
+     "serial": 3.5,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 100800,
+     "display": "100,800",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2026-01!E4",
+      "2026-01!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 22,
+     "display": "22"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "126:30:00",
+     "display": "126:30",
+     "serial": 5.270833333333333,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 146740,
+     "display": "146,740",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2026-01!E5",
+      "2026-01!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "117:00:00",
+     "display": "117:00",
+     "serial": 4.875,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 128700,
+     "display": "128,700",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2026-01!E6",
+      "2026-01!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "89:15:00",
+     "display": "89:15",
+     "serial": 3.71875,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 98175,
+     "display": "98,175",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2026-01!E7",
+      "2026-01!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "46:45:00",
+     "display": "46:45",
+     "serial": 1.9479166666666665,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 50490,
+     "display": "50,490",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2026-01!E8",
+      "2026-01!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 86,
+     "display": "86",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2026-01!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "463:30:00",
+     "display": "463:30",
+     "serial": 19.3125,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2026-01!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 524905,
+     "display": "524,905",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2026-01!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2026-02",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2026年2月",
+     "display": "勤務集計 2026年2月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "130:00:00",
+     "display": "130:00",
+     "serial": 5.416666666666667,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 156000,
+     "display": "156,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2026-02!E4",
+      "2026-02!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "84:00:00",
+     "display": "84:00",
+     "serial": 3.5,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 97440,
+     "display": "97,440",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2026-02!E5",
+      "2026-02!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "49:30:00",
+     "display": "49:30",
+     "serial": 2.0625,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 54450,
+     "display": "54,450",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2026-02!E6",
+      "2026-02!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 22,
+     "display": "22"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "143:00:00",
+     "display": "143:00",
+     "serial": 5.958333333333333,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 157300,
+     "display": "157,300",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2026-02!E7",
+      "2026-02!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "85:15:00",
+     "display": "85:15",
+     "serial": 3.5520833333333335,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 92070,
+     "display": "92,070",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2026-02!E8",
+      "2026-02!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 76,
+     "display": "76",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2026-02!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "491:45:00",
+     "display": "491:45",
+     "serial": 20.489583333333332,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2026-02!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 557260,
+     "display": "557,260",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2026-02!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2026-03",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "勤務集計 2026年3月",
+     "display": "勤務集計 2026年3月"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "スタッフ",
+     "display": "スタッフ"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "基本開始",
+     "display": "基本開始"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "基本終了",
+     "display": "基本終了"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "時給",
+     "display": "時給"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "高木",
+     "display": "高木"
+    },
+    {
+     "addr": "B4",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "06:00",
+     "serial": 0.25,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C4",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "105:00:00",
+     "display": "105:00",
+     "serial": 4.375,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 126000,
+     "display": "126,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E4*24*F4,0)",
+     "refs": [
+      "2026-03!E4",
+      "2026-03!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "森",
+     "display": "森"
+    },
+    {
+     "addr": "B5",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "18:30:00",
+     "display": "18:30",
+     "serial": 0.7708333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "60:00:00",
+     "display": "60:00",
+     "serial": 2.5,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1160,
+     "display": "1,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 69600,
+     "display": "69,600",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E5*24*F5,0)",
+     "refs": [
+      "2026-03!E5",
+      "2026-03!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "村井",
+     "display": "村井"
+    },
+    {
+     "addr": "B6",
+     "type": "time",
+     "value": "13:00:00",
+     "display": "13:00",
+     "serial": 0.5416666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "57:30:00",
+     "display": "57:30",
+     "serial": 2.3958333333333335,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 63250,
+     "display": "63,250",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E6*24*F6,0)",
+     "refs": [
+      "2026-03!E6",
+      "2026-03!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "小池",
+     "display": "小池"
+    },
+    {
+     "addr": "B7",
+     "type": "time",
+     "value": "16:00:00",
+     "display": "16:00",
+     "serial": 0.6666666666666666,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 19,
+     "display": "19"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "114:00:00",
+     "display": "114:00",
+     "serial": 4.75,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 125400,
+     "display": "125,400",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E7*24*F7,0)",
+     "refs": [
+      "2026-03!E7",
+      "2026-03!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "堀",
+     "display": "堀"
+    },
+    {
+     "addr": "B8",
+     "type": "time",
+     "value": "07:00:00",
+     "display": "07:00",
+     "serial": 0.2916666666666667,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "C8",
+     "type": "time",
+     "value": "12:00:00",
+     "display": "12:00",
+     "serial": 0.5,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 19,
+     "display": "19"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "137:45:00",
+     "display": "137:45",
+     "serial": 5.739583333333333,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 1080,
+     "display": "1,080",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 148770,
+     "display": "148,770",
+     "number_format": "#,##0",
+     "formula": "=ROUND(E8*24*F8,0)",
+     "refs": [
+      "2026-03!E8",
+      "2026-03!F8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 72,
+     "display": "72",
+     "formula": "=SUM(D4:D8)",
+     "refs": [
+      "2026-03!D4:D8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "474:15:00",
+     "display": "474:15",
+     "serial": 19.760416666666668,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(E4:E8)",
+     "refs": [
+      "2026-03!E4:E8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 533020,
+     "display": "533,020",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "2026-03!G4:G8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "年間",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月",
+     "display": "月"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "勤務日数",
+     "display": "勤務日数"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "総勤務時間",
+     "display": "総勤務時間"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "2025-04",
+     "display": "2025-04"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 65,
+     "display": "65",
+     "formula": "='2025-04'!D9",
+     "refs": [
+      "2025-04!D9"
+     ]
+    },
+    {
+     "addr": "C2",
+     "type": "duration",
+     "value": "325:15:00",
+     "display": "325:15",
+     "serial": 13.552083333333332,
+     "number_format": "[h]:mm",
+     "formula": "='2025-04'!E9",
+     "refs": [
+      "2025-04!E9"
+     ]
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 367585,
+     "display": "367,585",
+     "number_format": "#,##0",
+     "formula": "='2025-04'!G9",
+     "refs": [
+      "2025-04!G9"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "2025-05",
+     "display": "2025-05"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 62,
+     "display": "62",
+     "formula": "='2025-05'!D9",
+     "refs": [
+      "2025-05!D9"
+     ]
+    },
+    {
+     "addr": "C3",
+     "type": "duration",
+     "value": "360:45:00",
+     "display": "360:45",
+     "serial": 15.03125,
+     "number_format": "[h]:mm",
+     "formula": "='2025-05'!E9",
+     "refs": [
+      "2025-05!E9"
+     ]
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 409710,
+     "display": "409,710",
+     "number_format": "#,##0",
+     "formula": "='2025-05'!G9",
+     "refs": [
+      "2025-05!G9"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "2025-06",
+     "display": "2025-06"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 83,
+     "display": "83",
+     "formula": "='2025-06'!D9",
+     "refs": [
+      "2025-06!D9"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "duration",
+     "value": "490:15:00",
+     "display": "490:15",
+     "serial": 20.427083333333332,
+     "number_format": "[h]:mm",
+     "formula": "='2025-06'!E9",
+     "refs": [
+      "2025-06!E9"
+     ]
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 554740,
+     "display": "554,740",
+     "number_format": "#,##0",
+     "formula": "='2025-06'!G9",
+     "refs": [
+      "2025-06!G9"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "2025-07",
+     "display": "2025-07"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 82,
+     "display": "82",
+     "formula": "='2025-07'!D9",
+     "refs": [
+      "2025-07!D9"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "duration",
+     "value": "505:45:00",
+     "display": "505:45",
+     "serial": 21.072916666666664,
+     "number_format": "[h]:mm",
+     "formula": "='2025-07'!E9",
+     "refs": [
+      "2025-07!E9"
+     ]
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 572490,
+     "display": "572,490",
+     "number_format": "#,##0",
+     "formula": "='2025-07'!G9",
+     "refs": [
+      "2025-07!G9"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "2025-08",
+     "display": "2025-08"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 73,
+     "display": "73",
+     "formula": "='2025-08'!D9",
+     "refs": [
+      "2025-08!D9"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "duration",
+     "value": "381:45:00",
+     "display": "381:45",
+     "serial": 15.90625,
+     "number_format": "[h]:mm",
+     "formula": "='2025-08'!E9",
+     "refs": [
+      "2025-08!E9"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 426265,
+     "display": "426,265",
+     "number_format": "#,##0",
+     "formula": "='2025-08'!G9",
+     "refs": [
+      "2025-08!G9"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "2025-09",
+     "display": "2025-09"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 87,
+     "display": "87",
+     "formula": "='2025-09'!D9",
+     "refs": [
+      "2025-09!D9"
+     ]
+    },
+    {
+     "addr": "C7",
+     "type": "duration",
+     "value": "570:30:00",
+     "display": "570:30",
+     "serial": 23.770833333333332,
+     "number_format": "[h]:mm",
+     "formula": "='2025-09'!E9",
+     "refs": [
+      "2025-09!E9"
+     ]
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 643525,
+     "display": "643,525",
+     "number_format": "#,##0",
+     "formula": "='2025-09'!G9",
+     "refs": [
+      "2025-09!G9"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "2025-10",
+     "display": "2025-10"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 73,
+     "display": "73",
+     "formula": "='2025-10'!D9",
+     "refs": [
+      "2025-10!D9"
+     ]
+    },
+    {
+     "addr": "C8",
+     "type": "duration",
+     "value": "401:45:00",
+     "display": "401:45",
+     "serial": 16.739583333333332,
+     "number_format": "[h]:mm",
+     "formula": "='2025-10'!E9",
+     "refs": [
+      "2025-10!E9"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 455370,
+     "display": "455,370",
+     "number_format": "#,##0",
+     "formula": "='2025-10'!G9",
+     "refs": [
+      "2025-10!G9"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "2025-11",
+     "display": "2025-11"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 73,
+     "display": "73",
+     "formula": "='2025-11'!D9",
+     "refs": [
+      "2025-11!D9"
+     ]
+    },
+    {
+     "addr": "C9",
+     "type": "duration",
+     "value": "424:00:00",
+     "display": "424:00",
+     "serial": 17.666666666666668,
+     "number_format": "[h]:mm",
+     "formula": "='2025-11'!E9",
+     "refs": [
+      "2025-11!E9"
+     ]
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 479985,
+     "display": "479,985",
+     "number_format": "#,##0",
+     "formula": "='2025-11'!G9",
+     "refs": [
+      "2025-11!G9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "2025-12",
+     "display": "2025-12"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 80,
+     "display": "80",
+     "formula": "='2025-12'!D9",
+     "refs": [
+      "2025-12!D9"
+     ]
+    },
+    {
+     "addr": "C10",
+     "type": "duration",
+     "value": "449:45:00",
+     "display": "449:45",
+     "serial": 18.739583333333336,
+     "number_format": "[h]:mm",
+     "formula": "='2025-12'!E9",
+     "refs": [
+      "2025-12!E9"
+     ]
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 509155,
+     "display": "509,155",
+     "number_format": "#,##0",
+     "formula": "='2025-12'!G9",
+     "refs": [
+      "2025-12!G9"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "2026-01",
+     "display": "2026-01"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 86,
+     "display": "86",
+     "formula": "='2026-01'!D9",
+     "refs": [
+      "2026-01!D9"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "duration",
+     "value": "463:30:00",
+     "display": "463:30",
+     "serial": 19.3125,
+     "number_format": "[h]:mm",
+     "formula": "='2026-01'!E9",
+     "refs": [
+      "2026-01!E9"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 524905,
+     "display": "524,905",
+     "number_format": "#,##0",
+     "formula": "='2026-01'!G9",
+     "refs": [
+      "2026-01!G9"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "2026-02",
+     "display": "2026-02"
+    },
+    {
+     "addr": "B12",
+     "type": "number",
+     "value": 76,
+     "display": "76",
+     "formula": "='2026-02'!D9",
+     "refs": [
+      "2026-02!D9"
+     ]
+    },
+    {
+     "addr": "C12",
+     "type": "duration",
+     "value": "491:45:00",
+     "display": "491:45",
+     "serial": 20.489583333333332,
+     "number_format": "[h]:mm",
+     "formula": "='2026-02'!E9",
+     "refs": [
+      "2026-02!E9"
+     ]
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 557260,
+     "display": "557,260",
+     "number_format": "#,##0",
+     "formula": "='2026-02'!G9",
+     "refs": [
+      "2026-02!G9"
+     ]
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "2026-03",
+     "display": "2026-03"
+    },
+    {
+     "addr": "B13",
+     "type": "number",
+     "value": 72,
+     "display": "72",
+     "formula": "='2026-03'!D9",
+     "refs": [
+      "2026-03!D9"
+     ]
+    },
+    {
+     "addr": "C13",
+     "type": "duration",
+     "value": "474:15:00",
+     "display": "474:15",
+     "serial": 19.760416666666668,
+     "number_format": "[h]:mm",
+     "formula": "='2026-03'!E9",
+     "refs": [
+      "2026-03!E9"
+     ]
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 533020,
+     "display": "533,020",
+     "number_format": "#,##0",
+     "formula": "='2026-03'!G9",
+     "refs": [
+      "2026-03!G9"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "ルール",
+   "range": "A1:B6",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "ルール"
+   ],
+   "data_rows": 5,
+   "title": "勤務ルール",
+   "route": "Rules",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-04",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-04",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-05",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-05",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-06",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-06",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-07",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-07",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-08",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-08",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-09",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-09",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-10",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-10",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-11",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-11",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2025-12",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2025-12",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2026-01",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2026-01",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2026-02",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2026-02",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T1",
+   "sheet": "2026-03",
+   "range": "A3:G9",
+   "header_rows": 1,
+   "columns": [
+    "スタッフ",
+    "基本開始",
+    "基本終了",
+    "勤務日数",
+    "総勤務時間",
+    "時給",
+    "支給額"
+   ],
+   "data_rows": 6,
+   "title": "勤務集計 2026-03",
+   "route": "DB",
+   "note": "dòng 9 là tổng; B/C là giờ (hh:mm), E là thời lượng [h]:mm"
+  },
+  {
+   "id": "T2",
+   "sheet": "年間",
+   "range": "A1:D13",
+   "header_rows": 1,
+   "columns": [
+    "月",
+    "勤務日数",
+    "総勤務時間",
+    "支給額"
+   ],
+   "data_rows": 12,
+   "title": "年間集計",
+   "route": "ignore",
+   "note": "chỉ lấy lại dòng tổng của 12 sheet tháng; cột A là chữ '2025-04' (không phải ngày)"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "2025-04 … 2026-03",
+   "range": "A3:G9",
+   "kind": "same_template_x12",
+   "route": "DB",
+   "note": "gộp 12 sheet thành 1 bảng dài (tháng lấy từ tên sheet / ô A1)"
+  }
+ ],
+ "relations": [
+  {
+   "target": "2025-04!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-04!E4",
+    "2025-04!F4"
+   ]
+  },
+  {
+   "target": "2025-04!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-04!E5",
+    "2025-04!F5"
+   ]
+  },
+  {
+   "target": "2025-04!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-04!E6",
+    "2025-04!F6"
+   ]
+  },
+  {
+   "target": "2025-04!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-04!E7",
+    "2025-04!F7"
+   ]
+  },
+  {
+   "target": "2025-04!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-04!E8",
+    "2025-04!F8"
+   ]
+  },
+  {
+   "target": "2025-04!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-04!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-04!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-04!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-04!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-04!G4:G8"
+   ]
+  },
+  {
+   "target": "2025-05!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-05!E4",
+    "2025-05!F4"
+   ]
+  },
+  {
+   "target": "2025-05!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-05!E5",
+    "2025-05!F5"
+   ]
+  },
+  {
+   "target": "2025-05!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-05!E6",
+    "2025-05!F6"
+   ]
+  },
+  {
+   "target": "2025-05!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-05!E7",
+    "2025-05!F7"
+   ]
+  },
+  {
+   "target": "2025-05!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-05!E8",
+    "2025-05!F8"
+   ]
+  },
+  {
+   "target": "2025-05!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-05!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-05!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-05!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-05!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-05!G4:G8"
+   ]
+  },
+  {
+   "target": "2025-06!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-06!E4",
+    "2025-06!F4"
+   ]
+  },
+  {
+   "target": "2025-06!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-06!E5",
+    "2025-06!F5"
+   ]
+  },
+  {
+   "target": "2025-06!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-06!E6",
+    "2025-06!F6"
+   ]
+  },
+  {
+   "target": "2025-06!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-06!E7",
+    "2025-06!F7"
+   ]
+  },
+  {
+   "target": "2025-06!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-06!E8",
+    "2025-06!F8"
+   ]
+  },
+  {
+   "target": "2025-06!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-06!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-06!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-06!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-06!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-06!G4:G8"
+   ]
+  },
+  {
+   "target": "2025-07!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-07!E4",
+    "2025-07!F4"
+   ]
+  },
+  {
+   "target": "2025-07!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-07!E5",
+    "2025-07!F5"
+   ]
+  },
+  {
+   "target": "2025-07!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-07!E6",
+    "2025-07!F6"
+   ]
+  },
+  {
+   "target": "2025-07!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-07!E7",
+    "2025-07!F7"
+   ]
+  },
+  {
+   "target": "2025-07!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-07!E8",
+    "2025-07!F8"
+   ]
+  },
+  {
+   "target": "2025-07!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-07!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-07!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-07!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-07!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-07!G4:G8"
+   ]
+  },
+  {
+   "target": "2025-08!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-08!E4",
+    "2025-08!F4"
+   ]
+  },
+  {
+   "target": "2025-08!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-08!E5",
+    "2025-08!F5"
+   ]
+  },
+  {
+   "target": "2025-08!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-08!E6",
+    "2025-08!F6"
+   ]
+  },
+  {
+   "target": "2025-08!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-08!E7",
+    "2025-08!F7"
+   ]
+  },
+  {
+   "target": "2025-08!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-08!E8",
+    "2025-08!F8"
+   ]
+  },
+  {
+   "target": "2025-08!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-08!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-08!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-08!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-08!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-08!G4:G8"
+   ]
+  },
+  {
+   "target": "2025-09!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-09!E4",
+    "2025-09!F4"
+   ]
+  },
+  {
+   "target": "2025-09!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-09!E5",
+    "2025-09!F5"
+   ]
+  },
+  {
+   "target": "2025-09!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-09!E6",
+    "2025-09!F6"
+   ]
+  },
+  {
+   "target": "2025-09!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-09!E7",
+    "2025-09!F7"
+   ]
+  },
+  {
+   "target": "2025-09!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-09!E8",
+    "2025-09!F8"
+   ]
+  },
+  {
+   "target": "2025-09!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-09!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-09!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-09!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-09!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-09!G4:G8"
+   ]
+  },
+  {
+   "target": "2025-10!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-10!E4",
+    "2025-10!F4"
+   ]
+  },
+  {
+   "target": "2025-10!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-10!E5",
+    "2025-10!F5"
+   ]
+  },
+  {
+   "target": "2025-10!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-10!E6",
+    "2025-10!F6"
+   ]
+  },
+  {
+   "target": "2025-10!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-10!E7",
+    "2025-10!F7"
+   ]
+  },
+  {
+   "target": "2025-10!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-10!E8",
+    "2025-10!F8"
+   ]
+  },
+  {
+   "target": "2025-10!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-10!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-10!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-10!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-10!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-10!G4:G8"
+   ]
+  },
+  {
+   "target": "2025-11!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-11!E4",
+    "2025-11!F4"
+   ]
+  },
+  {
+   "target": "2025-11!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-11!E5",
+    "2025-11!F5"
+   ]
+  },
+  {
+   "target": "2025-11!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-11!E6",
+    "2025-11!F6"
+   ]
+  },
+  {
+   "target": "2025-11!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-11!E7",
+    "2025-11!F7"
+   ]
+  },
+  {
+   "target": "2025-11!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-11!E8",
+    "2025-11!F8"
+   ]
+  },
+  {
+   "target": "2025-11!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-11!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-11!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-11!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-11!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-11!G4:G8"
+   ]
+  },
+  {
+   "target": "2025-12!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2025-12!E4",
+    "2025-12!F4"
+   ]
+  },
+  {
+   "target": "2025-12!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2025-12!E5",
+    "2025-12!F5"
+   ]
+  },
+  {
+   "target": "2025-12!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2025-12!E6",
+    "2025-12!F6"
+   ]
+  },
+  {
+   "target": "2025-12!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2025-12!E7",
+    "2025-12!F7"
+   ]
+  },
+  {
+   "target": "2025-12!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2025-12!E8",
+    "2025-12!F8"
+   ]
+  },
+  {
+   "target": "2025-12!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2025-12!D4:D8"
+   ]
+  },
+  {
+   "target": "2025-12!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2025-12!E4:E8"
+   ]
+  },
+  {
+   "target": "2025-12!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2025-12!G4:G8"
+   ]
+  },
+  {
+   "target": "2026-01!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2026-01!E4",
+    "2026-01!F4"
+   ]
+  },
+  {
+   "target": "2026-01!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2026-01!E5",
+    "2026-01!F5"
+   ]
+  },
+  {
+   "target": "2026-01!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2026-01!E6",
+    "2026-01!F6"
+   ]
+  },
+  {
+   "target": "2026-01!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2026-01!E7",
+    "2026-01!F7"
+   ]
+  },
+  {
+   "target": "2026-01!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2026-01!E8",
+    "2026-01!F8"
+   ]
+  },
+  {
+   "target": "2026-01!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2026-01!D4:D8"
+   ]
+  },
+  {
+   "target": "2026-01!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2026-01!E4:E8"
+   ]
+  },
+  {
+   "target": "2026-01!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2026-01!G4:G8"
+   ]
+  },
+  {
+   "target": "2026-02!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2026-02!E4",
+    "2026-02!F4"
+   ]
+  },
+  {
+   "target": "2026-02!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2026-02!E5",
+    "2026-02!F5"
+   ]
+  },
+  {
+   "target": "2026-02!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2026-02!E6",
+    "2026-02!F6"
+   ]
+  },
+  {
+   "target": "2026-02!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2026-02!E7",
+    "2026-02!F7"
+   ]
+  },
+  {
+   "target": "2026-02!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2026-02!E8",
+    "2026-02!F8"
+   ]
+  },
+  {
+   "target": "2026-02!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2026-02!D4:D8"
+   ]
+  },
+  {
+   "target": "2026-02!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2026-02!E4:E8"
+   ]
+  },
+  {
+   "target": "2026-02!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2026-02!G4:G8"
+   ]
+  },
+  {
+   "target": "2026-03!G4",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E4*24*F4,0)",
+   "sources": [
+    "2026-03!E4",
+    "2026-03!F4"
+   ]
+  },
+  {
+   "target": "2026-03!G5",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E5*24*F5,0)",
+   "sources": [
+    "2026-03!E5",
+    "2026-03!F5"
+   ]
+  },
+  {
+   "target": "2026-03!G6",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E6*24*F6,0)",
+   "sources": [
+    "2026-03!E6",
+    "2026-03!F6"
+   ]
+  },
+  {
+   "target": "2026-03!G7",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E7*24*F7,0)",
+   "sources": [
+    "2026-03!E7",
+    "2026-03!F7"
+   ]
+  },
+  {
+   "target": "2026-03!G8",
+   "meaning": "支給額 = ROUND(総勤務時間 × 24 × 時給)",
+   "formula": "=ROUND(E8*24*F8,0)",
+   "sources": [
+    "2026-03!E8",
+    "2026-03!F8"
+   ]
+  },
+  {
+   "target": "2026-03!D9",
+   "meaning": "勤務日数合計",
+   "formula": "=SUM(D4:D8)",
+   "sources": [
+    "2026-03!D4:D8"
+   ]
+  },
+  {
+   "target": "2026-03!E9",
+   "meaning": "総勤務時間合計",
+   "formula": "=SUM(E4:E8)",
+   "sources": [
+    "2026-03!E4:E8"
+   ]
+  },
+  {
+   "target": "2026-03!G9",
+   "meaning": "支給額合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "2026-03!G4:G8"
+   ]
+  },
+  {
+   "target": "年間!B2",
+   "meaning": "← 2025-04!D9",
+   "formula": "='2025-04'!D9",
+   "sources": [
+    "2025-04!D9"
+   ]
+  },
+  {
+   "target": "年間!C2",
+   "meaning": "← 2025-04!E9",
+   "formula": "='2025-04'!E9",
+   "sources": [
+    "2025-04!E9"
+   ]
+  },
+  {
+   "target": "年間!D2",
+   "meaning": "← 2025-04!G9",
+   "formula": "='2025-04'!G9",
+   "sources": [
+    "2025-04!G9"
+   ]
+  },
+  {
+   "target": "年間!B3",
+   "meaning": "← 2025-05!D9",
+   "formula": "='2025-05'!D9",
+   "sources": [
+    "2025-05!D9"
+   ]
+  },
+  {
+   "target": "年間!C3",
+   "meaning": "← 2025-05!E9",
+   "formula": "='2025-05'!E9",
+   "sources": [
+    "2025-05!E9"
+   ]
+  },
+  {
+   "target": "年間!D3",
+   "meaning": "← 2025-05!G9",
+   "formula": "='2025-05'!G9",
+   "sources": [
+    "2025-05!G9"
+   ]
+  },
+  {
+   "target": "年間!B4",
+   "meaning": "← 2025-06!D9",
+   "formula": "='2025-06'!D9",
+   "sources": [
+    "2025-06!D9"
+   ]
+  },
+  {
+   "target": "年間!C4",
+   "meaning": "← 2025-06!E9",
+   "formula": "='2025-06'!E9",
+   "sources": [
+    "2025-06!E9"
+   ]
+  },
+  {
+   "target": "年間!D4",
+   "meaning": "← 2025-06!G9",
+   "formula": "='2025-06'!G9",
+   "sources": [
+    "2025-06!G9"
+   ]
+  },
+  {
+   "target": "年間!B5",
+   "meaning": "← 2025-07!D9",
+   "formula": "='2025-07'!D9",
+   "sources": [
+    "2025-07!D9"
+   ]
+  },
+  {
+   "target": "年間!C5",
+   "meaning": "← 2025-07!E9",
+   "formula": "='2025-07'!E9",
+   "sources": [
+    "2025-07!E9"
+   ]
+  },
+  {
+   "target": "年間!D5",
+   "meaning": "← 2025-07!G9",
+   "formula": "='2025-07'!G9",
+   "sources": [
+    "2025-07!G9"
+   ]
+  },
+  {
+   "target": "年間!B6",
+   "meaning": "← 2025-08!D9",
+   "formula": "='2025-08'!D9",
+   "sources": [
+    "2025-08!D9"
+   ]
+  },
+  {
+   "target": "年間!C6",
+   "meaning": "← 2025-08!E9",
+   "formula": "='2025-08'!E9",
+   "sources": [
+    "2025-08!E9"
+   ]
+  },
+  {
+   "target": "年間!D6",
+   "meaning": "← 2025-08!G9",
+   "formula": "='2025-08'!G9",
+   "sources": [
+    "2025-08!G9"
+   ]
+  },
+  {
+   "target": "年間!B7",
+   "meaning": "← 2025-09!D9",
+   "formula": "='2025-09'!D9",
+   "sources": [
+    "2025-09!D9"
+   ]
+  },
+  {
+   "target": "年間!C7",
+   "meaning": "← 2025-09!E9",
+   "formula": "='2025-09'!E9",
+   "sources": [
+    "2025-09!E9"
+   ]
+  },
+  {
+   "target": "年間!D7",
+   "meaning": "← 2025-09!G9",
+   "formula": "='2025-09'!G9",
+   "sources": [
+    "2025-09!G9"
+   ]
+  },
+  {
+   "target": "年間!B8",
+   "meaning": "← 2025-10!D9",
+   "formula": "='2025-10'!D9",
+   "sources": [
+    "2025-10!D9"
+   ]
+  },
+  {
+   "target": "年間!C8",
+   "meaning": "← 2025-10!E9",
+   "formula": "='2025-10'!E9",
+   "sources": [
+    "2025-10!E9"
+   ]
+  },
+  {
+   "target": "年間!D8",
+   "meaning": "← 2025-10!G9",
+   "formula": "='2025-10'!G9",
+   "sources": [
+    "2025-10!G9"
+   ]
+  },
+  {
+   "target": "年間!B9",
+   "meaning": "← 2025-11!D9",
+   "formula": "='2025-11'!D9",
+   "sources": [
+    "2025-11!D9"
+   ]
+  },
+  {
+   "target": "年間!C9",
+   "meaning": "← 2025-11!E9",
+   "formula": "='2025-11'!E9",
+   "sources": [
+    "2025-11!E9"
+   ]
+  },
+  {
+   "target": "年間!D9",
+   "meaning": "← 2025-11!G9",
+   "formula": "='2025-11'!G9",
+   "sources": [
+    "2025-11!G9"
+   ]
+  },
+  {
+   "target": "年間!B10",
+   "meaning": "← 2025-12!D9",
+   "formula": "='2025-12'!D9",
+   "sources": [
+    "2025-12!D9"
+   ]
+  },
+  {
+   "target": "年間!C10",
+   "meaning": "← 2025-12!E9",
+   "formula": "='2025-12'!E9",
+   "sources": [
+    "2025-12!E9"
+   ]
+  },
+  {
+   "target": "年間!D10",
+   "meaning": "← 2025-12!G9",
+   "formula": "='2025-12'!G9",
+   "sources": [
+    "2025-12!G9"
+   ]
+  },
+  {
+   "target": "年間!B11",
+   "meaning": "← 2026-01!D9",
+   "formula": "='2026-01'!D9",
+   "sources": [
+    "2026-01!D9"
+   ]
+  },
+  {
+   "target": "年間!C11",
+   "meaning": "← 2026-01!E9",
+   "formula": "='2026-01'!E9",
+   "sources": [
+    "2026-01!E9"
+   ]
+  },
+  {
+   "target": "年間!D11",
+   "meaning": "← 2026-01!G9",
+   "formula": "='2026-01'!G9",
+   "sources": [
+    "2026-01!G9"
+   ]
+  },
+  {
+   "target": "年間!B12",
+   "meaning": "← 2026-02!D9",
+   "formula": "='2026-02'!D9",
+   "sources": [
+    "2026-02!D9"
+   ]
+  },
+  {
+   "target": "年間!C12",
+   "meaning": "← 2026-02!E9",
+   "formula": "='2026-02'!E9",
+   "sources": [
+    "2026-02!E9"
+   ]
+  },
+  {
+   "target": "年間!D12",
+   "meaning": "← 2026-02!G9",
+   "formula": "='2026-02'!G9",
+   "sources": [
+    "2026-02!G9"
+   ]
+  },
+  {
+   "target": "年間!B13",
+   "meaning": "← 2026-03!D9",
+   "formula": "='2026-03'!D9",
+   "sources": [
+    "2026-03!D9"
+   ]
+  },
+  {
+   "target": "年間!C13",
+   "meaning": "← 2026-03!E9",
+   "formula": "='2026-03'!E9",
+   "sources": [
+    "2026-03!E9"
+   ]
+  },
+  {
+   "target": "年間!D13",
+   "meaning": "← 2026-03!G9",
+   "formula": "='2026-03'!G9",
+   "sources": [
+    "2026-03!G9"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

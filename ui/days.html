@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhật ký theo ngày</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --desk: #e6eaf0; --paper: #ffffff; --ink: #1c2433; --soft-ink: #5d6878; --rule: #d9dee6; --tint: #f3f5f8;
+  --blue: #2346a0; --blue-tint: #e7ecf8; --mark: #ffe45c; --mark-soft: #fff6c2; --mark-ink: #5b4a00; --ok: #2e7d4f; --ok-tint: #e3f2e8; --warn: #8a6100; --warn-tint: #fff3cf;
+  --bad: #b3261e; --bad-tint: #fbe7e5; --shadow: 0 1px 2px rgba(28,36,51,.08), 0 8px 24px rgba(28,36,51,.08);
+  --font: "Be Vietnam Pro", "Noto Sans JP", system-ui, sans-serif; --mono: ui-monospace, Menlo, "Noto Sans Mono CJK JP", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --desk: #12161d; --paper: #1b212b; --ink: #e4e8ee; --soft-ink: #9aa4b2; --rule: #2c3440; --tint: #222a35;
+    --blue: #8fa8f0; --blue-tint: #243052; --mark: rgba(255, 214, 0, .30); --mark-soft: rgba(255, 214, 0, .14); --mark-ink: #ffe68a; --ok: #6fcf97; --ok-tint: #173323; --warn: #f2c14e; --warn-tint: #3a2f12;
+    --bad: #ff8a80; --bad-tint: #3b1b18; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.6 var(--font); }
+button, textarea, input, select { font: inherit; color: inherit; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: var(--shadow); }
+.topbar-in { max-width: 1280px; margin: 0 auto; padding: 10px 16px 0; }
+.topbar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.topbar-top h1 { font-size: 18px; margin: 0; }
+.topbar-top nav { display: flex; gap: 16px; font-size: 14px; font-weight: 600; flex-wrap: wrap; align-items: baseline; }
+.topbar-top nav a { text-decoration: none; }
+#save { font-size: 13px; font-weight: 400; color: var(--soft-ink); }
+.days { display: flex; gap: 2px; overflow-x: auto; margin-top: 6px; }
+.days button { flex: 0 0 auto; border: none; background: none; cursor: pointer; padding: 8px 14px 9px; border-bottom: 3px solid transparent; color: var(--soft-ink); text-align: left; line-height: 1.25; }
+.days button b { display: block; font-size: 16px; }
+.days button small { display: block; font-size: 12px; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.days button.on { color: var(--ink); border-bottom-color: var(--blue); background: var(--blue-tint); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--rule); }
+.dot.xong { background: var(--ok); } .dot.đang { background: #e0a100; }
+main { max-width: 1280px; margin: 0 auto; padding: 22px 16px 80px; }
+.card { background: var(--paper); border-radius: 8px; box-shadow: var(--shadow); padding: 18px 22px; margin-bottom: 18px; }
+.dayhead h2 { font-size: 22px; margin: 0 0 2px; }
+.dayhead .goal { color: var(--soft-ink); margin: 0 0 12px; }
+.row { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.row label { font-size: 13px; color: var(--soft-ink); font-weight: 600; }
+.lab { display: block; font-size: 13px; font-weight: 600; color: var(--soft-ink); margin: 10px 0 4px; }
+textarea, input[type=text], input[type=date], select { width: 100%; border: 1.5px solid var(--rule); border-radius: 6px; padding: 7px 10px; background: var(--paper); }
+textarea { resize: vertical; line-height: 1.55; }
+select, input[type=date] { width: auto; }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+.tool { background: var(--paper); border-radius: 8px; box-shadow: var(--shadow); padding: 16px 18px; border-top: 5px solid var(--rule); min-width: 0; }
+.tool.tốt { border-top-color: var(--ok); } .tool.lỗi { border-top-color: var(--bad); } .tool.lưu-ý { border-top-color: #e0a100; }
+.thead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; align-items: flex-start; }
+.thead > div:first-child { flex: 1 1 100%; }
+.thead input { font-weight: 700; font-size: 16px; border-color: transparent; padding: 2px 6px; margin-left: -6px; }
+.thead input:hover, .thead input:focus { border-color: var(--rule); }
+.ver { font-family: var(--mono); font-size: 12px; color: var(--soft-ink); }
+.score { margin: 6px 0 2px; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.score small { font-size: 14px; font-weight: 400; color: var(--soft-ink); }
+.meter { height: 6px; border-radius: 3px; background: var(--bad-tint); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--ok); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.chip { font-family: var(--mono); font-size: 12px; background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 7px; text-decoration: none; color: var(--ink); }
+a.chip.bad { background: var(--bad-tint); color: var(--bad); border-color: transparent; }
+.mark { display: flex; gap: 6px; align-items: flex-start; margin: 4px 0; }
+.mark .flag { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 6px; border: 1.5px solid var(--rule); background: var(--tint); cursor: pointer; font-size: 15px; line-height: 1; padding: 0; }
+.mark .flag.ok { background: var(--ok-tint); color: var(--ok); border-color: var(--ok); }
+.mark .flag.warn { background: var(--warn-tint); color: var(--warn); border-color: var(--warn); }
+.mark .flag.bad { background: var(--bad-tint); color: var(--bad); border-color: var(--bad); }
+.mark .flag.star { background: var(--blue-tint); color: var(--blue); border-color: var(--blue); }
+.mark textarea { padding: 4px 8px; font-size: 14px; resize: none; line-height: 1.4; }
+.mark .go { flex: 0 0 auto; font-size: 13px; padding-top: 5px; text-decoration: none; }
+.mini { border: 1.5px dashed var(--rule); background: none; border-radius: 6px; padding: 3px 12px; cursor: pointer; font-size: 13px; color: var(--soft-ink); margin-top: 6px; }
+.mini:hover { border-color: var(--blue); color: var(--blue); }
+.x { border: none; background: none; cursor: pointer; color: var(--soft-ink); font-size: 18px; line-height: 1; padding: 2px 6px; }
+.btn { border: 1.5px solid var(--blue); background: var(--blue-tint); color: var(--blue); border-radius: 8px; padding: 5px 14px; font-weight: 600; cursor: pointer; font-size: 14px; }
+.hero { border-left: 6px solid var(--blue); }
+.hero textarea { font-size: 19px; font-weight: 600; line-height: 1.5; border-color: transparent; padding: 6px 8px; margin-left: -8px; width: calc(100% + 8px); }
+.hero textarea:hover, .hero textarea:focus { border-color: var(--rule); }
+.best { background: var(--ok-tint); color: var(--ok); border-radius: 10px; padding: 12px 18px; font-size: 20px; margin: 0 0 12px; }
+.best b { color: var(--ink); }
+.rank { display: grid; gap: 10px; }
+.rk { display: grid; grid-template-columns: 34px 210px 90px 1fr; gap: 14px; align-items: center; background: var(--paper); border-radius: 10px; box-shadow: var(--shadow); padding: 12px 16px; border-left: 6px solid var(--rule); }
+.rk.ok { border-left-color: var(--ok); } .rk.mid { border-left-color: #e0a100; } .rk.bad { border-left-color: var(--bad); }
+.rk.top { outline: 2px solid var(--ok); }
+.rk .no { font-size: 22px; font-weight: 700; color: var(--soft-ink); text-align: center; }
+.rk .nm b { display: block; font-size: 17px; } .rk .nm small { color: var(--soft-ink); font-size: 13px; }
+.rk .sc { text-align: center; } .rk .sc b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.rk.ok .sc b { color: var(--ok); } .rk.bad .sc b { color: var(--bad); } .rk.mid .sc b { color: var(--warn); }
+.rk .sc span { font-size: 13px; color: var(--soft-ink); }
+.rk .tx p { margin: 2px 0; font-size: 15px; } .rk .tx .no2 { color: var(--bad); }
+@media (max-width: 800px) { .rk { grid-template-columns: 30px 1fr 80px; } .rk .tx { grid-column: 1 / -1; } }
+.sec { font-size: 18px; margin: 26px 0 10px; }
+.sec small { font-size: 14px; font-weight: 400; color: var(--soft-ink); margin-left: 6px; }
+.take { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.tk { background: var(--paper); border-radius: 8px; box-shadow: var(--shadow); padding: 14px 16px; border-top: 5px solid var(--rule); }
+.tk.use { border-top-color: var(--ok); } .tk.care { border-top-color: #e0a100; } .tk.next { border-top-color: var(--blue); }
+.tk h3 { font-size: 16px; margin: 0 0 8px; }
+.tk .it { display: flex; gap: 4px; margin: 6px 0; align-items: flex-start; }
+.tk .it textarea { overflow: hidden; border-color: transparent; padding: 4px 6px; resize: none; line-height: 1.5; font-size: 15px; }
+.tk .it textarea:hover, .tk .it textarea:focus { border-color: var(--rule); }
+table.tl { border-collapse: separate; border-spacing: 4px; width: 100%; font-size: 14px; }
+table.tl th { font-size: 13px; text-align: center; color: var(--ink); padding: 4px 6px; vertical-align: bottom; }
+table.tl th:first-child { text-align: left; }
+table.tl td.q { padding: 6px 10px 6px 0; font-weight: 600; width: 24%; }
+table.tl td.q small { display: block; font-weight: 400; font-size: 12px; color: var(--soft-ink); }
+table.tl td.p { text-align: center; border-radius: 8px; padding: 8px 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
+table.tl td.p small { display: block; font-weight: 400; font-size: 12px; }
+table.tl td.p.ok { background: var(--ok-tint); color: var(--ok); }
+table.tl td.p.bad { background: var(--bad-tint); color: var(--bad); }
+table.tl td.p.na { background: var(--tint); color: var(--soft-ink); }
+.stories { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+.story { background: var(--paper); border-radius: 8px; box-shadow: var(--shadow); padding: 14px 18px; border-left: 5px solid var(--bad); }
+.story h3 { font-size: 16px; margin: 0 0 2px; }
+.story .by { font-size: 13px; color: var(--soft-ink); margin-bottom: 8px; }
+.story dl { display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; margin: 0 0 8px; font-size: 14px; }
+.story dt { color: var(--soft-ink); font-size: 13px; } .story dd { margin: 0; overflow-wrap: anywhere; }
+.story dd.exp { font-weight: 700; color: var(--ok); } .story dd.got { font-weight: 700; color: var(--bad); font-family: var(--mono); }
+.story p { margin: 4px 0; font-size: 14px; }
+.story .fix { background: var(--ok-tint); border-radius: 6px; padding: 6px 10px; }
+details.tech { margin-top: 30px; }
+details.tech > summary { cursor: pointer; font-size: 17px; font-weight: 700; padding: 10px 0; }
+details.tech > summary small { font-weight: 400; font-size: 14px; color: var(--soft-ink); margin-left: 6px; }
+h3 { font-size: 17px; margin: 0 0 6px; }
+.matrix-wrap { overflow-x: auto; }
+table.m { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+table.m th { text-align: left; font-size: 13px; color: var(--soft-ink); padding: 6px 10px; border-bottom: 2px solid var(--rule); white-space: nowrap; }
+table.m td { padding: 6px 10px; border-bottom: 1px solid var(--rule); }
+table.m td.c { text-align: right; }
+table.m td.good { color: var(--ok); } table.m td.bad { background: var(--bad-tint); color: var(--bad); font-weight: 700; }
+table.m td.f { font-family: var(--mono); font-size: 13px; }
+.muted { color: var(--soft-ink); font-size: 14px; }
+dialog { border: none; border-radius: 10px; box-shadow: var(--shadow); width: min(860px, 94vw); background: var(--paper); color: var(--ink); padding: 18px 22px; }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog textarea { height: 55vh; font-family: var(--mono); font-size: 13px; }
+/* ---- file viewer (moved here from the old /xlsx-tools page) ---- */
+#viewer .muted { color: var(--soft-ink); font-size: 14px; }
+#viewer .err { color: var(--bad); font-weight: 500; white-space: pre-wrap; font-family: var(--mono); font-size: 13px; }
+#viewer .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: start; }
+#viewer .filelist { list-style: none; margin: 0; padding: 6px; position: sticky; top: 16px; }
+#viewer .filelist li button { display: block; width: 100%; text-align: left; border: none; background: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 15px; overflow-wrap: anywhere; }
+#viewer .filelist li button:hover { background: var(--tint); }
+#viewer .filelist li button.on { background: var(--blue-tint); color: var(--blue); font-weight: 600; }
+#viewer .filelist .head { font-size: 13px; color: var(--soft-ink); padding: 6px 12px 4px; }
+#viewer .tabs { display: flex; gap: 2px; flex-wrap: wrap; margin: 0 0 16px; border-bottom: 1px solid var(--rule); }
+#viewer .tabs button { border: none; background: none; padding: 8px 12px; cursor: pointer; font-size: 15px; color: var(--soft-ink); border-bottom: 3px solid transparent; margin-bottom: -1px; line-height: 1.3; text-align: left; }
+#viewer .tabs button small { display: block; font-size: 12px; font-weight: 400; }
+#viewer .tabs button.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--blue); }
+#viewer .tabs button.failed { color: var(--bad); }
+#viewer .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; align-items: baseline; margin-bottom: 8px; }
+#viewer .head-row h2 { font-size: 20px; margin: 0; overflow-wrap: anywhere; }
+#viewer .about { margin: 0 0 12px; max-width: 95ch; font-size: 15px; }
+#viewer .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+#viewer .chip { font-family: var(--mono); font-size: 12.5px; background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 8px; max-width: 100%; overflow-wrap: anywhere; }
+#viewer .chip.warn { background: var(--mark-soft); border-color: var(--mark); color: var(--mark-ink); }
+#viewer .modes { display: flex; gap: 4px; flex-wrap: wrap; }
+#viewer .modes button { border: 1.5px solid var(--rule); background: var(--paper); border-radius: 8px; padding: 3px 12px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--soft-ink); }
+#viewer .modes button.on { border-color: var(--blue); color: var(--blue); background: var(--blue-tint); }
+#viewer .d2cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 4px 0 18px; }
+#viewer .d2card { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; background: var(--tint); }
+#viewer .d2card b { display: block; font-size: 13px; color: var(--soft-ink); font-weight: 600; }
+#viewer .d2card .n { font-size: 24px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+#viewer .d2card .n small { font-size: 14px; font-weight: 400; color: var(--soft-ink); }
+#viewer .d2card .bar { height: 5px; border-radius: 3px; background: var(--bad-tint); margin-top: 6px; overflow: hidden; }
+#viewer .d2card .bar i { display: block; height: 100%; background: var(--ok); }
+#viewer .d2card.bad .n { color: var(--bad); }
+#viewer .d2orig { margin: 0 0 20px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; overflow: auto; max-height: 520px; }
+#viewer .d2orig img { display: block; min-width: 100%; }
+#viewer .d2cap { font-size: 14px; font-weight: 600; margin: 18px 0 8px; }
+#viewer table.d2t { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+#viewer table.d2t th { text-align: left; font-size: 13px; color: var(--soft-ink); font-weight: 600; padding: 6px 10px; border-bottom: 2px solid var(--rule); position: sticky; top: 0; background: var(--paper); z-index: 1; }
+#viewer table.d2t td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; }
+#viewer table.d2t .addr { font-family: var(--mono); font-size: 13px; color: var(--soft-ink); }
+#viewer table.d2t .ft { font-size: 12px; color: var(--soft-ink); }
+#viewer table.d2t .exp { font-weight: 600; }
+#viewer table.d2t td.r { font-family: var(--mono); font-size: 13px; }
+#viewer table.d2t td.r.ok { color: var(--soft-ink); }
+#viewer table.d2t td.r.ok::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+#viewer table.d2t td.r.no { background: var(--bad-tint); color: var(--bad); font-weight: 600; }
+#viewer table.d2t td.r.no::before { content: "✗ "; }
+#viewer table.d2t .why { display: block; font-family: var(--font); font-size: 12px; font-weight: 400; margin-top: 2px; opacity: .9; }
+#viewer iframe.view { width: 100%; height: 74vh; min-height: 420px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+#viewer pre.raw { margin: 0; max-height: 74vh; overflow: auto; background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; padding: 12px; font-family: var(--mono); font-size: 12.5px; line-height: 1.5; white-space: pre; }
+#viewer .box { max-height: 74vh; overflow: auto; border: 1px solid var(--rule); border-radius: 4px; }
+#viewer table.grid { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+#viewer table.grid th, #viewer table.grid td { border: 1px solid var(--rule); padding: 3px 8px; vertical-align: top; white-space: pre-wrap; text-align: left; }
+#viewer table.grid th { position: sticky; top: 0; background: var(--tint); font-weight: 600; z-index: 1; }
+#viewer table.grid .addr { font-family: var(--mono); color: var(--soft-ink); white-space: nowrap; }
+#viewer table.grid .f { font-family: var(--mono); color: var(--blue); white-space: nowrap; }
+#viewer .rowline { display: grid; grid-template-columns: 56px minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+#viewer .rowline .rn { font-family: var(--mono); font-size: 12px; color: var(--soft-ink); background: var(--tint); padding: 4px 8px; }
+#viewer .rowline .cs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 6px; min-width: 0; }
+#viewer .cell { font-size: 13px; border: 1px solid var(--rule); border-radius: 3px; padding: 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+#viewer .cell i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--soft-ink); margin-right: 4px; }
+#viewer .cell.num { border-color: var(--blue); }
+#viewer .cell.cand { background: var(--mark); }
+#viewer .cell b { font-family: var(--mono); font-size: 11px; color: var(--blue); margin-left: 4px; font-weight: 600; }
+#viewer .legend { font-size: 14px; background: var(--mark-soft); border-radius: 4px; padding: 8px 12px; margin-bottom: 10px; }
+#viewer .el { border-bottom: 1px solid var(--rule); padding: 8px 12px; display: grid; gap: 6px; min-width: 0; }
+#viewer .el-h { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+#viewer .el-h .n { font-family: var(--mono); color: var(--soft-ink); }
+#viewer .tag { border-radius: 99px; padding: 0 9px; font-size: 12px; font-weight: 600; background: var(--tint); color: var(--soft-ink); }
+#viewer .tag.table { background: var(--mark-soft); color: var(--mark-ink); }
+#viewer .el-t { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+#viewer .el .scroll { overflow-x: auto; }
+#viewer .extra { margin-top: 14px; display: grid; gap: 6px; }
+#viewer .extra h3 { font-size: 15px; margin: 8px 0 0; }
+#viewer td.ok { color: var(--ok); } .okc { color: var(--ok); font-weight: 600; } .noc { color: var(--bad); font-weight: 600; }
+#viewer button.link { border: none; background: none; padding: 0; color: var(--blue); font: inherit; font-weight: 600; cursor: pointer; }
+#viewer td.ok { color: var(--ok); } td.no { background: var(--bad-tint); color: var(--bad); font-weight: 600; } td.na { color: var(--soft-ink); }
+#viewer tr.differs td.addr { box-shadow: inset 3px 0 0 var(--bad); }
+#viewer .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+#viewer .pair > section { border: 1px solid var(--rule); border-radius: 8px; min-width: 0; }
+#viewer .pair h3 { font-size: 14px; margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--rule); color: var(--soft-ink); font-weight: 600; }
+#viewer .pair .scroll { overflow: auto; max-height: 74vh; padding: 10px; }
+#viewer .pick { display: flex; gap: 6px 18px; flex-wrap: wrap; margin: 0 0 12px; align-items: center; }
+#viewer table.sh { border-collapse: collapse; table-layout: fixed; font-size: 13px; background: #fff; color: #1c2433; }
+#viewer table.sh td { border: 1px solid #d4d4d4; padding: 1px 5px; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; vertical-align: middle; height: 22px; }
+#viewer table.sh th, #viewer table.sh td.rn { background: #eef0f3; color: #5d6878; font-size: 11px; text-align: center; font-weight: 500; border: 1px solid #d4d4d4; }
+#viewer table.sh td.st { text-decoration: line-through; }
+#viewer .blk { margin: 0 0 16px; }
+#viewer .blk .cap { font-size: 13px; font-weight: 600; color: var(--blue); margin: 0 0 4px; }
+#viewer .blk .cap span { font-weight: 400; color: var(--soft-ink); font-family: var(--mono); margin-left: 8px; }
+#viewer .blk .frame { display: inline-block; max-width: 100%; overflow: auto; border: 2px solid var(--blue); border-radius: 4px; }
+#viewer .blk.txt .frame { border: 2px dashed var(--rule); }
+@media (max-width: 900px) { #viewer .pair { grid-template-columns: minmax(0, 1fr); } }
+#viewer .tb { font-size: 13px; white-space: pre-wrap; background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; }
+@media (max-width: 860px) { #viewer .layout { grid-template-columns: 1fr; } #viewer .filelist { position: static; display: flex; flex-wrap: wrap; } #viewer .filelist .head { width: 100%; } }
+#viewer .paper { background: var(--paper); border-radius: 6px; box-shadow: var(--shadow); padding: 22px 26px; margin-bottom: 22px; min-width: 0; }
+#viewer .err { color: var(--bad); font-weight: 500; white-space: pre-wrap; font-family: var(--mono); font-size: 13px; }
+#viewer button { font: inherit; color: inherit; }
+#viewer .hid { background: var(--tint); color: var(--soft-ink); } #viewer .fx { color: var(--blue); font-family: var(--mono); font-size: 12px; } #viewer .nf { color: var(--soft-ink); font-size: 11px; }
+#viewer .rtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+#viewer .rtab { border: 1.5px solid var(--rule); background: var(--paper); border-radius: 8px; padding: 6px 14px; cursor: pointer; text-align: left; font-weight: 600; font-size: 14px; }
+#viewer .rtab small { display: block; font-weight: 400; font-size: 12px; color: var(--soft-ink); }
+#viewer .rtab.on { border-color: var(--blue); background: var(--blue-tint); color: var(--blue); }
+#viewer .xl { max-height: 520px; }
+#viewer table.xlg { border-collapse: collapse; font-size: 13px; }
+#viewer table.xlg th { background: var(--tint); color: var(--soft-ink); font-weight: 500; padding: 2px 8px; border: 1px solid var(--rule); position: sticky; top: 0; font-size: 12px; }
+#viewer table.xlg td { border: 1px solid var(--rule); padding: 3px 8px; min-width: 70px; max-width: 220px; vertical-align: top; overflow-wrap: anywhere; background: var(--paper); }
+#viewer table.xlg td.x { background: var(--bad-tint); color: var(--bad); }
+#viewer table.xlg td.x { min-width: 120px; } #viewer table.xlg td.x b { display: block; font-size: 13px; } #viewer table.xlg td.x i { display: block; font-style: normal; font-size: 12px; color: var(--ok); font-weight: 600; } #viewer table.xlg td.x em { display: block; font-style: normal; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <div class="topbar-top"><h1>Nhật ký nghiên cứu theo ngày</h1>
+    <nav><span id="save"></span><a href="/">Đọc hồ sơ Excel</a><a href="/pdf">Đọc báo giá PDF</a></nav></div>
+  <div class="days" id="days" role="tablist"></div>
+</div></div>
+<main id="main"><p class="muted">Đang tải…</p></main>
+<section id="vsection" style="max-width:1600px;margin:0 auto;padding:0 16px 80px"></section>
+<dialog id="dlg"><h3>Báo cáo ngày (Markdown)</h3><textarea id="md" readonly></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" id="copy">Sao chép</button><button class="btn" id="close" style="border-color:var(--rule);color:var(--ink);background:var(--tint)">Đóng</button><span class="muted" id="copied"></span></div></dialog>
+<script>
+(function () {
+const $v = s => document.getElementById("viewer").querySelector(s);
+// What each tool is and what it did on the 9 estimate files (dev); per-file numbers come from meta.json.
+const TOOLS = [
+  { id: "d2", name: "D2: đáp án và bộ đọc", sub: "openpyxl · pandas · calamine",
+    about: "Đáp án đã ghi sẵn khi tạo file. Mỗi ô so với giá trị 5 cách đọc trả về. Tiêu chí viết trước khi chạy: <code>reports/d2_excel_readers_rubric.md</code>.",
+    modes: [["d2bad:", "Chỉ ô có bộ sai"], ["d2all:", "Mọi ô"]] },
+  { id: "combined", name: "calamine + openpyxl", sub: "kết hợp · giá trị từ calamine, còn lại từ openpyxl",
+    about: "Giá trị ô lấy từ <code>python-calamine</code> (<code>skip_empty_area=False</code>); công thức, định dạng số, dòng / cột ẩn, ô gộp, vùng in lấy từ <code>openpyxl</code>, ghép theo địa chỉ ô. Công thức hiện màu xanh dương dưới giá trị; dòng / cột ẩn tô xám.",
+    modes: [["combo:combined.json", "Lưới"], ["raw:combined.json", "JSON thô"]] },
+  { id: "d3", name: "D3: 3 bộ đọc", sub: "openpyxl · pandas · calamine",
+    about: "Từng ô có chữ của file: <b>giá trị như hiển thị</b> (LibreOffice mở file, tiếng Nhật), có được <b>bản PDF in ra</b> xác nhận không, và giá trị mỗi bộ đọc trả về tại đúng ô đó. ✓ đúng · <b>seri</b> là ngày bị trả thành số · ✗ sai · <b>thiếu</b> là không trả gì. Tiêu chí viết trước khi chạy: <code>reports/d3_excel_readers_rubric.md</code>.",
+    modes: [["d3bad:", "Chỉ ô có bộ sai"], ["d3all:", "Mọi ô"]] },
+  { id: "crosscheck", name: "Kiểm chéo", sub: "ExStruct so với 3 nguồn",
+    about: "Mỗi ô ExStruct (chế độ libreoffice) đọc ra được so với: <b>python-calamine</b> (bộ đọc viết bằng Rust, không dùng chung code), <b>LibreOffice</b> tự mở file và xuất giá trị như hiển thị, và <b>bản PDF</b> in ra từ cùng báo giá (chọn PDF có nhiều số trùng nhất). Ô ngoài vùng in và ô bằng 0 không so với PDF. Lệch thì chỉ báo, không sửa.",
+    modes: [["xc:crosscheck.json", "Chỉ ô lệch"], ["xcall:crosscheck.json", "Mọi ô"], ["raw:crosscheck.json", "JSON thô"]] },
+  { id: "sheet", name: "Bản vẽ sheet", sub: "xlsx2html · MIT",
+    about: "Vẽ lại sheet thành bảng HTML, giữ ô gộp, màu và độ rộng cột, để nhìn file gốc trông thế nào. Không tìm bảng.",
+    modes: [["frame:sheet.html", "Hiển thị"], ["raw:sheet.html", "HTML thô"]] },
+  { id: "openpyxl", name: "openpyxl", sub: "thư viện đọc ô · MIT",
+    about: "Giá trị đã lưu, công thức, định dạng số, ô gộp, vùng in của từng ô. Không có chức năng tìm bảng.",
+    modes: [["cells:openpyxl.json", "Danh sách ô"], ["raw:openpyxl.json", "JSON thô"]] },
+  { id: "pandas_openpyxl", name: "pandas", sub: "engine openpyxl · BSD-3",
+    about: "<code>pd.read_excel(header=None, engine=\"openpyxl\")</code>: mỗi sheet là một DataFrame, ô trống thành NaN (để trống ở đây). Chỉ có giá trị; không có công thức, ô gộp, định dạng, vùng in. Ngày định dạng tiếng Nhật ra số seri, như openpyxl.",
+    modes: [["grid:pandas_openpyxl.json", "Lưới"], ["raw:pandas_openpyxl.json", "JSON thô"]] },
+  { id: "pandas_calamine", name: "pandas", sub: "engine calamine · BSD-3",
+    about: "<code>pd.read_excel(header=None, engine=\"calamine\")</code>: như trên nhưng đọc bằng python-calamine bên dưới, nhanh hơn và nhận đúng ngày. Vẫn chỉ có giá trị.",
+    modes: [["grid:pandas_calamine.json", "Lưới"], ["raw:pandas_calamine.json", "JSON thô"]] },
+  { id: "calamine", name: "python-calamine", sub: "Rust · MIT",
+    about: "<code>CalamineWorkbook</code>: giá trị từng ô (giữ vùng trống đầu sheet để địa chỉ đúng), ô gộp, sheet ẩn/hiện. Không có công thức, định dạng, vùng in.",
+    modes: [["grid:calamine.json", "Lưới"], ["raw:calamine.json", "JSON thô"]] },
+  { id: "exstruct_light", name: "ExStruct", sub: "chế độ light · BSD-3",
+    about: "JSON gom ô theo dòng, kèm text box, vùng in và công thức (formulas_map, bật qua API). Tìm bảng (table_candidates) bằng đường kẻ và vùng ô liền nhau; đây chỉ là gợi ý phụ, vì ExStruct được làm để LLM đọc JSON này rồi tự dựng bảng. Chế độ này không ghi ô gộp.",
+    modes: [["rows:exstruct_light.json", "Theo dòng"], ["raw:exstruct_light.json", "JSON thô"]] },
+  { id: "exstruct_lo", name: "ExStruct", sub: "chế độ libreoffice · BSD-3",
+    about: "Như chế độ light, có thêm ô gộp (merged_ranges) nhờ LibreOffice.",
+    modes: [["rows:exstruct_lo.json", "Theo dòng"], ["raw:exstruct_lo.json", "JSON thô"]] },
+  { id: "docling", name: "docling", sub: "mặc định · MIT",
+    about: "Tìm vùng ô liền nhau, xuất Markdown và HTML. Markdown không có colspan nên ô gộp bị lặp ở mọi cột lưới; HTML giữ colspan.",
+    modes: [["md:docling.md", "Markdown hiển thị"], ["frame:docling.html", "HTML"], ["raw:docling.md", "Markdown thô"]] },
+  { id: "docling_tuned", name: "docling", sub: "gap_tolerance=1, singleton→text",
+    about: "docling với khoảng trống 1 ô vẫn tính là cùng bảng, và ô đơn lẻ thành chữ (cấu hình bài so sánh trên zenn dùng).",
+    modes: [["md:docling_tuned.md", "Markdown hiển thị"], ["frame:docling_tuned.html", "HTML"], ["raw:docling_tuned.md", "Markdown thô"]] },
+  { id: "unstructured", name: "unstructured", sub: "find_subtable · Apache-2.0",
+    about: "Tách sheet thành các phần tử Table / Title / UncategorizedText. Bảng con được cắt ở dòng và cột trống.",
+    modes: [["els:unstructured.json", "Phần tử"], ["raw:unstructured.json", "JSON thô"]] },
+  { id: "xml_shapes", name: "Đọc XML hình vẽ", sub: "tự viết · chỉ thư viện chuẩn",
+    about: "Đọc thẳng <code>xl/drawings/drawing*.xml</code> trong file .xlsx: chữ của mọi hình và text box ở mọi mức lồng, kể cả hình trong nhóm hình. Không OCR, không LLM.",
+    modes: [["raw:xml_shapes.json", "JSON thô"]] },
+  { id: "ocr_render", name: "OCR ảnh render", sub: "OvisOCR3 · Apache-2.0",
+    about: "File được in thành PDF theo vùng in (LibreOffice), mỗi trang thành ảnh 200 dpi rồi OvisOCR3 đọc ra Markdown/HTML. Riêng file có ảnh nhúng: kết quả OCR từng ảnh ở cuối.",
+    modes: [["md:ocr_render.md", "Markdown hiển thị"], ["raw:ocr_render.md", "Markdown thô"]] },
+  { id: "llm_tables", name: "LLM đọc ô", sub: "gpt-oss-20b · máy 10.0.0.44",
+    about: "LLM nhận giá trị từng ô theo địa chỉ và danh sách vùng gộp, trả về vùng chữ nhật của từng bảng. Chấm: tìm đủ / tách sạch theo bảng của đáp án.",
+    modes: [["raw:llm_tables.json", "JSON thô"]] },
+  { id: "markitdown", name: "markitdown", sub: "Microsoft · MIT",
+    about: "Đọc bằng pandas rồi in mỗi sheet thành một bảng Markdown.",
+    modes: [["md:markitdown.md", "Markdown hiển thị"], ["raw:markitdown.md", "Markdown thô"]] },
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const colNum = a => [...a].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+const parts = a => { const m = /^([A-Z]+)(\d+)$/.exec(a); return m ? [colNum(m[1]), +m[2]] : [0, 0]; };
+const url = (stem, name) => `/api/xlsx-tools/${encodeURIComponent(stem)}/${name}`;
+
+let files = [], cur = null, scope = "D2", tool = "crosscheck", mode = null, evalData = null, d2Data = null;
+const D3 = "__d3", D2 = "__d2";
+const isD2 = f => !!(d2Data && f && f !== D3 && f !== D2 && d2Data.files.some(x => x.file === f.file));
+const isD3 = f => !!(f && f !== D3 && f !== D2 && !isD2(f) && !/^Estimate/.test(f.stem));  // the 13 fake D3 files; the real Estimate files are left out here
+const D3_TABS = ["sheet", "exstruct_lo", "docling", "xml_shapes", "ocr_render", "llm_tables"];  // the methods the D3 report keeps
+const tabsFor = f => isD3(f) ? TOOLS.filter(x => D3_TABS.includes(x.id) && !!(f.tools || {})[x.id]) : TOOLS.filter(x => x.id === "d2" ? isD2(f) : x.id === "d3" ? isD3(f) : x.id === "combined" ? isD2(f) : !isD2(f) || !!(f.tools || {})[x.id]);  // a D2 file shows only the tools that ran on it
+const D2_READERS = () => d2Data.tools;
+const CAUSE = { date_as_serial: "ra số seri", address_shift: "lệch địa chỉ", error_lost: "mất ô lỗi", pandas_default_na: "NaN do danh sách NA",
+  text_to_number: "chữ thành số", number_to_text: "số thành chữ", bool_as_number: "bool thành số", number_mismatch: "số khác",
+  time_or_duration_other: "giờ / thời lượng khác", value_missing_other: "thiếu", date_serial_zero_as_time: "serial 0 thành giờ" };
+const READERS = ["openpyxl", "pandas+openpyxl", "pandas+calamine", "python-calamine"];
+async function loadEval() {
+  if (evalData) return evalData;
+  const r = await fetch("/api/xlsx-tools-eval");
+  if (!r.ok) throw new Error("Chưa có kết quả đánh giá. Chạy: .venv/bin/python -m bench.eval_xlsx_readers");
+  return (evalData = await r.json());
+}
+function evalSheets(file) { return (evalData.files.find(f => f.file === file) || {}).sheets || {}; }
+try { tool = localStorage.getItem("xlsxtools.tool") || tool; } catch (e) {}
+
+async function fetchText(stem, name) {
+  const r = await fetch(url(stem, name));
+  if (!r.ok) throw new Error(`${name}: chưa có (HTTP ${r.status}). Chạy bench.xlsx_tools cho file này.`);
+  return r.text();
+}
+
+function renderFiles() {
+  const btn = f => `<li><button data-f="${esc(f.stem)}" class="${cur && cur !== D3 && cur !== D2 && f.stem === cur.stem ? "on" : ""}">${esc(f.file)}</button></li>`;
+  const d2f = files.filter(isD2), d3f = files.filter(isD3);
+  $v("#vfiles").innerHTML = scope === "D3" ? `<li class="head">D3: ${d3f.length} file</li>` + d3f.map(btn).join("") :
+    (d2Data ? `<li><button data-f="${D2}" class="${cur === D2 ? "on" : ""}"><b>Đánh giá D2</b> (tổng hợp)</button></li>` +
+      `<li class="head">D2: ${d2f.length} file Excel giả</li>` + d2f.map(btn).join("") : "");
+}
+
+function chips(t, info) {
+  if (!info) return `<span class="chip warn">chưa chạy</span>`;
+  if (info.error) return `<span class="chip warn">lỗi</span>`;
+  const c = info.counts || {}, out = [`${info.version}`, ...(info.seconds == null ? [] : [`${info.seconds}s`])];
+  if (t.id === "sheet" && c.rows_total) out.push(`đã cắt: giữ ${c.rows_kept}/${c.rows_total} dòng`);
+  if (t.id === "openpyxl") out.push(`${c.cells} ô`, `${c.formulas} công thức`, `${c.merged} ô gộp`);
+  if (t.id.startsWith("exstruct")) out.push(`${c.cells} ô`, `${c.formulas ?? 0} công thức`, `${c.shapes} text box`, `${c.merged} ô gộp`, `table_candidates: ${(c.table_candidates || []).join(", ") || "—"}`);
+  if (t.id.startsWith("docling")) out.push(`${c.tables} bảng`, `dòng×cột: ${c.shapes.map(s => s.join("×")).join(", ")}`);
+  if (t.id === "xml_shapes") out.push(`${c.shapes} hình có chữ`, `${c.pictures} ảnh trong drawing`);
+  if (t.id === "ocr_render") out.push(`${c.pages} trang`);
+  if (t.id === "llm_tables") out.push(`tách sạch ${c.clean}/${c.of} bảng`);
+  if (t.id === "unstructured") out.push(...Object.entries(c).map(([k, v]) => `${k}: ${v}`));
+  if (t.id === "markitdown") out.push(`${c.tables} bảng Markdown`);
+  if (t.id.startsWith("pandas")) out.push(`DataFrame ${(c.shape || []).map(s => s.join(" × ")).join(", ")}`, `${c.cells} ô có giá trị`, `${c.numbers} số`, `${c.dates} ngày`);
+  if (t.id === "calamine") out.push(`${c.cells} ô có giá trị`, `${c.merged} ô gộp`, `${c.dates} ngày`);
+  if (t.id === "crosscheck") out.push(`${c.ok || 0} ô khớp`, `${c.differs || 0} ô lệch`, `calamine lệch ${c.calamine_differs || 0}`, `LibreOffice lệch ${c.libreoffice_differs || 0}`,
+    `PDF: có ${c.pdf_found || 0}, không thấy ${c.pdf_missing || 0}, ngoài vùng in ${c.pdf_not_printed || 0}, bằng 0 ${c.pdf_zero || 0}`, `PDF dùng: ${c.pdf || "không có"}`);
+  return out.map(v => `<span class="chip">${esc(v)}</span>`).join("");
+}
+
+// ---- D3: file on the left, what the tool drew on the right (data: bench.build_d3_view -> /api/xlsx-view) ----
+const PAIR_TOOLS = [
+  { id: "ks", name: "ks-xlsx-parser", note: "Mỗi khối công cụ tìm được dựng thành một bảng riêng. Khung xanh = bảng, nét đứt = đoạn chữ." },
+  { id: "docling", name: "docling", note: "Mỗi bảng docling tìm được. Docling không cho biết bảng thuộc sheet nào nên hiện hết, theo thứ tự." },
+];
+let pairData = null, pairSheet = 0, pairTool = "ks";
+const colName = n => { let t = ""; for (; n > 0; n = Math.floor((n - 1) / 26)) t = String.fromCharCode(65 + (n - 1) % 26) + t; return t; };
+const rbox = r => { const m = /^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/.exec(r); return m ? { c1: colNum(m[1]), r1: +m[2], c2: colNum(m[3] || m[1]), r2: +(m[4] || m[2]) } : null; };
+function sheetGrid(sh, b, rulers) {  // cells b of a sheet; merged cells, fills, bold and strike-through kept
+  const at = new Map(), skip = new Set(), span = new Map();
+  for (const [r, c, v, fill, bold, strike] of sh.cells) at.set(r + "," + c, { v, fill, bold, strike });
+  for (const m of sh.merged) {
+    const k = rbox(m); if (!k || k.c1 > b.c2 || k.c2 < b.c1 || k.r1 > b.r2 || k.r2 < b.r1) continue;
+    const r1 = Math.max(k.r1, b.r1), c1 = Math.max(k.c1, b.c1), r2 = Math.min(k.r2, b.r2), c2 = Math.min(k.c2, b.c2);
+    span.set(r1 + "," + c1, [r2 - r1 + 1, c2 - c1 + 1]);
+    for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) if (r !== r1 || c !== c1) skip.add(r + "," + c);
+    if (k.r1 < b.r1 || k.c1 < b.c1) { const o = at.get(k.r1 + "," + k.c1); if (o) at.set(r1 + "," + c1, o); }
+  }
+  const w = c => Math.max(28, Math.round((sh.widths[c] || 8.43) * 7));
+  let h = "<table class=sh><colgroup>" + (rulers ? "<col style='width:34px'>" : "");
+  for (let c = b.c1; c <= b.c2; c++) h += `<col style="width:${w(c)}px">`;
+  h += "</colgroup>";
+  if (rulers) { h += "<tr><th></th>"; for (let c = b.c1; c <= b.c2; c++) h += `<th>${colName(c)}</th>`; h += "</tr>"; }
+  for (let r = b.r1; r <= b.r2; r++) {
+    h += "<tr>" + (rulers ? `<td class=rn>${r}</td>` : "");
+    for (let c = b.c1; c <= b.c2; c++) {
+      const k = r + "," + c; if (skip.has(k)) continue;
+      const o = at.get(k) || {}, sp = span.get(k) || [1, 1];
+      h += `<td${sp[0] > 1 ? ` rowspan=${sp[0]}` : ""}${sp[1] > 1 ? ` colspan=${sp[1]}` : ""} class="${o.strike ? "st" : ""}" style="${o.fill ? `background:${o.fill};` : ""}${o.bold ? "font-weight:700;" : ""}">${esc(o.v)}</td>`;
+    }
+    h += "</tr>";
+  }
+  return h + "</table>";
+}
+function doclingTable(src) {  // docling's HTML table: rows, cells and spans only; text is set as text
+  const doc = new DOMParser().parseFromString(src, "text/html"), t = document.createElement("table"); t.className = "sh";
+  for (const tr of doc.querySelectorAll("tr")) {
+    const r = t.insertRow();
+    for (const c of tr.children) {
+      const td = r.insertCell(); td.textContent = c.textContent.trim();
+      if (+c.getAttribute("colspan") > 1) td.colSpan = +c.getAttribute("colspan");
+      if (+c.getAttribute("rowspan") > 1) td.rowSpan = +c.getAttribute("rowspan");
+      if (c.tagName === "TH") td.style.fontWeight = 700;
+    }
+  }
+  return t.outerHTML;
+}
+function pairBody() {
+  const sh = pairData.sheets[pairSheet], t = PAIR_TOOLS.find(x => x.id === pairTool), list = pairData.tools[pairTool] || [];
+  let n = 0, h = "";
+  if (pairTool === "docling") list.forEach((b, i) => { n++; h += `<div class="blk"><div class="cap">Bảng ${i + 1}</div><div class="frame">${doclingTable(b.html)}</div></div>`; });
+  else for (const b of list) {
+    const k = b.sheet === sh.name && rbox(b.range); if (!k) continue; n++;
+    h += `<div class="blk ${b.kind === "chữ" ? "txt" : ""}"><div class="cap">${b.kind === "chữ" ? "Chữ" : "Bảng " + n}<span>${esc(b.range)}</span></div><div class="frame">${sheetGrid(sh, k, false)}</div></div>`;
+  }
+  return `<div class="pick"><div class="modes">${PAIR_TOOLS.map(x => `<button data-vt="${x.id}" class="${x.id === pairTool ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div>
+    ${pairData.sheets.length > 1 ? `<div class="modes">${pairData.sheets.map((s, i) => `<button data-vs="${i}" class="${i === pairSheet ? "on" : ""}">${esc(s.name)}</button>`).join("")}</div>` : ""}</div>
+    <p class="about">${esc(t.note)}</p>
+    <div class="pair"><section><h3>File gốc</h3><div class="scroll">${sheetGrid(sh, { c1: 1, r1: 1, c2: Math.max(sh.cols, 1), r2: Math.max(sh.rows, 1) }, true)}</div></section>
+    <section><h3>Đầu ra dựng thành file · ${esc(t.name)}</h3><div class="scroll">${n ? h : `<p class="muted">Công cụ không trả vùng nào cho sheet này.</p>`}</div></section></div>`;
+}
+async function renderPair() {
+  $v("#vmain").innerHTML = `<div class="head-row"><h2>${esc(cur.file || cur.stem)}</h2></div><p class="muted">Đang tải…</p>`;
+  const stem = cur.stem;
+  try {
+    const r = await fetch("/api/xlsx-view/" + encodeURIComponent(stem));
+    if (!r.ok) throw new Error("Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.build_d3_view");
+    if (cur.stem !== stem) return;
+    if (!pairData || pairData.file !== stem) pairSheet = 0;
+    pairData = await r.json();
+    $v("#vmain").innerHTML = `<div class="head-row"><h2>${esc(cur.file || cur.stem)}</h2></div><div id="pairbody">${pairBody()}</div>`;
+  } catch (e) { $v("#vmain").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+async function renderMain() {
+  if (!cur) return;
+  if (cur === D3) return renderD3();
+  if (cur === D2) return renderD2();
+  if (scope === "D3" && isD3(cur)) return renderPair();
+  const tabs = tabsFor(cur);
+  const t = tabs.find(x => x.id === tool) || (isD2(cur) ? tabs[0] : tabs.find(x => x.id === "crosscheck") || tabs[0]);
+  if (!t.modes.some(m => m[0] === mode)) mode = t.modes[0][0];
+  const info = t.id === "d3" || t.id === "d2" || t.id === "combined" ? { version: "", seconds: "", counts: {} } : cur.tools[t.id];
+  $v("#vmain").innerHTML = `
+    <div class="tabs" role="tablist">${tabs.map(x => {
+      const i = cur.tools[x.id];
+      return `<button role="tab" data-t="${x.id}" class="${x.id === t.id ? "on" : ""} ${i && i.error ? "failed" : ""}" aria-selected="${x.id === t.id}">${x.name}<small>${esc(x.sub.split(" · ")[0])}</small></button>`;
+    }).join("")}</div>
+    <div class="head-row"><h2>${esc(t.name)} <span class="muted">${esc(t.sub)}</span></h2>
+      <div class="modes">${t.modes.map(([k, l]) => `<button data-m="${k}" class="${k === mode ? "on" : ""}">${l}</button>`).join("")}</div></div>
+    <p class="about">${t.about}</p>
+    <div class="chips">${t.id === "d3" || t.id === "d2" || t.id === "combined" ? "" : chips(t, info)}</div>
+    <div id="out"><p class="muted">Đang tải…</p></div>`;
+  const out = $v("#out");
+  if (!info) { out.innerHTML = `<p class="muted">Công cụ này chưa chạy trên file này. Chạy: <code>.venv/bin/python -m bench.xlsx_tools ${esc(cur.source || "")} --only ${t.id}</code></p>`; return; }
+  if (info.error) { out.innerHTML = `<p class="err">${esc(info.error)}</p>`; return; }
+  const [kind, name] = mode.split(":");
+  if (kind === "d2bad" || kind === "d2all") { out.replaceChildren(d2Cells(cur.file, kind === "d2bad", cur.stem)); return; }
+  if (kind === "d3bad" || kind === "d3all") {
+    try { await loadEval(); out.replaceChildren(d3Cells(cur.file, kind === "d3bad")); }
+    catch (e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+    return;
+  }
+  try {
+    if (kind === "frame") {
+      const f = document.createElement("iframe");
+      f.className = "view"; f.setAttribute("sandbox", ""); f.title = name; f.src = url(cur.stem, name);
+      out.replaceChildren(f);
+      return;
+    }
+    const text = await fetchText(cur.stem, name);
+    if (kind === "raw") out.replaceChildren(pre(name.endsWith(".json") ? JSON.stringify(JSON.parse(text), null, 2) : text));
+    else if (kind === "md") out.replaceChildren(markdown(text));
+    else if (kind === "cells") out.replaceChildren(cellsView(JSON.parse(text)));
+    else if (kind === "grid") out.replaceChildren(gridView(JSON.parse(text), t.id));
+    else if (kind === "combo") out.replaceChildren(comboView(JSON.parse(text)));
+    else if (kind === "rows") out.replaceChildren(rowsView(JSON.parse(text)));
+    else if (kind === "els") out.replaceChildren(elementsView(JSON.parse(text)));
+    else if (kind === "xc" || kind === "xcall") out.replaceChildren(crossView(JSON.parse(text), kind === "xc"));
+  } catch (e) { out.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+const VERDICT = { ok: ["ok", "✓"], wrong_type: ["no", "seri"], wrong: ["no", "✗"], missing: ["no", "thiếu"], conflict: ["na", "tách riêng"] };
+function d3Cells(file, onlyBad) {
+  const box = document.createElement("div");
+  const sheets = evalSheets(file);
+  if (!Object.keys(sheets).length) { box.innerHTML = `<p class="muted">File này chưa được chấm.</p>`; return box; }
+  box.innerHTML = Object.entries(sheets).map(([name, sh]) => {
+    const rows = sh.cell_rows.filter(c => !onlyBad || c.conflict || READERS.some(r => c.readers[r][1] !== "ok"));
+    const kinds = Object.entries(sh.kinds).map(([k, n]) => `${k} ${n}`).join(", ");
+    return `<div class="legend">Sheet <b>${esc(name)}</b>: ${sh.cells} ô có chữ (${esc(kinds)}); ${sh.pdf_confirmed} ô in ra được PDF <b>${esc(sh.pdf || "—")}</b> xác nhận.
+      ${sh.conflicts.length ? `${sh.conflicts.length} ô <b>tách riêng</b> vì chính file và LibreOffice không khớp (không tính cho bộ nào).` : ""}</div>
+      ${rows.length ? `<div class="box"><table class="grid"><thead><tr><th>ô</th><th>loại</th><th>như hiển thị (LibreOffice)</th><th>PDF</th>${READERS.map(r => `<th>${r}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map(c => `<tr class="${c.conflict || READERS.some(r => c.readers[r][1] !== "ok") ? "differs" : ""}"><td class="addr">${c.cell}</td><td class="addr">${c.kind}</td>
+        <td>${esc(c.shown)}${c.conflict ? `<div class="muted" style="font-size:12px">${esc(c.conflict)}</div>` : ""}</td><td class="${c.pdf ? "ok" : "na"}">${c.pdf ? "có" : "—"}</td>
+        ${READERS.map(r => { const [v, j] = c.readers[r]; const [cls, lab] = VERDICT[j] || ["na", j];
+          return `<td class="${cls}">${esc(v ?? "")}<span style="margin-left:6px;font-size:12px">${lab}</span></td>`; }).join("")}</tr>`).join("")}
+      </tbody></table></div>` : `<p>Mọi ô đều đúng với cả 4 cách đọc.</p>`}`;
+  }).join("");
+  return box;
+}
+
+const D2_VERDICT = { ok: ["ok", "✓"], wrong: ["no", "✗"], missing: ["no", "thiếu"], kind: ["no", "kiểu"], unreadable: ["no", "không mở được"] };
+let d2pick = 0;
+function d2Cells(file, onlyBad, stem) {
+  const box = document.createElement("div");
+  const f = d2Data.files.find(x => x.file === file);
+  if (!f) { box.innerHTML = `<p class="muted">File này chưa được chấm.</p>`; return box; }
+  const R = D2_READERS(), r = R[Math.min(d2pick, R.length - 1)];
+  const all = Object.values(f.sheets).flat();
+  const okN = rd => all.filter(c => (c.readers[rd] || [])[1] === "ok").length;
+  const tabs = R.map((rd, i) => `<button class="rtab ${rd === r ? "on" : ""}" data-pick="${i}">${esc(rd)}<small>${okN(rd)}/${all.length} đúng</small></button>`).join("");
+  const colNo = a => [...a].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+  const colAt = n => { let t = ""; for (; n; n = Math.floor((n - 1) / 26)) t = String.fromCharCode(65 + (n - 1) % 26) + t; return t; };
+  const sheets = Object.entries(f.sheets).map(([name, rows]) => {
+    const pos = rows.map(c => { const m = /^([A-Z]+)(\d+)$/.exec(c.cell); return { c, col: colNo(m[1]), row: +m[2] }; });
+    const maxC = Math.min(Math.max(...pos.map(x => x.col)), 14), maxR = Math.min(Math.max(...pos.map(x => x.row)), 40);
+    const at = {}; pos.forEach(x => { at[x.row + "," + x.col] = x.c; });
+    const bad = rows.filter(c => (c.readers[r] || [])[1] !== "ok").length;
+    let h = `<tr><th></th>${Array.from({ length: maxC }, (_, i) => `<th>${colAt(i + 1)}</th>`).join("")}</tr>`;
+    for (let y = 1; y <= maxR; y++) {
+      h += `<tr><th>${y}</th>`;
+      for (let x = 1; x <= maxC; x++) {
+        const c = at[y + "," + x]; if (!c) { h += "<td></td>"; continue; }
+        const [v, j, cause] = c.readers[r] || ["", "missing", null];
+        h += j === "ok" ? `<td>${esc(v)}</td>` : `<td class="x"><b>${esc(v === "" || v == null ? "(trống)" : v)}</b><i>đúng: ${esc(c.expected)}</i><em>${esc(CAUSE[cause] || D2_VERDICT[j]?.[1] || "")}</em></td>`;
+      }
+      h += "</tr>";
+    }
+    const cut = pos.some(x => x.col > maxC || x.row > maxR) ? ` (chỉ hiện ${maxC} cột × ${maxR} dòng đầu)` : "";
+    return `<div class="d2cap">Sheet ${esc(name)}${cut}</div>
+      <p class="${bad ? "noc" : "okc"}" style="margin:0 0 6px">${bad ? `${esc(r)} đọc sai ${bad} / ${rows.length} ô (tô đỏ)` : `${esc(r)} đọc đúng cả ${rows.length} ô`}</p>
+      <div class="box xl"><table class="xlg">${h}</table></div>`;
+  }).join("");
+  box.innerHTML = `<div class="d2cap" style="margin-top:0">1. File gốc <span class="muted">· ảnh LibreOffice dựng (ngày 令和 có thể hiện khác Excel)</span></div>
+    <div class="d2orig"><img alt="file gốc" src="${url(stem, "original.png")}"></div>
+    <div class="d2cap">2. Công cụ đọc ra thế nào <span class="muted">· chọn công cụ; ô đỏ là ô đọc sai, kèm đáp án đúng</span></div>
+    <div class="rtabs">${tabs}</div>${sheets}`;
+  box.querySelector(".d2orig img").onerror = e => e.target.replaceWith(Object.assign(document.createElement("p"), { className: "muted", textContent: "Chưa có ảnh file gốc." }));
+  return box;
+}
+
+function renderD2() {
+  const main = $v("#vmain"), d = d2Data, R = d.tools;
+  const xl = d.files.filter(f => f.ext === ".xlsx"), xs = d.files.filter(f => f.ext === ".xls");
+  const cellsOf = fs => fs.flatMap(f => Object.values(f.sheets).flat());
+  const count = (cells, r, fn = c => true) => { const cs = cells.filter(fn); return [cs.filter(c => (c.readers[r] || [])[1] === "ok").length, cs.length]; };
+  const fmt = ([ok, n]) => n ? `<span class="${ok === n ? "okc" : "noc"}">${ok} / ${n}</span>` : "—";
+  const allx = cellsOf(xl);
+  const st = (r, what, a, b) => { const v = d.struct[`${r}|${what}`] || {}; return v.unsupported ? `<td class="no">không hỗ trợ</td>` : `<td class="ok">${v[a] ?? 0} / ${v[b] ?? 0}</td>`; };
+  const structRow = (label, what, a, b) => `<tr><td>${label}</td>${R.map(r => st(r, what, a, b)).join("")}</tr>`;
+  const causeRows = Object.entries(d.causes).map(([k, n]) => { const [r, c] = k.split("|"); return [r, c, n]; }).sort((x, y) => x[0].localeCompare(y[0]));
+  main.innerHTML = `
+    <div class="head-row"><h2>Đánh giá D2: đọc Excel cơ bản</h2></div>
+    <p class="about">openpyxl, pandas và python-calamine đọc ${xl.length} file Excel giả mức 1–2 (Knowledge/Text, Structured, không ô gộp). Đáp án là file <code>.json</code> ghi cùng lúc với file Excel. <b>Dữ liệu giả tự tạo.</b> Tiêu chí viết trước khi chạy: <code>reports/d2_excel_readers_rubric.md</code>. Báo cáo: <code>reports/d2_excel_readers.md</code>.</p>
+    <h3 style="margin:18px 0 6px">1. Giá trị và kiểu đúng (${allx.length} ô <code>.xlsx</code>)</h3>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th>Cách đọc</th><th>Ô đúng</th><th>Thời gian / file nhỏ</th><th>50.000 dòng × 12 cột</th></tr></thead><tbody>
+    ${R.map(r => `<tr><td><b>${esc(r)}</b></td><td>${fmt(count(allx, r))}</td><td>${d.timing_median_ms[r] ?? "—"} ms</td><td>${d.big_file[r] ? d.big_file[r].seconds + " s" : "—"}</td></tr>`).join("")}
+    </tbody></table></div>
+    <h3 style="margin:18px 0 6px">2. Theo tính năng của ô (đáp án)</h3>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th>Tính năng</th><th>Số ô</th>${R.map(r => `<th>${esc(r)}</th>`).join("")}</tr></thead><tbody>
+    ${d.features.filter(ft => allx.some(c => c.feature === ft)).map(ft => `<tr><td class="addr">${ft}</td><td>${allx.filter(c => c.feature === ft).length}</td>${R.map(r => `<td>${fmt(count(allx, r, c => c.feature === ft))}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <h3 style="margin:18px 0 6px">3. Sheet, dòng, cột ẩn (số đúng / số có trong đáp án)</h3>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th></th>${R.map(r => `<th>${esc(r)}</th>`).join("")}</tr></thead><tbody>
+      ${structRow("Trạng thái sheet ẩn", "sheets", "hidden_found", "hidden_n")}${structRow("Dòng ẩn (sheet)", "hidden_rows", "found", "expected_sheets")}${structRow("Cột ẩn (sheet)", "hidden_cols", "found", "expected_sheets")}
+    </tbody></table></div>
+    <p class="muted">Mọi cách đọc trả giá trị của sheet / dòng / cột ẩn như ô thường; chỉ openpyxl (cả ba loại) và calamine (sheet) cho cờ ẩn.</p>
+    <h3 style="margin:18px 0 6px">4. Nguyên nhân của mọi ô sai (phạm vi chính)</h3>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th>Cách đọc</th><th>Nguyên nhân</th><th>Số ô</th></tr></thead><tbody>
+      ${causeRows.length ? causeRows.map(([r, c, n]) => `<tr><td>${esc(r)}</td><td>${esc(CAUSE[c] || c)} <span class="addr">(${esc(c)})</span></td><td>${n}</td></tr>`).join("") : `<tr><td colspan="3">Không có ô sai.</td></tr>`}
+    </tbody></table></div>
+    <h3 style="margin:18px 0 6px">Theo từng file (ô sai)</h3>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th>File</th><th>Nhóm</th><th>Số ô</th>${R.map(r => `<th>${esc(r)}</th>`).join("")}</tr></thead><tbody>
+    ${d.files.filter(f => f.ext === ".xlsx").map(f => { const cs = cellsOf([f]); const stem = f.file.replace(/\.xlsx$/, ""); const link = f.ext === ".xlsx" && files.some(x => x.stem === stem);
+      return `<tr><td>${link ? `<button class="link" data-f="${esc(stem)}" data-tool="d2">${esc(f.file)}</button>` : esc(f.file)}</td><td>${esc(f.group)}</td><td>${cs.length}</td>
+      ${R.map(r => { const bad = cs.length - count(cs, r)[0]; return `<td class="${bad ? "no" : "ok"}">${bad}</td>`; }).join("")}</tr>`; }).join("")}
+    </tbody></table></div>
+    <p class="muted">Bấm tên file để xem từng ô: đáp án, chữ Excel hiện, và giá trị mỗi cách đọc trả về. Tab <b>Bản vẽ sheet</b> của file đó vẽ lại file gốc.</p>`;
+}
+
+async function renderD3() {
+  const main = $v("#vmain");
+  main.innerHTML = `<p class="muted">Đang tải…</p>`;
+  let d;
+  try { d = await loadEval(); } catch (e) { main.innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  const agg = Object.fromEntries(READERS.map(r => [r, {}])), aggp = Object.fromEntries(READERS.map(r => [r, {}]));
+  const disp = Object.fromEntries(READERS.map(r => [r, 0])), sec = Object.fromEntries(READERS.map(r => [r, []]));
+  const caps = Object.fromEntries(READERS.map(r => [r, {}])), xml = {};
+  let cells = 0, conflicts = [];
+  const add = (o, k, n) => { o[k] = (o[k] || 0) + n; };
+  for (const f of d.files) {
+    READERS.forEach(r => sec[r].push(f.seconds[r]));
+    for (const sh of Object.values(f.sheets)) {
+      cells += sh.cells; conflicts.push(...sh.conflicts.map(c => [f.file, ...c]));
+      for (const [k, v] of Object.entries(sh.xml)) add(xml, k, typeof v === "number" ? v : v ? 1 : 0);
+      for (const r of READERS) {
+        const x = sh.readers[r];
+        for (const [k, n] of Object.entries(x.all)) add(agg[r], k, n);
+        for (const [k, n] of Object.entries(x.pdf)) add(aggp[r], k, n);
+        disp[r] += x.display_same;
+        for (const [k, v] of Object.entries(x.extras)) caps[r][k] = v === null || caps[r][k] === null ? null : (caps[r][k] || 0) + (typeof v === "number" ? v : v ? 1 : 0);
+      }
+    }
+  }
+  const tot = (o, kind) => Object.entries(o).filter(([k]) => k.startsWith(kind + ":")).reduce((s, [, n]) => s + n, 0);
+  const cell = (o, kind) => { const t = tot(o, kind); if (!t) return "—"; const ok = o[kind + ":ok"] || 0, ser = o[kind + ":wrong_type"] || 0;
+    return `<span class="${ok === t ? "okc" : "noc"}">${ok}/${t}</span>${ser ? ` <span class="muted">(${ser} ra số seri)</span>` : ""}`; };
+  const median = a => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  const sumEnd = (o, suf) => Object.entries(o).filter(([k]) => k.endsWith(suf)).reduce((s, [, n]) => s + n, 0);
+  const capRow = (label, key, fmt = v => v) => `<tr><td>${label}</td><td>${fmt(xml[key] ?? 0)}</td>${READERS.map(r => `<td class="${caps[r][key] === null ? "no" : "ok"}">${caps[r][key] === null || caps[r][key] === undefined ? "không" : fmt(caps[r][key])}</td>`).join("")}</tr>`;
+  main.innerHTML = `
+    <div class="head-row"><h2>Đánh giá D3: openpyxl, pandas, python-calamine</h2></div>
+    <p class="about">Mức độ extraction thực tế trên ${d.files.length} file, chấm theo tiêu chí viết trước khi chạy (<code>reports/d3_excel_readers_rubric.md</code>). Mỗi ô có chữ được so tại đúng địa chỉ với giá trị như hiển thị (LibreOffice) và với bản PDF in ra.  Báo cáo: <code>reports/d3_excel_readers.md</code>.</p>
+    <h3 style="margin:18px 0 6px">1. Độ chính xác giá trị (${cells - conflicts.length} ô chấm, đúng địa chỉ)</h3>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th>Bộ đọc</th><th>Số</th><th>Ngày</th><th>Chữ</th><th>Ô lỗi</th><th>Thiếu</th><th>Ô in ra, PDF xác nhận</th><th>str() giống như hiển thị</th><th>Thời gian/file</th></tr></thead><tbody>
+    ${READERS.map(r => `<tr><td><b>${r}</b></td><td>${cell(agg[r], "number")}</td><td>${cell(agg[r], "date")}</td><td>${cell(agg[r], "text")}</td><td>${cell(agg[r], "error")}</td>
+      <td>${sumEnd(agg[r], ":missing")}</td><td>${sumEnd(aggp[r], ":ok")}/${Object.values(aggp[r]).reduce((s, n) => s + n, 0)}</td><td>${disp[r]}/${cells}</td><td>${median(sec[r])} s</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="muted">${conflicts.length} ô tách riêng, không tính cho bộ nào, vì chính file và LibreOffice không khớp: ${[...new Set(conflicts.map(c => c[3]))].map(esc).join("; ")}.</p>
+    <h3 style="margin:18px 0 6px">2. Thông tin ngoài giá trị (so với XML của file)</h3>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th></th><th>XML</th>${READERS.map(r => `<th>${r}</th>`).join("")}</tr></thead><tbody>
+      ${capRow("Ô có công thức", "formulas")}${capRow("Ô gộp", "merged")}${capRow("File có vùng in", "print_area")}${capRow("Trạng thái sheet", "state")}
+      ${capRow("Text box", "text_boxes")}${capRow("Dòng ẩn", "hidden_rows")}${capRow("Cột ẩn", "hidden_cols")}
+      <tr><td>Định dạng số của ô</td><td>có</td>${READERS.map(r => `<td class="${caps[r].formats === null ? "no" : "ok"}">${caps[r].formats === null ? "không" : "có"}</td>`).join("")}</tr>
+    </tbody></table></div>
+    <p class="muted">Dòng/cột ẩn, nhiều sheet, sheet ẩn: bộ file này không có, nên chưa kiểm được độ chính xác. Không bộ nào tách được bảng trong sheet.</p>
+    <h3 style="margin:18px 0 6px">Theo từng file</h3>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th>File</th><th>Ô có chữ</th><th>PDF dùng</th>${READERS.map(r => `<th>${r}: sai / thiếu</th>`).join("")}</tr></thead><tbody>
+    ${d.files.map(f => { const sh = Object.values(f.sheets)[0] || {}; return `<tr><td><button class="link" data-f="${esc(f.file.replace(/\.xlsx$/, ""))}">${esc(f.file)}</button></td><td>${sh.cells}</td><td>${esc(sh.pdf || "—")}</td>
+      ${READERS.map(r => { const a = sh.readers[r].all; const bad = Object.entries(a).filter(([k]) => /:(wrong|wrong_type)$/.test(k)).reduce((s, [, n]) => s + n, 0); const miss = sumEnd(a, ":missing");
+        return `<td class="${bad || miss ? "no" : "ok"}">${bad} / ${miss}</td>`; }).join("")}</tr>`; }).join("")}
+    </tbody></table></div>
+    <p class="muted">Bấm tên file, rồi mở tab <b>D3: 3 bộ đọc</b> để xem từng ô.</p>`;
+}
+
+const PDF_LABEL = { found: ["ok", "có"], missing: ["no", "không thấy"], not_printed: ["na", "ngoài vùng in"], zero: ["na", "bằng 0, bỏ qua"], no_pdf: ["na", "không có PDF"] };
+function crossView(j, onlyBad) {
+  const box = document.createElement("div");
+  const rows = j.cells.filter(c => !onlyBad || c.status !== "ok");
+  const mark = (ok, v) => ok === null || ok === undefined ? `<td class="na">${esc(v ?? "—")}</td>` : `<td class="${ok ? "ok" : "no"}">${esc(v ?? "(trống)")}</td>`;
+  box.innerHTML = `<div class="legend">${j.pdf ? `PDF dùng để so: <b>${esc(j.pdf.name)}</b> (${j.pdf.shared_numbers}/${j.pdf.of} số khác 0 của sheet có trong PDF).` : "Không có PDF để so."}
+    ${j.libreoffice ? "" : " Không có LibreOffice nên cột LibreOffice trống."} Ô đỏ là chỗ nguồn đó khác ExStruct. “chỉ nguồn khác có” là ô ExStruct không ghi mà calamine hoặc LibreOffice có.</div>
+    ${rows.length ? `<div class="box"><table class="grid"><thead><tr><th>ô</th><th>ExStruct</th><th>calamine</th><th>LibreOffice (như hiển thị)</th><th>PDF</th></tr></thead><tbody>
+    ${rows.map(c => {
+      if (c.status === "only_others") return `<tr class="differs"><td class="addr">${c.cell}</td><td class="no">(không có) · chỉ nguồn khác có</td><td>${esc(c.calamine ?? "")}</td><td>${esc(c.libreoffice ?? "")}</td><td class="na">—</td></tr>`;
+      const p = PDF_LABEL[c.pdf] || ["na", c.pdf];
+      return `<tr class="${c.status}"><td class="addr">${c.cell}</td><td>${esc(c.exstruct)}</td>${mark(c.calamine_ok, c.calamine)}${mark(c.libreoffice_ok, c.libreoffice)}<td class="${p[0]}">${p[1]}</td></tr>`;
+    }).join("")}</tbody></table></div>` : `<p>Mọi ô đều khớp.</p>`}`;
+  return box;
+}
+
+function pre(text) { const p = document.createElement("pre"); p.className = "raw"; p.textContent = text; return p; }
+
+function markdown(md) {
+  // Enough Markdown for what these tools write: headings, pipe tables, paragraphs. Everything is escaped.
+  const box = document.createElement("div"); box.className = "box"; box.style.padding = "10px 12px";
+  const lines = md.split("\n"); let html = "", i = 0;
+  const cells = l => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => esc(c.trim().replace(/\\\|/g, "|")));
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^\s*\|/.test(l) && /^\s*\|(\s*:?-{3,}:?\s*\|)+\s*$/.test(lines[i + 1] || "")) {
+      const head = cells(l); i += 2; const body = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])) body.push(cells(lines[i++]));
+      html += `<div style="overflow-x:auto;margin:6px 0 16px"><table class="grid"><thead><tr>${head.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      continue;
+    }
+    const h = /^(#{1,6})\s+(.*)$/.exec(l);
+    if (h) html += `<h3 style="font-size:${19 - h[1].length}px;margin:12px 0 6px">${esc(h[2])}</h3>`;
+    else if (l.trim()) html += `<p style="margin:4px 0;white-space:pre-wrap">${esc(l)}</p>`;
+    i++;
+  }
+  box.innerHTML = html || `<p class="muted">(trống)</p>`;
+  return box;
+}
+
+function colLetter(n) { let s = ""; for (n += 1; n; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; }
+function comboView(j) {
+  const box = document.createElement("div");
+  box.innerHTML = j.sheets.map(s => {
+    const at = {}; let maxR = 0, maxC = 0;
+    for (const c of s.cells) { at[c.r + "," + c.c] = c; maxR = Math.max(maxR, c.r); maxC = Math.max(maxC, c.c); }
+    const hr = new Set(s.hidden_rows), hc = new Set(s.hidden_cols), R = Math.min(maxR, 60), C = Math.min(maxC, 16);
+    let h = `<tr><th class="addr"></th>${Array.from({ length: C }, (_, i) => `<th class="addr ${hc.has(i + 1) ? "hid" : ""}">${colLetter(i)}${hc.has(i + 1) ? " (ẩn)" : ""}</th>`).join("")}</tr>`;
+    for (let r = 1; r <= R; r++) {
+      h += `<tr class="${hr.has(r) ? "hid" : ""}"><td class="addr">${r}${hr.has(r) ? " (ẩn)" : ""}</td>` + Array.from({ length: C }, (_, i) => {
+        const c = at[r + "," + (i + 1)], gray = hc.has(i + 1) ? ' class="hid"' : "";
+        if (!c) return `<td${gray}></td>`;
+        const v = typeof c.v === "string" && /^\d{4}-\d\d-\d\dT/.test(c.v) ? c.v.slice(0, 10) : c.v;
+        return `<td${gray}>${esc(typeof v === "boolean" ? (v ? "True" : "False") : v)}${c.f ? `<div class="fx">${esc(c.f)}</div>` : ""}${c.nf ? `<div class="nf">${esc(c.nf)}</div>` : ""}</td>`;
+      }).join("") + "</tr>";
+    }
+    const cut = maxR > R || maxC > C ? ` (chỉ hiện ${C} cột × ${R} dòng đầu)` : "";
+    return `<div class="legend">Sheet <b>${esc(s.sheet)}</b> (${esc(s.state)})${cut}. ${s.cells.filter(c => c.f).length} công thức · ${s.hidden_rows.length} dòng ẩn · ${s.hidden_cols.length} cột ẩn · ${s.merged.length} ô gộp${s.print_area ? " · vùng in " + esc(s.print_area) : ""}.</div>
+      <div class="box"><table class="grid"><tbody>${h}</tbody></table></div>`;
+  }).join("");
+  return box;
+}
+function gridView(j, id) {
+  // The reader's own rows as a grid: row numbers and column letters as in Excel (pandas row 0 = Excel row 1 with header=None)
+  const box = document.createElement("div");
+  box.innerHTML = j.sheets.map(s => {
+    let rows = s.rows;
+    let last = rows.length; while (last > 0 && rows[last - 1].every(v => v === null)) last--;  // trailing empty rows: not drawn
+    let width = 0; for (const r of rows) for (let c = r.length - 1; c >= 0; c--) if (r[c] !== null) { width = Math.max(width, c + 1); break; }
+    const cut = rows.length - last;
+    rows = rows.slice(0, last);
+    const cellHtml = v => v === null ? "<td></td>" : typeof v === "number" ? `<td class="num" style="text-align:right;color:var(--blue)">${v}</td>`
+      : String(v).startsWith("date:") ? `<td style="color:var(--ok);font-weight:600" title="kiểu ngày">${esc(String(v).slice(5, 15))}</td>` : `<td>${esc(v)}</td>`;
+    return `<div class="legend">Sheet <b>${esc(s.sheet)}</b>${s.shape ? `: DataFrame ${s.shape.join(" × ")}` : ""}${s.visible ? ` (${esc(s.visible)})` : ""}. Số màu xanh dương, <b style="color:var(--ok)">ngày</b> màu xanh lá (rê chuột: kiểu ngày), ô trống để trống.${cut ? ` ${cut} dòng trống cuối không vẽ.` : ""}</div>
+      <div class="box"><table class="grid"><thead><tr><th class="addr"></th>${Array.from({ length: width }, (_, c) => `<th class="addr">${colLetter(c)}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map((r, i) => r.slice(0, width).every(v => v === null) ? "" : `<tr><td class="addr">${i + 1}</td>${Array.from({ length: width }, (_, c) => cellHtml(r[c] ?? null)).join("")}</tr>`).join("")}
+      </tbody></table></div>
+      ${s.merged ? `<div class="extra"><h3>Ô gộp (${s.merged.length})</h3><div class="chips">${s.merged.map(m => `<span class="chip">${m}</span>`).join("")}</div></div>` : ""}`;
+  }).join("");
+  return box;
+}
+
+function cellsView(j) {
+  const box = document.createElement("div");
+  box.innerHTML = j.sheets.map(s => `
+    <div class="chips"><span class="chip">sheet: ${esc(s.sheet)} (${esc(s.state)})</span><span class="chip">print_area: ${esc(s.print_area)}</span><span class="chip">${s.cells.length} ô</span></div>
+    <div class="box"><table class="grid"><thead><tr><th>ô</th><th>giá trị đã lưu</th><th>công thức</th><th>định dạng</th></tr></thead><tbody>
+    ${s.cells.map(c => `<tr><td class="addr">${c.cell}</td><td>${esc(c.value)}</td><td class="f">${esc(c.formula || "")}</td><td class="addr">${esc(c.format || "")}</td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="extra"><h3>Ô gộp (${s.merged.length})</h3><div class="chips">${s.merged.map(m => `<span class="chip">${m}</span>`).join("")}</div></div>`).join("");
+  return box;
+}
+
+function inRanges(col, row, ranges) {
+  const c = colNum(col);
+  return ranges.some(r => { const [a, b] = r.split(":"); const [c1, r1] = parts(a), [c2, r2] = parts(b || a); return row >= r1 && row <= r2 && c >= c1 && c <= c2; });
+}
+
+function rowsView(j) {
+  const box = document.createElement("div");
+  box.innerHTML = Object.entries(j.sheets).map(([name, s]) => {
+    const cand = s.table_candidates || [], fx = {};
+    for (const [f, at] of Object.entries(s.formulas_map || {})) for (const [r, c] of at) fx[`${r}:${c}`] = f;
+    const letter = n => { let s = ""; for (n += 1; n; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s; return s; };
+    return `<div class="legend">Sheet <b>${esc(name)}</b>. Ô nền vàng nằm trong <code>table_candidates</code> (${esc(cand.join(", ") || "không có")}), tức vùng ExStruct cho là bảng. Ô viền xanh là số; <b style="color:var(--blue)">ƒ</b> là ô có công thức (rê chuột để xem).</div>
+      <div class="box">${s.rows.map(r => `<div class="rowline"><div class="rn">${r.r}</div><div class="cs">${Object.entries(r.c).map(([col, v]) =>
+        { const f = fx[`${r.r}:${colNum(col) - 1}`]; return `<span class="cell ${typeof v === "number" ? "num" : ""} ${inRanges(col, r.r, cand) ? "cand" : ""}"${f ? ` title="${esc(f)}"` : ""}><i>${col}</i>${esc(v)}${f ? "<b>ƒ</b>" : ""}</span>`; }).join("")}</div></div>`).join("")}</div>
+      <div class="extra">
+        <h3>Text box (${(s.shapes || []).length})</h3>${(s.shapes || []).map(x => `<div class="tb">${esc(x.text)}</div>`).join("") || `<p class="muted">Không có.</p>`}
+        <h3>Công thức (${Object.keys(s.formulas_map || {}).length} công thức khác nhau)</h3>${s.formulas_map ? `<div class="box" style="max-height:40vh"><table class="grid"><thead><tr><th>công thức</th><th>ở ô</th></tr></thead><tbody>${Object.entries(s.formulas_map).map(([f, at]) => `<tr><td class="f">${esc(f)}</td><td class="addr">${at.map(([r, c]) => letter(c) + r).join(", ")}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Không ghi.</p>`}
+        <h3>Vùng in</h3><div class="chips">${(s.print_areas || []).map(p => `<span class="chip">${esc(JSON.stringify(p))}</span>`).join("") || `<span class="muted">Không ghi.</span>`}</div>
+        <h3>Ô gộp</h3>${s.merged_ranges ? `<div class="chips">${s.merged_ranges.map(m => `<span class="chip">${m}</span>`).join("")}</div>` : `<p class="muted">Chế độ này không ghi ô gộp.</p>`}
+      </div>`;
+  }).join("");
+  return box;
+}
+
+function safeTable(html) {
+  // Rebuild the element's HTML table from text and spans only, so nothing from it runs or styles the page.
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const t = document.createElement("table"); t.className = "grid";
+  doc.querySelectorAll("tr").forEach(tr => {
+    const row = t.insertRow();
+    tr.querySelectorAll("td,th").forEach(c => {
+      const cell = row.insertCell(); cell.textContent = c.textContent;
+      for (const a of ["colspan", "rowspan"]) if (c.hasAttribute(a)) cell.setAttribute(a, c.getAttribute(a));
+    });
+  });
+  return t;
+}
+
+function elementsView(els) {
+  const box = document.createElement("div"); box.className = "box";
+  els.forEach((e, i) => {
+    const el = document.createElement("div"); el.className = "el";
+    el.innerHTML = `<div class="el-h"><span class="n">#${i + 1}</span><span class="tag ${e.type === "Table" ? "table" : ""}">${esc(e.type)}</span></div><div class="el-t">${esc(e.text)}</div>`;
+    if (e.html) { const s = document.createElement("div"); s.className = "scroll"; s.append(safeTable(e.html)); el.append(s); }
+    box.append(el);
+  });
+  return box;
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.closest("#viewer")) return;
+  const vt = e.target.closest("[data-vt]"), vs = e.target.closest("[data-vs]");
+  if (vt || vs) { if (vt) pairTool = vt.dataset.vt; else pairSheet = +vs.dataset.vs; $v("#pairbody").innerHTML = pairBody(); return; }
+  const pk = e.target.closest("[data-pick]"); if (pk) { d2pick = +pk.dataset.pick; renderMain(); return; }
+  const f = e.target.closest("[data-f]"), t = e.target.closest("[data-t]"), m = e.target.closest("[data-m]");
+  if (f) {
+    if (f.classList.contains("link")) { tool = f.dataset.tool || "d3"; mode = null; }  // from a summary: open that file's scoring tab
+    cur = f.dataset.f === D3 ? D3 : f.dataset.f === D2 ? D2 : files.find(x => x.stem === f.dataset.f);
+    if (cur && cur !== D3 && cur !== D2 && !tabsFor(cur).some(x => x.id === tool)) tool = isD2(cur) ? "d2" : "crosscheck";
+    renderFiles(); renderMain();
+  }
+  else if (t) { tool = t.dataset.t; mode = null; try { localStorage.setItem("xlsxtools.tool", tool); } catch (_) {} renderMain(); }
+  else if (m) { mode = m.dataset.m; renderMain(); }
+});
+
+
+let booted = null;
+async function mount(day, sub, preloadedD2) {
+  scope = day; if (preloadedD2 && !d2Data) d2Data = preloadedD2;
+  try { if (!booted) booted = fetch("/api/xlsx-tools").then(r => r.json()); files = await booted; }
+  catch (e) { $v("#vfiles").innerHTML = `<li class="err">Không tải được danh sách: ${esc(e.message)}</li>`; return; }
+  if (!d2Data) { try { const r = await fetch("/api/xlsx-tools-d2"); if (r.ok) d2Data = await r.json(); } catch (e) {} }
+  const [h, ht, pk] = decodeURIComponent(sub || "").split("~"); if (pk != null) d2pick = +pk;  // <file stem or __d2 / __d3>~<tab id>
+  const mine = f => scope === "D3" ? isD3(f) : isD2(f);
+  cur = scope === "D3" ? (h && h !== D3 ? files.find(f => f.stem === h && isD3(f)) : null) || files.find(isD3) || D3
+      : h === D2 ? D2 : files.find(f => f.stem === h && isD2(f)) || D2;
+  if (ht) tool = ht; else if (cur !== D2 && cur !== D3 && isD2(cur)) tool = "d2";
+  if (scope === "D3" && cur !== D3 && !tabsFor(cur).some(x => x.id === tool)) tool = "sheet";
+  renderFiles(); renderMain();
+}
+window.Viewer = { mount };
+})();
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const FLAGS = { ok: "✓", warn: "!", bad: "✗", star: "★" }, FLAG_ORDER = ["ok", "warn", "bad", "star"];
+const FLAG_TEXT = { ok: "tốt", warn: "lưu ý", bad: "lỗi", star: "quan trọng" };
+let data = { days: [] }, d2 = null, cur = "D1", timer = null;
+
+const day = () => data.days.find(d => d.id === cur) || data.days[0];
+function saveSoon() {
+  $("#save").textContent = "đang lưu…"; clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try {
+      const r = await fetch("/api/days", { method: "POST", body: JSON.stringify(data) });
+      $("#save").textContent = r.ok ? "đã lưu " + new Date().toLocaleTimeString("vi-VN") : "lưu lỗi: " + (await r.text());
+    } catch (e) { $("#save").textContent = "lưu lỗi: " + e.message; }
+  }, 500);
+}
+
+function score(reader) {  // live numbers from the D2 measurement, so the card never drifts from the data
+  if (!d2 || !reader || !d2.tools.includes(reader)) return null;
+  const files = d2.files.filter(f => f.ext === ".xlsx"), bad = [];
+  let n = 0, ok = 0;
+  for (const f of files) for (const rows of Object.values(f.sheets)) for (const c of rows) {
+    n++; const j = (c.readers[reader] || [])[1];
+    if (j === "ok") ok++; else bad.push({ f, c });
+  }
+  const causes = {};
+  for (const { c } of bad) { const k = (c.readers[reader] || [])[2] || "khác"; causes[k] = (causes[k] || 0) + 1; }
+  return { n, ok, bad, causes, ms: d2.timing_median_ms[reader], unread: (d2.unreadable || {})[reader] || [] };
+}
+const CAUSE = { date_as_serial: "ngày ra số seri", address_shift: "lệch địa chỉ ô", error_lost: "mất ô lỗi", pandas_default_na: "chữ bị đổi thành rỗng" };
+
+function toolCard(it, i) {
+  const s = score(it.reader), vcls = (it.verdict || "").replace(" ", "-");
+  const stem = f => f.file.replace(/\.[^.]+$/, "");
+  const auto = s ? `<div class="score">${s.ok.toLocaleString("vi-VN")}<small> / ${s.n.toLocaleString("vi-VN")} ô đúng</small></div>
+      <div class="meter"><i style="width:${100 * s.ok / s.n}%"></i></div>
+      <div class="facts"><span class="chip">trung vị ${s.ms} ms / file</span>
+      ${Object.entries(s.causes).map(([k, n]) => `<span class="chip">${n} ô: ${esc(CAUSE[k] || k)}</span>`).join("")}</div>
+      ${s.bad.length ? `<div class="facts">${s.bad.slice(0, 4).map(({ f, c }) => `<a class="chip bad" href="#D2/${encodeURIComponent(stem(f))}~d2" title="mở so sánh">${esc(stem(f))} ${c.cell}: ${esc(String((c.readers[it.reader] || [])[0] ?? "").slice(0, 24))} ≠ ${esc(String(c.expected).slice(0, 24))}</a>`).join("")}</div>` : ""}` : "";
+  return `<section class="tool ${vcls}" data-i="${i}">
+    <div class="thead"><div style="min-width:0"><input type="text" data-f="name" value="${esc(it.name)}" aria-label="tên công cụ"><span class="ver">${esc(it.version || "")}</span></div>
+      <select data-f="verdict" aria-label="đánh giá">${["tốt", "lưu ý", "lỗi", "chưa đo"].map(v => `<option ${v === it.verdict ? "selected" : ""}>${v}</option>`).join("")}</select>
+      <button class="x" data-act="del-item" title="xoá thẻ">×</button></div>
+    ${auto}
+    <label class="lab">Nhận xét</label><textarea rows="6" data-f="comment">${esc(it.comment)}</textarea>
+    <label class="lab">Đánh dấu <span class="muted">(bấm ô vuông để đổi: tốt → lưu ý → lỗi → quan trọng)</span></label>
+    ${(it.marks || []).map((m, j) => `<div class="mark" data-j="${j}"><button class="flag ${m.flag}" data-act="flag" title="${FLAG_TEXT[m.flag]}">${FLAGS[m.flag]}</button>
+      <textarea rows="2" data-m="text">${esc(m.text)}</textarea>${m.link ? `<a class="go" href="${esc(m.link)}">mở</a>` : ""}<button class="x" data-act="del-mark" title="xoá">×</button></div>`).join("")}
+    <button class="mini" data-act="add-mark">+ đánh dấu</button></section>`;
+}
+
+function matrix() {
+  if (!d2) return "";
+  const R = d2.tools, agg = {};
+  for (const f of d2.files.filter(f => f.ext === ".xlsx")) for (const rows of Object.values(f.sheets)) for (const c of rows)
+    for (const r of R) { const a = ((agg[c.feature] ||= {})[r] ||= [0, 0]); a[1]++; if ((c.readers[r] || [])[1] === "ok") a[0]++; }
+  const rows = Object.entries(agg).sort((a, b) => b[1][R[0]][1] - a[1][R[0]][1]);
+  const diff = rows.filter(([, v]) => R.some(r => v[r][0] < v[r][1]));
+  return `<div class="card"><h3>So sánh theo kiểu ô <span class="muted">(ô đúng / số ô; ${diff.length} trên ${rows.length} kiểu có bộ đọc sai, ô đỏ là chỗ sai)</span></h3>
+    <div class="matrix-wrap"><table class="m"><thead><tr><th>kiểu ô</th><th>số ô</th>${R.map(r => `<th>${esc(r)}</th>`).join("")}</tr></thead><tbody>
+    ${diff.map(([ft, v]) => `<tr><td class="f">${esc(ft)}</td><td class="c">${v[R[0]][1]}</td>${R.map(r => `<td class="c ${v[r][0] < v[r][1] ? "bad" : "good"}">${v[r][0]}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div><p class="muted">Các kiểu ô còn lại (${rows.length - diff.length}) đều đúng ở cả ${R.length} cách đọc. <a href="#D2/__d2">Mở bảng tổng hợp D2 đầy đủ</a> · phạm vi chính, .xlsx.</p></div>`;
+}
+
+function render() {
+  const d = day();
+  $("#days").innerHTML = data.days.map(x => `<button role="tab" class="${x.id === cur ? "on" : ""}" data-day="${x.id}" aria-selected="${x.id === cur}"><b><span class="dot ${x.status}"></span>${x.id}</b><small>${esc(x.title)}</small></button>`).join("");
+  $("#main").innerHTML = `
+    <div class="card dayhead"><h2>${esc(d.id)}: ${esc(d.title)}</h2><p class="goal">${esc(d.goal)}</p>
+      <div class="row"><label>Trạng thái <select data-d="status">${["chưa", "đang", "xong"].map(v => `<option ${v === d.status ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+        <label>Ngày làm <input type="date" data-d="date" value="${esc(d.date)}"></label>
+        <button class="btn" data-act="report">Xuất báo cáo ngày</button></div></div>
+    <div class="card hero"><label class="lab" style="margin-top:0">Kết luận của ngày</label>
+      <textarea rows="3" data-d="summary" placeholder="Viết 1–2 câu: kết quả chính và công cụ nên dùng">${esc(d.summary)}</textarea></div>
+    ${ranking(d)}
+    ${d.ranking ? "" : `<h2 class="sec">Nhận xét từng công cụ<small>viết nhận xét, bấm ô vuông để đánh dấu tốt / lưu ý / lỗi / quan trọng</small></h2>
+    ${d.items.length ? `<div class="tools">${d.items.map(toolCard).join("")}</div>` : `<div class="card muted">Chưa có công cụ nào cho ngày này. Bấm “+ công cụ” để thêm thẻ kết quả.</div>`}
+    <div class="row" style="margin:14px 0"><button class="btn" data-act="add-item">+ công cụ / mục</button></div>`}`;
+}
+
+function ranking(d) {
+  if (!d.ranking) return takeaways(d) + trafficLight(d) + stories(d);
+  const cls = { "Tốt": "ok", "Khá": "mid", "Kém": "bad" };
+  return `<div class="best">🏆 Tốt nhất: <b>${esc(d.best || "")}</b></div>${d.note ? `<p class="muted" style="margin:0 0 12px">⚠️ ${esc(d.note)}</p>` : ""}
+    <div class="rank">${d.ranking.map((r, i) => `<div class="rk ${cls[r.level] || ""} ${r.best ? "top" : ""}"><div class="no">${i + 1}</div>
+      <div class="nm"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></div>
+      <div class="sc"><b>${r.score}%</b><span>${esc(r.level)}</span></div>
+      <div class="tx"><p>✓ ${esc(r.does)}</p><p class="no2">✗ ${esc(r.not)}</p></div></div>`).join("")}</div>`;
+}
+const TK = [["use", "✅ Nên dùng"], ["care", "⚠️ Cẩn thận"], ["next", "➡️ Việc tiếp theo"]];
+function takeaways(d) {
+  if (!d.takeaways) return "";
+  return `<div class="take">${TK.filter(([k]) => k !== "next" || (d.takeaways.next || []).length).map(([k, t]) => `<div class="tk ${k}"><h3>${t}</h3>
+    ${(d.takeaways[k] || []).map((x, i) => `<div class="it"><textarea rows="${Math.max(2, Math.ceil(x.length / 34))}" data-tk="${k}" data-i="${i}">${esc(x)}</textarea><button class="x" data-act="del-tk" data-k="${k}" data-i="${i}" title="xoá">×</button></div>`).join("")}
+    <button class="mini" data-act="add-tk" data-k="${k}">+ thêm ý</button></div>`).join("")}</div>`;
+}
+
+function liveMatrix() {  // the D2 traffic light, computed from the cell-by-cell scoring so it cannot drift from the data
+  if (!d2) return null;
+  const R = d2.tools, xl = d2.files.filter(f => f.ext === ".xlsx"), cells = xl.flatMap(f => Object.values(f.sheets).flat());
+  const j = (c, r) => c.readers[r] || ["", "missing", null];
+  const fmt = n => n.toLocaleString("vi-VN");
+  const cnt = (r, pick, isBad) => { const cs = cells.filter(pick); const bad = cs.filter(c => isBad(j(c, r))).length; return [cs.length - bad, cs.length]; };
+  const row = (label, hint, pick, isBad, unit = "ô") => ({ label, hint, cells: R.map(r => { const [ok, n] = cnt(r, pick, isBad); return ok === n ? ["ok", `${fmt(ok)}/${fmt(n)}`] : ["bad", `${fmt(ok)}/${fmt(n)}`, `sai ${fmt(n - ok)} ${unit}`]; }) });
+  const rows = [
+    row("Số, chữ, đúng/sai, %", "mọi ô trừ ngày kiểu Nhật; không tính lỗi vị trí", c => c.feature !== "date_wareki", ([, jj, cause]) => jj !== "ok" && cause !== "address_shift" && cause !== "date_as_serial"),
+    row("Ngày kiểu Nhật", "令和6年8月19日 (24 ô)", c => c.feature === "date_wareki", ([, jj]) => jj !== "ok"),
+    row("Đúng vị trí ô", "giá trị nằm đúng toạ độ A1, B2…", c => true, ([, , cause]) => cause === "address_shift"),
+    { label: "Thấy sheet ẩn", hint: "3 sheet ẩn", cells: R.map(r => { const v = d2.struct[`${r}|sheets`] || {}; return v.unsupported ? ["bad", "không có thông tin"] : ["ok", `${v.hidden_found}/${v.hidden_n}`]; }) },
+    { label: "Tốc độ", hint: "trung vị / file nhỏ", cells: (() => { const m = Math.min(...R.map(r => d2.timing_median_ms[r])); return R.map(r => { const t = d2.timing_median_ms[r]; return [t === m ? "ok" : "na", `${String(t).replace(".", ",")} ms`, t === m ? "nhanh nhất" : `chậm ${(t / m).toFixed(0)}×`]; }); })() }];
+  return { cols: R, rows };
+}
+function trafficLight(d) {
+  const m = d.matrix === "live" ? liveMatrix() : d.matrix ? { cols: d.matrix_cols, rows: d.matrix } : null;
+  if (!m) return "";
+  return `<h2 class="sec">Công cụ nào làm được gì<small>xanh: đúng / có · đỏ: sai / không có</small></h2>
+    <div class="card" style="overflow-x:auto"><table class="tl"><thead><tr><th></th>${m.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+    ${m.rows.map(r => `<tr><td class="q">${esc(r.label)}<small>${esc(r.hint || "")}</small></td>${r.cells.map(([k, t, sub]) => `<td class="p ${k}">${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ""}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+function stories(d) {
+  if (!(d.stories || []).length) return "";
+  return `<h2 class="sec">Các lỗi cụ thể<small>ví dụ cụ thể từ từng file</small></h2><div class="stories">${d.stories.map(x => `<div class="story"><h3>${esc(x.title)}</h3><div class="by">${esc(x.tools)}</div>
+    <dl><dt>Trong file</dt><dd>${esc(x.excel)}</dd><dt>Đúng là</dt><dd class="exp">${esc(x.expected)}</dd><dt>Công cụ trả</dt><dd class="got">${esc(x.got)}</dd></dl>
+    <p><b>Vì sao:</b> ${esc(x.why)}</p><p class="fix"><b>Cách xử lý:</b> ${esc(x.fix)}</p>${x.link ? `<p><a href="${esc(x.link)}">Xem từng ô</a></p>` : ""}</div>`).join("")}</div>`;
+}
+
+function showViewer(sub) {
+  const d = day(), box = $("#vsection"), scope = d.view === "d2" ? "D2" : d.view === "d3" ? "D3" : "";
+  if (!scope) { box.innerHTML = ""; return; }
+  box.innerHTML = `<details class="tech" ${sub ? "open" : ""}><summary>Chi tiết kỹ thuật <small>từng ô, từng file, đầu ra thô của công cụ (dành cho ai muốn soi kỹ)</small></summary>${d.view === "d2" ? matrix() : ""}<h3 style="margin:18px 0 10px">Kết quả từng file</h3>` + VIEWER_HTML + `</details>`;
+  Viewer.mount(scope, sub, scope === "D2" ? d2 : null);
+}
+const VIEWER_HTML = `<div id="viewer"><div class="layout"><ul class="filelist paper" id="vfiles"><li class="muted">Đang tải…</li></ul><section class="paper" id="vmain"><p class="muted">Chọn một file.</p></section></div>
+<p class="muted">Kết quả do <code>.venv/bin/python -m bench.xlsx_tools [file hoặc thư mục]</code> tạo ra và lưu ở <code>out/ui/xlsx_tools/</code>. Trang này chỉ đọc, không chạy lại công cụ. Đầu ra để nguyên như công cụ ghi ra. Riêng bản vẽ sheet (xlsx2html) bị cắt các dòng trống phía dưới, và có ghi chú khi cắt.</p></div>`;
+
+function report() {
+  const d = day(), L = [`# ${d.id}: ${d.title}`, "", `Trạng thái: ${d.status}${d.date ? " · " + d.date : ""}`, "", d.summary || "", ""];
+  for (const it of d.items) {
+    const s = score(it.reader);
+    L.push(`## ${it.name}${it.version ? " " + it.version : ""} — ${it.verdict}`);
+    if (s) L.push(`- ${s.ok}/${s.n} ô đúng; trung vị ${s.ms} ms/file` + (Object.keys(s.causes).length ? "; sai: " + Object.entries(s.causes).map(([k, n]) => `${n} ${CAUSE[k] || k}`).join(", ") : ""));
+    if (it.comment) L.push("", it.comment);
+    if ((it.marks || []).length) L.push("", ...it.marks.map(m => `- [${FLAG_TEXT[m.flag]}] ${m.text}`));
+    L.push("");
+  }
+  $("#md").value = L.join("\n").trim() + "\n"; $("#copied").textContent = ""; $("#dlg").showModal();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.day) { cur = b.dataset.day; history.replaceState(null, "", "#" + cur); render(); return showViewer(); }
+  const d = day(), card = b.closest(".tool"), it = card && d.items[+card.dataset.i], mk = b.closest(".mark");
+  const a = b.dataset.act; if (!a) return;
+  if (a === "report") return report();
+  if (a === "add-tk") { ((d.takeaways ||= {})[b.dataset.k] ||= []).push(""); saveSoon(); return render(); }
+  if (a === "del-tk") { d.takeaways[b.dataset.k].splice(+b.dataset.i, 1); saveSoon(); return render(); }
+  if (a === "add-item") d.items.push({ id: "x" + Date.now(), kind: "tool", name: "Công cụ mới", version: "", reader: "", verdict: "chưa đo", comment: "", marks: [] });
+  else if (a === "del-item") { if (!confirm("Xoá thẻ “" + it.name + "”?")) return; d.items.splice(+card.dataset.i, 1); }
+  else if (a === "add-mark") (it.marks ||= []).push({ flag: "warn", text: "", link: "" });
+  else if (a === "del-mark") it.marks.splice(+mk.dataset.j, 1);
+  else if (a === "flag") { const m = it.marks[+mk.dataset.j]; m.flag = FLAG_ORDER[(FLAG_ORDER.indexOf(m.flag) + 1) % FLAG_ORDER.length]; }
+  saveSoon(); render();
+});
+document.addEventListener("input", e => {
+  const t = e.target, d = day(), card = t.closest(".tool"), it = card && d.items[+card.dataset.i];
+  if (t.dataset.tk) d.takeaways[t.dataset.tk][+t.dataset.i] = t.value;
+  else if (t.dataset.d) d[t.dataset.d] = t.value;
+  else if (it && t.dataset.f) it[t.dataset.f] = t.value;
+  else if (it && t.dataset.m) it.marks[+t.closest(".mark").dataset.j].text = t.value;
+  else return;
+  saveSoon();
+  if (t.dataset.d === "status" || t.dataset.f === "verdict") render();
+});
+const fit = () => document.querySelectorAll(".tk textarea, .hero textarea").forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; });
+new MutationObserver(fit).observe(document.getElementById("main"), { childList: true });
+document.addEventListener("input", e => { if (e.target.closest(".tk, .hero")) fit(); });
+$("#close").onclick = () => $("#dlg").close();
+$("#copy").onclick = async () => { const t = $("#md"); t.select();
+  try { await navigator.clipboard.writeText(t.value); } catch { document.execCommand("copy"); } $("#copied").textContent = "đã sao chép"; };
+
+(async () => {
+  try { data = await (await fetch("/api/days")).json(); } catch (e) { $("#main").innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  try { const r = await fetch("/api/xlsx-tools-d2"); if (r.ok) d2 = await r.json(); } catch {}
+  const go = () => {
+    const [h, sub] = decodeURIComponent(location.hash.slice(1)).split(/\/(.*)/s);
+    cur = data.days.some(x => x.id === h) ? h : (data.days.find(x => x.status !== "chưa") || data.days[0] || {}).id;
+    render(); showViewer(sub); if (sub) $("#vsection").scrollIntoView();
+  };
+  window.addEventListener("hashchange", go); go();
+})();
+</script>
+</body>
+</html>

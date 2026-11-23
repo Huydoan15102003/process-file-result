@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "raw_reply": "{\"tables\":[{\"sheet\":\"診療明細\",\"range\":\"A1:F20\"}]}",
+ "tables_found_complete": 1,
+ "tables_clean": 1,
+ "tables_expected": 1,
+ "flags": {
+  "uncovered_cells": 3,
+  "overlap_cells": 0
+ },
+ "seconds": 22.2
+}

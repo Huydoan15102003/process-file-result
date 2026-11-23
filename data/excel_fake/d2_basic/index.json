@@ -1,0 +1,330 @@
+{
+ "levels": {
+  "1": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+  "2": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+  "3": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+  "4": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi"
+ },
+ "routes": {
+  "DB": "Database (dữ liệu có cấu trúc)",
+  "RAG": "RAG (văn bản tra cứu)",
+  "Rules": "Rules (điều kiện / cách tính)",
+  "JSON": "Structured JSON (tài liệu: báo giá, hoá đơn)",
+  "ignore": "Không đưa vào (bản cũ, bảng phụ, dữ liệu nội bộ cần gắn cờ)"
+ },
+ "files": [
+  {
+   "file": "A1_動物病院ご案内.xlsx",
+   "group": "Knowledge/Text",
+   "level": 1,
+   "title": "どうぶつ病院 ご案内",
+   "route": "RAG",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 33,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "1 sheet",
+    "1 bảng từ A1",
+    "số toàn góc trong chữ",
+    "katakana nửa góc",
+    "ký tự đặc biệt ㈱ ㈲ ① 〒",
+    "～ (U+FF5E) và 〜 (U+301C)"
+   ]
+  },
+  {
+   "file": "A2_ホテル館内案内.xlsx",
+   "group": "Knowledge/Text",
+   "level": 2,
+   "title": "ホテル 館内案内とお知らせ",
+   "route": "RAG (+ giờ mở cửa có thể vào DB)",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 2,
+   "cells": 69,
+   "formulas": 0,
+   "tables": 2,
+   "features": [
+    "thời gian h:mm / hh:mm",
+    "giờ gõ dạng chữ",
+    "giờ qua nửa đêm",
+    "khoảng trắng đầu/cuối",
+    "ngày lưu dạng chữ nhiều kiểu",
+    "cột ngày lẫn kiểu (chữ + ngày thật)",
+    "header không ở dòng 1",
+    "2 sheet"
+   ]
+  },
+  {
+   "file": "A3_グループホーム運営規程.xlsx",
+   "group": "Knowledge/Text",
+   "level": 3,
+   "title": "グループホーム 運営規程",
+   "route": "RAG",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 2,
+   "cells": 83,
+   "formulas": 0,
+   "tables": 2,
+   "features": [
+    "sheet bị khoá (có mật khẩu)",
+    "workbook khoá cấu trúc",
+    "ô gộp",
+    "header 2 tầng",
+    "ngày đổi niên hiệu",
+    "định dạng 元年 (x-gannen)",
+    "和暦 ggge / ge.m.d",
+    "ngày dạng chữ",
+    "comment",
+    "①②"
+   ]
+  },
+  {
+   "file": "B1_太陽光発電量ログ.xlsx",
+   "group": "Structured",
+   "level": 1,
+   "title": "太陽光発電所 日次発電量ログ",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 732,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "50,000 dòng × 12 cột",
+    "1 bảng từ A1",
+    "ngày yyyy/mm/dd",
+    "số 0.0 / 0.00 / %",
+    "đáp án dạng mẫu + checksum"
+   ]
+  },
+  {
+   "file": "B2_試薬マスタ.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "研究棟 試薬マスタ",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 2,
+   "cells": 125,
+   "formulas": 26,
+   "tables": 2,
+   "features": [
+    "bảng không bắt đầu ở A1",
+    "số 16 chữ số mất độ chính xác",
+    "JAN 13 chữ số: số và chữ",
+    "dạng khoa học 0.00E+00",
+    "% có 2 số lẻ",
+    "katakana nửa góc",
+    "khoảng trắng đầu/cuối",
+    "chuỗi rỗng vs ô trống",
+    "công thức trả \"\"",
+    "ISBLANK",
+    "0.1+0.2",
+    "1/3 hiển thị làm tròn",
+    "so sánh số thực trong công thức"
+   ]
+  },
+  {
+   "file": "B3_ベーカリー月次損益.xlsx",
+   "group": "Structured",
+   "level": 3,
+   "title": "ベーカリー 月次損益（12か月）",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 13,
+   "cells": 494,
+   "formulas": 168,
+   "tables": 13,
+   "features": [
+    "12 sheet cùng mẫu",
+    "số âm (1,000)",
+    "số âm ▲1,000",
+    "tham chiếu 3D giữa sheet",
+    "ô gộp tiêu đề",
+    "tên sheet bắt đầu bằng số"
+   ]
+  },
+  {
+   "file": "B4_清掃作業記録.xlsx",
+   "group": "Structured",
+   "level": 4,
+   "title": "ビル清掃 作業記録（2025年10月）",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 2,
+   "cells": 326,
+   "formulas": 48,
+   "tables": 2,
+   "features": [
+    "bảng không bắt đầu ở A1",
+    "ngày-giờ yyyy/mm/dd hh:mm",
+    "thời lượng [h]:mm",
+    "dòng trống giữa bảng",
+    "header lặp giữa bảng",
+    "used range tới dòng 10000",
+    "ngoài vùng in",
+    "COUNTIF / SUMIF",
+    "tổng giờ > 24"
+   ]
+  },
+  {
+   "file": "C1_Translation_Invoice.xlsx",
+   "group": "Semi-structured",
+   "level": 1,
+   "title": "Translation invoice (USD / EUR)",
+   "route": "JSON",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 48,
+   "formulas": 9,
+   "tables": 1,
+   "features": [
+    "tiếng Anh",
+    "USD $#,##0.00",
+    "EUR €#,##0.00",
+    "âm trong ngoặc ($...)",
+    "% 2 số lẻ",
+    "ngày yyyy-mm-dd",
+    "số lẻ (0.12 × 12345)"
+   ]
+  },
+  {
+   "file": "C2_リフォーム見積書.xlsx",
+   "group": "Semi-structured",
+   "level": 2,
+   "title": "住宅リフォーム 見積書（1シート1件）",
+   "route": "JSON",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 4,
+   "cells": 155,
+   "formulas": 32,
+   "tables": 4,
+   "features": [
+    "1 báo giá / 1 sheet",
+    "tên sheet có khoảng trắng / ký hiệu",
+    "ngày lưu dạng chữ",
+    "số toàn góc trong chữ",
+    "〒 ㈱",
+    "▲ số âm",
+    "tham chiếu sheet có dấu nháy",
+    "header không ở dòng 1"
+   ]
+  },
+  {
+   "file": "C3_貸会議室利用明細.xlsx",
+   "group": "Semi-structured",
+   "level": 3,
+   "title": "貸会議室 ご利用明細書",
+   "route": "JSON",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 64,
+   "formulas": 14,
+   "tables": 1,
+   "features": [
+    "sheet bị khoá",
+    "ngày-giờ",
+    "thời gian h:mm",
+    "thời lượng [h]:mm",
+    "giờ × 24 × đơn giá",
+    "số âm (5,000)",
+    "ô gộp",
+    "comment",
+    "tổng giờ > 24"
+   ]
+  },
+  {
+   "file": "D2_フィットネス勤務集計.xlsx",
+   "group": "Mixed",
+   "level": 2,
+   "title": "フィットネスクラブ 月次勤務集計",
+   "route": "Rules (ルール) + DB (12 sheet tháng)",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 14,
+   "cells": 628,
+   "formulas": 132,
+   "tables": 14,
+   "features": [
+    "12 sheet cùng mẫu",
+    "thời gian hh:mm",
+    "thời lượng [h]:mm",
+    "giờ × 24 × đơn giá",
+    "quy tắc dạng chữ",
+    "tham chiếu sang sheet tên có dấu -",
+    "header không ở dòng 1"
+   ]
+  },
+  {
+   "file": "D3_車検整備見積.xlsx",
+   "group": "Mixed",
+   "level": 3,
+   "title": "車検・整備 料金ルールと見積（1シート1件）",
+   "route": "Rules (料金ルール) + JSON (báo giá)",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 4,
+   "cells": 129,
+   "formulas": 29,
+   "tables": 4,
+   "features": [
+    "1 báo giá / 1 sheet",
+    "tên sheet có ký hiệu",
+    "▲ số âm",
+    "▲ gõ dạng chữ (SUM bỏ qua)",
+    "header 2 tầng gộp ô",
+    "công thức khác sheet",
+    "quy tắc dạng chữ ①②③"
+   ]
+  },
+  {
+   "file": "D4_マンション管理費按分.xlsx",
+   "group": "Mixed",
+   "level": 4,
+   "title": "マンション管理費 按分ルールと計算",
+   "route": "Rules (説明, công thức) + DB (住戸) ; 原価 = ignore",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 3,
+   "cells": 86,
+   "formulas": 24,
+   "tables": 4,
+   "features": [
+    "sheet very hidden",
+    "sheet bị khoá",
+    "2 bảng cạnh nhau",
+    "% 2 số lẻ",
+    "1/3 hiển thị làm tròn",
+    "tổng hiển thị ≠ cộng các số hiển thị",
+    "công thức trả \"\"",
+    "công thức lấy từ sheet very hidden",
+    "ngoài vùng in",
+    "quy tắc dạng chữ"
+   ]
+  }
+ ]
+}

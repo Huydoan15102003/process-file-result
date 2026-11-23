@@ -1,0 +1,2104 @@
+{
+ "file": "C4_空調保守見積書_方眼紙.xlsx",
+ "group": "Semi-structured",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "業務用空調 保守見積書（方眼紙）",
+ "description": "Báo giá bảo trì điều hoà kiểu 方眼紙 (60 cột hẹp): bảng 「月額保守費」 và 「初期費用」 nằm cạnh nhau trên cùng các dòng, header 2 cấp; mọi ô đều gộp; ô tóm tắt ở trên tham chiếu xuống tổng; bảng giá vốn nội bộ nằm ngoài vùng in; điều kiện chỉ có trong text box; logo là ảnh; 1 comment; 1 ô #DIV/0!; 1 công thức không lưu kết quả.",
+ "route": "JSON",
+ "features": [
+  "方眼紙",
+  "2 bảng cạnh nhau cùng dòng",
+  "header 2 cấp",
+  "mọi ô gộp",
+  "tham chiếu ngược lên ô tóm tắt",
+  "ngoài vùng in (giá vốn)",
+  "text box",
+  "ảnh logo",
+  "comment",
+  "ô lỗi #DIV/0!",
+  "công thức không lưu kết quả",
+  "dòng trống trong bảng",
+  "ngày 和暦 (built-in 58)"
+ ],
+ "tool_notes": [
+  "Hai bảng (月額 bên trái A:S, 初期 bên phải U:AN) dùng chung dòng 19–27: mọi công cụ đọc theo dòng đều trộn hạng mục của hai bảng vào một dòng. Đây là lỗi 'gộp khối' điển hình.",
+  "Mỗi giá trị nằm ở ô trái-trên của vùng gộp 3–10 cột: pandas thấy bảng 60 cột thưa.",
+  "Bảng 原価 (AP:BH) nằm ngoài vùng in A1:AN46: không có trên bản PDF; là dữ liệu nội bộ (giá vốn, lãi gộp).",
+  "Ô BG31 (粗利率 tổng) có công thức nhưng không lưu kết quả: calamine / pandas / openpyxl(data_only) trả rỗng; LibreOffice tính lại sẽ ra số.",
+  "BG28: hạng mục miễn phí (単価 0) → 粗利率 = #DIV/0!. openpyxl trả '#DIV/0!'; python-calamine 0.9.1 trả chuỗi rỗng.",
+  "Điều kiện báo giá (hiệu lực, phạm vi) chỉ có trong text box: không công cụ nào trong 3 công cụ chính đọc được.",
+  "Ô tóm tắt 月額合計 / 初期費用合計 ở dòng 9 là công thức trỏ xuống dòng 31: cùng một số xuất hiện 2 lần; không được cộng đôi.",
+  "発行日 dùng định dạng ngày 58: openpyxl trả số seri."
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "御見積書",
+   "state": "visible",
+   "print_area": "A1:AN46",
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:AN2",
+    "A4:R5",
+    "AC4:AF4",
+    "AG4:AN4",
+    "AC5:AF5",
+    "AG5:AN5",
+    "AC6:AF6",
+    "AG6:AN6",
+    "A7:R7",
+    "A18:S18",
+    "U18:AN18",
+    "A19:J19",
+    "K19:L19",
+    "M19:O19",
+    "P19:S19",
+    "U19:AD19",
+    "AE19:AF19",
+    "AG19:AI19",
+    "AJ19:AN19",
+    "A20:J20",
+    "K20:L20",
+    "M20:O20",
+    "P20:S20",
+    "U20:AD20",
+    "AE20:AF20",
+    "AG20:AI20",
+    "AJ20:AN20",
+    "A21:J21",
+    "K21:L21",
+    "M21:O21",
+    "P21:S21",
+    "U21:AD21",
+    "AE21:AF21",
+    "AG21:AI21",
+    "AJ21:AN21",
+    "A22:J22",
+    "K22:L22",
+    "M22:O22",
+    "P22:S22",
+    "U22:AD22",
+    "AE22:AF22",
+    "AG22:AI22",
+    "AJ22:AN22",
+    "A23:J23",
+    "K23:L23",
+    "M23:O23",
+    "P23:S23",
+    "U23:AD23",
+    "AE23:AF23",
+    "AG23:AI23",
+    "AJ23:AN23",
+    "A24:J24",
+    "K24:L24",
+    "M24:O24",
+    "P24:S24",
+    "U24:AD24",
+    "AE24:AF24",
+    "AG24:AI24",
+    "AJ24:AN24",
+    "A25:J25",
+    "K25:L25",
+    "M25:O25",
+    "P25:S25",
+    "U25:AD25",
+    "AE25:AF25",
+    "AG25:AI25",
+    "AJ25:AN25",
+    "A26:J26",
+    "K26:L26",
+    "M26:O26",
+    "P26:S26",
+    "U26:AD26",
+    "AE26:AF26",
+    "AG26:AI26",
+    "AJ26:AN26",
+    "A27:J27",
+    "K27:L27",
+    "M27:O27",
+    "P27:S27",
+    "U27:AD27",
+    "AE27:AF27",
+    "AG27:AI27",
+    "AJ27:AN27",
+    "K29:O29",
+    "P29:S29",
+    "AE29:AI29",
+    "AJ29:AN29",
+    "K30:O30",
+    "P30:S30",
+    "AE30:AI30",
+    "AJ30:AN30",
+    "K31:O31",
+    "P31:S31",
+    "AE31:AI31",
+    "AJ31:AN31",
+    "A9:H10",
+    "I9:R10",
+    "U9:AB10",
+    "AC9:AN10",
+    "A41:AN44",
+    "AP18:BH18",
+    "AP19:AU19",
+    "AV19:AX19",
+    "AY19:AZ19",
+    "BA19:BC19",
+    "BD19:BF19",
+    "BG19:BH19",
+    "AP20:AU20",
+    "AV20:AX20",
+    "AY20:AZ20",
+    "BA20:BC20",
+    "BD20:BF20",
+    "BG20:BH20",
+    "AP21:AU21",
+    "AV21:AX21",
+    "AY21:AZ21",
+    "BA21:BC21",
+    "BD21:BF21",
+    "BG21:BH21",
+    "AP22:AU22",
+    "AV22:AX22",
+    "AY22:AZ22",
+    "BA22:BC22",
+    "BD22:BF22",
+    "BG22:BH22",
+    "AP23:AU23",
+    "AV23:AX23",
+    "AY23:AZ23",
+    "BA23:BC23",
+    "BD23:BF23",
+    "BG23:BH23",
+    "AP24:AU24",
+    "AV24:AX24",
+    "AY24:AZ24",
+    "BA24:BC24",
+    "BD24:BF24",
+    "BG24:BH24",
+    "AP25:AU25",
+    "AV25:AX25",
+    "AY25:AZ25",
+    "BA25:BC25",
+    "BD25:BF25",
+    "BG25:BH25",
+    "AP26:AU26",
+    "AV26:AX26",
+    "AY26:AZ26",
+    "BA26:BC26",
+    "BD26:BF26",
+    "BG26:BH26",
+    "AP27:AU27",
+    "AV27:AX27",
+    "AY27:AZ27",
+    "BA27:BC27",
+    "BD27:BF27",
+    "BG27:BH27",
+    "AP28:AU28",
+    "AV28:AX28",
+    "AY28:AZ28",
+    "BA28:BC28",
+    "BD28:BF28",
+    "BG28:BH28",
+    "AP29:AU29",
+    "AV29:AX29",
+    "AY29:AZ29",
+    "BA29:BC29",
+    "BD29:BF29",
+    "BG29:BH29",
+    "AP30:AU30",
+    "AV30:AX30",
+    "AY30:AZ30",
+    "BA30:BC30",
+    "BD30:BF30",
+    "BG30:BH30",
+    "AP31:AZ31",
+    "BA31:BC31",
+    "BD31:BF31",
+    "BG31:BH31"
+   ],
+   "images": [
+    {
+     "anchor": "AG1",
+     "content": "Logo: サンプル空調サービス"
+    }
+   ],
+   "textboxes": [
+    {
+     "anchor": "A34",
+     "text": "【お見積条件】有効期限: 発行日より30日間。対象機器: 室内機4台・室外機1台。部品代・冷媒補充は別途お見積りとなります。"
+    }
+   ],
+   "comments": [
+    {
+     "addr": "M21",
+     "text": "2025年4月より単価改定（+5%）"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "御　見　積　書",
+     "display": "御　見　積　書",
+     "merged": "A1:AN2"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "株式会社サンプル物流　御中",
+     "display": "株式会社サンプル物流　御中",
+     "merged": "A4:R5"
+    },
+    {
+     "addr": "AC4",
+     "type": "text",
+     "value": "見積番号",
+     "display": "見積番号",
+     "merged": "AC4:AF4"
+    },
+    {
+     "addr": "AG4",
+     "type": "text",
+     "value": "AC-2025-1187",
+     "display": "AC-2025-1187",
+     "merged": "AG4:AN4"
+    },
+    {
+     "addr": "AC5",
+     "type": "text",
+     "value": "発行日",
+     "display": "発行日",
+     "merged": "AC5:AF5"
+    },
+    {
+     "addr": "AG5",
+     "type": "date",
+     "value": "2025-11-14",
+     "display": "令和7年11月14日",
+     "serial": 45975,
+     "number_format": "built-in 58",
+     "merged": "AG5:AN5"
+    },
+    {
+     "addr": "AC6",
+     "type": "text",
+     "value": "担当",
+     "display": "担当",
+     "merged": "AC6:AF6"
+    },
+    {
+     "addr": "AG6",
+     "type": "text",
+     "value": "設備営業部 田中",
+     "display": "設備営業部 田中",
+     "merged": "AG6:AN6"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "下記のとおりお見積り申し上げます。",
+     "display": "下記のとおりお見積り申し上げます。",
+     "merged": "A7:R7"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "月額合計（税込）",
+     "display": "月額合計（税込）",
+     "merged": "A9:H10"
+    },
+    {
+     "addr": "I9",
+     "type": "number",
+     "value": 58080,
+     "display": "¥58,080",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=P31",
+     "refs": [
+      "御見積書!P31"
+     ],
+     "merged": "I9:R10"
+    },
+    {
+     "addr": "U9",
+     "type": "text",
+     "value": "初期費用合計（税込）",
+     "display": "初期費用合計（税込）",
+     "merged": "U9:AB10"
+    },
+    {
+     "addr": "AC9",
+     "type": "number",
+     "value": 147400,
+     "display": "¥147,400",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=AJ31",
+     "refs": [
+      "御見積書!AJ31"
+     ],
+     "merged": "AC9:AN10"
+    },
+    {
+     "addr": "A18",
+     "type": "text",
+     "value": "月額保守費",
+     "display": "月額保守費",
+     "merged": "A18:S18"
+    },
+    {
+     "addr": "U18",
+     "type": "text",
+     "value": "初期費用",
+     "display": "初期費用",
+     "merged": "U18:AN18"
+    },
+    {
+     "addr": "AP18",
+     "type": "text",
+     "value": "【社内用】原価・粗利",
+     "display": "【社内用】原価・粗利",
+     "merged": "AP18:BH18"
+    },
+    {
+     "addr": "A19",
+     "type": "text",
+     "value": "内容",
+     "display": "内容",
+     "merged": "A19:J19"
+    },
+    {
+     "addr": "K19",
+     "type": "text",
+     "value": "台数",
+     "display": "台数",
+     "merged": "K19:L19"
+    },
+    {
+     "addr": "M19",
+     "type": "text",
+     "value": "単価",
+     "display": "単価",
+     "merged": "M19:O19"
+    },
+    {
+     "addr": "P19",
+     "type": "text",
+     "value": "金額",
+     "display": "金額",
+     "merged": "P19:S19"
+    },
+    {
+     "addr": "U19",
+     "type": "text",
+     "value": "内容",
+     "display": "内容",
+     "merged": "U19:AD19"
+    },
+    {
+     "addr": "AE19",
+     "type": "text",
+     "value": "数量",
+     "display": "数量",
+     "merged": "AE19:AF19"
+    },
+    {
+     "addr": "AG19",
+     "type": "text",
+     "value": "単価",
+     "display": "単価",
+     "merged": "AG19:AI19"
+    },
+    {
+     "addr": "AJ19",
+     "type": "text",
+     "value": "金額",
+     "display": "金額",
+     "merged": "AJ19:AN19"
+    },
+    {
+     "addr": "AP19",
+     "type": "text",
+     "value": "項目",
+     "display": "項目",
+     "merged": "AP19:AU19"
+    },
+    {
+     "addr": "AV19",
+     "type": "text",
+     "value": "原価単価",
+     "display": "原価単価",
+     "merged": "AV19:AX19"
+    },
+    {
+     "addr": "AY19",
+     "type": "text",
+     "value": "数量",
+     "display": "数量",
+     "merged": "AY19:AZ19"
+    },
+    {
+     "addr": "BA19",
+     "type": "text",
+     "value": "原価計",
+     "display": "原価計",
+     "merged": "BA19:BC19"
+    },
+    {
+     "addr": "BD19",
+     "type": "text",
+     "value": "粗利",
+     "display": "粗利",
+     "merged": "BD19:BF19"
+    },
+    {
+     "addr": "BG19",
+     "type": "text",
+     "value": "粗利率",
+     "display": "粗利率",
+     "merged": "BG19:BH19"
+    },
+    {
+     "addr": "A20",
+     "type": "text",
+     "value": "定期点検（月1回）",
+     "display": "定期点検（月1回）",
+     "merged": "A20:J20"
+    },
+    {
+     "addr": "K20",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "merged": "K20:L20"
+    },
+    {
+     "addr": "M20",
+     "type": "number",
+     "value": 6500,
+     "display": "6,500",
+     "number_format": "#,##0",
+     "merged": "M20:O20"
+    },
+    {
+     "addr": "P20",
+     "type": "number",
+     "value": 26000,
+     "display": "26,000",
+     "number_format": "#,##0",
+     "formula": "=K20*M20",
+     "refs": [
+      "御見積書!K20",
+      "御見積書!M20"
+     ],
+     "merged": "P20:S20"
+    },
+    {
+     "addr": "U20",
+     "type": "text",
+     "value": "現地調査",
+     "display": "現地調査",
+     "merged": "U20:AD20"
+    },
+    {
+     "addr": "AE20",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "merged": "AE20:AF20"
+    },
+    {
+     "addr": "AG20",
+     "type": "number",
+     "value": 15000,
+     "display": "15,000",
+     "number_format": "#,##0",
+     "merged": "AG20:AI20"
+    },
+    {
+     "addr": "AJ20",
+     "type": "number",
+     "value": 15000,
+     "display": "15,000",
+     "number_format": "#,##0",
+     "formula": "=AE20*AG20",
+     "refs": [
+      "御見積書!AE20",
+      "御見積書!AG20"
+     ],
+     "merged": "AJ20:AN20"
+    },
+    {
+     "addr": "AP20",
+     "type": "text",
+     "value": "定期点検（月1回）",
+     "display": "定期点検（月1回）",
+     "merged": "AP20:AU20"
+    },
+    {
+     "addr": "AV20",
+     "type": "number",
+     "value": 4200,
+     "display": "4,200",
+     "number_format": "#,##0",
+     "merged": "AV20:AX20"
+    },
+    {
+     "addr": "AY20",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "formula": "=K20",
+     "refs": [
+      "御見積書!K20"
+     ],
+     "merged": "AY20:AZ20"
+    },
+    {
+     "addr": "BA20",
+     "type": "number",
+     "value": 16800,
+     "display": "16,800",
+     "number_format": "#,##0",
+     "formula": "=AV20*AY20",
+     "refs": [
+      "御見積書!AV20",
+      "御見積書!AY20"
+     ],
+     "merged": "BA20:BC20"
+    },
+    {
+     "addr": "BD20",
+     "type": "number",
+     "value": 9200,
+     "display": "9,200",
+     "number_format": "#,##0",
+     "formula": "=P20-BA20",
+     "refs": [
+      "御見積書!P20",
+      "御見積書!BA20"
+     ],
+     "merged": "BD20:BF20"
+    },
+    {
+     "addr": "BG20",
+     "type": "number",
+     "value": 0.35384615384615387,
+     "display": "35.4%",
+     "number_format": "0.0%",
+     "formula": "=BD20/P20",
+     "refs": [
+      "御見積書!BD20",
+      "御見積書!P20"
+     ],
+     "merged": "BG20:BH20"
+    },
+    {
+     "addr": "A21",
+     "type": "text",
+     "value": "フィルター清掃",
+     "display": "フィルター清掃",
+     "merged": "A21:J21"
+    },
+    {
+     "addr": "K21",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "merged": "K21:L21"
+    },
+    {
+     "addr": "M21",
+     "type": "number",
+     "value": 2200,
+     "display": "2,200",
+     "number_format": "#,##0",
+     "merged": "M21:O21"
+    },
+    {
+     "addr": "P21",
+     "type": "number",
+     "value": 8800,
+     "display": "8,800",
+     "number_format": "#,##0",
+     "formula": "=K21*M21",
+     "refs": [
+      "御見積書!K21",
+      "御見積書!M21"
+     ],
+     "merged": "P21:S21"
+    },
+    {
+     "addr": "U21",
+     "type": "text",
+     "value": "監視センサー取付",
+     "display": "監視センサー取付",
+     "merged": "U21:AD21"
+    },
+    {
+     "addr": "AE21",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "merged": "AE21:AF21"
+    },
+    {
+     "addr": "AG21",
+     "type": "number",
+     "value": 12000,
+     "display": "12,000",
+     "number_format": "#,##0",
+     "merged": "AG21:AI21"
+    },
+    {
+     "addr": "AJ21",
+     "type": "number",
+     "value": 48000,
+     "display": "48,000",
+     "number_format": "#,##0",
+     "formula": "=AE21*AG21",
+     "refs": [
+      "御見積書!AE21",
+      "御見積書!AG21"
+     ],
+     "merged": "AJ21:AN21"
+    },
+    {
+     "addr": "AP21",
+     "type": "text",
+     "value": "フィルター清掃",
+     "display": "フィルター清掃",
+     "merged": "AP21:AU21"
+    },
+    {
+     "addr": "AV21",
+     "type": "number",
+     "value": 1300,
+     "display": "1,300",
+     "number_format": "#,##0",
+     "merged": "AV21:AX21"
+    },
+    {
+     "addr": "AY21",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "formula": "=K21",
+     "refs": [
+      "御見積書!K21"
+     ],
+     "merged": "AY21:AZ21"
+    },
+    {
+     "addr": "BA21",
+     "type": "number",
+     "value": 5200,
+     "display": "5,200",
+     "number_format": "#,##0",
+     "formula": "=AV21*AY21",
+     "refs": [
+      "御見積書!AV21",
+      "御見積書!AY21"
+     ],
+     "merged": "BA21:BC21"
+    },
+    {
+     "addr": "BD21",
+     "type": "number",
+     "value": 3600,
+     "display": "3,600",
+     "number_format": "#,##0",
+     "formula": "=P21-BA21",
+     "refs": [
+      "御見積書!P21",
+      "御見積書!BA21"
+     ],
+     "merged": "BD21:BF21"
+    },
+    {
+     "addr": "BG21",
+     "type": "number",
+     "value": 0.4090909090909091,
+     "display": "40.9%",
+     "number_format": "0.0%",
+     "formula": "=BD21/P21",
+     "refs": [
+      "御見積書!BD21",
+      "御見積書!P21"
+     ],
+     "merged": "BG21:BH21"
+    },
+    {
+     "addr": "A22",
+     "type": "text",
+     "value": "遠隔監視サービス",
+     "display": "遠隔監視サービス",
+     "merged": "A22:J22"
+    },
+    {
+     "addr": "K22",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "merged": "K22:L22"
+    },
+    {
+     "addr": "M22",
+     "type": "number",
+     "value": 9800,
+     "display": "9,800",
+     "number_format": "#,##0",
+     "merged": "M22:O22"
+    },
+    {
+     "addr": "P22",
+     "type": "number",
+     "value": 9800,
+     "display": "9,800",
+     "number_format": "#,##0",
+     "formula": "=K22*M22",
+     "refs": [
+      "御見積書!K22",
+      "御見積書!M22"
+     ],
+     "merged": "P22:S22"
+    },
+    {
+     "addr": "U22",
+     "type": "text",
+     "value": "通信ユニット設置",
+     "display": "通信ユニット設置",
+     "merged": "U22:AD22"
+    },
+    {
+     "addr": "AE22",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "merged": "AE22:AF22"
+    },
+    {
+     "addr": "AG22",
+     "type": "number",
+     "value": 28000,
+     "display": "28,000",
+     "number_format": "#,##0",
+     "merged": "AG22:AI22"
+    },
+    {
+     "addr": "AJ22",
+     "type": "number",
+     "value": 28000,
+     "display": "28,000",
+     "number_format": "#,##0",
+     "formula": "=AE22*AG22",
+     "refs": [
+      "御見積書!AE22",
+      "御見積書!AG22"
+     ],
+     "merged": "AJ22:AN22"
+    },
+    {
+     "addr": "AP22",
+     "type": "text",
+     "value": "遠隔監視サービス",
+     "display": "遠隔監視サービス",
+     "merged": "AP22:AU22"
+    },
+    {
+     "addr": "AV22",
+     "type": "number",
+     "value": 6100,
+     "display": "6,100",
+     "number_format": "#,##0",
+     "merged": "AV22:AX22"
+    },
+    {
+     "addr": "AY22",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=K22",
+     "refs": [
+      "御見積書!K22"
+     ],
+     "merged": "AY22:AZ22"
+    },
+    {
+     "addr": "BA22",
+     "type": "number",
+     "value": 6100,
+     "display": "6,100",
+     "number_format": "#,##0",
+     "formula": "=AV22*AY22",
+     "refs": [
+      "御見積書!AV22",
+      "御見積書!AY22"
+     ],
+     "merged": "BA22:BC22"
+    },
+    {
+     "addr": "BD22",
+     "type": "number",
+     "value": 3700,
+     "display": "3,700",
+     "number_format": "#,##0",
+     "formula": "=P22-BA22",
+     "refs": [
+      "御見積書!P22",
+      "御見積書!BA22"
+     ],
+     "merged": "BD22:BF22"
+    },
+    {
+     "addr": "BG22",
+     "type": "number",
+     "value": 0.37755102040816324,
+     "display": "37.8%",
+     "number_format": "0.0%",
+     "formula": "=BD22/P22",
+     "refs": [
+      "御見積書!BD22",
+      "御見積書!P22"
+     ],
+     "merged": "BG22:BH22"
+    },
+    {
+     "addr": "A23",
+     "type": "text",
+     "value": "緊急出動（基本料）",
+     "display": "緊急出動（基本料）",
+     "merged": "A23:J23"
+    },
+    {
+     "addr": "K23",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "merged": "K23:L23"
+    },
+    {
+     "addr": "M23",
+     "type": "number",
+     "value": 5000,
+     "display": "5,000",
+     "number_format": "#,##0",
+     "merged": "M23:O23"
+    },
+    {
+     "addr": "P23",
+     "type": "number",
+     "value": 5000,
+     "display": "5,000",
+     "number_format": "#,##0",
+     "formula": "=K23*M23",
+     "refs": [
+      "御見積書!K23",
+      "御見積書!M23"
+     ],
+     "merged": "P23:S23"
+    },
+    {
+     "addr": "U23",
+     "type": "text",
+     "value": "初回点検（無償）",
+     "display": "初回点検（無償）",
+     "merged": "U23:AD23"
+    },
+    {
+     "addr": "AE23",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "merged": "AE23:AF23"
+    },
+    {
+     "addr": "AG23",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "merged": "AG23:AI23"
+    },
+    {
+     "addr": "AJ23",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=AE23*AG23",
+     "refs": [
+      "御見積書!AE23",
+      "御見積書!AG23"
+     ],
+     "merged": "AJ23:AN23"
+    },
+    {
+     "addr": "AP23",
+     "type": "text",
+     "value": "緊急出動（基本料）",
+     "display": "緊急出動（基本料）",
+     "merged": "AP23:AU23"
+    },
+    {
+     "addr": "AV23",
+     "type": "number",
+     "value": 2500,
+     "display": "2,500",
+     "number_format": "#,##0",
+     "merged": "AV23:AX23"
+    },
+    {
+     "addr": "AY23",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=K23",
+     "refs": [
+      "御見積書!K23"
+     ],
+     "merged": "AY23:AZ23"
+    },
+    {
+     "addr": "BA23",
+     "type": "number",
+     "value": 2500,
+     "display": "2,500",
+     "number_format": "#,##0",
+     "formula": "=AV23*AY23",
+     "refs": [
+      "御見積書!AV23",
+      "御見積書!AY23"
+     ],
+     "merged": "BA23:BC23"
+    },
+    {
+     "addr": "BD23",
+     "type": "number",
+     "value": 2500,
+     "display": "2,500",
+     "number_format": "#,##0",
+     "formula": "=P23-BA23",
+     "refs": [
+      "御見積書!P23",
+      "御見積書!BA23"
+     ],
+     "merged": "BD23:BF23"
+    },
+    {
+     "addr": "BG23",
+     "type": "number",
+     "value": 0.5,
+     "display": "50.0%",
+     "number_format": "0.0%",
+     "formula": "=BD23/P23",
+     "refs": [
+      "御見積書!BD23",
+      "御見積書!P23"
+     ],
+     "merged": "BG23:BH23"
+    },
+    {
+     "addr": "A24",
+     "type": "text",
+     "value": "消耗品交換（定額）",
+     "display": "消耗品交換（定額）",
+     "merged": "A24:J24"
+    },
+    {
+     "addr": "K24",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "merged": "K24:L24"
+    },
+    {
+     "addr": "M24",
+     "type": "number",
+     "value": 800,
+     "display": "800",
+     "number_format": "#,##0",
+     "merged": "M24:O24"
+    },
+    {
+     "addr": "P24",
+     "type": "number",
+     "value": 3200,
+     "display": "3,200",
+     "number_format": "#,##0",
+     "formula": "=K24*M24",
+     "refs": [
+      "御見積書!K24",
+      "御見積書!M24"
+     ],
+     "merged": "P24:S24"
+    },
+    {
+     "addr": "U24",
+     "type": "text",
+     "value": "ドレン配管洗浄",
+     "display": "ドレン配管洗浄",
+     "merged": "U24:AD24"
+    },
+    {
+     "addr": "AE24",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "merged": "AE24:AF24"
+    },
+    {
+     "addr": "AG24",
+     "type": "number",
+     "value": 9500,
+     "display": "9,500",
+     "number_format": "#,##0",
+     "merged": "AG24:AI24"
+    },
+    {
+     "addr": "AJ24",
+     "type": "number",
+     "value": 38000,
+     "display": "38,000",
+     "number_format": "#,##0",
+     "formula": "=AE24*AG24",
+     "refs": [
+      "御見積書!AE24",
+      "御見積書!AG24"
+     ],
+     "merged": "AJ24:AN24"
+    },
+    {
+     "addr": "AP24",
+     "type": "text",
+     "value": "消耗品交換（定額）",
+     "display": "消耗品交換（定額）",
+     "merged": "AP24:AU24"
+    },
+    {
+     "addr": "AV24",
+     "type": "number",
+     "value": 450,
+     "display": "450",
+     "number_format": "#,##0",
+     "merged": "AV24:AX24"
+    },
+    {
+     "addr": "AY24",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "formula": "=K24",
+     "refs": [
+      "御見積書!K24"
+     ],
+     "merged": "AY24:AZ24"
+    },
+    {
+     "addr": "BA24",
+     "type": "number",
+     "value": 1800,
+     "display": "1,800",
+     "number_format": "#,##0",
+     "formula": "=AV24*AY24",
+     "refs": [
+      "御見積書!AV24",
+      "御見積書!AY24"
+     ],
+     "merged": "BA24:BC24"
+    },
+    {
+     "addr": "BD24",
+     "type": "number",
+     "value": 1400,
+     "display": "1,400",
+     "number_format": "#,##0",
+     "formula": "=P24-BA24",
+     "refs": [
+      "御見積書!P24",
+      "御見積書!BA24"
+     ],
+     "merged": "BD24:BF24"
+    },
+    {
+     "addr": "BG24",
+     "type": "number",
+     "value": 0.4375,
+     "display": "43.8%",
+     "number_format": "0.0%",
+     "formula": "=BD24/P24",
+     "refs": [
+      "御見積書!BD24",
+      "御見積書!P24"
+     ],
+     "merged": "BG24:BH24"
+    },
+    {
+     "addr": "U25",
+     "type": "text",
+     "value": "取扱説明",
+     "display": "取扱説明",
+     "merged": "U25:AD25"
+    },
+    {
+     "addr": "AE25",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "merged": "AE25:AF25"
+    },
+    {
+     "addr": "AG25",
+     "type": "number",
+     "value": 5000,
+     "display": "5,000",
+     "number_format": "#,##0",
+     "merged": "AG25:AI25"
+    },
+    {
+     "addr": "AJ25",
+     "type": "number",
+     "value": 5000,
+     "display": "5,000",
+     "number_format": "#,##0",
+     "formula": "=AE25*AG25",
+     "refs": [
+      "御見積書!AE25",
+      "御見積書!AG25"
+     ],
+     "merged": "AJ25:AN25"
+    },
+    {
+     "addr": "AP25",
+     "type": "text",
+     "value": "現地調査",
+     "display": "現地調査",
+     "merged": "AP25:AU25"
+    },
+    {
+     "addr": "AV25",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0",
+     "merged": "AV25:AX25"
+    },
+    {
+     "addr": "AY25",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=AE20",
+     "refs": [
+      "御見積書!AE20"
+     ],
+     "merged": "AY25:AZ25"
+    },
+    {
+     "addr": "BA25",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0",
+     "formula": "=AV25*AY25",
+     "refs": [
+      "御見積書!AV25",
+      "御見積書!AY25"
+     ],
+     "merged": "BA25:BC25"
+    },
+    {
+     "addr": "BD25",
+     "type": "number",
+     "value": 6000,
+     "display": "6,000",
+     "number_format": "#,##0",
+     "formula": "=AJ20-BA25",
+     "refs": [
+      "御見積書!AJ20",
+      "御見積書!BA25"
+     ],
+     "merged": "BD25:BF25"
+    },
+    {
+     "addr": "BG25",
+     "type": "number",
+     "value": 0.4,
+     "display": "40.0%",
+     "number_format": "0.0%",
+     "formula": "=BD25/AJ20",
+     "refs": [
+      "御見積書!BD25",
+      "御見積書!AJ20"
+     ],
+     "merged": "BG25:BH25"
+    },
+    {
+     "addr": "AP26",
+     "type": "text",
+     "value": "監視センサー取付",
+     "display": "監視センサー取付",
+     "merged": "AP26:AU26"
+    },
+    {
+     "addr": "AV26",
+     "type": "number",
+     "value": 7600,
+     "display": "7,600",
+     "number_format": "#,##0",
+     "merged": "AV26:AX26"
+    },
+    {
+     "addr": "AY26",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "formula": "=AE21",
+     "refs": [
+      "御見積書!AE21"
+     ],
+     "merged": "AY26:AZ26"
+    },
+    {
+     "addr": "BA26",
+     "type": "number",
+     "value": 30400,
+     "display": "30,400",
+     "number_format": "#,##0",
+     "formula": "=AV26*AY26",
+     "refs": [
+      "御見積書!AV26",
+      "御見積書!AY26"
+     ],
+     "merged": "BA26:BC26"
+    },
+    {
+     "addr": "BD26",
+     "type": "number",
+     "value": 17600,
+     "display": "17,600",
+     "number_format": "#,##0",
+     "formula": "=AJ21-BA26",
+     "refs": [
+      "御見積書!AJ21",
+      "御見積書!BA26"
+     ],
+     "merged": "BD26:BF26"
+    },
+    {
+     "addr": "BG26",
+     "type": "number",
+     "value": 0.36666666666666664,
+     "display": "36.7%",
+     "number_format": "0.0%",
+     "formula": "=BD26/AJ21",
+     "refs": [
+      "御見積書!BD26",
+      "御見積書!AJ21"
+     ],
+     "merged": "BG26:BH26"
+    },
+    {
+     "addr": "AP27",
+     "type": "text",
+     "value": "通信ユニット設置",
+     "display": "通信ユニット設置",
+     "merged": "AP27:AU27"
+    },
+    {
+     "addr": "AV27",
+     "type": "number",
+     "value": 17500,
+     "display": "17,500",
+     "number_format": "#,##0",
+     "merged": "AV27:AX27"
+    },
+    {
+     "addr": "AY27",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=AE22",
+     "refs": [
+      "御見積書!AE22"
+     ],
+     "merged": "AY27:AZ27"
+    },
+    {
+     "addr": "BA27",
+     "type": "number",
+     "value": 17500,
+     "display": "17,500",
+     "number_format": "#,##0",
+     "formula": "=AV27*AY27",
+     "refs": [
+      "御見積書!AV27",
+      "御見積書!AY27"
+     ],
+     "merged": "BA27:BC27"
+    },
+    {
+     "addr": "BD27",
+     "type": "number",
+     "value": 10500,
+     "display": "10,500",
+     "number_format": "#,##0",
+     "formula": "=AJ22-BA27",
+     "refs": [
+      "御見積書!AJ22",
+      "御見積書!BA27"
+     ],
+     "merged": "BD27:BF27"
+    },
+    {
+     "addr": "BG27",
+     "type": "number",
+     "value": 0.375,
+     "display": "37.5%",
+     "number_format": "0.0%",
+     "formula": "=BD27/AJ22",
+     "refs": [
+      "御見積書!BD27",
+      "御見積書!AJ22"
+     ],
+     "merged": "BG27:BH27"
+    },
+    {
+     "addr": "AP28",
+     "type": "text",
+     "value": "初回点検（無償）",
+     "display": "初回点検（無償）",
+     "merged": "AP28:AU28"
+    },
+    {
+     "addr": "AV28",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "merged": "AV28:AX28"
+    },
+    {
+     "addr": "AY28",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=AE23",
+     "refs": [
+      "御見積書!AE23"
+     ],
+     "merged": "AY28:AZ28"
+    },
+    {
+     "addr": "BA28",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=AV28*AY28",
+     "refs": [
+      "御見積書!AV28",
+      "御見積書!AY28"
+     ],
+     "merged": "BA28:BC28"
+    },
+    {
+     "addr": "BD28",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=AJ23-BA28",
+     "refs": [
+      "御見積書!AJ23",
+      "御見積書!BA28"
+     ],
+     "merged": "BD28:BF28"
+    },
+    {
+     "addr": "BG28",
+     "type": "error",
+     "value": "#DIV/0!",
+     "display": "#DIV/0!",
+     "number_format": "0.0%",
+     "formula": "=BD28/AJ23",
+     "refs": [
+      "御見積書!BD28",
+      "御見積書!AJ23"
+     ],
+     "merged": "BG28:BH28"
+    },
+    {
+     "addr": "K29",
+     "type": "text",
+     "value": "小計",
+     "display": "小計",
+     "merged": "K29:O29"
+    },
+    {
+     "addr": "P29",
+     "type": "number",
+     "value": 52800,
+     "display": "¥52,800",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=SUM(P20:S27)",
+     "refs": [
+      "御見積書!P20:S27"
+     ],
+     "merged": "P29:S29"
+    },
+    {
+     "addr": "AE29",
+     "type": "text",
+     "value": "小計",
+     "display": "小計",
+     "merged": "AE29:AI29"
+    },
+    {
+     "addr": "AJ29",
+     "type": "number",
+     "value": 134000,
+     "display": "¥134,000",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=SUM(AJ20:AN27)",
+     "refs": [
+      "御見積書!AJ20:AN27"
+     ],
+     "merged": "AJ29:AN29"
+    },
+    {
+     "addr": "AP29",
+     "type": "text",
+     "value": "ドレン配管洗浄",
+     "display": "ドレン配管洗浄",
+     "merged": "AP29:AU29"
+    },
+    {
+     "addr": "AV29",
+     "type": "number",
+     "value": 5200,
+     "display": "5,200",
+     "number_format": "#,##0",
+     "merged": "AV29:AX29"
+    },
+    {
+     "addr": "AY29",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "formula": "=AE24",
+     "refs": [
+      "御見積書!AE24"
+     ],
+     "merged": "AY29:AZ29"
+    },
+    {
+     "addr": "BA29",
+     "type": "number",
+     "value": 20800,
+     "display": "20,800",
+     "number_format": "#,##0",
+     "formula": "=AV29*AY29",
+     "refs": [
+      "御見積書!AV29",
+      "御見積書!AY29"
+     ],
+     "merged": "BA29:BC29"
+    },
+    {
+     "addr": "BD29",
+     "type": "number",
+     "value": 17200,
+     "display": "17,200",
+     "number_format": "#,##0",
+     "formula": "=AJ24-BA29",
+     "refs": [
+      "御見積書!AJ24",
+      "御見積書!BA29"
+     ],
+     "merged": "BD29:BF29"
+    },
+    {
+     "addr": "BG29",
+     "type": "number",
+     "value": 0.45263157894736844,
+     "display": "45.3%",
+     "number_format": "0.0%",
+     "formula": "=BD29/AJ24",
+     "refs": [
+      "御見積書!BD29",
+      "御見積書!AJ24"
+     ],
+     "merged": "BG29:BH29"
+    },
+    {
+     "addr": "K30",
+     "type": "text",
+     "value": "消費税（10%）",
+     "display": "消費税（10%）",
+     "merged": "K30:O30"
+    },
+    {
+     "addr": "P30",
+     "type": "number",
+     "value": 5280,
+     "display": "¥5,280",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=ROUNDDOWN(P29*0.1,0)",
+     "refs": [
+      "御見積書!P29"
+     ],
+     "merged": "P30:S30"
+    },
+    {
+     "addr": "AE30",
+     "type": "text",
+     "value": "消費税（10%）",
+     "display": "消費税（10%）",
+     "merged": "AE30:AI30"
+    },
+    {
+     "addr": "AJ30",
+     "type": "number",
+     "value": 13400,
+     "display": "¥13,400",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=ROUNDDOWN(AJ29*0.1,0)",
+     "refs": [
+      "御見積書!AJ29"
+     ],
+     "merged": "AJ30:AN30"
+    },
+    {
+     "addr": "AP30",
+     "type": "text",
+     "value": "取扱説明",
+     "display": "取扱説明",
+     "merged": "AP30:AU30"
+    },
+    {
+     "addr": "AV30",
+     "type": "number",
+     "value": 2000,
+     "display": "2,000",
+     "number_format": "#,##0",
+     "merged": "AV30:AX30"
+    },
+    {
+     "addr": "AY30",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=AE25",
+     "refs": [
+      "御見積書!AE25"
+     ],
+     "merged": "AY30:AZ30"
+    },
+    {
+     "addr": "BA30",
+     "type": "number",
+     "value": 2000,
+     "display": "2,000",
+     "number_format": "#,##0",
+     "formula": "=AV30*AY30",
+     "refs": [
+      "御見積書!AV30",
+      "御見積書!AY30"
+     ],
+     "merged": "BA30:BC30"
+    },
+    {
+     "addr": "BD30",
+     "type": "number",
+     "value": 3000,
+     "display": "3,000",
+     "number_format": "#,##0",
+     "formula": "=AJ25-BA30",
+     "refs": [
+      "御見積書!AJ25",
+      "御見積書!BA30"
+     ],
+     "merged": "BD30:BF30"
+    },
+    {
+     "addr": "BG30",
+     "type": "number",
+     "value": 0.6,
+     "display": "60.0%",
+     "number_format": "0.0%",
+     "formula": "=BD30/AJ25",
+     "refs": [
+      "御見積書!BD30",
+      "御見積書!AJ25"
+     ],
+     "merged": "BG30:BH30"
+    },
+    {
+     "addr": "K31",
+     "type": "text",
+     "value": "合計（税込）",
+     "display": "合計（税込）",
+     "merged": "K31:O31"
+    },
+    {
+     "addr": "P31",
+     "type": "number",
+     "value": 58080,
+     "display": "¥58,080",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=P29+P30",
+     "refs": [
+      "御見積書!P29",
+      "御見積書!P30"
+     ],
+     "merged": "P31:S31"
+    },
+    {
+     "addr": "AE31",
+     "type": "text",
+     "value": "合計（税込）",
+     "display": "合計（税込）",
+     "merged": "AE31:AI31"
+    },
+    {
+     "addr": "AJ31",
+     "type": "number",
+     "value": 147400,
+     "display": "¥147,400",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=AJ29+AJ30",
+     "refs": [
+      "御見積書!AJ29",
+      "御見積書!AJ30"
+     ],
+     "merged": "AJ31:AN31"
+    },
+    {
+     "addr": "AP31",
+     "type": "text",
+     "value": "合計",
+     "display": "合計",
+     "merged": "AP31:AZ31"
+    },
+    {
+     "addr": "BA31",
+     "type": "number",
+     "value": 112100,
+     "display": "112,100",
+     "number_format": "#,##0",
+     "formula": "=SUM(BA20:BC30)",
+     "refs": [
+      "御見積書!BA20:BC30"
+     ],
+     "merged": "BA31:BC31"
+    },
+    {
+     "addr": "BD31",
+     "type": "number",
+     "value": 74700,
+     "display": "74,700",
+     "number_format": "#,##0",
+     "formula": "=SUM(BD20:BF30)",
+     "refs": [
+      "御見積書!BD20:BF30"
+     ],
+     "merged": "BD31:BF31"
+    },
+    {
+     "addr": "BG31",
+     "type": "formula_no_cached_value",
+     "value": null,
+     "display": "",
+     "number_format": "0.0%",
+     "formula": "=BD31/(P29+AJ29)",
+     "refs": [
+      "御見積書!BD31",
+      "御見積書!P29",
+      "御見積書!AJ29"
+     ],
+     "value_if_recalculated": 0.3998929336188437,
+     "display_if_recalculated": "40.0%",
+     "merged": "BG31:BH31"
+    },
+    {
+     "addr": "A41",
+     "type": "text",
+     "value": "備考：契約期間は1年間（自動更新）。点検日は事前にご相談のうえ決定いたします。",
+     "display": "備考：契約期間は1年間（自動更新）。点検日は事前にご相談のうえ決定いたします。",
+     "merged": "A41:AN44"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "御見積書",
+   "range": "A18:S27",
+   "header_rows": 2,
+   "columns": [
+    "内容",
+    "台数",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 5,
+   "title": "月額保守費",
+   "route": "JSON",
+   "note": "kỳ tính tiền: hằng tháng; nằm cùng dòng với T2; dòng 25–27 trống"
+  },
+  {
+   "id": "T2",
+   "sheet": "御見積書",
+   "range": "U18:AN27",
+   "header_rows": 2,
+   "columns": [
+    "内容",
+    "数量",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 6,
+   "title": "初期費用",
+   "route": "JSON",
+   "note": "kỳ tính tiền: một lần; nằm cùng dòng với T1; dòng 26 là hạng mục 0 円"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "御見積書",
+   "range": "A1:AN7",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "御見積書",
+   "range": "A9:AN10",
+   "kind": "summary_box",
+   "route": "JSON",
+   "note": "lặp lại tổng của dòng 31, không cộng thêm"
+  },
+  {
+   "sheet": "御見積書",
+   "range": "K29:S31",
+   "kind": "totals",
+   "route": "JSON",
+   "note": "tổng của 月額保守費"
+  },
+  {
+   "sheet": "御見積書",
+   "range": "AE29:AN31",
+   "kind": "totals",
+   "route": "JSON",
+   "note": "tổng của 初期費用"
+  },
+  {
+   "sheet": "御見積書",
+   "range": "A34:AN38",
+   "kind": "textbox_conditions",
+   "route": "RAG",
+   "note": "điều kiện chỉ có trong text box"
+  },
+  {
+   "sheet": "御見積書",
+   "range": "A41:AN44",
+   "kind": "notes",
+   "route": "RAG",
+   "note": ""
+  },
+  {
+   "sheet": "御見積書",
+   "range": "AP18:BH31",
+   "kind": "internal_cost_outside_print",
+   "route": "ignore",
+   "note": "giá vốn nội bộ ngoài vùng in; BG28 #DIV/0!; BG31 không lưu kết quả"
+  }
+ ],
+ "relations": [
+  {
+   "target": "御見積書!P29",
+   "meaning": "月額 小計",
+   "formula": "=SUM(P20:S27)",
+   "sources": [
+    "御見積書!P20:S27"
+   ]
+  },
+  {
+   "target": "御見積書!AJ29",
+   "meaning": "初期費用 小計",
+   "formula": "=SUM(AJ20:AN27)",
+   "sources": [
+    "御見積書!AJ20:AN27"
+   ]
+  },
+  {
+   "target": "御見積書!P30",
+   "meaning": "月額 消費税（10%）",
+   "formula": "=ROUNDDOWN(P29*0.1,0)",
+   "sources": [
+    "御見積書!P29"
+   ]
+  },
+  {
+   "target": "御見積書!AJ30",
+   "meaning": "初期費用 消費税（10%）",
+   "formula": "=ROUNDDOWN(AJ29*0.1,0)",
+   "sources": [
+    "御見積書!AJ29"
+   ]
+  },
+  {
+   "target": "御見積書!P31",
+   "meaning": "月額 合計（税込）",
+   "formula": "=P29+P30",
+   "sources": [
+    "御見積書!P29",
+    "御見積書!P30"
+   ]
+  },
+  {
+   "target": "御見積書!AJ31",
+   "meaning": "初期費用 合計（税込）",
+   "formula": "=AJ29+AJ30",
+   "sources": [
+    "御見積書!AJ29",
+    "御見積書!AJ30"
+   ]
+  },
+  {
+   "target": "御見積書!I9",
+   "meaning": "上部の月額合計 = 月額表の合計（同じ数値）",
+   "formula": "=P31",
+   "sources": [
+    "御見積書!P31"
+   ]
+  },
+  {
+   "target": "御見積書!AC9",
+   "meaning": "上部の初期費用合計 = 初期費用表の合計（同じ数値）",
+   "formula": "=AJ31",
+   "sources": [
+    "御見積書!AJ31"
+   ]
+  },
+  {
+   "target": "御見積書!AY20",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=K20",
+   "sources": [
+    "御見積書!K20"
+   ]
+  },
+  {
+   "target": "御見積書!BD20",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=P20-BA20",
+   "sources": [
+    "御見積書!P20",
+    "御見積書!BA20"
+   ]
+  },
+  {
+   "target": "御見積書!AY21",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=K21",
+   "sources": [
+    "御見積書!K21"
+   ]
+  },
+  {
+   "target": "御見積書!BD21",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=P21-BA21",
+   "sources": [
+    "御見積書!P21",
+    "御見積書!BA21"
+   ]
+  },
+  {
+   "target": "御見積書!AY22",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=K22",
+   "sources": [
+    "御見積書!K22"
+   ]
+  },
+  {
+   "target": "御見積書!BD22",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=P22-BA22",
+   "sources": [
+    "御見積書!P22",
+    "御見積書!BA22"
+   ]
+  },
+  {
+   "target": "御見積書!AY23",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=K23",
+   "sources": [
+    "御見積書!K23"
+   ]
+  },
+  {
+   "target": "御見積書!BD23",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=P23-BA23",
+   "sources": [
+    "御見積書!P23",
+    "御見積書!BA23"
+   ]
+  },
+  {
+   "target": "御見積書!AY24",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=K24",
+   "sources": [
+    "御見積書!K24"
+   ]
+  },
+  {
+   "target": "御見積書!BD24",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=P24-BA24",
+   "sources": [
+    "御見積書!P24",
+    "御見積書!BA24"
+   ]
+  },
+  {
+   "target": "御見積書!AY25",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=AE20",
+   "sources": [
+    "御見積書!AE20"
+   ]
+  },
+  {
+   "target": "御見積書!BD25",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=AJ20-BA25",
+   "sources": [
+    "御見積書!AJ20",
+    "御見積書!BA25"
+   ]
+  },
+  {
+   "target": "御見積書!AY26",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=AE21",
+   "sources": [
+    "御見積書!AE21"
+   ]
+  },
+  {
+   "target": "御見積書!BD26",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=AJ21-BA26",
+   "sources": [
+    "御見積書!AJ21",
+    "御見積書!BA26"
+   ]
+  },
+  {
+   "target": "御見積書!AY27",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=AE22",
+   "sources": [
+    "御見積書!AE22"
+   ]
+  },
+  {
+   "target": "御見積書!BD27",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=AJ22-BA27",
+   "sources": [
+    "御見積書!AJ22",
+    "御見積書!BA27"
+   ]
+  },
+  {
+   "target": "御見積書!AY28",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=AE23",
+   "sources": [
+    "御見積書!AE23"
+   ]
+  },
+  {
+   "target": "御見積書!BD28",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=AJ23-BA28",
+   "sources": [
+    "御見積書!AJ23",
+    "御見積書!BA28"
+   ]
+  },
+  {
+   "target": "御見積書!AY29",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=AE24",
+   "sources": [
+    "御見積書!AE24"
+   ]
+  },
+  {
+   "target": "御見積書!BD29",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=AJ24-BA29",
+   "sources": [
+    "御見積書!AJ24",
+    "御見積書!BA29"
+   ]
+  },
+  {
+   "target": "御見積書!AY30",
+   "meaning": "数量 = 見積表の数量",
+   "formula": "=AE25",
+   "sources": [
+    "御見積書!AE25"
+   ]
+  },
+  {
+   "target": "御見積書!BD30",
+   "meaning": "粗利 = 見積金額 − 原価計",
+   "formula": "=AJ25-BA30",
+   "sources": [
+    "御見積書!AJ25",
+    "御見積書!BA30"
+   ]
+  },
+  {
+   "target": "御見積書!BA31",
+   "meaning": "原価合計",
+   "formula": "=SUM(BA20:BC30)",
+   "sources": [
+    "御見積書!BA20:BC30"
+   ]
+  },
+  {
+   "target": "御見積書!BD31",
+   "meaning": "粗利合計",
+   "formula": "=SUM(BD20:BF30)",
+   "sources": [
+    "御見積書!BD20:BF30"
+   ]
+  },
+  {
+   "target": "御見積書!BG31",
+   "meaning": "粗利率（全体）",
+   "formula": "=BD31/(P29+AJ29)",
+   "sources": [
+    "御見積書!BD31",
+    "御見積書!P29",
+    "御見積書!AJ29"
+   ]
+  }
+ ]
+}

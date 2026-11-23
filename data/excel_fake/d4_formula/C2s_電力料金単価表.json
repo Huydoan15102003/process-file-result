@@ -1,0 +1,180 @@
+{
+ "file": "C2s_電力料金単価表.xlsx",
+ "group": "Structured",
+ "level": 1,
+ "level_rule": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+ "title": "電力料金単価表（C2 の参照先）",
+ "description": "File nguồn của liên kết ngoài trong C2: 1 bảng đơn giá điện. Giá 昼間 đã được sửa (31.20 → 32.05) SAU khi C2 được lưu, nên giá trị lưu trong C2 khác file này.",
+ "route": "DB",
+ "features": [
+  "nguồn của liên kết ngoài",
+  "1 bảng từ A1",
+  "số 2 chữ số thập phân"
+ ],
+ "tool_notes": [
+  "Mọi công cụ đọc được giá trị; đây là file nguồn của C2 (xl/externalLinks của C2 trỏ tới tên file này).",
+  "C3 hiện là 32.05; cache trong C2 vẫn là 31.20 (liên kết chưa cập nhật)."
+ ],
+ "plan_days": [
+  "D4"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [],
+ "names": [],
+ "external_links": [],
+ "shared_formulas": [],
+ "sheets": [
+  {
+   "name": "単価",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "区分",
+     "display": "区分"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "単位",
+     "display": "単位"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "基本料金",
+     "display": "基本料金"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "円/kW",
+     "display": "円/kW"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 1150,
+     "display": "1150.00",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "電力量料金（昼間）",
+     "display": "電力量料金（昼間）"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "円/kWh",
+     "display": "円/kWh"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 32.05,
+     "display": "32.05",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "電力量料金（夜間）",
+     "display": "電力量料金（夜間）"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "円/kWh",
+     "display": "円/kWh"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 22.4,
+     "display": "22.40",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "電力量料金（休日）",
+     "display": "電力量料金（休日）"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "円/kWh",
+     "display": "円/kWh"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 24.8,
+     "display": "24.80",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "再エネ発電賦課金",
+     "display": "再エネ発電賦課金"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "円/kWh",
+     "display": "円/kWh"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 3.49,
+     "display": "3.49",
+     "number_format": "0.00"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "単価",
+   "range": "A1:C6",
+   "header_rows": 1,
+   "columns": [
+    "区分",
+    "単位",
+    "単価"
+   ],
+   "data_rows": 5,
+   "title": "単価",
+   "route": "DB",
+   "note": ""
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "table_relations": []
+}

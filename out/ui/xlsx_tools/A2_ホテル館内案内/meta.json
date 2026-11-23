@@ -1,0 +1,75 @@
+{
+ "file": "A2_ホテル館内案内.xlsx",
+ "tools": {
+  "sheet": {
+   "seconds": 0.2,
+   "counts": {},
+   "version": "0.6.4",
+   "ran": "2026-11-20T11:38:19"
+  },
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 66,
+    "formulas": 0,
+    "merged": 0
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T11:38:19"
+  },
+  "pandas_openpyxl": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 2,
+    "shape": [
+     [
+      12,
+      5
+     ],
+     [
+      9,
+      3
+     ]
+    ],
+    "cells": 66,
+    "numbers": 0,
+    "dates": 11
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:20"
+  },
+  "pandas_calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 2,
+    "shape": [
+     [
+      12,
+      5
+     ],
+     [
+      9,
+      3
+     ]
+    ],
+    "cells": 66,
+    "numbers": 0,
+    "dates": 11
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:20"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 2,
+    "cells": 66,
+    "merged": 0,
+    "dates": 11
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T11:38:20"
+  }
+ },
+ "source": "data/excel_fake/d2_basic/A2_ホテル館内案内.xlsx"
+}

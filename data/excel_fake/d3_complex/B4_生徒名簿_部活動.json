@@ -1,0 +1,879 @@
+{
+ "file": "B4_生徒名簿_部活動.xlsx",
+ "group": "Structured",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "2年1組 名簿・部活動一覧",
+ "description": "Danh sách học sinh và bảng câu lạc bộ đặt sát nhau trên cùng các dòng, KHÔNG có cột trống ở giữa (A:E và F:H); họ tên có furigana (phonetic run) ở cả hai bảng; 2 học sinh bị gạch ngang = đã chuyển trường (không có chú giải); số điện thoại là chữ.",
+ "route": "DB",
+ "features": [
+  "2 bảng sát nhau không có cột trống",
+  "furigana (phonetic)",
+  "gạch ngang = dòng đã huỷ",
+  "số điện thoại dạng chữ",
+  "tiêu đề gộp trên cả hai bảng"
+ ],
+ "tool_notes": [
+  "Furigana: openpyxl, pandas (2 engine) và python-calamine đều chỉ trả chữ gốc (「青木 葵」), mất cách đọc; cách đọc chỉ có trong <rPh> của sharedStrings.xml. openpyxl load / save xoá furigana (đã thử).",
+  "Hai bảng sát nhau (A:E và F:H, không có cột trống): mọi công cụ trả 1 lưới 8 cột; dòng 4–9 chứa cả học sinh lẫn câu lạc bộ, dòng 10–15 cột F:H trống.",
+  "Gạch ngang dòng 7, 12 (chuyển trường) chỉ openpyxl thấy (font.strike = True): công cụ khác đếm 12 học sinh thay vì 10.",
+  "Số điện thoại lưu dạng chữ: giữ nguyên ở mọi công cụ."
+ ],
+ "plan_days": [
+  "D3",
+  "D5"
+ ],
+ "named_ranges": [],
+ "format_meanings": [
+  {
+   "style": {
+    "strike": true
+   },
+   "meaning": "転出した生徒（在籍していない）",
+   "legend_cell": null,
+   "note": "không có chú giải trong sheet; chỉ là quy ước"
+  }
+ ],
+ "sheets": [
+  {
+   "name": "名簿",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:H1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "2025年度 2年1組 名簿・部活動一覧",
+     "display": "2025年度 2年1組 名簿・部活動一覧",
+     "merged": "A1:H1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "番号",
+     "display": "番号"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "氏名",
+     "display": "氏名"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "性別",
+     "display": "性別"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "部活動",
+     "display": "部活動"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "保護者連絡先",
+     "display": "保護者連絡先"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "部活動名",
+     "display": "部活動名"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "顧問",
+     "display": "顧問"
+    },
+    {
+     "addr": "H3",
+     "type": "text",
+     "value": "活動日",
+     "display": "活動日"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "青木 葵",
+     "display": "青木 葵",
+     "phonetic": [
+      {
+       "base": "青木",
+       "reading": "アオキ"
+      },
+      {
+       "base": "葵",
+       "reading": "アオイ"
+      }
+     ],
+     "phonetic_text": "アオキ アオイ"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "女",
+     "display": "女"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "吹奏楽部",
+     "display": "吹奏楽部"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "090-0000-1037",
+     "display": "090-0000-1037"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "吹奏楽部",
+     "display": "吹奏楽部"
+    },
+    {
+     "addr": "G4",
+     "type": "text",
+     "value": "中川 智子",
+     "display": "中川 智子",
+     "phonetic": [
+      {
+       "base": "中川",
+       "reading": "ナカガワ"
+      },
+      {
+       "base": "智子",
+       "reading": "トモコ"
+      }
+     ],
+     "phonetic_text": "ナカガワ トモコ"
+    },
+    {
+     "addr": "H4",
+     "type": "text",
+     "value": "月・水・金",
+     "display": "月・水・金"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "石井 陽斗",
+     "display": "石井 陽斗",
+     "phonetic": [
+      {
+       "base": "石井",
+       "reading": "イシイ"
+      },
+      {
+       "base": "陽斗",
+       "reading": "ハルト"
+      }
+     ],
+     "phonetic_text": "イシイ ハルト"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "男",
+     "display": "男"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "サッカー部",
+     "display": "サッカー部"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "090-0000-1074",
+     "display": "090-0000-1074"
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "サッカー部",
+     "display": "サッカー部"
+    },
+    {
+     "addr": "G5",
+     "type": "text",
+     "value": "原田 健",
+     "display": "原田 健",
+     "phonetic": [
+      {
+       "base": "原田",
+       "reading": "ハラダ"
+      },
+      {
+       "base": "健",
+       "reading": "ケン"
+      }
+     ],
+     "phonetic_text": "ハラダ ケン"
+    },
+    {
+     "addr": "H5",
+     "type": "text",
+     "value": "火・木・土",
+     "display": "火・木・土"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "上野 真央",
+     "display": "上野 真央",
+     "phonetic": [
+      {
+       "base": "上野",
+       "reading": "ウエノ"
+      },
+      {
+       "base": "真央",
+       "reading": "マオ"
+      }
+     ],
+     "phonetic_text": "ウエノ マオ"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "女",
+     "display": "女"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "美術部",
+     "display": "美術部"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "090-0000-1111",
+     "display": "090-0000-1111"
+    },
+    {
+     "addr": "F6",
+     "type": "text",
+     "value": "美術部",
+     "display": "美術部"
+    },
+    {
+     "addr": "G6",
+     "type": "text",
+     "value": "藤井 彩",
+     "display": "藤井 彩",
+     "phonetic": [
+      {
+       "base": "藤井",
+       "reading": "フジイ"
+      },
+      {
+       "base": "彩",
+       "reading": "アヤ"
+      }
+     ],
+     "phonetic_text": "フジイ アヤ"
+    },
+    {
+     "addr": "H6",
+     "type": "text",
+     "value": "水",
+     "display": "水"
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "岡本 蒼",
+     "display": "岡本 蒼",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）",
+     "phonetic": [
+      {
+       "base": "岡本",
+       "reading": "オカモト"
+      },
+      {
+       "base": "蒼",
+       "reading": "ソウ"
+      }
+     ],
+     "phonetic_text": "オカモト ソウ"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "男",
+     "display": "男",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "バスケットボール部",
+     "display": "バスケットボール部",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）"
+    },
+    {
+     "addr": "E7",
+     "type": "text",
+     "value": "090-0000-1148",
+     "display": "090-0000-1148",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）"
+    },
+    {
+     "addr": "F7",
+     "type": "text",
+     "value": "バスケットボール部",
+     "display": "バスケットボール部"
+    },
+    {
+     "addr": "G7",
+     "type": "text",
+     "value": "本田 誠",
+     "display": "本田 誠",
+     "phonetic": [
+      {
+       "base": "本田",
+       "reading": "ホンダ"
+      },
+      {
+       "base": "誠",
+       "reading": "マコト"
+      }
+     ],
+     "phonetic_text": "ホンダ マコト"
+    },
+    {
+     "addr": "H7",
+     "type": "text",
+     "value": "月・木",
+     "display": "月・木"
+    },
+    {
+     "addr": "A8",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "片山 結菜",
+     "display": "片山 結菜",
+     "phonetic": [
+      {
+       "base": "片山",
+       "reading": "カタヤマ"
+      },
+      {
+       "base": "結菜",
+       "reading": "ユイナ"
+      }
+     ],
+     "phonetic_text": "カタヤマ ユイナ"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "女",
+     "display": "女"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "吹奏楽部",
+     "display": "吹奏楽部"
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "090-0000-1185",
+     "display": "090-0000-1185"
+    },
+    {
+     "addr": "F8",
+     "type": "text",
+     "value": "科学部",
+     "display": "科学部"
+    },
+    {
+     "addr": "G8",
+     "type": "text",
+     "value": "松尾 直樹",
+     "display": "松尾 直樹",
+     "phonetic": [
+      {
+       "base": "松尾",
+       "reading": "マツオ"
+      },
+      {
+       "base": "直樹",
+       "reading": "ナオキ"
+      }
+     ],
+     "phonetic_text": "マツオ ナオキ"
+    },
+    {
+     "addr": "H8",
+     "type": "text",
+     "value": "金",
+     "display": "金"
+    },
+    {
+     "addr": "A9",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "菊地 湊",
+     "display": "菊地 湊",
+     "phonetic": [
+      {
+       "base": "菊地",
+       "reading": "キクチ"
+      },
+      {
+       "base": "湊",
+       "reading": "ミナト"
+      }
+     ],
+     "phonetic_text": "キクチ ミナト"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "男",
+     "display": "男"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "科学部",
+     "display": "科学部"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "090-0000-1222",
+     "display": "090-0000-1222"
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "陸上部",
+     "display": "陸上部"
+    },
+    {
+     "addr": "G9",
+     "type": "text",
+     "value": "村上 亮",
+     "display": "村上 亮",
+     "phonetic": [
+      {
+       "base": "村上",
+       "reading": "ムラカミ"
+      },
+      {
+       "base": "亮",
+       "reading": "リョウ"
+      }
+     ],
+     "phonetic_text": "ムラカミ リョウ"
+    },
+    {
+     "addr": "H9",
+     "type": "text",
+     "value": "火・木",
+     "display": "火・木"
+    },
+    {
+     "addr": "A10",
+     "type": "number",
+     "value": 7,
+     "display": "7"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "熊谷 杏",
+     "display": "熊谷 杏",
+     "phonetic": [
+      {
+       "base": "熊谷",
+       "reading": "クマガイ"
+      },
+      {
+       "base": "杏",
+       "reading": "アン"
+      }
+     ],
+     "phonetic_text": "クマガイ アン"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "女",
+     "display": "女"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "バスケットボール部",
+     "display": "バスケットボール部"
+    },
+    {
+     "addr": "E10",
+     "type": "text",
+     "value": "090-0000-1259",
+     "display": "090-0000-1259"
+    },
+    {
+     "addr": "A11",
+     "type": "number",
+     "value": 8,
+     "display": "8"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "小松 律",
+     "display": "小松 律",
+     "phonetic": [
+      {
+       "base": "小松",
+       "reading": "コマツ"
+      },
+      {
+       "base": "律",
+       "reading": "リツ"
+      }
+     ],
+     "phonetic_text": "コマツ リツ"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "男",
+     "display": "男"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "サッカー部",
+     "display": "サッカー部"
+    },
+    {
+     "addr": "E11",
+     "type": "text",
+     "value": "090-0000-1296",
+     "display": "090-0000-1296"
+    },
+    {
+     "addr": "A12",
+     "type": "number",
+     "value": 9,
+     "display": "9",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "酒井 心春",
+     "display": "酒井 心春",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）",
+     "phonetic": [
+      {
+       "base": "酒井",
+       "reading": "サカイ"
+      },
+      {
+       "base": "心春",
+       "reading": "コハル"
+      }
+     ],
+     "phonetic_text": "サカイ コハル"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "女",
+     "display": "女",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "美術部",
+     "display": "美術部",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）"
+    },
+    {
+     "addr": "E12",
+     "type": "text",
+     "value": "090-0000-1333",
+     "display": "090-0000-1333",
+     "style": {
+      "strike": true
+     },
+     "style_meaning": "転出（在籍していない、凡例なし）"
+    },
+    {
+     "addr": "A13",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "篠原 大和",
+     "display": "篠原 大和",
+     "phonetic": [
+      {
+       "base": "篠原",
+       "reading": "シノハラ"
+      },
+      {
+       "base": "大和",
+       "reading": "ヤマト"
+      }
+     ],
+     "phonetic_text": "シノハラ ヤマト"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "男",
+     "display": "男"
+    },
+    {
+     "addr": "D13",
+     "type": "text",
+     "value": "陸上部",
+     "display": "陸上部"
+    },
+    {
+     "addr": "E13",
+     "type": "text",
+     "value": "090-0000-1370",
+     "display": "090-0000-1370"
+    },
+    {
+     "addr": "A14",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "須田 凛",
+     "display": "須田 凛",
+     "phonetic": [
+      {
+       "base": "須田",
+       "reading": "スダ"
+      },
+      {
+       "base": "凛",
+       "reading": "リン"
+      }
+     ],
+     "phonetic_text": "スダ リン"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "女",
+     "display": "女"
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "陸上部",
+     "display": "陸上部"
+    },
+    {
+     "addr": "E14",
+     "type": "text",
+     "value": "090-0000-1407",
+     "display": "090-0000-1407"
+    },
+    {
+     "addr": "A15",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "瀬川 悠真",
+     "display": "瀬川 悠真",
+     "phonetic": [
+      {
+       "base": "瀬川",
+       "reading": "セガワ"
+      },
+      {
+       "base": "悠真",
+       "reading": "ユウマ"
+      }
+     ],
+     "phonetic_text": "セガワ ユウマ"
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "男",
+     "display": "男"
+    },
+    {
+     "addr": "D15",
+     "type": "text",
+     "value": "科学部",
+     "display": "科学部"
+    },
+    {
+     "addr": "E15",
+     "type": "text",
+     "value": "090-0000-1444",
+     "display": "090-0000-1444"
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "名簿",
+   "range": "A3:E15",
+   "header_rows": 1,
+   "columns": [
+    "番号",
+    "氏名",
+    "性別",
+    "部活動",
+    "保護者連絡先"
+   ],
+   "data_rows": 12,
+   "title": "名簿",
+   "route": "DB",
+   "note": "sát cạnh T2 (không có cột trống giữa E và F); dòng 7 và 12 gạch ngang = chuyển trường; B có furigana"
+  },
+  {
+   "id": "T2",
+   "sheet": "名簿",
+   "range": "F3:H9",
+   "header_rows": 1,
+   "columns": [
+    "部活動名",
+    "顧問",
+    "活動日"
+   ],
+   "data_rows": 6,
+   "title": "部活動一覧",
+   "route": "DB",
+   "note": "nằm sát T1 trên dòng 3–9; G có furigana"
+  }
+ ],
+ "regions": [],
+ "relations": [
+  {
+   "target": "名簿!D4:D15",
+   "meaning": "部活動 → 部活動一覧.部活動名 (khoá ngoại bằng chữ)",
+   "formula": null,
+   "sources": [
+    "名簿!F4:F9"
+   ]
+  }
+ ]
+}

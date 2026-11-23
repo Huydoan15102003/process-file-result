@@ -1,0 +1,1776 @@
+{
+ "file": "D3_農産物出荷実績_ピボット.xlsx",
+ "group": "Mixed",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "農産物 出荷実績（ピボット・月別集計）",
+ "description": "Kết quả xuất hàng nông sản: sheet 「出荷明細」 là bảng dữ liệu gốc; sheet 「月別集計」 dùng SUMIFS theo tháng × mặt hàng với dòng tổng tháng SUBTOTAL, các dòng chi tiết được nhóm (outline) và tháng 4, 5 đang thu gọn; sheet 「ピボット」 có pivot table thật (tạo bằng LibreOffice UNO) mặt hàng × tháng, tổng số lượng; 1 dòng văn bản ghi chú.",
+ "route": "DB (明細) + ignore (集計, pivot: số dẫn xuất)",
+ "features": [
+  "pivot table",
+  "nhóm dòng (outline) thu gọn",
+  "SUBTOTAL",
+  "SUMIFS khác sheet",
+  "ghi chú văn bản"
+ ],
+ "tool_notes": [
+  "Pivot (do LibreOffice tạo): openpyxl đọc định nghĩa (ws._pivots: tên, location A3:E8) và giữ pivot khi save; giá trị pivot là ô thường đã lưu → pandas / calamine đọc như một bảng, không biết là số dẫn xuất.",
+  "Caption 'Sum - 数量(kg)' là của LibreOffice. LibreOffice mở lại file sẽ dựng lại pivot và đổi '総計' thành 'Total Result' (bỏ qua grandTotalCaption); Excel hiển thị giá trị đã lưu.",
+  "Outline: openpyxl thấy dòng ẩn [2, 3, 4, 6, 7, 8] (tháng 4, 5 thu gọn); pandas / calamine trả đủ dòng chi tiết + dòng tổng tháng + 総計 → cộng cả cột 数量 sẽ ra gấp 3 lần.",
+  "File được LibreOffice lưu lại (để thêm pivot); cả 4 cách đọc vẫn trả đúng giá trị đã lưu của SUMIFS / SUBTOTAL."
+ ],
+ "plan_days": [
+  "D3",
+  "D4",
+  "D5"
+ ],
+ "named_ranges": [],
+ "format_meanings": [],
+ "sheets": [
+  {
+   "name": "出荷明細",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "出荷日",
+     "display": "出荷日"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "月",
+     "display": "月"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "品目",
+     "display": "品目"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "出荷先",
+     "display": "出荷先"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "数量(kg)",
+     "display": "数量(kg)"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A2",
+     "type": "date",
+     "value": "2025-04-08",
+     "display": "2025/04/08",
+     "serial": 45755,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "市場A",
+     "display": "市場A"
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 120,
+     "display": "120",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F2",
+     "type": "number",
+     "value": 54000,
+     "display": "54,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A3",
+     "type": "date",
+     "value": "2025-04-15",
+     "display": "2025/04/15",
+     "serial": 45762,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "キュウリ",
+     "display": "キュウリ"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "市場A",
+     "display": "市場A"
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 80,
+     "display": "80",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F3",
+     "type": "number",
+     "value": 25600,
+     "display": "25,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A4",
+     "type": "date",
+     "value": "2025-04-22",
+     "display": "2025/04/22",
+     "serial": 45769,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "ナス",
+     "display": "ナス"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "直売所",
+     "display": "直売所"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 40,
+     "display": "40",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 15200,
+     "display": "15,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A5",
+     "type": "date",
+     "value": "2025-04-25",
+     "display": "2025/04/25",
+     "serial": 45772,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "スーパーB",
+     "display": "スーパーB"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 60,
+     "display": "60",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 27000,
+     "display": "27,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A6",
+     "type": "date",
+     "value": "2025-05-07",
+     "display": "2025/05/07",
+     "serial": 45784,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "市場A",
+     "display": "市場A"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 150,
+     "display": "150",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 67500,
+     "display": "67,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "date",
+     "value": "2025-05-12",
+     "display": "2025/05/12",
+     "serial": 45789,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "キュウリ",
+     "display": "キュウリ"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "スーパーB",
+     "display": "スーパーB"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 90,
+     "display": "90",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 28800,
+     "display": "28,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A8",
+     "type": "date",
+     "value": "2025-05-20",
+     "display": "2025/05/20",
+     "serial": 45797,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "ナス",
+     "display": "ナス"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "市場A",
+     "display": "市場A"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 70,
+     "display": "70",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 26600,
+     "display": "26,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A9",
+     "type": "date",
+     "value": "2025-05-28",
+     "display": "2025/05/28",
+     "serial": 45805,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "キュウリ",
+     "display": "キュウリ"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "直売所",
+     "display": "直売所"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 30,
+     "display": "30",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 9600,
+     "display": "9,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A10",
+     "type": "date",
+     "value": "2025-06-03",
+     "display": "2025/06/03",
+     "serial": 45811,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "市場A",
+     "display": "市場A"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 180,
+     "display": "180",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 81000,
+     "display": "81,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A11",
+     "type": "date",
+     "value": "2025-06-10",
+     "display": "2025/06/10",
+     "serial": 45818,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "ナス",
+     "display": "ナス"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "スーパーB",
+     "display": "スーパーB"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 90,
+     "display": "90",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 34200,
+     "display": "34,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A12",
+     "type": "date",
+     "value": "2025-06-17",
+     "display": "2025/06/17",
+     "serial": 45825,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "キュウリ",
+     "display": "キュウリ"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "市場A",
+     "display": "市場A"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 110,
+     "display": "110",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 35200,
+     "display": "35,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A13",
+     "type": "date",
+     "value": "2025-06-24",
+     "display": "2025/06/24",
+     "serial": 45832,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "D13",
+     "type": "text",
+     "value": "直売所",
+     "display": "直売所"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 50,
+     "display": "50",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F13",
+     "type": "number",
+     "value": 22500,
+     "display": "22,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A14",
+     "type": "date",
+     "value": "2025-06-27",
+     "display": "2025/06/27",
+     "serial": 45835,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "ナス",
+     "display": "ナス"
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "直売所",
+     "display": "直売所"
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 25,
+     "display": "25",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 9500,
+     "display": "9,500",
+     "number_format": "#,##0"
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": []
+  },
+  {
+   "name": "月別集計",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    8
+   ],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月",
+     "display": "月"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "品目",
+     "display": "品目"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "数量(kg)",
+     "display": "数量(kg)"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "キュウリ",
+     "display": "キュウリ"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 80,
+     "display": "80",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A2,出荷明細!$C$2:$C$14,B2)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A2",
+      "出荷明細!C2:C14",
+      "月別集計!B2"
+     ]
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 25600,
+     "display": "25,600",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A2,出荷明細!$C$2:$C$14,B2)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A2",
+      "出荷明細!C2:C14",
+      "月別集計!B2"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 180,
+     "display": "180",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A3,出荷明細!$C$2:$C$14,B3)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A3",
+      "出荷明細!C2:C14",
+      "月別集計!B3"
+     ]
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 81000,
+     "display": "81,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A3,出荷明細!$C$2:$C$14,B3)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A3",
+      "出荷明細!C2:C14",
+      "月別集計!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "ナス",
+     "display": "ナス"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 40,
+     "display": "40",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A4,出荷明細!$C$2:$C$14,B4)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A4",
+      "出荷明細!C2:C14",
+      "月別集計!B4"
+     ]
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 15200,
+     "display": "15,200",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A4,出荷明細!$C$2:$C$14,B4)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A4",
+      "出荷明細!C2:C14",
+      "月別集計!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "4月 計",
+     "display": "4月 計"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 300,
+     "display": "300",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(9,C2:C4)",
+     "refs": [
+      "月別集計!C2:C4"
+     ]
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 121800,
+     "display": "121,800",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(9,D2:D4)",
+     "refs": [
+      "月別集計!D2:D4"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "キュウリ",
+     "display": "キュウリ"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 120,
+     "display": "120",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A6,出荷明細!$C$2:$C$14,B6)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A6",
+      "出荷明細!C2:C14",
+      "月別集計!B6"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 38400,
+     "display": "38,400",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A6,出荷明細!$C$2:$C$14,B6)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A6",
+      "出荷明細!C2:C14",
+      "月別集計!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 150,
+     "display": "150",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A7,出荷明細!$C$2:$C$14,B7)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A7",
+      "出荷明細!C2:C14",
+      "月別集計!B7"
+     ]
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 67500,
+     "display": "67,500",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A7,出荷明細!$C$2:$C$14,B7)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A7",
+      "出荷明細!C2:C14",
+      "月別集計!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "ナス",
+     "display": "ナス"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 70,
+     "display": "70",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A8,出荷明細!$C$2:$C$14,B8)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A8",
+      "出荷明細!C2:C14",
+      "月別集計!B8"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 26600,
+     "display": "26,600",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A8,出荷明細!$C$2:$C$14,B8)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A8",
+      "出荷明細!C2:C14",
+      "月別集計!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "5月 計",
+     "display": "5月 計"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 340,
+     "display": "340",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(9,C6:C8)",
+     "refs": [
+      "月別集計!C6:C8"
+     ]
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 132500,
+     "display": "132,500",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(9,D6:D8)",
+     "refs": [
+      "月別集計!D6:D8"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "キュウリ",
+     "display": "キュウリ"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 110,
+     "display": "110",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A10,出荷明細!$C$2:$C$14,B10)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A10",
+      "出荷明細!C2:C14",
+      "月別集計!B10"
+     ]
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 35200,
+     "display": "35,200",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A10,出荷明細!$C$2:$C$14,B10)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A10",
+      "出荷明細!C2:C14",
+      "月別集計!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 230,
+     "display": "230",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A11,出荷明細!$C$2:$C$14,B11)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A11",
+      "出荷明細!C2:C14",
+      "月別集計!B11"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 103500,
+     "display": "103,500",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A11,出荷明細!$C$2:$C$14,B11)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A11",
+      "出荷明細!C2:C14",
+      "月別集計!B11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "ナス",
+     "display": "ナス"
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 115,
+     "display": "115",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A12,出荷明細!$C$2:$C$14,B12)",
+     "refs": [
+      "出荷明細!E2:E14",
+      "出荷明細!B2:B14",
+      "月別集計!A12",
+      "出荷明細!C2:C14",
+      "月別集計!B12"
+     ]
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 43700,
+     "display": "43,700",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A12,出荷明細!$C$2:$C$14,B12)",
+     "refs": [
+      "出荷明細!F2:F14",
+      "出荷明細!B2:B14",
+      "月別集計!A12",
+      "出荷明細!C2:C14",
+      "月別集計!B12"
+     ]
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "6月 計",
+     "display": "6月 計"
+    },
+    {
+     "addr": "C13",
+     "type": "number",
+     "value": 455,
+     "display": "455",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(9,C10:C12)",
+     "refs": [
+      "月別集計!C10:C12"
+     ]
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 182400,
+     "display": "182,400",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(9,D10:D12)",
+     "refs": [
+      "月別集計!D10:D12"
+     ]
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "総計",
+     "display": "総計"
+    },
+    {
+     "addr": "C14",
+     "type": "number",
+     "value": 1095,
+     "display": "1,095",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(9,C2:C13)",
+     "refs": [
+      "月別集計!C2:C13"
+     ]
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 436700,
+     "display": "436,700",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(9,D2:D13)",
+     "refs": [
+      "月別集計!D2:D13"
+     ]
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [
+    {
+     "rows": "2:4",
+     "level": 1,
+     "collapsed": true,
+     "summary_row": 5,
+     "summary_position": "below"
+    },
+    {
+     "rows": "6:8",
+     "level": 1,
+     "collapsed": true,
+     "summary_row": 9,
+     "summary_position": "below"
+    },
+    {
+     "rows": "10:12",
+     "level": 1,
+     "collapsed": false,
+     "summary_row": null,
+     "summary_position": "below"
+    }
+   ],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": []
+  },
+  {
+   "name": "ピボット",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "※ 出荷明細から作成したピボットテーブル（データ更新時は手動で更新すること）",
+     "display": "※ 出荷明細から作成したピボットテーブル（データ更新時は手動で更新すること）"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "Sum - 数量(kg)",
+     "display": "Sum - 数量(kg)"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "月",
+     "display": "月"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "品目",
+     "display": "品目"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "総計",
+     "display": "総計"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "キュウリ",
+     "display": "キュウリ"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 80,
+     "display": "80",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 120,
+     "display": "120",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 110,
+     "display": "110",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 310,
+     "display": "310",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "トマト",
+     "display": "トマト"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 180,
+     "display": "180",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 150,
+     "display": "150",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 230,
+     "display": "230",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 560,
+     "display": "560",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "ナス",
+     "display": "ナス"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 40,
+     "display": "40",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 70,
+     "display": "70",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 115,
+     "display": "115",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 225,
+     "display": "225",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "総計",
+     "display": "総計"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 300,
+     "display": "300",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 340,
+     "display": "340",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 455,
+     "display": "455",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 1095,
+     "display": "1,095",
+     "number_format": "#,##0"
+    }
+   ],
+   "charts": [],
+   "pivots": [
+    {
+     "name": "出荷量ピボット",
+     "location": "A3:E8",
+     "source": "出荷明細!A1:F14",
+     "rows": [
+      "品目"
+     ],
+     "cols": [
+      "月"
+     ],
+     "data": [
+      {
+       "field": "数量(kg)",
+       "function": "sum",
+       "caption": "Sum - 数量(kg)"
+      }
+     ],
+     "grand_total_caption": "総計",
+     "made_with": "LibreOffice 26.2 UNO (DataPilot), saved as xlsx",
+     "note": "caption 'Sum - …' là của LibreOffice (Excel tiếng Nhật sẽ ghi '合計 / …')"
+    }
+   ],
+   "outline_rows": [],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "出荷明細",
+   "range": "A1:F14",
+   "header_rows": 1,
+   "columns": [
+    "出荷日",
+    "月",
+    "品目",
+    "出荷先",
+    "数量(kg)",
+    "金額"
+   ],
+   "data_rows": 13,
+   "title": "出荷明細",
+   "route": "DB",
+   "note": "dữ liệu gốc; nguồn của pivot"
+  },
+  {
+   "id": "T1",
+   "sheet": "月別集計",
+   "range": "A1:D14",
+   "header_rows": 1,
+   "columns": [
+    "月",
+    "品目",
+    "数量(kg)",
+    "金額"
+   ],
+   "data_rows": 13,
+   "title": "月別集計",
+   "route": "ignore",
+   "note": "số dẫn xuất từ 出荷明細; dòng 5, 9, 13 là tổng tháng, dòng 14 là tổng; chi tiết tháng 4, 5 thu gọn (ẩn)"
+  },
+  {
+   "id": "T1",
+   "sheet": "ピボット",
+   "range": "A3:E8",
+   "header_rows": 2,
+   "columns": [
+    "品目",
+    "4月",
+    "5月",
+    "6月",
+    "総計"
+   ],
+   "data_rows": 3,
+   "title": "出荷量ピボット",
+   "route": "ignore",
+   "note": "pivot table: số dẫn xuất; dòng 8 / cột E là tổng"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "ピボット",
+   "range": "A1",
+   "kind": "note",
+   "route": "RAG",
+   "note": "ghi chú: pivot phải làm mới bằng tay"
+  }
+ ],
+ "relations": [
+  {
+   "target": "月別集計!C2",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A2,出荷明細!$C$2:$C$14,B2)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A2",
+    "出荷明細!C2:C14",
+    "月別集計!B2"
+   ]
+  },
+  {
+   "target": "月別集計!D2",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A2,出荷明細!$C$2:$C$14,B2)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A2",
+    "出荷明細!C2:C14",
+    "月別集計!B2"
+   ]
+  },
+  {
+   "target": "月別集計!C3",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A3,出荷明細!$C$2:$C$14,B3)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A3",
+    "出荷明細!C2:C14",
+    "月別集計!B3"
+   ]
+  },
+  {
+   "target": "月別集計!D3",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A3,出荷明細!$C$2:$C$14,B3)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A3",
+    "出荷明細!C2:C14",
+    "月別集計!B3"
+   ]
+  },
+  {
+   "target": "月別集計!C4",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A4,出荷明細!$C$2:$C$14,B4)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A4",
+    "出荷明細!C2:C14",
+    "月別集計!B4"
+   ]
+  },
+  {
+   "target": "月別集計!D4",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A4,出荷明細!$C$2:$C$14,B4)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A4",
+    "出荷明細!C2:C14",
+    "月別集計!B4"
+   ]
+  },
+  {
+   "target": "月別集計!C5",
+   "meaning": "4月 の数量計",
+   "formula": "=SUBTOTAL(9,C2:C4)",
+   "sources": [
+    "月別集計!C2:C4"
+   ]
+  },
+  {
+   "target": "月別集計!D5",
+   "meaning": "4月 の金額計",
+   "formula": "=SUBTOTAL(9,D2:D4)",
+   "sources": [
+    "月別集計!D2:D4"
+   ]
+  },
+  {
+   "target": "月別集計!C6",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A6,出荷明細!$C$2:$C$14,B6)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A6",
+    "出荷明細!C2:C14",
+    "月別集計!B6"
+   ]
+  },
+  {
+   "target": "月別集計!D6",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A6,出荷明細!$C$2:$C$14,B6)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A6",
+    "出荷明細!C2:C14",
+    "月別集計!B6"
+   ]
+  },
+  {
+   "target": "月別集計!C7",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A7,出荷明細!$C$2:$C$14,B7)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A7",
+    "出荷明細!C2:C14",
+    "月別集計!B7"
+   ]
+  },
+  {
+   "target": "月別集計!D7",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A7,出荷明細!$C$2:$C$14,B7)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A7",
+    "出荷明細!C2:C14",
+    "月別集計!B7"
+   ]
+  },
+  {
+   "target": "月別集計!C8",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A8,出荷明細!$C$2:$C$14,B8)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A8",
+    "出荷明細!C2:C14",
+    "月別集計!B8"
+   ]
+  },
+  {
+   "target": "月別集計!D8",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A8,出荷明細!$C$2:$C$14,B8)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A8",
+    "出荷明細!C2:C14",
+    "月別集計!B8"
+   ]
+  },
+  {
+   "target": "月別集計!C9",
+   "meaning": "5月 の数量計",
+   "formula": "=SUBTOTAL(9,C6:C8)",
+   "sources": [
+    "月別集計!C6:C8"
+   ]
+  },
+  {
+   "target": "月別集計!D9",
+   "meaning": "5月 の金額計",
+   "formula": "=SUBTOTAL(9,D6:D8)",
+   "sources": [
+    "月別集計!D6:D8"
+   ]
+  },
+  {
+   "target": "月別集計!C10",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A10,出荷明細!$C$2:$C$14,B10)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A10",
+    "出荷明細!C2:C14",
+    "月別集計!B10"
+   ]
+  },
+  {
+   "target": "月別集計!D10",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A10,出荷明細!$C$2:$C$14,B10)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A10",
+    "出荷明細!C2:C14",
+    "月別集計!B10"
+   ]
+  },
+  {
+   "target": "月別集計!C11",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A11,出荷明細!$C$2:$C$14,B11)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A11",
+    "出荷明細!C2:C14",
+    "月別集計!B11"
+   ]
+  },
+  {
+   "target": "月別集計!D11",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A11,出荷明細!$C$2:$C$14,B11)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A11",
+    "出荷明細!C2:C14",
+    "月別集計!B11"
+   ]
+  },
+  {
+   "target": "月別集計!C12",
+   "meaning": "数量 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$E$2:$E$14,出荷明細!$B$2:$B$14,A12,出荷明細!$C$2:$C$14,B12)",
+   "sources": [
+    "出荷明細!E2:E14",
+    "出荷明細!B2:B14",
+    "月別集計!A12",
+    "出荷明細!C2:C14",
+    "月別集計!B12"
+   ]
+  },
+  {
+   "target": "月別集計!D12",
+   "meaning": "金額 = 出荷明細から 月 × 品目 で合計",
+   "formula": "=SUMIFS(出荷明細!$F$2:$F$14,出荷明細!$B$2:$B$14,A12,出荷明細!$C$2:$C$14,B12)",
+   "sources": [
+    "出荷明細!F2:F14",
+    "出荷明細!B2:B14",
+    "月別集計!A12",
+    "出荷明細!C2:C14",
+    "月別集計!B12"
+   ]
+  },
+  {
+   "target": "月別集計!C13",
+   "meaning": "6月 の数量計",
+   "formula": "=SUBTOTAL(9,C10:C12)",
+   "sources": [
+    "月別集計!C10:C12"
+   ]
+  },
+  {
+   "target": "月別集計!D13",
+   "meaning": "6月 の金額計",
+   "formula": "=SUBTOTAL(9,D10:D12)",
+   "sources": [
+    "月別集計!D10:D12"
+   ]
+  },
+  {
+   "target": "月別集計!C14",
+   "meaning": "総計（SUBTOTAL は内側の SUBTOTAL を二重計上しない）",
+   "formula": "=SUBTOTAL(9,C2:C13)",
+   "sources": [
+    "月別集計!C2:C13"
+   ]
+  },
+  {
+   "target": "月別集計!D14",
+   "meaning": "総計",
+   "formula": "=SUBTOTAL(9,D2:D13)",
+   "sources": [
+    "月別集計!D2:D13"
+   ]
+  }
+ ]
+}

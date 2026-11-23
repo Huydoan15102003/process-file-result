@@ -1,0 +1,1826 @@
+{
+ "file": "B4_アパレル在庫表.xlsx",
+ "group": "Structured",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "アパレル在庫表",
+ "description": "Tồn kho may mặc: Excel Table (ListObject) có dòng tổng SUBTOTAL và cột tính bằng structured reference; một số 在庫数 nhập dạng chữ nên dòng tổng bị thiếu; bảng tổng hợp theo size đặt cạnh (cách 1 cột trống) dùng SUMIFS; sheet tra giá có ô #N/A; data validation; định dạng có điều kiện.",
+ "route": "DB",
+ "features": [
+  "Excel Table (ListObject)",
+  "structured reference",
+  "dòng tổng (SUBTOTAL)",
+  "số lưu dạng chữ",
+  "2 bảng cạnh nhau trong 1 sheet",
+  "SUMIFS",
+  "ô lỗi #N/A",
+  "data validation",
+  "định dạng có điều kiện"
+ ],
+ "tool_notes": [
+  "Dòng tổng của Table (SUBTOTAL) nằm ngay dưới dữ liệu: nếu nhập cả sheet vào DB sẽ thành một 'sản phẩm' tên trống.",
+  "3 ô 在庫数 (F6, F13, F21) là chữ (\"6\"): Excel vẫn nhân được nên 在庫金額 đúng, nhưng SUBTOTAL bỏ qua chữ nên tổng 在庫数 thiếu 48 (đây là dữ liệu thật của file, không phải lỗi đọc). Công cụ trả str cho các ô này; kiểu cột bị lẫn.",
+  "在庫金額 dùng structured reference (在庫表[[#This Row],[単価]]): openpyxl trả nguyên chuỗi công thức; muốn biết ô nào phải hiểu cú pháp Table.",
+  "Bảng 「サイズ別集計」 ở cột J–L cùng dòng với Table: pandas gộp cả hai thành một DataFrame có cột trống ở giữa.",
+  "python-calamine đọc được Table theo tên (from_path(..., load_tables=True), get_table_by_name): trả 24 dòng dữ liệu, bỏ header và dòng tổng; openpyxl có ws.tables (chỉ vùng, không tách dữ liệu).",
+  "Sheet 「価格改定」: VLOOKUP không thấy mã → #N/A. openpyxl trả chuỗi '#N/A'; python-calamine 0.9.1 trả chuỗi rỗng (mất lỗi, trông như ô trống).",
+  "Data validation (danh sách 販売中/廃番/予約) chỉ openpyxl đọc."
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "在庫",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [
+    {
+     "range": "H4:H27",
+     "list": [
+      "販売中",
+      "廃番",
+      "予約"
+     ]
+    }
+   ],
+   "hyperlinks": [],
+   "excel_tables": [
+    {
+     "name": "在庫表",
+     "range": "A3:H28",
+     "header_row": 3,
+     "total_row": 28
+    }
+   ],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "在庫表（2025年11月15日時点）",
+     "display": "在庫表（2025年11月15日時点）"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "SKU",
+     "display": "SKU"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "品名",
+     "display": "品名"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "カラー",
+     "display": "カラー"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "サイズ",
+     "display": "サイズ"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "在庫数",
+     "display": "在庫数"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "在庫金額",
+     "display": "在庫金額"
+    },
+    {
+     "addr": "H3",
+     "type": "text",
+     "value": "状態",
+     "display": "状態"
+    },
+    {
+     "addr": "J3",
+     "type": "text",
+     "value": "サイズ",
+     "display": "サイズ"
+    },
+    {
+     "addr": "K3",
+     "type": "text",
+     "value": "SKU数",
+     "display": "SKU数"
+    },
+    {
+     "addr": "L3",
+     "type": "text",
+     "value": "在庫金額",
+     "display": "在庫金額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "AP-1000",
+     "display": "AP-1000"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "ベーシックTシャツ",
+     "display": "ベーシックTシャツ"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 1990,
+     "display": "1,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 15,
+     "display": "15"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 29850,
+     "display": "29,850",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H4",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "J4",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "K4",
+     "type": "number",
+     "value": 8,
+     "display": "8",
+     "formula": "=COUNTIF(在庫表[サイズ],J4)",
+     "refs": [
+      "在庫表[サイズ]",
+      "在庫!J4"
+     ]
+    },
+    {
+     "addr": "L4",
+     "type": "number",
+     "value": 515690,
+     "display": "515,690",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(在庫表[在庫金額],在庫表[サイズ],J4)",
+     "refs": [
+      "在庫表[在庫金額]",
+      "在庫表[サイズ]",
+      "在庫!J4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "AP-1003",
+     "display": "AP-1003"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "ベーシックTシャツ",
+     "display": "ベーシックTシャツ"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 1990,
+     "display": "1,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 19,
+     "display": "19"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 37810,
+     "display": "37,810",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H5",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "J5",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "K5",
+     "type": "number",
+     "value": 8,
+     "display": "8",
+     "formula": "=COUNTIF(在庫表[サイズ],J5)",
+     "refs": [
+      "在庫表[サイズ]",
+      "在庫!J5"
+     ]
+    },
+    {
+     "addr": "L5",
+     "type": "number",
+     "value": 476180,
+     "display": "476,180",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(在庫表[在庫金額],在庫表[サイズ],J5)",
+     "refs": [
+      "在庫表[在庫金額]",
+      "在庫表[サイズ]",
+      "在庫!J5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "AP-1006",
+     "display": "AP-1006"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "ベーシックTシャツ",
+     "display": "ベーシックTシャツ"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 1990,
+     "display": "1,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F6",
+     "type": "text",
+     "value": "6",
+     "display": "6",
+     "note": "số lưu dạng chữ"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 11940,
+     "display": "11,940",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H6",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "J6",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "K6",
+     "type": "number",
+     "value": 8,
+     "display": "8",
+     "formula": "=COUNTIF(在庫表[サイズ],J6)",
+     "refs": [
+      "在庫表[サイズ]",
+      "在庫!J6"
+     ]
+    },
+    {
+     "addr": "L6",
+     "type": "number",
+     "value": 530840,
+     "display": "530,840",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(在庫表[在庫金額],在庫表[サイズ],J6)",
+     "refs": [
+      "在庫表[在庫金額]",
+      "在庫表[サイズ]",
+      "在庫!J6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "AP-1009",
+     "display": "AP-1009"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "ベーシックTシャツ",
+     "display": "ベーシックTシャツ"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 1990,
+     "display": "1,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 25,
+     "display": "25"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 49750,
+     "display": "49,750",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H7",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "AP-1012",
+     "display": "AP-1012"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "ベーシックTシャツ",
+     "display": "ベーシックTシャツ"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 1990,
+     "display": "1,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 30,
+     "display": "30"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 59700,
+     "display": "59,700",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H8",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "AP-1015",
+     "display": "AP-1015"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "ベーシックTシャツ",
+     "display": "ベーシックTシャツ"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 1990,
+     "display": "1,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 17910,
+     "display": "17,910",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H9",
+     "type": "text",
+     "value": "廃番",
+     "display": "廃番"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "AP-1018",
+     "display": "AP-1018"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "オックスフォードシャツ",
+     "display": "オックスフォードシャツ"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 3990,
+     "display": "3,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 19950,
+     "display": "19,950",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H10",
+     "type": "text",
+     "value": "廃番",
+     "display": "廃番"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "AP-1021",
+     "display": "AP-1021"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "オックスフォードシャツ",
+     "display": "オックスフォードシャツ"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 3990,
+     "display": "3,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 15960,
+     "display": "15,960",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H11",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "AP-1024",
+     "display": "AP-1024"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "オックスフォードシャツ",
+     "display": "オックスフォードシャツ"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 3990,
+     "display": "3,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "G12",
+     "type": "number",
+     "value": 3990,
+     "display": "3,990",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H12",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "AP-1027",
+     "display": "AP-1027"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "オックスフォードシャツ",
+     "display": "オックスフォードシャツ"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D13",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 3990,
+     "display": "3,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F13",
+     "type": "text",
+     "value": "25",
+     "display": "25",
+     "note": "số lưu dạng chữ"
+    },
+    {
+     "addr": "G13",
+     "type": "number",
+     "value": 99750,
+     "display": "99,750",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H13",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "AP-1030",
+     "display": "AP-1030"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "オックスフォードシャツ",
+     "display": "オックスフォードシャツ"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 3990,
+     "display": "3,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 35,
+     "display": "35"
+    },
+    {
+     "addr": "G14",
+     "type": "number",
+     "value": 139650,
+     "display": "139,650",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H14",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A15",
+     "type": "text",
+     "value": "AP-1033",
+     "display": "AP-1033"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "オックスフォードシャツ",
+     "display": "オックスフォードシャツ"
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D15",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "E15",
+     "type": "number",
+     "value": 3990,
+     "display": "3,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F15",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "G15",
+     "type": "number",
+     "value": 71820,
+     "display": "71,820",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H15",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A16",
+     "type": "text",
+     "value": "AP-1036",
+     "display": "AP-1036"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "チノパンツ",
+     "display": "チノパンツ"
+    },
+    {
+     "addr": "C16",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D16",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "E16",
+     "type": "number",
+     "value": 4990,
+     "display": "4,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F16",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "G16",
+     "type": "number",
+     "value": 14970,
+     "display": "14,970",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H16",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A17",
+     "type": "text",
+     "value": "AP-1039",
+     "display": "AP-1039"
+    },
+    {
+     "addr": "B17",
+     "type": "text",
+     "value": "チノパンツ",
+     "display": "チノパンツ"
+    },
+    {
+     "addr": "C17",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D17",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "E17",
+     "type": "number",
+     "value": 4990,
+     "display": "4,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F17",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "G17",
+     "type": "number",
+     "value": 69860,
+     "display": "69,860",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H17",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A18",
+     "type": "text",
+     "value": "AP-1042",
+     "display": "AP-1042"
+    },
+    {
+     "addr": "B18",
+     "type": "text",
+     "value": "チノパンツ",
+     "display": "チノパンツ"
+    },
+    {
+     "addr": "C18",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D18",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "E18",
+     "type": "number",
+     "value": 4990,
+     "display": "4,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F18",
+     "type": "number",
+     "value": 33,
+     "display": "33"
+    },
+    {
+     "addr": "G18",
+     "type": "number",
+     "value": 164670,
+     "display": "164,670",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H18",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A19",
+     "type": "text",
+     "value": "AP-1045",
+     "display": "AP-1045"
+    },
+    {
+     "addr": "B19",
+     "type": "text",
+     "value": "チノパンツ",
+     "display": "チノパンツ"
+    },
+    {
+     "addr": "C19",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D19",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "E19",
+     "type": "number",
+     "value": 4990,
+     "display": "4,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F19",
+     "type": "number",
+     "value": 34,
+     "display": "34"
+    },
+    {
+     "addr": "G19",
+     "type": "number",
+     "value": 169660,
+     "display": "169,660",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H19",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A20",
+     "type": "text",
+     "value": "AP-1048",
+     "display": "AP-1048"
+    },
+    {
+     "addr": "B20",
+     "type": "text",
+     "value": "チノパンツ",
+     "display": "チノパンツ"
+    },
+    {
+     "addr": "C20",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D20",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "E20",
+     "type": "number",
+     "value": 4990,
+     "display": "4,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F20",
+     "type": "number",
+     "value": 23,
+     "display": "23"
+    },
+    {
+     "addr": "G20",
+     "type": "number",
+     "value": 114770,
+     "display": "114,770",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H20",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A21",
+     "type": "text",
+     "value": "AP-1051",
+     "display": "AP-1051"
+    },
+    {
+     "addr": "B21",
+     "type": "text",
+     "value": "チノパンツ",
+     "display": "チノパンツ"
+    },
+    {
+     "addr": "C21",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D21",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "E21",
+     "type": "number",
+     "value": 4990,
+     "display": "4,990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F21",
+     "type": "text",
+     "value": "17",
+     "display": "17",
+     "note": "số lưu dạng chữ"
+    },
+    {
+     "addr": "G21",
+     "type": "number",
+     "value": 84830,
+     "display": "84,830",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H21",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A22",
+     "type": "text",
+     "value": "AP-1054",
+     "display": "AP-1054"
+    },
+    {
+     "addr": "B22",
+     "type": "text",
+     "value": "パーカー",
+     "display": "パーカー"
+    },
+    {
+     "addr": "C22",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D22",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "E22",
+     "type": "number",
+     "value": 5490,
+     "display": "5,490",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F22",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "G22",
+     "type": "number",
+     "value": 60390,
+     "display": "60,390",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H22",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A23",
+     "type": "text",
+     "value": "AP-1057",
+     "display": "AP-1057"
+    },
+    {
+     "addr": "B23",
+     "type": "text",
+     "value": "パーカー",
+     "display": "パーカー"
+    },
+    {
+     "addr": "C23",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D23",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "E23",
+     "type": "number",
+     "value": 5490,
+     "display": "5,490",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F23",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "G23",
+     "type": "number",
+     "value": 32940,
+     "display": "32,940",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H23",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A24",
+     "type": "text",
+     "value": "AP-1060",
+     "display": "AP-1060"
+    },
+    {
+     "addr": "B24",
+     "type": "text",
+     "value": "パーカー",
+     "display": "パーカー"
+    },
+    {
+     "addr": "C24",
+     "type": "text",
+     "value": "白",
+     "display": "白"
+    },
+    {
+     "addr": "D24",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "E24",
+     "type": "number",
+     "value": 5490,
+     "display": "5,490",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F24",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "G24",
+     "type": "number",
+     "value": 87840,
+     "display": "87,840",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H24",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A25",
+     "type": "text",
+     "value": "AP-1063",
+     "display": "AP-1063"
+    },
+    {
+     "addr": "B25",
+     "type": "text",
+     "value": "パーカー",
+     "display": "パーカー"
+    },
+    {
+     "addr": "C25",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D25",
+     "type": "text",
+     "value": "S",
+     "display": "S"
+    },
+    {
+     "addr": "E25",
+     "type": "number",
+     "value": 5490,
+     "display": "5,490",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F25",
+     "type": "number",
+     "value": 13,
+     "display": "13"
+    },
+    {
+     "addr": "G25",
+     "type": "number",
+     "value": 71370,
+     "display": "71,370",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H25",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A26",
+     "type": "text",
+     "value": "AP-1066",
+     "display": "AP-1066"
+    },
+    {
+     "addr": "B26",
+     "type": "text",
+     "value": "パーカー",
+     "display": "パーカー"
+    },
+    {
+     "addr": "C26",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D26",
+     "type": "text",
+     "value": "M",
+     "display": "M"
+    },
+    {
+     "addr": "E26",
+     "type": "number",
+     "value": 5490,
+     "display": "5,490",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F26",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "G26",
+     "type": "number",
+     "value": 5490,
+     "display": "5,490",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H26",
+     "type": "text",
+     "value": "予約",
+     "display": "予約"
+    },
+    {
+     "addr": "A27",
+     "type": "text",
+     "value": "AP-1069",
+     "display": "AP-1069"
+    },
+    {
+     "addr": "B27",
+     "type": "text",
+     "value": "パーカー",
+     "display": "パーカー"
+    },
+    {
+     "addr": "C27",
+     "type": "text",
+     "value": "紺",
+     "display": "紺"
+    },
+    {
+     "addr": "D27",
+     "type": "text",
+     "value": "L",
+     "display": "L"
+    },
+    {
+     "addr": "E27",
+     "type": "number",
+     "value": 5490,
+     "display": "5,490",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F27",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "G27",
+     "type": "number",
+     "value": 87840,
+     "display": "87,840",
+     "number_format": "#,##0",
+     "formula": "=在庫表[[#This Row],[単価]]*在庫表[[#This Row],[在庫数]]",
+     "refs": [
+      "在庫表[[#This Row],[単価]]",
+      "在庫表[[#This Row],[在庫数]]"
+     ]
+    },
+    {
+     "addr": "H27",
+     "type": "text",
+     "value": "販売中",
+     "display": "販売中"
+    },
+    {
+     "addr": "A28",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "F28",
+     "type": "number",
+     "value": 331,
+     "display": "331",
+     "formula": "=SUBTOTAL(109,在庫表[在庫数])",
+     "refs": [
+      "在庫表[在庫数]"
+     ]
+    },
+    {
+     "addr": "G28",
+     "type": "number",
+     "value": 1522710,
+     "display": "1,522,710",
+     "number_format": "#,##0",
+     "formula": "=SUBTOTAL(109,在庫表[在庫金額])",
+     "refs": [
+      "在庫表[在庫金額]"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "価格改定",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "SKU",
+     "display": "SKU"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "新単価",
+     "display": "新単価"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "現単価",
+     "display": "現単価"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "AP-1000",
+     "display": "AP-1000"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 2190,
+     "display": "2,190",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 1990,
+     "display": "1,990",
+     "number_format": "#,##0",
+     "formula": "=VLOOKUP(A2,在庫表[[SKU]:[単価]],5,FALSE)",
+     "refs": [
+      "在庫表[[SKU]:[単価]]",
+      "価格改定!A2"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "AP-1012",
+     "display": "AP-1012"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 4290,
+     "display": "4,290",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1990,
+     "display": "1,990",
+     "number_format": "#,##0",
+     "formula": "=VLOOKUP(A3,在庫表[[SKU]:[単価]],5,FALSE)",
+     "refs": [
+      "在庫表[[SKU]:[単価]]",
+      "価格改定!A3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "AP-9999",
+     "display": "AP-9999"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 990,
+     "display": "990",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "error",
+     "value": "#N/A",
+     "display": "#N/A",
+     "number_format": "#,##0",
+     "formula": "=VLOOKUP(A4,在庫表[[SKU]:[単価]],5,FALSE)",
+     "refs": [
+      "在庫表[[SKU]:[単価]]",
+      "価格改定!A4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "AP-1030",
+     "display": "AP-1030"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 5290,
+     "display": "5,290",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 3990,
+     "display": "3,990",
+     "number_format": "#,##0",
+     "formula": "=VLOOKUP(A5,在庫表[[SKU]:[単価]],5,FALSE)",
+     "refs": [
+      "在庫表[[SKU]:[単価]]",
+      "価格改定!A5"
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "在庫",
+   "range": "A3:H27",
+   "header_rows": 1,
+   "columns": [
+    "SKU",
+    "品名",
+    "カラー",
+    "サイズ",
+    "単価",
+    "在庫数",
+    "在庫金額",
+    "状態"
+   ],
+   "data_rows": 24,
+   "title": "在庫表",
+   "route": "DB",
+   "note": "Excel Table 在庫表; dòng 28 là dòng tổng, không phải dữ liệu; F6, F13, F21 là chữ"
+  },
+  {
+   "id": "T2",
+   "sheet": "在庫",
+   "range": "J3:L6",
+   "header_rows": 1,
+   "columns": [
+    "サイズ",
+    "SKU数",
+    "在庫金額"
+   ],
+   "data_rows": 3,
+   "title": "サイズ別集計",
+   "route": "ignore",
+   "note": "bảng tổng hợp tính từ T1, nằm cạnh T1"
+  },
+  {
+   "id": "T1",
+   "sheet": "価格改定",
+   "range": "A1:C5",
+   "header_rows": 1,
+   "columns": [
+    "SKU",
+    "新単価",
+    "現単価"
+   ],
+   "data_rows": 4,
+   "title": "価格改定",
+   "route": "DB",
+   "note": "C4 là #N/A (mã không có trong 在庫表)"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "在庫",
+   "range": "A1",
+   "kind": "title",
+   "route": "ignore",
+   "note": ""
+  },
+  {
+   "sheet": "在庫",
+   "range": "A28:H28",
+   "kind": "total_row",
+   "route": "ignore",
+   "note": "dòng tổng của Table"
+  }
+ ],
+ "relations": [
+  {
+   "target": "在庫!F28",
+   "meaning": "在庫数の合計（文字の在庫数は含まれない）",
+   "formula": "=SUBTOTAL(109,在庫表[在庫数])",
+   "sources": [
+    "在庫表[在庫数]"
+   ]
+  },
+  {
+   "target": "在庫!G28",
+   "meaning": "在庫金額の合計",
+   "formula": "=SUBTOTAL(109,在庫表[在庫金額])",
+   "sources": [
+    "在庫表[在庫金額]"
+   ]
+  },
+  {
+   "target": "在庫!L4",
+   "meaning": "サイズSの在庫金額",
+   "formula": "=SUMIFS(在庫表[在庫金額],在庫表[サイズ],J4)",
+   "sources": [
+    "在庫表[在庫金額]",
+    "在庫表[サイズ]",
+    "在庫!J4"
+   ]
+  },
+  {
+   "target": "在庫!L5",
+   "meaning": "サイズMの在庫金額",
+   "formula": "=SUMIFS(在庫表[在庫金額],在庫表[サイズ],J5)",
+   "sources": [
+    "在庫表[在庫金額]",
+    "在庫表[サイズ]",
+    "在庫!J5"
+   ]
+  },
+  {
+   "target": "在庫!L6",
+   "meaning": "サイズLの在庫金額",
+   "formula": "=SUMIFS(在庫表[在庫金額],在庫表[サイズ],J6)",
+   "sources": [
+    "在庫表[在庫金額]",
+    "在庫表[サイズ]",
+    "在庫!J6"
+   ]
+  }
+ ]
+}

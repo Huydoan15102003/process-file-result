@@ -1,0 +1,1633 @@
+{
+ "file": "C4_工事原価管理表_東町公民館.xlsx",
+ "group": "Semi-structured",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "工事原価管理表（東町公民館改修工事）",
+ "description": "Bảng quản lý giá thành công trình: 3 sheet chi tiết theo hạng mục (cột 金額 là shared formula), sheet 「原価管理」 lấy tổng từng sheet bằng INDIRECT (tên sheet ở cột B); 予備費 là tham chiếu vòng (5% của tổng gồm cả chính nó, bật tính lặp); file lưu ở chế độ tính tay sau khi sửa số lượng ở 「躯体工事」 nên các ô phụ thuộc đang lưu số cũ (stale).",
+ "route": "JSON + Rules",
+ "features": [
+  "INDIRECT (tên sheet ở ô)",
+  "tham chiếu vòng + tính lặp (iterate)",
+  "giá trị lưu cũ (stale, calcMode=manual)",
+  "shared formula",
+  "chuỗi phụ thuộc ≥3 tầng qua nhiều sheet",
+  "ô gộp",
+  "comment"
+ ],
+ "tool_notes": [
+  "calcMode=manual + iterate=1 trong <calcPr>: openpyxl wb.calculation.calcMode='manual', iterate=True.",
+  "躯体工事!B5 đã sửa 120 → 132 sau lần tính cuối (comment): E5, E8, 原価管理!D6, D8, D10, D11, D13, D14, E/F tương ứng đang lưu số cũ. openpyxl data_only / pandas / calamine trả số cũ (D8 = 45,470,800); LibreOffice tính lại ra 46,610,800, 粗利率 9.3% → 7.1%. Số trên giấy và số tính lại khác nhau mà không có lỗi nào hiện ra.",
+  "原価管理!D5:D7 = INDIRECT(\"'\"&B5&\"'!E8\"): phân tích tĩnh chỉ thấy B5; sheet nguồn ghi ở resolved_refs.",
+  "D10 予備費 = 0.05*(D8+D10) là tham chiếu vòng: LibreOffice tính lại ra nghiệm D8/19 vì file bật tính lặp; khi thử cùng công thức trong file không bật iterate, LibreOffice ra Err:522. Phân tích phụ thuộc phải chịu được vòng (relations ghi circular).",
+  "Cột 金額 ở 3 sheet chi tiết là shared formula (E4:E7)."
+ ],
+ "plan_days": [
+  "D4",
+  "D5"
+ ],
+ "calc": {
+  "mode": "manual",
+  "iterate": true
+ },
+ "named_ranges": [],
+ "names": [],
+ "external_links": [],
+ "shared_formulas": [
+  {
+   "sheet": "土工事",
+   "ref": "E4:E7",
+   "master": "E4",
+   "si": 0
+  },
+  {
+   "sheet": "躯体工事",
+   "ref": "E4:E7",
+   "master": "E4",
+   "si": 1
+  },
+  {
+   "sheet": "仕上工事",
+   "ref": "E4:E7",
+   "master": "E4",
+   "si": 2
+  }
+ ],
+ "sheets": [
+  {
+   "name": "原価管理",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:F1",
+    "A2:F2",
+    "A10:C10",
+    "A11:C11",
+    "A12:C12",
+    "A13:C13",
+    "A14:C14"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "D10",
+     "text": "予備費は原価合計（予備費を含む）の5%。循環参照のため反復計算をONにしています。"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "工事原価管理表（（架空）東町公民館改修工事）",
+     "display": "工事原価管理表（（架空）東町公民館改修工事）",
+     "merged": "A1:F1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "計算方法：手動（反復計算あり）／最終計算 2026/06/10",
+     "display": "計算方法：手動（反復計算あり）／最終計算 2026/06/10",
+     "merged": "A2:F2"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "工種",
+     "display": "工種"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "参照シート",
+     "display": "参照シート"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "実行予算",
+     "display": "実行予算"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "原価実績",
+     "display": "原価実績"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "差異",
+     "display": "差異"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "消化率",
+     "display": "消化率"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "土工事",
+     "display": "土工事"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "土工事",
+     "display": "土工事"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 6100000,
+     "display": "6,100,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 5143800,
+     "display": "5,143,800",
+     "number_format": "#,##0",
+     "formula": "=INDIRECT(\"'\"&B5&\"'!E8\")",
+     "refs": [
+      "原価管理!B5"
+     ],
+     "resolved_refs": [
+      "土工事!E8"
+     ]
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 956200,
+     "display": "956,200",
+     "number_format": "#,##0",
+     "formula": "=C5-D5",
+     "refs": [
+      "原価管理!C5",
+      "原価管理!D5"
+     ]
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 0.8432459016393442,
+     "display": "84.3%",
+     "number_format": "0.0%",
+     "formula": "=D5/C5",
+     "refs": [
+      "原価管理!D5",
+      "原価管理!C5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "躯体工事",
+     "display": "躯体工事"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "躯体工事",
+     "display": "躯体工事"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 26400000,
+     "display": "26,400,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 27757000,
+     "display": "27,757,000",
+     "number_format": "#,##0",
+     "formula": "=INDIRECT(\"'\"&B6&\"'!E8\")",
+     "refs": [
+      "原価管理!B6"
+     ],
+     "resolved_refs": [
+      "躯体工事!E8"
+     ],
+     "stale": true,
+     "value_if_recalculated": 28897000,
+     "display_if_recalculated": "28,897,000"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": -1357000,
+     "display": "-1,357,000",
+     "number_format": "#,##0",
+     "formula": "=C6-D6",
+     "refs": [
+      "原価管理!C6",
+      "原価管理!D6"
+     ],
+     "stale": true,
+     "value_if_recalculated": -2497000,
+     "display_if_recalculated": "-2,497,000"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1.0514015151515153,
+     "display": "105.1%",
+     "number_format": "0.0%",
+     "formula": "=D6/C6",
+     "refs": [
+      "原価管理!D6",
+      "原価管理!C6"
+     ],
+     "stale": true,
+     "value_if_recalculated": 1.0945833333333332,
+     "display_if_recalculated": "109.5%"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "仕上工事",
+     "display": "仕上工事"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "仕上工事",
+     "display": "仕上工事"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 13200000,
+     "display": "13,200,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 12570000,
+     "display": "12,570,000",
+     "number_format": "#,##0",
+     "formula": "=INDIRECT(\"'\"&B7&\"'!E8\")",
+     "refs": [
+      "原価管理!B7"
+     ],
+     "resolved_refs": [
+      "仕上工事!E8"
+     ]
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 630000,
+     "display": "630,000",
+     "number_format": "#,##0",
+     "formula": "=C7-D7",
+     "refs": [
+      "原価管理!C7",
+      "原価管理!D7"
+     ]
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 0.9522727272727273,
+     "display": "95.2%",
+     "number_format": "0.0%",
+     "formula": "=D7/C7",
+     "refs": [
+      "原価管理!D7",
+      "原価管理!C7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "工事原価計",
+     "display": "工事原価計"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 45700000,
+     "display": "45,700,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(C5:C7)",
+     "refs": [
+      "原価管理!C5:C7"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 45470800,
+     "display": "45,470,800",
+     "number_format": "#,##0",
+     "formula": "=SUM(D5:D7)",
+     "refs": [
+      "原価管理!D5:D7"
+     ],
+     "stale": true,
+     "value_if_recalculated": 46610800,
+     "display_if_recalculated": "46,610,800"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 229200,
+     "display": "229,200",
+     "number_format": "#,##0",
+     "formula": "=SUM(E5:E7)",
+     "refs": [
+      "原価管理!E5:E7"
+     ],
+     "stale": true,
+     "value_if_recalculated": -910800,
+     "display_if_recalculated": "-910,800"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 0.994984682713348,
+     "display": "99.5%",
+     "number_format": "0.0%",
+     "formula": "=D8/C8",
+     "refs": [
+      "原価管理!D8",
+      "原価管理!C8"
+     ],
+     "stale": true,
+     "value_if_recalculated": 1.0199299781181619,
+     "display_if_recalculated": "102.0%"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "予備費（5%）",
+     "display": "予備費（5%）",
+     "merged": "A10:C10"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 2393200,
+     "display": "2,393,200",
+     "number_format": "#,##0",
+     "formula": "=0.05*(D8+D10)",
+     "refs": [
+      "原価管理!D8",
+      "原価管理!D10"
+     ],
+     "stale": true,
+     "value_if_recalculated": 2453200,
+     "display_if_recalculated": "2,453,200",
+     "note": "tham chiếu vòng tới chính nó; nghiệm = D8/19"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "原価合計",
+     "display": "原価合計",
+     "merged": "A11:C11"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 47864000,
+     "display": "47,864,000",
+     "number_format": "#,##0",
+     "formula": "=D8+D10",
+     "refs": [
+      "原価管理!D8",
+      "原価管理!D10"
+     ],
+     "stale": true,
+     "value_if_recalculated": 49064000,
+     "display_if_recalculated": "49,064,000"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "請負金額",
+     "display": "請負金額",
+     "merged": "A12:C12"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 52800000,
+     "display": "52,800,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "粗利",
+     "display": "粗利",
+     "merged": "A13:C13"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 4936000,
+     "display": "4,936,000",
+     "number_format": "#,##0",
+     "formula": "=D12-D11",
+     "refs": [
+      "原価管理!D12",
+      "原価管理!D11"
+     ],
+     "stale": true,
+     "value_if_recalculated": 3736000,
+     "display_if_recalculated": "3,736,000"
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "粗利率",
+     "display": "粗利率",
+     "merged": "A14:C14"
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 0.09348484848484849,
+     "display": "9.3%",
+     "number_format": "0.0%",
+     "formula": "=D13/D12",
+     "refs": [
+      "原価管理!D13",
+      "原価管理!D12"
+     ],
+     "stale": true,
+     "value_if_recalculated": 0.07075757575757576,
+     "display_if_recalculated": "7.1%"
+    }
+   ]
+  },
+  {
+   "name": "土工事",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "土工事 原価明細",
+     "display": "土工事 原価明細"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "単位",
+     "display": "単位"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "掘削",
+     "display": "掘削"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 420,
+     "display": "420",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "m3",
+     "display": "m3"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 3800,
+     "display": "3,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 1596000,
+     "display": "1,596,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*D4,0)",
+     "refs": [
+      "土工事!B4",
+      "土工事!D4"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E4:E7",
+      "role": "master",
+      "formula_text_in_xml": "ROUND(B4*D4,0)"
+     }
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "残土処分",
+     "display": "残土処分"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 380,
+     "display": "380",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "m3",
+     "display": "m3"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 6200,
+     "display": "6,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 2356000,
+     "display": "2,356,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*D5,0)",
+     "refs": [
+      "土工事!B5",
+      "土工事!D5"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "埋戻し",
+     "display": "埋戻し"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 162,
+     "display": "162",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "m3",
+     "display": "m3"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 2900,
+     "display": "2,900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 469800,
+     "display": "469,800",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B6*D6,0)",
+     "refs": [
+      "土工事!B6",
+      "土工事!D6"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "砕石敷き",
+     "display": "砕石敷き"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 95,
+     "display": "95",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "m3",
+     "display": "m3"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 7600,
+     "display": "7,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 722000,
+     "display": "722,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B7*D7,0)",
+     "refs": [
+      "土工事!B7",
+      "土工事!D7"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 5143800,
+     "display": "5,143,800",
+     "number_format": "#,##0",
+     "formula": "=SUM(E4:E7)",
+     "refs": [
+      "土工事!E4:E7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "躯体工事",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "B5",
+     "text": "6/12 数量訂正 120→132（手動計算のため未再計算）"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "躯体工事 原価明細",
+     "display": "躯体工事 原価明細"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "単位",
+     "display": "単位"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "型枠",
+     "display": "型枠"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 640,
+     "display": "640",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "m2",
+     "display": "m2"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 6800,
+     "display": "6,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 4352000,
+     "display": "4,352,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*D4,0)",
+     "refs": [
+      "躯体工事!B4",
+      "躯体工事!D4"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "E4:E7",
+      "role": "master",
+      "formula_text_in_xml": "ROUND(B4*D4,0)"
+     }
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "鉄筋",
+     "display": "鉄筋"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 132,
+     "display": "132",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "t",
+     "display": "t"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 95000,
+     "display": "95,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 11400000,
+     "display": "11,400,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*D5,0)",
+     "refs": [
+      "躯体工事!B5",
+      "躯体工事!D5"
+     ],
+     "stale": true,
+     "value_if_recalculated": 12540000,
+     "display_if_recalculated": "12,540,000",
+     "shared_formula": {
+      "si": 1,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "生コン",
+     "display": "生コン"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 310,
+     "display": "310",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "m3",
+     "display": "m3"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 18500,
+     "display": "18,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 5735000,
+     "display": "5,735,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B6*D6,0)",
+     "refs": [
+      "躯体工事!B6",
+      "躯体工事!D6"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "鉄骨",
+     "display": "鉄骨"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 22,
+     "display": "22",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "t",
+     "display": "t"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 285000,
+     "display": "285,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 6270000,
+     "display": "6,270,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B7*D7,0)",
+     "refs": [
+      "躯体工事!B7",
+      "躯体工事!D7"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 27757000,
+     "display": "27,757,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(E4:E7)",
+     "refs": [
+      "躯体工事!E4:E7"
+     ],
+     "stale": true,
+     "value_if_recalculated": 28897000,
+     "display_if_recalculated": "28,897,000"
+    }
+   ]
+  },
+  {
+   "name": "仕上工事",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "仕上工事 原価明細",
+     "display": "仕上工事 原価明細"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "単位",
+     "display": "単位"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "内装ボード",
+     "display": "内装ボード"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 860,
+     "display": "860",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "m2",
+     "display": "m2"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 4200,
+     "display": "4,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 3612000,
+     "display": "3,612,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*D4,0)",
+     "refs": [
+      "仕上工事!B4",
+      "仕上工事!D4"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "E4:E7",
+      "role": "master",
+      "formula_text_in_xml": "ROUND(B4*D4,0)"
+     }
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "床仕上",
+     "display": "床仕上"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 540,
+     "display": "540",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "m2",
+     "display": "m2"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 7300,
+     "display": "7,300",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 3942000,
+     "display": "3,942,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*D5,0)",
+     "refs": [
+      "仕上工事!B5",
+      "仕上工事!D5"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "塗装",
+     "display": "塗装"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1200,
+     "display": "1,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "m2",
+     "display": "m2"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 1900,
+     "display": "1,900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 2280000,
+     "display": "2,280,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B6*D6,0)",
+     "refs": [
+      "仕上工事!B6",
+      "仕上工事!D6"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "建具",
+     "display": "建具"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 18,
+     "display": "18",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "箇所",
+     "display": "箇所"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 152000,
+     "display": "152,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 2736000,
+     "display": "2,736,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B7*D7,0)",
+     "refs": [
+      "仕上工事!B7",
+      "仕上工事!D7"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "E4:E7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 12570000,
+     "display": "12,570,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(E4:E7)",
+     "refs": [
+      "仕上工事!E4:E7"
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "土工事",
+   "range": "A3:E7",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "数量",
+    "単位",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 4,
+   "title": "土工事",
+   "route": "JSON",
+   "note": "dòng 8 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "躯体工事",
+   "range": "A3:E7",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "数量",
+    "単位",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 4,
+   "title": "躯体工事",
+   "route": "JSON",
+   "note": "dòng 8 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "仕上工事",
+   "range": "A3:E7",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "数量",
+    "単位",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 4,
+   "title": "仕上工事",
+   "route": "JSON",
+   "note": "dòng 8 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "原価管理",
+   "range": "A4:F7",
+   "header_rows": 1,
+   "columns": [
+    "工種",
+    "参照シート",
+    "実行予算",
+    "原価実績",
+    "差異",
+    "消化率"
+   ],
+   "data_rows": 3,
+   "title": "原価集計",
+   "route": "JSON",
+   "note": "D là INDIRECT; dòng 8 là tổng; giá trị lưu cũ (stale)"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "原価管理",
+   "range": "A10:D14",
+   "kind": "totals",
+   "route": "JSON",
+   "note": "D10 tham chiếu vòng; tất cả stale"
+  }
+ ],
+ "relations": [
+  {
+   "target": "原価管理!D5",
+   "meaning": "原価実績 = INDIRECT(B5 & \"!E8\") → '土工事'!E8",
+   "formula": "=INDIRECT(\"'\"&B5&\"'!E8\")",
+   "sources": [
+    "原価管理!B5",
+    "土工事!E8"
+   ],
+   "dependency_depth": 3,
+   "resolved_at_run_time": [
+    "土工事!E8"
+   ]
+  },
+  {
+   "target": "原価管理!E5",
+   "meaning": "差異 = 実行予算 − 原価実績",
+   "formula": "=C5-D5",
+   "sources": [
+    "原価管理!C5",
+    "原価管理!D5"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "原価管理!F5",
+   "meaning": "消化率 = 原価実績 / 実行予算",
+   "formula": "=D5/C5",
+   "sources": [
+    "原価管理!D5",
+    "原価管理!C5"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "原価管理!D6",
+   "meaning": "原価実績 = INDIRECT(B6 & \"!E8\") → '躯体工事'!E8",
+   "formula": "=INDIRECT(\"'\"&B6&\"'!E8\")",
+   "sources": [
+    "原価管理!B6",
+    "躯体工事!E8"
+   ],
+   "dependency_depth": 3,
+   "resolved_at_run_time": [
+    "躯体工事!E8"
+   ]
+  },
+  {
+   "target": "原価管理!E6",
+   "meaning": "差異 = 実行予算 − 原価実績",
+   "formula": "=C6-D6",
+   "sources": [
+    "原価管理!C6",
+    "原価管理!D6"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "原価管理!F6",
+   "meaning": "消化率 = 原価実績 / 実行予算",
+   "formula": "=D6/C6",
+   "sources": [
+    "原価管理!D6",
+    "原価管理!C6"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "原価管理!D7",
+   "meaning": "原価実績 = INDIRECT(B7 & \"!E8\") → '仕上工事'!E8",
+   "formula": "=INDIRECT(\"'\"&B7&\"'!E8\")",
+   "sources": [
+    "原価管理!B7",
+    "仕上工事!E8"
+   ],
+   "dependency_depth": 3,
+   "resolved_at_run_time": [
+    "仕上工事!E8"
+   ]
+  },
+  {
+   "target": "原価管理!E7",
+   "meaning": "差異 = 実行予算 − 原価実績",
+   "formula": "=C7-D7",
+   "sources": [
+    "原価管理!C7",
+    "原価管理!D7"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "原価管理!F7",
+   "meaning": "消化率 = 原価実績 / 実行予算",
+   "formula": "=D7/C7",
+   "sources": [
+    "原価管理!D7",
+    "原価管理!C7"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "原価管理!C8",
+   "meaning": "実行予算 合計",
+   "formula": "=SUM(C5:C7)",
+   "sources": [
+    "原価管理!C5:C7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "原価管理!D8",
+   "meaning": "原価実績 合計",
+   "formula": "=SUM(D5:D7)",
+   "sources": [
+    "原価管理!D5:D7"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "原価管理!E8",
+   "meaning": "差異 合計",
+   "formula": "=SUM(E5:E7)",
+   "sources": [
+    "原価管理!E5:E7"
+   ],
+   "dependency_depth": 5
+  },
+  {
+   "target": "原価管理!F8",
+   "meaning": "消化率 合計",
+   "formula": "=D8/C8",
+   "sources": [
+    "原価管理!D8",
+    "原価管理!C8"
+   ],
+   "dependency_depth": 5
+  },
+  {
+   "target": "原価管理!D10",
+   "meaning": "予備費 = 5% × (原価実績合計 + 予備費): tham chiếu vòng, cần tính lặp",
+   "formula": "=0.05*(D8+D10)",
+   "sources": [
+    "原価管理!D8",
+    "原価管理!D10"
+   ],
+   "dependency_depth": 5,
+   "circular": true
+  },
+  {
+   "target": "原価管理!D11",
+   "meaning": "原価合計 = 原価実績合計 + 予備費",
+   "formula": "=D8+D10",
+   "sources": [
+    "原価管理!D8",
+    "原価管理!D10"
+   ],
+   "dependency_depth": 6
+  },
+  {
+   "target": "原価管理!D13",
+   "meaning": "粗利 = 請負金額 − 原価合計",
+   "formula": "=D12-D11",
+   "sources": [
+    "原価管理!D12",
+    "原価管理!D11"
+   ],
+   "dependency_depth": 7
+  },
+  {
+   "target": "原価管理!D14",
+   "meaning": "粗利率 = 粗利 / 請負金額",
+   "formula": "=D13/D12",
+   "sources": [
+    "原価管理!D13",
+    "原価管理!D12"
+   ],
+   "dependency_depth": 8
+  },
+  {
+   "target": "土工事!E4",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B4*D4,0)",
+   "sources": [
+    "土工事!B4",
+    "土工事!D4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "土工事!E5",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B5*D5,0)",
+   "sources": [
+    "土工事!B5",
+    "土工事!D5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "土工事!E6",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B6*D6,0)",
+   "sources": [
+    "土工事!B6",
+    "土工事!D6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "土工事!E7",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B7*D7,0)",
+   "sources": [
+    "土工事!B7",
+    "土工事!D7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "土工事!E8",
+   "meaning": "土工事 合計",
+   "formula": "=SUM(E4:E7)",
+   "sources": [
+    "土工事!E4:E7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "躯体工事!E4",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B4*D4,0)",
+   "sources": [
+    "躯体工事!B4",
+    "躯体工事!D4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "躯体工事!E5",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B5*D5,0)",
+   "sources": [
+    "躯体工事!B5",
+    "躯体工事!D5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "躯体工事!E6",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B6*D6,0)",
+   "sources": [
+    "躯体工事!B6",
+    "躯体工事!D6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "躯体工事!E7",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B7*D7,0)",
+   "sources": [
+    "躯体工事!B7",
+    "躯体工事!D7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "躯体工事!E8",
+   "meaning": "躯体工事 合計",
+   "formula": "=SUM(E4:E7)",
+   "sources": [
+    "躯体工事!E4:E7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "仕上工事!E4",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B4*D4,0)",
+   "sources": [
+    "仕上工事!B4",
+    "仕上工事!D4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕上工事!E5",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B5*D5,0)",
+   "sources": [
+    "仕上工事!B5",
+    "仕上工事!D5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕上工事!E6",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B6*D6,0)",
+   "sources": [
+    "仕上工事!B6",
+    "仕上工事!D6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕上工事!E7",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=ROUND(B7*D7,0)",
+   "sources": [
+    "仕上工事!B7",
+    "仕上工事!D7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕上工事!E8",
+   "meaning": "仕上工事 合計",
+   "formula": "=SUM(E4:E7)",
+   "sources": [
+    "仕上工事!E4:E7"
+   ],
+   "dependency_depth": 2
+  }
+ ],
+ "table_relations": []
+}

@@ -1,0 +1,558 @@
+{
+ "file": "A2_ホテル館内案内.xlsx",
+ "group": "Knowledge/Text",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "ホテル 館内案内とお知らせ",
+ "description": "Hướng dẫn khách sạn: sheet 館内施設 có giờ mở/đóng là giá trị thời gian (h:mm, hh:mm), một dòng giờ gõ dạng chữ, giờ qua nửa đêm (1:00 = hôm sau), chữ có khoảng trắng đầu/cuối; sheet お知らせ có ngày đăng lưu dạng CHỮ theo nhiều kiểu (2025/11/12, 令和7年11月12日, R7.11.12, 2025年11月12日) lẫn 1 ngày thật.",
+ "route": "RAG (+ giờ mở cửa có thể vào DB)",
+ "features": [
+  "thời gian h:mm / hh:mm",
+  "giờ gõ dạng chữ",
+  "giờ qua nửa đêm",
+  "khoảng trắng đầu/cuối",
+  "ngày lưu dạng chữ nhiều kiểu",
+  "cột ngày lẫn kiểu (chữ + ngày thật)",
+  "header không ở dòng 1",
+  "2 sheet"
+ ],
+ "tool_notes": [
+  "Giờ h:mm / hh:mm: openpyxl (2 chế độ), python-calamine, pandas (2 engine) đều trả datetime.time; pandas để cột dtype object.",
+  "C8:D8 '7:00' / '23:00' và C9 '24時間' là CHỮ: mọi công cụ trả str, cùng cột với datetime.time → so sánh / sắp xếp giờ sai nếu không chuẩn hoá.",
+  "D5 = time(1, 0) là 1 giờ sáng HÔM SAU: giá trị không mang thông tin 'hôm sau' (chỉ cột 備考 nói); tính D−C ra âm.",
+  "Ô trống (D9, D11, C12): openpyxl None, python-calamine '', pandas NaN.",
+  "Khoảng trắng đầu/cuối (' 2F レストラン', '最上階 ', '\\u3000B1F') giữ nguyên ở mọi công cụ; không công cụ nào strip.",
+  "お知らせ!A: 5 ô là CHỮ (2025/11/12, 令和7年11月5日, R7.10.28, 2025年10月20日, 2025/9/15) → mọi công cụ trả str; A8 là ngày thật: openpyxl/pandas trả datetime, python-calamine trả date. pandas KHÔNG tự đổi chữ ngày thành ngày (cột object lẫn str và datetime).",
+  "pandas mặc định header=0 lấy dòng tiêu đề 1 làm header; phải chỉ header=3 (館内施設) / header=2 (お知らせ)."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "館内施設",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "館内施設のご案内",
+     "display": "館内施設のご案内"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "※営業時間は季節により変更になる場合があります。",
+     "display": "※営業時間は季節により変更になる場合があります。"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "施設",
+     "display": "施設"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "場所",
+     "display": "場所"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "開始",
+     "display": "開始"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "終了",
+     "display": "終了"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "備考",
+     "display": "備考"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "大浴場",
+     "display": "大浴場"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "1F",
+     "display": "1F"
+    },
+    {
+     "addr": "C5",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "time",
+     "value": "01:00:00",
+     "display": "1:00",
+     "serial": 0.041666666666666664,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "終了時刻は翌日です。朝は6:00～9:00も営業",
+     "display": "終了時刻は翌日です。朝は6:00～9:00も営業"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "朝食会場",
+     "display": "朝食会場"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": " 2F レストラン",
+     "display": " 2F レストラン"
+    },
+    {
+     "addr": "C6",
+     "type": "time",
+     "value": "06:30:00",
+     "display": "06:30",
+     "serial": 0.2708333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "time",
+     "value": "09:30:00",
+     "display": "09:30",
+     "serial": 0.3958333333333333,
+     "number_format": "hh:mm"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "和洋ビュッフェ",
+     "display": "和洋ビュッフェ"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "ラウンジ",
+     "display": "ラウンジ"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "最上階 ",
+     "display": "最上階 "
+    },
+    {
+     "addr": "C7",
+     "type": "time",
+     "value": "10:00:00",
+     "display": "10:00",
+     "serial": 0.4166666666666667,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "time",
+     "value": "22:00:00",
+     "display": "22:00",
+     "serial": 0.9166666666666666,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E7",
+     "type": "text",
+     "value": "ラストオーダー 21:30",
+     "display": "ラストオーダー 21:30"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "売店",
+     "display": "売店"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "1F",
+     "display": "1F"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "7:00",
+     "display": "7:00",
+     "means": "7:00:00"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "23:00",
+     "display": "23:00",
+     "means": "23:00:00"
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "年中無休",
+     "display": "年中無休"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "コインランドリー",
+     "display": "コインランドリー"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "3F",
+     "display": "3F"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "24時間",
+     "display": "24時間"
+    },
+    {
+     "addr": "D9",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "洗剤はフロントで販売",
+     "display": "洗剤はフロントで販売"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "フィットネス",
+     "display": "フィットネス"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "　B1F",
+     "display": "　B1F"
+    },
+    {
+     "addr": "C10",
+     "type": "time",
+     "value": "06:00:00",
+     "display": "6:00",
+     "serial": 0.25,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D10",
+     "type": "time",
+     "value": "23:00:00",
+     "display": "23:00",
+     "serial": 0.9583333333333334,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E10",
+     "type": "text",
+     "value": "宿泊者のみ・無料",
+     "display": "宿泊者のみ・無料"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "チェックイン",
+     "display": "チェックイン"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "フロント",
+     "display": "フロント"
+    },
+    {
+     "addr": "C11",
+     "type": "time",
+     "value": "15:00:00",
+     "display": "15:00",
+     "serial": 0.625,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "D11",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E11",
+     "type": "text",
+     "value": "アーリーチェックインは要予約",
+     "display": "アーリーチェックインは要予約"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "チェックアウト",
+     "display": "チェックアウト"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "フロント",
+     "display": "フロント"
+    },
+    {
+     "addr": "C12",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "D12",
+     "type": "time",
+     "value": "11:00:00",
+     "display": "11:00",
+     "serial": 0.4583333333333333,
+     "number_format": "h:mm"
+    },
+    {
+     "addr": "E12",
+     "type": "text",
+     "value": "レイトチェックアウトは1時間1,000円",
+     "display": "レイトチェックアウトは1時間1,000円"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "お知らせ",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "お知らせ一覧",
+     "display": "お知らせ一覧"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "掲載日",
+     "display": "掲載日"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "件名",
+     "display": "件名"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "内容",
+     "display": "内容"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "2025/11/12",
+     "display": "2025/11/12",
+     "means": "2025-11-12"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "大浴場メンテナンス",
+     "display": "大浴場メンテナンス"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "11月18日（火）は15:00～18:00の間、大浴場をご利用いただけません。",
+     "display": "11月18日（火）は15:00～18:00の間、大浴場をご利用いただけません。"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "令和7年11月5日",
+     "display": "令和7年11月5日",
+     "means": "2025-11-05"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "朝食メニュー変更",
+     "display": "朝食メニュー変更"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "１１月より朝食に郷土料理コーナーを追加しました。",
+     "display": "１１月より朝食に郷土料理コーナーを追加しました。"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "R7.10.28",
+     "display": "R7.10.28",
+     "means": "2025-10-28"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "駐車場の工事",
+     "display": "駐車場の工事"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "立体駐車場は１０月３１日まで工事のため、提携駐車場をご案内します。",
+     "display": "立体駐車場は１０月３１日まで工事のため、提携駐車場をご案内します。"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "2025年10月20日",
+     "display": "2025年10月20日",
+     "means": "2025-10-20"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "ラウンジ営業時間",
+     "display": "ラウンジ営業時間"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "ラウンジの営業開始を10:00に変更しました。",
+     "display": "ラウンジの営業開始を10:00に変更しました。"
+    },
+    {
+     "addr": "A8",
+     "type": "date",
+     "value": "2025-10-01",
+     "display": "2025/10/01",
+     "serial": 45931,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "Wi-Fi更新",
+     "display": "Wi-Fi更新"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "館内Wi-Fiのパスワードを客室の案内カードに記載しています。",
+     "display": "館内Wi-Fiのパスワードを客室の案内カードに記載しています。"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "2025/9/15",
+     "display": "2025/9/15",
+     "means": "2025-09-15"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "連泊プラン",
+     "display": "連泊プラン"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "３泊以上で１泊あたり５００円引き（素泊まりを除く）。",
+     "display": "３泊以上で１泊あたり５００円引き（素泊まりを除く）。"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "館内施設",
+   "range": "A4:E12",
+   "header_rows": 1,
+   "columns": [
+    "施設",
+    "場所",
+    "開始",
+    "終了",
+    "備考"
+   ],
+   "data_rows": 8,
+   "title": "館内施設",
+   "route": "RAG",
+   "note": "C/D là thời gian (số thập phân của ngày); C8:D8 là CHỮ '7:00'/'23:00'; C9 là chữ '24時間'; D5=1:00 nghĩa là 1 giờ sáng hôm sau; B6 có khoảng trắng đầu, B7 khoảng trắng cuối, B10 khoảng trắng toàn góc đầu"
+  },
+  {
+   "id": "T2",
+   "sheet": "お知らせ",
+   "range": "A3:C9",
+   "header_rows": 1,
+   "columns": [
+    "掲載日",
+    "件名",
+    "内容"
+   ],
+   "data_rows": 6,
+   "title": "お知らせ",
+   "route": "RAG",
+   "note": "cột 掲載日: 5 ô là CHỮ (khoá 'means' = ngày ISO), A8 là ngày thật (số seri) định dạng yyyy/mm/dd"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "館内施設",
+   "range": "A1:A2",
+   "kind": "title_note",
+   "route": "RAG",
+   "note": ""
+  }
+ ],
+ "relations": [],
+ "workbook_protection": null
+}

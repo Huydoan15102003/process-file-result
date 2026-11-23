@@ -1,0 +1,75 @@
+{
+ "file": "B2_試薬マスタ.xlsx",
+ "tools": {
+  "sheet": {
+   "seconds": 0.2,
+   "counts": {},
+   "version": "0.6.4",
+   "ran": "2026-11-20T11:38:20"
+  },
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 121,
+    "formulas": 26,
+    "merged": 0
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T11:38:20"
+  },
+  "pandas_openpyxl": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 2,
+    "shape": [
+     [
+      11,
+      12
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "cells": 118,
+    "numbers": 79,
+    "dates": 0
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:21"
+  },
+  "pandas_calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 2,
+    "shape": [
+     [
+      11,
+      12
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "cells": 118,
+    "numbers": 79,
+    "dates": 0
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:21"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 2,
+    "cells": 118,
+    "merged": 0,
+    "dates": 0
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T11:38:21"
+  }
+ },
+ "source": "data/excel_fake/d2_basic/B2_試薬マスタ.xlsx"
+}

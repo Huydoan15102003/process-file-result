@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "raw_reply": "{\"tables\":[{\"sheet\":\"年間計画\",\"range\":\"A4:Q14\"},{\"sheet\":\"年間計画\",\"range\":\"A17:Q22\"}]}",
+ "tables_found_complete": 0,
+ "tables_clean": 0,
+ "tables_expected": 2,
+ "flags": {
+  "uncovered_cells": 19,
+  "overlap_cells": 0
+ },
+ "seconds": 5.4
+}

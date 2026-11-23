@@ -1,0 +1,892 @@
+{
+ "file": "C4_設備定期点検見積書.xlsx",
+ "group": "Semi-structured",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "工場設備 定期点検 御見積書",
+ "description": "Báo giá kiểm tra định kỳ thiết bị nhà máy: bảng 作業費 (B:F) và 部品費 (G:J) nằm sát nhau trên cùng các dòng, KHÔNG có cột trống; cột A là nhãn gộp dọc viết chữ dọc; tên hạng mục 天井クレーン gộp 2 dòng có 2 dòng tiền; 金額 作業費 = 人数 × 時間 × 単価; tổng 2 bảng cộng lên ô 御見積金額 ở trên; print titles dòng 8–9, ngắt trang thủ công sau dòng 20, header/footer, vùng in.",
+ "route": "JSON",
+ "features": [
+  "2 bảng sát nhau không có cột trống",
+  "chữ dọc 縦書き",
+  "ô gộp không đều",
+  "print titles",
+  "ngắt trang thủ công",
+  "header / footer trang in",
+  "vùng in",
+  "tham chiếu ngược lên ô tóm tắt"
+ ],
+ "tool_notes": [
+  "Hai bảng B:F (作業費) và G:J (部品費) sát nhau trên dòng 8–20: mọi công cụ đọc theo dòng trộn hạng mục 作業 và 部品 vào cùng một dòng, không có cột trống để tách; chỉ header gộp B8:F8 / G8:J8 cho biết ranh giới.",
+  "Nhãn chữ dọc A8:A20 (textRotation = 255 ở openpyxl): pandas đặt chữ ở A8, các dòng dưới trống. B13:B14 gộp: dòng 14 không có tên hạng mục ở pandas / calamine.",
+  "Print titles '$8:$9', ngắt trang sau dòng 20, header phải 「見積番号 MT-2025-0412」, footer '&P / &N': chỉ openpyxl.",
+  "E6 (御見積金額) = F20 + J20: cùng số tiền xuất hiện ở tóm tắt và ở 2 dòng tổng; không được cộng đôi."
+ ],
+ "plan_days": [
+  "D3",
+  "D4",
+  "D5"
+ ],
+ "named_ranges": [],
+ "format_meanings": [],
+ "sheets": [
+  {
+   "name": "御見積書",
+   "state": "visible",
+   "print_area": "A1:J28",
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:J1",
+    "A3:E3",
+    "H3:J3",
+    "H4:J4",
+    "H5:J5",
+    "B8:F8",
+    "G8:J8",
+    "A8:A20",
+    "B13:B14",
+    "B18:E18",
+    "G18:I18",
+    "B19:E19",
+    "G19:I19",
+    "B20:E20",
+    "G20:I20",
+    "B6:D6",
+    "E6:F6",
+    "B23:J27"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "設備定期点検 御見積書",
+     "display": "設備定期点検 御見積書",
+     "merged": "A1:J1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "サンプル精機株式会社　御中",
+     "display": "サンプル精機株式会社　御中",
+     "merged": "A3:E3"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "見積番号",
+     "display": "見積番号"
+    },
+    {
+     "addr": "H3",
+     "type": "text",
+     "value": "MT-2025-0412",
+     "display": "MT-2025-0412",
+     "merged": "H3:J3"
+    },
+    {
+     "addr": "G4",
+     "type": "text",
+     "value": "発行日",
+     "display": "発行日"
+    },
+    {
+     "addr": "H4",
+     "type": "date",
+     "value": "2025-11-17",
+     "display": "2025/11/17",
+     "serial": 45978,
+     "number_format": "yyyy/mm/dd",
+     "merged": "H4:J4"
+    },
+    {
+     "addr": "G5",
+     "type": "text",
+     "value": "有効期限",
+     "display": "有効期限"
+    },
+    {
+     "addr": "H5",
+     "type": "text",
+     "value": "発行日より30日",
+     "display": "発行日より30日",
+     "merged": "H5:J5"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "御見積金額（税込）",
+     "display": "御見積金額（税込）",
+     "merged": "B6:D6"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 371140,
+     "display": "¥371,140",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=F20+J20",
+     "refs": [
+      "御見積書!F20",
+      "御見積書!J20"
+     ],
+     "merged": "E6:F6"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "定期点検（年次）",
+     "display": "定期点検（年次）",
+     "style": {
+      "rotation": "vertical (縦書き, textRotation=255)"
+     },
+     "style_meaning": "縦書きのラベル（両表にかかる区分）",
+     "merged": "A8:A20"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "作業費",
+     "display": "作業費",
+     "merged": "B8:F8"
+    },
+    {
+     "addr": "G8",
+     "type": "text",
+     "value": "部品費",
+     "display": "部品費",
+     "merged": "G8:J8"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "作業内容",
+     "display": "作業内容"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "人数",
+     "display": "人数"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "時間",
+     "display": "時間"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "G9",
+     "type": "text",
+     "value": "部品名",
+     "display": "部品名"
+    },
+    {
+     "addr": "H9",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "I9",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "J9",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "コンプレッサー分解点検",
+     "display": "コンプレッサー分解点検"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 6500,
+     "display": "6,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 78000,
+     "display": "78,000",
+     "number_format": "#,##0",
+     "formula": "=C10*D10*E10",
+     "refs": [
+      "御見積書!C10",
+      "御見積書!D10",
+      "御見積書!E10"
+     ]
+    },
+    {
+     "addr": "G10",
+     "type": "text",
+     "value": "エアフィルター",
+     "display": "エアフィルター"
+    },
+    {
+     "addr": "H10",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "I10",
+     "type": "number",
+     "value": 3200,
+     "display": "3,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J10",
+     "type": "number",
+     "value": 12800,
+     "display": "12,800",
+     "number_format": "#,##0",
+     "formula": "=H10*I10",
+     "refs": [
+      "御見積書!H10",
+      "御見積書!I10"
+     ]
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "冷却塔清掃",
+     "display": "冷却塔清掃"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 6000,
+     "display": "6,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 48000,
+     "display": "48,000",
+     "number_format": "#,##0",
+     "formula": "=C11*D11*E11",
+     "refs": [
+      "御見積書!C11",
+      "御見積書!D11",
+      "御見積書!E11"
+     ]
+    },
+    {
+     "addr": "G11",
+     "type": "text",
+     "value": "ドレンバルブ",
+     "display": "ドレンバルブ"
+    },
+    {
+     "addr": "H11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "I11",
+     "type": "number",
+     "value": 8500,
+     "display": "8,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J11",
+     "type": "number",
+     "value": 17000,
+     "display": "17,000",
+     "number_format": "#,##0",
+     "formula": "=H11*I11",
+     "refs": [
+      "御見積書!H11",
+      "御見積書!I11"
+     ]
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "ボイラー燃焼調整",
+     "display": "ボイラー燃焼調整"
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 8000,
+     "display": "8,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 24000,
+     "display": "24,000",
+     "number_format": "#,##0",
+     "formula": "=C12*D12*E12",
+     "refs": [
+      "御見積書!C12",
+      "御見積書!D12",
+      "御見積書!E12"
+     ]
+    },
+    {
+     "addr": "G12",
+     "type": "text",
+     "value": "パッキン類一式",
+     "display": "パッキン類一式"
+    },
+    {
+     "addr": "H12",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "I12",
+     "type": "number",
+     "value": 12000,
+     "display": "12,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J12",
+     "type": "number",
+     "value": 12000,
+     "display": "12,000",
+     "number_format": "#,##0",
+     "formula": "=H12*I12",
+     "refs": [
+      "御見積書!H12",
+      "御見積書!I12"
+     ]
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "天井クレーン点検（走行・巻上）",
+     "display": "天井クレーン点検（走行・巻上）",
+     "merged": "B13:B14"
+    },
+    {
+     "addr": "C13",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 6500,
+     "display": "6,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F13",
+     "type": "number",
+     "value": 52000,
+     "display": "52,000",
+     "number_format": "#,##0",
+     "formula": "=C13*D13*E13",
+     "refs": [
+      "御見積書!C13",
+      "御見積書!D13",
+      "御見積書!E13"
+     ]
+    },
+    {
+     "addr": "G13",
+     "type": "text",
+     "value": "ワイヤーロープ給油剤",
+     "display": "ワイヤーロープ給油剤"
+    },
+    {
+     "addr": "H13",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "I13",
+     "type": "number",
+     "value": 2400,
+     "display": "2,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J13",
+     "type": "number",
+     "value": 4800,
+     "display": "4,800",
+     "number_format": "#,##0",
+     "formula": "=H13*I13",
+     "refs": [
+      "御見積書!H13",
+      "御見積書!I13"
+     ]
+    },
+    {
+     "addr": "C14",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 6500,
+     "display": "6,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 39000,
+     "display": "39,000",
+     "number_format": "#,##0",
+     "formula": "=C14*D14*E14",
+     "refs": [
+      "御見積書!C14",
+      "御見積書!D14",
+      "御見積書!E14"
+     ]
+    },
+    {
+     "addr": "G14",
+     "type": "text",
+     "value": "制御用リレー",
+     "display": "制御用リレー"
+    },
+    {
+     "addr": "H14",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "I14",
+     "type": "number",
+     "value": 4600,
+     "display": "4,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "J14",
+     "type": "number",
+     "value": 13800,
+     "display": "13,800",
+     "number_format": "#,##0",
+     "formula": "=H14*I14",
+     "refs": [
+      "御見積書!H14",
+      "御見積書!I14"
+     ]
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "制御盤絶縁測定",
+     "display": "制御盤絶縁測定"
+    },
+    {
+     "addr": "C15",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D15",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "E15",
+     "type": "number",
+     "value": 7000,
+     "display": "7,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F15",
+     "type": "number",
+     "value": 14000,
+     "display": "14,000",
+     "number_format": "#,##0",
+     "formula": "=C15*D15*E15",
+     "refs": [
+      "御見積書!C15",
+      "御見積書!D15",
+      "御見積書!E15"
+     ]
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "試運転・報告書作成",
+     "display": "試運転・報告書作成"
+    },
+    {
+     "addr": "C16",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D16",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "E16",
+     "type": "number",
+     "value": 5500,
+     "display": "5,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F16",
+     "type": "number",
+     "value": 22000,
+     "display": "22,000",
+     "number_format": "#,##0",
+     "formula": "=C16*D16*E16",
+     "refs": [
+      "御見積書!C16",
+      "御見積書!D16",
+      "御見積書!E16"
+     ]
+    },
+    {
+     "addr": "B18",
+     "type": "text",
+     "value": "小計",
+     "display": "小計",
+     "merged": "B18:E18"
+    },
+    {
+     "addr": "F18",
+     "type": "number",
+     "value": 277000,
+     "display": "277,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(F10:F17)",
+     "refs": [
+      "御見積書!F10:F17"
+     ]
+    },
+    {
+     "addr": "G18",
+     "type": "text",
+     "value": "小計",
+     "display": "小計",
+     "merged": "G18:I18"
+    },
+    {
+     "addr": "J18",
+     "type": "number",
+     "value": 60400,
+     "display": "60,400",
+     "number_format": "#,##0",
+     "formula": "=SUM(J10:J17)",
+     "refs": [
+      "御見積書!J10:J17"
+     ]
+    },
+    {
+     "addr": "B19",
+     "type": "text",
+     "value": "消費税（10%）",
+     "display": "消費税（10%）",
+     "merged": "B19:E19"
+    },
+    {
+     "addr": "F19",
+     "type": "number",
+     "value": 27700,
+     "display": "27,700",
+     "number_format": "#,##0",
+     "formula": "=ROUNDDOWN(F18*0.1,0)",
+     "refs": [
+      "御見積書!F18"
+     ]
+    },
+    {
+     "addr": "G19",
+     "type": "text",
+     "value": "消費税（10%）",
+     "display": "消費税（10%）",
+     "merged": "G19:I19"
+    },
+    {
+     "addr": "J19",
+     "type": "number",
+     "value": 6040,
+     "display": "6,040",
+     "number_format": "#,##0",
+     "formula": "=ROUNDDOWN(J18*0.1,0)",
+     "refs": [
+      "御見積書!J18"
+     ]
+    },
+    {
+     "addr": "B20",
+     "type": "text",
+     "value": "合計（税込）",
+     "display": "合計（税込）",
+     "merged": "B20:E20"
+    },
+    {
+     "addr": "F20",
+     "type": "number",
+     "value": 304700,
+     "display": "¥304,700",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=F18+F19",
+     "refs": [
+      "御見積書!F18",
+      "御見積書!F19"
+     ]
+    },
+    {
+     "addr": "G20",
+     "type": "text",
+     "value": "合計（税込）",
+     "display": "合計（税込）",
+     "merged": "G20:I20"
+    },
+    {
+     "addr": "J20",
+     "type": "number",
+     "value": 66440,
+     "display": "¥66,440",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=J18+J19",
+     "refs": [
+      "御見積書!J18",
+      "御見積書!J19"
+     ]
+    },
+    {
+     "addr": "B23",
+     "type": "text",
+     "value": "【作業条件】\n1. 作業は工場の計画停止日（土曜）に実施します。\n2. 部品の追加交換が必要な場合は事前にご相談します。\n3. 高所作業車が必要な場合は別途お見積りします。",
+     "display": "【作業条件】\n1. 作業は工場の計画停止日（土曜）に実施します。\n2. 部品の追加交換が必要な場合は事前にご相談します。\n3. 高所作業車が必要な場合は別途お見積りします。",
+     "merged": "B23:J27"
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": "8:9",
+    "header": {
+     "code": "&R見積番号 MT-2025-0412",
+     "text": "phải: 見積番号 MT-2025-0412"
+    },
+    "footer": {
+     "code": "&C&P / &N",
+     "text": "giữa: trang / tổng số trang"
+    },
+    "row_breaks_after": [
+     20
+    ]
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "御見積書",
+   "range": "B8:F20",
+   "header_rows": 2,
+   "columns": [
+    "作業内容",
+    "人数",
+    "時間",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 7,
+   "title": "作業費",
+   "route": "JSON",
+   "note": "sát cạnh T2 (F|G không có cột trống); B13:B14 gộp: 1 hạng mục 2 dòng tiền; dòng 18–20 là tổng"
+  },
+  {
+   "id": "T2",
+   "sheet": "御見積書",
+   "range": "G8:J20",
+   "header_rows": 2,
+   "columns": [
+    "部品名",
+    "数量",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 5,
+   "title": "部品費",
+   "route": "JSON",
+   "note": "sát cạnh T1; dòng 15–17 trống; dòng 18–20 là tổng"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "御見積書",
+   "range": "B6:F6",
+   "kind": "summary_box",
+   "route": "JSON",
+   "note": "= F20 + J20, không cộng thêm"
+  },
+  {
+   "sheet": "御見積書",
+   "range": "B23:J27",
+   "kind": "conditions",
+   "route": "RAG",
+   "note": "điều kiện; nằm ở trang 2 do ngắt trang sau dòng 20"
+  }
+ ],
+ "relations": [
+  {
+   "target": "御見積書!F18",
+   "meaning": "作業費 小計",
+   "formula": "=SUM(F10:F17)",
+   "sources": [
+    "御見積書!F10:F17"
+   ]
+  },
+  {
+   "target": "御見積書!J18",
+   "meaning": "部品費 小計",
+   "formula": "=SUM(J10:J17)",
+   "sources": [
+    "御見積書!J10:J17"
+   ]
+  },
+  {
+   "target": "御見積書!F19",
+   "meaning": "作業費 消費税（10%）",
+   "formula": "=ROUNDDOWN(F18*0.1,0)",
+   "sources": [
+    "御見積書!F18"
+   ]
+  },
+  {
+   "target": "御見積書!J19",
+   "meaning": "部品費 消費税（10%）",
+   "formula": "=ROUNDDOWN(J18*0.1,0)",
+   "sources": [
+    "御見積書!J18"
+   ]
+  },
+  {
+   "target": "御見積書!F20",
+   "meaning": "作業費 合計（税込）",
+   "formula": "=F18+F19",
+   "sources": [
+    "御見積書!F18",
+    "御見積書!F19"
+   ]
+  },
+  {
+   "target": "御見積書!J20",
+   "meaning": "部品費 合計（税込）",
+   "formula": "=J18+J19",
+   "sources": [
+    "御見積書!J18",
+    "御見積書!J19"
+   ]
+  },
+  {
+   "target": "御見積書!E6",
+   "meaning": "御見積金額 = 作業費合計 + 部品費合計",
+   "formula": "=F20+J20",
+   "sources": [
+    "御見積書!F20",
+    "御見積書!J20"
+   ]
+  }
+ ]
+}

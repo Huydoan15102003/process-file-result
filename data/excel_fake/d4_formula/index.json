@@ -1,0 +1,399 @@
+{
+ "levels": {
+  "1": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+  "2": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+  "3": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+  "4": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi"
+ },
+ "routes": {
+  "DB": "Database (dữ liệu có cấu trúc)",
+  "RAG": "RAG (văn bản tra cứu)",
+  "Rules": "Rules (điều kiện / cách tính)",
+  "JSON": "Structured JSON (tài liệu: báo giá, hoá đơn)",
+  "ignore": "Không đưa vào (bản cũ, bảng phụ, dữ liệu nội bộ cần gắn cờ)"
+ },
+ "plan_days": {
+  "D4": "D4: đọc công thức, kiểm giá trị lưu so với tính lại (tất định)",
+  "D5": "D5: quan hệ giữa các ô / bảng (ô tổng ← nguồn, chuỗi phụ thuộc, bảng tra cứu)"
+ },
+ "files": [
+  {
+   "file": "A1_団体傷害保険_保険料のご案内.xlsx",
+   "group": "Knowledge/Text",
+   "level": 2,
+   "title": "団体傷害保険 保険料のご案内",
+   "route": "RAG (văn bản) + Rules (cách tính, bảng hệ số)",
+   "plan_days": [
+    "D4"
+   ],
+   "sheets": 2,
+   "cells": 50,
+   "formulas": 12,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 12,
+   "max_dependency_depth": 2,
+   "external_links": 0,
+   "features": [
+    "công thức trả về chữ (câu văn ghép bằng &/TEXT)",
+    "named constant (=0.02)",
+    "named range",
+    "sheet ẩn chứa tham số",
+    "IFERROR che lỗi #N/A",
+    "công thức trả về bool",
+    "chữ so với số trong phép so sánh (\"要確認\">500000 = TRUE)"
+   ]
+  },
+  {
+   "file": "A2_低圧電力需給約款_料金編.xlsx",
+   "group": "Knowledge/Text",
+   "level": 4,
+   "title": "低圧電力需給約款 料金編（抜粋）",
+   "route": "RAG (điều khoản) + Rules (ví dụ tính)",
+   "plan_days": [
+    "D4",
+    "D5"
+   ],
+   "sheets": 2,
+   "cells": 23,
+   "formulas": 10,
+   "stale": 0,
+   "volatile": 3,
+   "relations": 10,
+   "max_dependency_depth": 2,
+   "external_links": 1,
+   "features": [
+    "liên kết ngoài thật (xl/externalLinks), file nguồn vắng mặt",
+    "công thức trả về chữ lấy số từ file khác",
+    "TODAY() / NOW() giá trị lưu từ ngày cố định",
+    "IF(TODAY()>=…) đổi kết quả khi tính lại",
+    "named range ở sheet ẩn",
+    "ô gộp chứa công thức",
+    "chuỗi phụ thuộc file ngoài → ví dụ tính → tổng"
+   ]
+  },
+  {
+   "file": "B1_送風機_部品構成表.xlsx",
+   "group": "Structured",
+   "level": 1,
+   "title": "小型送風機 部品構成表（BOM）",
+   "route": "DB",
+   "plan_days": [
+    "D4"
+   ],
+   "sheets": 1,
+   "cells": 126,
+   "formulas": 40,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 40,
+   "max_dependency_depth": 2,
+   "external_links": 0,
+   "features": [
+    "1 sheet, 1 bảng từ A1",
+    "shared formula (<f t=\"shared\">)",
+    "tham chiếu tuyệt đối / tương đối trộn",
+    "%"
+   ]
+  },
+  {
+   "file": "B2_給与計算一覧_2026年6月.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "給与計算一覧（2026年6月分）",
+   "route": "DB",
+   "plan_days": [
+    "D4",
+    "D5"
+   ],
+   "sheets": 2,
+   "cells": 132,
+   "formulas": 66,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 67,
+   "max_dependency_depth": 4,
+   "external_links": 0,
+   "features": [
+    "bảng tra cứu → bảng giao dịch (VLOOKUP)",
+    "IFERROR che #N/A",
+    "CHOOSE",
+    "công thức trả về bool",
+    "công thức trả về chữ",
+    "shared formula",
+    "tham chiếu trộn ($A4)",
+    "số gõ đè lên cột công thức (formula inconsistency)",
+    "header ở dòng 3"
+   ]
+  },
+  {
+   "file": "B3_電力使用量_上期集計.xlsx",
+   "group": "Structured",
+   "level": 3,
+   "title": "拠点別 電力使用量（2026年度上期）",
+   "route": "DB (số theo tháng) + Rules (đơn giá)",
+   "plan_days": [
+    "D4",
+    "D5"
+   ],
+   "sheets": 8,
+   "cells": 128,
+   "formulas": 41,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 41,
+   "max_dependency_depth": 4,
+   "external_links": 0,
+   "features": [
+    "tham chiếu 3-D SUM('4月:9月'!B3)",
+    "INDIRECT (tên sheet ở ô)",
+    "tên cấp sheet và cấp workbook trùng tên",
+    "named range",
+    "chuỗi phụ thuộc ≥3 tầng qua nhiều sheet",
+    "nhiều sheet cùng bố cục",
+    "data validation"
+   ]
+  },
+  {
+   "file": "B4_保険契約台帳_集計.xlsx",
+   "group": "Structured",
+   "level": 4,
+   "title": "損害保険 契約台帳と集計",
+   "route": "DB (sổ hợp đồng) + Rules (cách tổng hợp)",
+   "plan_days": [
+    "D4"
+   ],
+   "sheets": 2,
+   "cells": 115,
+   "formulas": 10,
+   "stale": 4,
+   "volatile": 0,
+   "relations": 10,
+   "max_dependency_depth": 2,
+   "external_links": 0,
+   "features": [
+    "mảng động UNIQUE / FILTER / SORT (spill)",
+    "LET",
+    "OFFSET trong tên (dynamic named range)",
+    "named formula",
+    "giá trị lưu cũ (stale, calcMode=manual)",
+    "SUMIF / SUMIFS / COUNTIF"
+   ]
+  },
+  {
+   "file": "C1_工事出来高請求書_第3回.xlsx",
+   "group": "Semi-structured",
+   "level": 1,
+   "title": "出来高請求書（第3回）",
+   "route": "JSON",
+   "plan_days": [
+    "D5"
+   ],
+   "sheets": 1,
+   "cells": 66,
+   "formulas": 13,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 14,
+   "max_dependency_depth": 5,
+   "external_links": 0,
+   "features": [
+    "khối thông tin đầu (nhãn: giá trị)",
+    "SUMIF tiểu kế theo 区分",
+    "dòng điều chỉnh gõ tay",
+    "tổng ≠ cộng tiểu kế (do điều chỉnh)",
+    "một tổng được tham chiếu ở nhiều nơi",
+    "thuế 10%"
+   ]
+  },
+  {
+   "file": "C2s_電力料金単価表.xlsx",
+   "group": "Structured",
+   "level": 1,
+   "title": "電力料金単価表（C2 の参照先）",
+   "route": "DB",
+   "plan_days": [
+    "D4"
+   ],
+   "sheets": 1,
+   "cells": 18,
+   "formulas": 0,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 0,
+   "max_dependency_depth": 0,
+   "external_links": 0,
+   "features": [
+    "nguồn của liên kết ngoài",
+    "1 bảng từ A1",
+    "số 2 chữ số thập phân"
+   ]
+  },
+  {
+   "file": "C2_電気料金請求書_2026年4月分.xlsx",
+   "group": "Semi-structured",
+   "level": 2,
+   "title": "電気料金請求書（2026年4月分）",
+   "route": "JSON",
+   "plan_days": [
+    "D4"
+   ],
+   "sheets": 2,
+   "cells": 55,
+   "formulas": 20,
+   "stale": 0,
+   "volatile": 2,
+   "relations": 20,
+   "max_dependency_depth": 6,
+   "external_links": 1,
+   "features": [
+    "liên kết ngoài thật (file nguồn có trong bộ, đã đổi giá)",
+    "TODAY() lưu ngày cố định",
+    "ngày phụ thuộc TODAY()",
+    "tham chiếu trộn tuyệt đối / tương đối ($C2, $B2)",
+    "công thức khác sheet",
+    "ROUNDDOWN",
+    "thuế 10%"
+   ]
+  },
+  {
+   "file": "C3_団体所得補償保険_見積書.xlsx",
+   "group": "Semi-structured",
+   "level": 3,
+   "title": "団体所得補償保険 見積書",
+   "route": "JSON",
+   "plan_days": [
+    "D4"
+   ],
+   "sheets": 1,
+   "cells": 39,
+   "formulas": 7,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 7,
+   "max_dependency_depth": 6,
+   "external_links": 0,
+   "features": [
+    "header 2 cấp",
+    "ô gộp",
+    "CHOOSE",
+    "named constant (=0.05)",
+    "named formula",
+    "IFERROR che #DIV/0!",
+    "data validation",
+    "đoạn ghi chú gộp"
+   ]
+  },
+  {
+   "file": "C4_工事原価管理表_東町公民館.xlsx",
+   "group": "Semi-structured",
+   "level": 4,
+   "title": "工事原価管理表（東町公民館改修工事）",
+   "route": "JSON + Rules",
+   "plan_days": [
+    "D4",
+    "D5"
+   ],
+   "sheets": 4,
+   "cells": 125,
+   "formulas": 32,
+   "stale": 12,
+   "volatile": 0,
+   "relations": 32,
+   "max_dependency_depth": 8,
+   "external_links": 0,
+   "features": [
+    "INDIRECT (tên sheet ở ô)",
+    "tham chiếu vòng + tính lặp (iterate)",
+    "giá trị lưu cũ (stale, calcMode=manual)",
+    "shared formula",
+    "chuỗi phụ thuộc ≥3 tầng qua nhiều sheet",
+    "ô gộp",
+    "comment"
+   ]
+  },
+  {
+   "file": "D1_部門別予算実績_2026年度上期.xlsx",
+   "group": "Mixed",
+   "level": 1,
+   "title": "部門別 予算実績表（2026年度上期）",
+   "route": "DB (bảng) + RAG (ghi chú)",
+   "plan_days": [
+    "D5"
+   ],
+   "sheets": 1,
+   "cells": 44,
+   "formulas": 0,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 15,
+   "max_dependency_depth": 0,
+   "external_links": 0,
+   "features": [
+    "quan hệ không có công thức (chỉ qua nhãn / ghi chú)",
+    "dòng tổng gõ tay",
+    "tổng gõ tay lệch với cộng dòng",
+    "bảng + ghi chú trong 1 sheet",
+    "%"
+   ]
+  },
+  {
+   "file": "D3_販管費_予算実績ダッシュボード_Q1.xlsx",
+   "group": "Mixed",
+   "level": 3,
+   "title": "販管費 予算実績ダッシュボード（第1四半期）",
+   "route": "DB (giao dịch, ngân sách) + Rules (cách tổng hợp) + RAG (nhận xét)",
+   "plan_days": [
+    "D4",
+    "D5"
+   ],
+   "sheets": 7,
+   "cells": 244,
+   "formulas": 101,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 102,
+   "max_dependency_depth": 5,
+   "external_links": 0,
+   "features": [
+    "chuỗi phụ thuộc ≥3 tầng qua nhiều sheet",
+    "tham chiếu 3-D",
+    "OFFSET + COUNT (tháng mới nhất)",
+    "bảng tra cứu → bảng giao dịch (VLOOKUP)",
+    "SUMIFS khác sheet",
+    "một tổng được tham chiếu ở nhiều nơi",
+    "công thức trả về chữ",
+    "shared formula",
+    "đoạn văn gộp"
+   ]
+  },
+  {
+   "file": "D4_製品原価計算ブック.xlsx",
+   "group": "Mixed",
+   "level": 4,
+   "title": "製品原価計算ブック",
+   "route": "DB (đơn giá, BOM) + Rules (cách tính) + RAG (quy tắc chữ)",
+   "plan_days": [
+    "D4",
+    "D5"
+   ],
+   "sheets": 4,
+   "cells": 114,
+   "formulas": 16,
+   "stale": 0,
+   "volatile": 0,
+   "relations": 16,
+   "max_dependency_depth": 7,
+   "external_links": 0,
+   "features": [
+    "mảng động FILTER / SORT (spill nhiều cột)",
+    "LET",
+    "LAMBDA (LibreOffice không hỗ trợ)",
+    "bảng tra cứu → bảng giao dịch (VLOOKUP)",
+    "công thức tham chiếu ô trong vùng spill",
+    "data validation",
+    "quy tắc vừa ở dạng chữ vừa ở công thức"
+   ]
+  }
+ ]
+}

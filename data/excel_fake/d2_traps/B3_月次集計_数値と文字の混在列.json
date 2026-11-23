@@ -1,0 +1,414 @@
+{
+ "file": "B3_月次集計_数値と文字の混在列.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "月次集計（入力ゆれのある列）",
+ "description": "Bảng tổng hợp tháng (giả) có cột trộn: số thật, số gõ dạng chữ ('1200', '1,200', '００１'), chữ ('要確認', 'TRUE', 'はい'), bool thật, ô trống; cột ngày có ngày thật, ngày dạng chữ và ô trống; cột toàn số nguyên có ô trống.",
+ "route": "DB",
+ "features": [
+  "cột trộn số / chữ",
+  "số gõ dạng chữ",
+  "chữ toàn góc số",
+  "bool thật vs chữ 'TRUE'",
+  "cột ngày trộn chữ",
+  "cột số nguyên có ô trống"
+ ],
+ "tool_notes": [],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "集計",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "確認フラグ",
+     "display": "確認フラグ"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "受付日",
+     "display": "受付日"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "件数",
+     "display": "件数"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "拠点01",
+     "display": "拠点01"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 120,
+     "display": "120",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C2",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "D2",
+     "type": "date",
+     "value": "2025-04-01",
+     "display": "2025/04/01",
+     "serial": 45748,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "拠点02",
+     "display": "拠点02"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "要確認",
+     "display": "要確認"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "TRUE",
+     "display": "TRUE"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "2025/04/02",
+     "display": "2025/04/02"
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "拠点03",
+     "display": "拠点03"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 80,
+     "display": "80",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "D4",
+     "type": "date",
+     "value": "2025-04-03",
+     "display": "2025/04/03",
+     "serial": 45750,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "E4",
+     "type": "empty",
+     "value": null,
+     "display": "",
+     "means": "ô trống thật"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "拠点04",
+     "display": "拠点04"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "1200",
+     "display": "1200"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "はい",
+     "display": "はい"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "令和7年4月4日",
+     "display": "令和7年4月4日"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 7,
+     "display": "7"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "拠点05",
+     "display": "拠点05"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "1,200",
+     "display": "1,200"
+    },
+    {
+     "addr": "C6",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "D6",
+     "type": "empty",
+     "value": null,
+     "display": "",
+     "means": "ô trống thật"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "拠点06",
+     "display": "拠点06"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 95,
+     "display": "95",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "empty",
+     "value": null,
+     "display": "",
+     "means": "ô trống thật"
+    },
+    {
+     "addr": "D7",
+     "type": "date",
+     "value": "2025-04-06",
+     "display": "2025/04/06",
+     "serial": 45753,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "拠点07",
+     "display": "拠点07"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "００１",
+     "display": "００１"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "FALSE",
+     "display": "FALSE"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "未定",
+     "display": "未定"
+    },
+    {
+     "addr": "E8",
+     "type": "empty",
+     "value": null,
+     "display": "",
+     "means": "ô trống thật"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "拠点08",
+     "display": "拠点08"
+    },
+    {
+     "addr": "B9",
+     "type": "empty",
+     "value": null,
+     "display": "",
+     "means": "ô trống thật"
+    },
+    {
+     "addr": "C9",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE"
+    },
+    {
+     "addr": "D9",
+     "type": "date",
+     "value": "2025-04-08",
+     "display": "2025/04/08",
+     "serial": 45755,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "拠点09",
+     "display": "拠点09"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 60,
+     "display": "60",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "いいえ",
+     "display": "いいえ"
+    },
+    {
+     "addr": "D10",
+     "type": "date",
+     "value": "2025-04-09",
+     "display": "2025/04/09",
+     "serial": 45756,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "拠点10",
+     "display": "拠点10"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 75,
+     "display": "75",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C11",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "4/10",
+     "display": "4/10"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "集計",
+   "range": "A1:E11",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "数量",
+    "確認フラグ",
+    "受付日",
+    "件数"
+   ],
+   "data_rows": 10,
+   "title": "月次集計",
+   "route": "DB",
+   "note": "B trộn số / chữ ('1200' và '1,200' là CHỮ, '００１' là chữ toàn góc); C trộn bool thật và chữ; D trộn ngày thật và chữ; E toàn số nguyên có 2 ô trống (pandas đổi cột thành số thực)"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": null
+}

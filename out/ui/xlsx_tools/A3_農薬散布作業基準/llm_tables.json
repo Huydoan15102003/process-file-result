@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "raw_reply": "{\"tables\":[{\"sheet\":\"散布作業基準\",\"range\":\"A1:F17\"}]}",
+ "tables_found_complete": 1,
+ "tables_clean": 1,
+ "tables_expected": 1,
+ "flags": {
+  "uncovered_cells": 0,
+  "overlap_cells": 0
+ },
+ "seconds": 28.6
+}

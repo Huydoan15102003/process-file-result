@@ -1,0 +1,698 @@
+{
+ "file": "A3_グループホーム運営規程.xlsx",
+ "group": "Knowledge/Text",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "グループホーム 運営規程",
+ "description": "Quy chế vận hành nhà dưỡng lão nhóm (giả): sheet 規程 bị khoá (protected), sheet 改定履歴 có header 2 tầng gộp ô, ngày quanh lúc đổi niên hiệu (平成31年4月30日 / 令和元年5月1日) ở 4 cách hiển thị (元年, 1年, R1.5.1, yyyy/mm/dd) và dạng chữ; workbook khoá cấu trúc.",
+ "route": "RAG",
+ "features": [
+  "sheet bị khoá (có mật khẩu)",
+  "workbook khoá cấu trúc",
+  "ô gộp",
+  "header 2 tầng",
+  "ngày đổi niên hiệu",
+  "định dạng 元年 (x-gannen)",
+  "和暦 ggge / ge.m.d",
+  "ngày dạng chữ",
+  "comment",
+  "①②"
+ ],
+ "tool_notes": [
+  "Sheet 規程 bị khoá và workbook khoá cấu trúc: cả 3 công cụ vẫn đọc mọi ô, không cần mật khẩu (khoá chỉ chặn sửa). openpyxl thấy ws.protection.sheet=True và wb.security.lockStructure=True (mật khẩu lưu dạng hash 4 ký tự hex, vd 'BFA6'); pandas / python-calamine không báo khoá.",
+  "Ngày ở [$-ja-JP-x-gannen]ggge, [$-411]ggge, [$-411]ge.m.d: openpyxl và pandas trả datetime, python-calamine trả date — đúng ngày, nhưng chữ hiển thị (令和元年5月1日 / 令和1年5月1日 / R1.5.1) mất; muốn trả lời theo 和暦 phải tự đổi niên hiệu (ranh giới 2019-05-01; 平成31年4月30日 là ngày cuối của 平成).",
+  "LibreOffice 26.2 không hiểu [$-ja-JP-x-gannen]: hiện số seri (43585, 43586 …) thay cho 平成31年4月30日 / 令和元年5月1日 → công cụ chuyển qua LibreOffice (PDF / CSV) sẽ ra số. Định dạng [$-411]ggge thì LibreOffice hiện đúng 令和1年5月1日.",
+  "Cột E 文書上の表記 là chữ ('令和元年5月1日', 'R2.1.6' …): mọi công cụ trả str.",
+  "Cột 版 là CHỮ '1.0', '2.0': openpyxl / python-calamine trả str, nhưng pandas (cả 2 engine) đổi cả cột thành float64 (2.0, 1.1) → mất dạng chữ gốc.",
+  "Header 2 tầng gộp ô: pandas header=[0,1] tạo MultiIndex có 'Unnamed: 2_level_1'; python-calamine merged_cell_ranges trả ((0,0),(0,1)) …; openpyxl merged_cells.ranges. Comment A5 chỉ openpyxl đọc được."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "規程",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:C1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "グループホーム こもれび荘 運営規程（架空）",
+     "display": "グループホーム こもれび荘 運営規程（架空）",
+     "merged": "A1:C1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "条",
+     "display": "条"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "見出し",
+     "display": "見出し"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "本文",
+     "display": "本文"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "第1条",
+     "display": "第1条"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "目的",
+     "display": "目的"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "この規程は、グループホーム こもれび荘（以下「事業所」という。）の運営に関する事項を定める。",
+     "display": "この規程は、グループホーム こもれび荘（以下「事業所」という。）の運営に関する事項を定める。"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "第2条",
+     "display": "第2条"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "定員",
+     "display": "定員"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "事業所の定員は、①ユニット1：9名、②ユニット2：9名の計18名とする。",
+     "display": "事業所の定員は、①ユニット1：9名、②ユニット2：9名の計18名とする。"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "第3条",
+     "display": "第3条"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "職員",
+     "display": "職員"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "管理者1名、計画作成担当者1名、介護職員を置く。夜間は各ユニット1名以上を配置する。",
+     "display": "管理者1名、計画作成担当者1名、介護職員を置く。夜間は各ユニット1名以上を配置する。"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "第4条",
+     "display": "第4条"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "利用料",
+     "display": "利用料"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "利用料は別表のとおりとし、①家賃、②食費、③光熱水費、④日用品費に分けて請求する。",
+     "display": "利用料は別表のとおりとし、①家賃、②食費、③光熱水費、④日用品費に分けて請求する。"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "第5条",
+     "display": "第5条"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "面会",
+     "display": "面会"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "面会時間は9:00～19:00とする。感染症流行期は事前予約制とする。",
+     "display": "面会時間は9:00～19:00とする。感染症流行期は事前予約制とする。"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "第6条",
+     "display": "第6条"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "非常災害対策",
+     "display": "非常災害対策"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "年2回以上、夜間を想定した避難訓練を行う。",
+     "display": "年2回以上、夜間を想定した避難訓練を行う。"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "附則",
+     "display": "附則"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "施行日",
+     "display": "施行日"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "この規程は、令和元年5月1日から施行する。平成29年4月1日制定の規程は廃止する。",
+     "display": "この規程は、令和元年5月1日から施行する。平成29年4月1日制定の規程は廃止する。"
+    }
+   ],
+   "protection": {
+    "sheet": true,
+    "password": "komorebi-2025",
+    "note": "mật khẩu do bộ sinh đặt, ghi ra để kiểm; không cần đoán"
+   },
+   "used_range": null
+  },
+  {
+   "name": "改定履歴",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:B1",
+    "C1:C2",
+    "D1:D2",
+    "E1:E2",
+    "F1:G1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "A5",
+     "text": "改元前日の改定。様式の元号欄は「平成」のまま。"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "改定日",
+     "display": "改定日",
+     "merged": "A1:B1"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "版",
+     "display": "版",
+     "merged": "C1:C2"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "改定内容",
+     "display": "改定内容",
+     "merged": "D1:D2"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "文書上の表記",
+     "display": "文書上の表記",
+     "merged": "E1:E2"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "和暦（別書式）",
+     "display": "和暦（別書式）",
+     "merged": "F1:G1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "和暦",
+     "display": "和暦"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "西暦",
+     "display": "西暦"
+    },
+    {
+     "addr": "F2",
+     "type": "text",
+     "value": "ggge年",
+     "display": "ggge年"
+    },
+    {
+     "addr": "G2",
+     "type": "text",
+     "value": "ge.m.d",
+     "display": "ge.m.d"
+    },
+    {
+     "addr": "A3",
+     "type": "date",
+     "value": "2017-04-01",
+     "display": "平成29年4月1日",
+     "serial": 42826,
+     "number_format": "[$-ja-JP-x-gannen]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "B3",
+     "type": "date",
+     "value": "2017-04-01",
+     "display": "2017/04/01",
+     "serial": 42826,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "1.0",
+     "display": "1.0"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "制定",
+     "display": "制定"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "平成29年4月1日",
+     "display": "平成29年4月1日",
+     "means": "2017-04-01"
+    },
+    {
+     "addr": "F3",
+     "type": "date",
+     "value": "2017-04-01",
+     "display": "平成29年4月1日",
+     "serial": 42826,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G3",
+     "type": "date",
+     "value": "2017-04-01",
+     "display": "H29.4.1",
+     "serial": 42826,
+     "number_format": "[$-411]ge.m.d"
+    },
+    {
+     "addr": "A4",
+     "type": "date",
+     "value": "2019-04-01",
+     "display": "平成31年4月1日",
+     "serial": 43556,
+     "number_format": "[$-ja-JP-x-gannen]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "B4",
+     "type": "date",
+     "value": "2019-04-01",
+     "display": "2019/04/01",
+     "serial": 43556,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "1.1",
+     "display": "1.1"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "利用料の改定",
+     "display": "利用料の改定"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "平成31年4月1日",
+     "display": "平成31年4月1日",
+     "means": "2019-04-01"
+    },
+    {
+     "addr": "F4",
+     "type": "date",
+     "value": "2019-04-01",
+     "display": "平成31年4月1日",
+     "serial": 43556,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G4",
+     "type": "date",
+     "value": "2019-04-01",
+     "display": "H31.4.1",
+     "serial": 43556,
+     "number_format": "[$-411]ge.m.d"
+    },
+    {
+     "addr": "A5",
+     "type": "date",
+     "value": "2019-04-30",
+     "display": "平成31年4月30日",
+     "serial": 43585,
+     "number_format": "[$-ja-JP-x-gannen]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "B5",
+     "type": "date",
+     "value": "2019-04-30",
+     "display": "2019/04/30",
+     "serial": 43585,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "1.2",
+     "display": "1.2"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "元号変更前の最終改定（様式の年号欄を修正）",
+     "display": "元号変更前の最終改定（様式の年号欄を修正）"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "平成31年4月30日",
+     "display": "平成31年4月30日",
+     "means": "2019-04-30"
+    },
+    {
+     "addr": "F5",
+     "type": "date",
+     "value": "2019-04-30",
+     "display": "平成31年4月30日",
+     "serial": 43585,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G5",
+     "type": "date",
+     "value": "2019-04-30",
+     "display": "H31.4.30",
+     "serial": 43585,
+     "number_format": "[$-411]ge.m.d"
+    },
+    {
+     "addr": "A6",
+     "type": "date",
+     "value": "2019-05-01",
+     "display": "令和元年5月1日",
+     "serial": 43586,
+     "number_format": "[$-ja-JP-x-gannen]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "B6",
+     "type": "date",
+     "value": "2019-05-01",
+     "display": "2019/05/01",
+     "serial": 43586,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "2.0",
+     "display": "2.0"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "元号変更に伴う全面改定",
+     "display": "元号変更に伴う全面改定"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "令和元年5月1日",
+     "display": "令和元年5月1日",
+     "means": "2019-05-01"
+    },
+    {
+     "addr": "F6",
+     "type": "date",
+     "value": "2019-05-01",
+     "display": "令和1年5月1日",
+     "serial": 43586,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G6",
+     "type": "date",
+     "value": "2019-05-01",
+     "display": "R1.5.1",
+     "serial": 43586,
+     "number_format": "[$-411]ge.m.d"
+    },
+    {
+     "addr": "A7",
+     "type": "date",
+     "value": "2019-10-01",
+     "display": "令和元年10月1日",
+     "serial": 43739,
+     "number_format": "[$-ja-JP-x-gannen]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "B7",
+     "type": "date",
+     "value": "2019-10-01",
+     "display": "2019/10/01",
+     "serial": 43739,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "2.1",
+     "display": "2.1"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "消費税率変更に伴う利用料の改定",
+     "display": "消費税率変更に伴う利用料の改定"
+    },
+    {
+     "addr": "E7",
+     "type": "text",
+     "value": "令和元年10月1日",
+     "display": "令和元年10月1日",
+     "means": "2019-10-01"
+    },
+    {
+     "addr": "F7",
+     "type": "date",
+     "value": "2019-10-01",
+     "display": "令和1年10月1日",
+     "serial": 43739,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G7",
+     "type": "date",
+     "value": "2019-10-01",
+     "display": "R1.10.1",
+     "serial": 43739,
+     "number_format": "[$-411]ge.m.d"
+    },
+    {
+     "addr": "A8",
+     "type": "date",
+     "value": "2020-01-06",
+     "display": "令和2年1月6日",
+     "serial": 43836,
+     "number_format": "[$-ja-JP-x-gannen]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "B8",
+     "type": "date",
+     "value": "2020-01-06",
+     "display": "2020/01/06",
+     "serial": 43836,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "2.2",
+     "display": "2.2"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "面会時間の変更",
+     "display": "面会時間の変更"
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "R2.1.6",
+     "display": "R2.1.6",
+     "means": "2020-01-06"
+    },
+    {
+     "addr": "F8",
+     "type": "date",
+     "value": "2020-01-06",
+     "display": "令和2年1月6日",
+     "serial": 43836,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G8",
+     "type": "date",
+     "value": "2020-01-06",
+     "display": "R2.1.6",
+     "serial": 43836,
+     "number_format": "[$-411]ge.m.d"
+    },
+    {
+     "addr": "A9",
+     "type": "date",
+     "value": "2025-04-01",
+     "display": "令和7年4月1日",
+     "serial": 45748,
+     "number_format": "[$-ja-JP-x-gannen]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "B9",
+     "type": "date",
+     "value": "2025-04-01",
+     "display": "2025/04/01",
+     "serial": 45748,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "3.0",
+     "display": "3.0"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "定員・職員配置の見直し",
+     "display": "定員・職員配置の見直し"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "令和7年4月1日",
+     "display": "令和7年4月1日",
+     "means": "2025-04-01"
+    },
+    {
+     "addr": "F9",
+     "type": "date",
+     "value": "2025-04-01",
+     "display": "令和7年4月1日",
+     "serial": 45748,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G9",
+     "type": "date",
+     "value": "2025-04-01",
+     "display": "R7.4.1",
+     "serial": 45748,
+     "number_format": "[$-411]ge.m.d"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "規程",
+   "range": "A3:C10",
+   "header_rows": 1,
+   "columns": [
+    "条",
+    "見出し",
+    "本文"
+   ],
+   "data_rows": 7,
+   "title": "運営規程",
+   "route": "RAG",
+   "note": ""
+  },
+  {
+   "id": "T2",
+   "sheet": "改定履歴",
+   "range": "A1:G9",
+   "header_rows": 2,
+   "columns": [
+    "改定日/和暦",
+    "改定日/西暦",
+    "版",
+    "改定内容",
+    "文書上の表記",
+    "和暦（別書式）/ggge年",
+    "和暦（別書式）/ge.m.d"
+   ],
+   "data_rows": 7,
+   "title": "改定履歴",
+   "route": "RAG",
+   "note": "A/B/F/G là cùng một ngày thật ở 4 định dạng; A dùng [$-ja-JP-x-gannen] (Excel hiện 令和元年), F dùng [$-411]ggge (Excel hiện 令和1年); E là chữ; C là chữ '1.0' (không phải số)"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": {
+  "lock_structure": true,
+  "password": "komorebi-book",
+  "note": "khoá cấu trúc (không thêm / xoá / hiện sheet); mật khẩu do bộ sinh đặt"
+ }
+}

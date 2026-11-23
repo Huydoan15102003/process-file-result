@@ -1,0 +1,2995 @@
+{
+ "file": "B4_清掃作業記録.xlsx",
+ "group": "Structured",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "ビル清掃 作業記録（2025年10月）",
+ "description": "Nhật ký công việc vệ sinh toà nhà (giả): bảng bắt đầu ở B3, giờ bắt đầu/kết thúc là ngày-giờ, thời lượng [h]:mm tính bằng công thức (ca đêm qua nửa đêm), dòng trống giữa bảng, dòng header lặp lại giữa bảng (bản chép từ bản in), ô có định dạng kéo xuống tới dòng 10000 (used range lớn), cột ghi chú nội bộ ngoài vùng in; sheet 集計 tổng thời lượng > 24 giờ.",
+ "route": "DB",
+ "features": [
+  "bảng không bắt đầu ở A1",
+  "ngày-giờ yyyy/mm/dd hh:mm",
+  "thời lượng [h]:mm",
+  "dòng trống giữa bảng",
+  "header lặp giữa bảng",
+  "used range tới dòng 10000",
+  "ngoài vùng in",
+  "COUNTIF / SUMIF",
+  "tổng giờ > 24"
+ ],
+ "tool_notes": [
+  "Ô có viền kéo tới dòng 10000: openpyxl max_row = 10000, dimensions 'A1:I10000' (cả read_only), iter_rows trả 10000 dòng (phần lớn None); python-calamine bỏ ô chỉ có định dạng (end = (45, 8), 46 dòng); pandas (2 engine) bỏ dòng trống cuối (43 dòng với header=2).",
+  "開始 / 終了 ngày-giờ: openpyxl, pandas, python-calamine đều trả datetime đủ giờ phút.",
+  "作業時間 [h]:mm: openpyxl data_only=True, python-calamine và pandas trả datetime.timedelta; tổng 集計!C5 = timedelta(days=5, seconds=75600) tức 141:00 — pandas in '5 days 21:00:00', không phải '141:00'.",
+  "Dòng trống 14, 36 và dòng header lặp 25: pandas giữ là dòng NaN và dòng chữ '作業ID', '開始日時' …; vì có dòng chữ lẫn vào nên cột 開始日時 / 作業時間 thành dtype object (không phải datetime64). Phải bỏ 2 loại dòng này trước khi vào DB.",
+  "Cột I (ghi chú nội bộ) nằm ngoài vùng in A1:H46: chỉ openpyxl đọc được vùng in (ws.print_area); pandas đặt cột I là 'Unnamed: 8'."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "作業記録",
+   "state": "visible",
+   "print_area": "A1:H46",
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "清掃作業記録（2025年10月）",
+     "display": "清掃作業記録（2025年10月）"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "作業ID",
+     "display": "作業ID"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "開始日時",
+     "display": "開始日時"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "終了日時",
+     "display": "終了日時"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "作業時間",
+     "display": "作業時間"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "現場",
+     "display": "現場"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "担当",
+     "display": "担当"
+    },
+    {
+     "addr": "H3",
+     "type": "text",
+     "value": "区分",
+     "display": "区分"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "C-001",
+     "display": "C-001"
+    },
+    {
+     "addr": "C4",
+     "type": "datetime",
+     "value": "2025-10-01T08:00:00",
+     "display": "2025/10/01 08:00",
+     "serial": 45931.333333333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D4",
+     "type": "datetime",
+     "value": "2025-10-01T12:30:00",
+     "display": "2025/10/01 12:30",
+     "serial": 45931.520833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E4",
+     "type": "duration",
+     "value": "04:30:00",
+     "display": "4:30",
+     "serial": 0.1875,
+     "number_format": "[h]:mm",
+     "formula": "=D4-C4",
+     "refs": [
+      "作業記録!D4",
+      "作業記録!C4"
+     ]
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G4",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H4",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "C-002",
+     "display": "C-002"
+    },
+    {
+     "addr": "C5",
+     "type": "datetime",
+     "value": "2025-10-02T22:00:00",
+     "display": "2025/10/02 22:00",
+     "serial": 45932.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D5",
+     "type": "datetime",
+     "value": "2025-10-03T00:30:00",
+     "display": "2025/10/03 00:30",
+     "serial": 45933.020833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E5",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.1041666666715173,
+     "number_format": "[h]:mm",
+     "formula": "=D5-C5",
+     "refs": [
+      "作業記録!D5",
+      "作業記録!C5"
+     ]
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G5",
+     "type": "text",
+     "value": "宮内",
+     "display": "宮内"
+    },
+    {
+     "addr": "H5",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "C-003",
+     "display": "C-003"
+    },
+    {
+     "addr": "C6",
+     "type": "datetime",
+     "value": "2025-10-03T08:30:00",
+     "display": "2025/10/03 08:30",
+     "serial": 45933.354166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D6",
+     "type": "datetime",
+     "value": "2025-10-03T13:00:00",
+     "display": "2025/10/03 13:00",
+     "serial": 45933.541666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E6",
+     "type": "duration",
+     "value": "04:30:00",
+     "display": "4:30",
+     "serial": 0.1875,
+     "number_format": "[h]:mm",
+     "formula": "=D6-C6",
+     "refs": [
+      "作業記録!D6",
+      "作業記録!C6"
+     ]
+    },
+    {
+     "addr": "F6",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G6",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H6",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "C-004",
+     "display": "C-004"
+    },
+    {
+     "addr": "C7",
+     "type": "datetime",
+     "value": "2025-10-04T22:00:00",
+     "display": "2025/10/04 22:00",
+     "serial": 45934.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D7",
+     "type": "datetime",
+     "value": "2025-10-05T03:00:00",
+     "display": "2025/10/05 03:00",
+     "serial": 45935.125,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E7",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.20833333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D7-C7",
+     "refs": [
+      "作業記録!D7",
+      "作業記録!C7"
+     ]
+    },
+    {
+     "addr": "F7",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G7",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H7",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "I7",
+     "type": "text",
+     "value": "鍵の返却が遅れた（社内メモ）",
+     "display": "鍵の返却が遅れた（社内メモ）"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "C-005",
+     "display": "C-005"
+    },
+    {
+     "addr": "C8",
+     "type": "datetime",
+     "value": "2025-10-05T22:00:00",
+     "display": "2025/10/05 22:00",
+     "serial": 45935.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D8",
+     "type": "datetime",
+     "value": "2025-10-06T00:30:00",
+     "display": "2025/10/06 00:30",
+     "serial": 45936.020833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E8",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.1041666666715173,
+     "number_format": "[h]:mm",
+     "formula": "=D8-C8",
+     "refs": [
+      "作業記録!D8",
+      "作業記録!C8"
+     ]
+    },
+    {
+     "addr": "F8",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G8",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H8",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "C-006",
+     "display": "C-006"
+    },
+    {
+     "addr": "C9",
+     "type": "datetime",
+     "value": "2025-10-06T07:00:00",
+     "display": "2025/10/06 07:00",
+     "serial": 45936.291666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D9",
+     "type": "datetime",
+     "value": "2025-10-06T08:30:00",
+     "display": "2025/10/06 08:30",
+     "serial": 45936.354166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E9",
+     "type": "duration",
+     "value": "01:30:00",
+     "display": "1:30",
+     "serial": 0.0625,
+     "number_format": "[h]:mm",
+     "formula": "=D9-C9",
+     "refs": [
+      "作業記録!D9",
+      "作業記録!C9"
+     ]
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G9",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H9",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "C-007",
+     "display": "C-007"
+    },
+    {
+     "addr": "C10",
+     "type": "datetime",
+     "value": "2025-10-07T07:30:00",
+     "display": "2025/10/07 07:30",
+     "serial": 45937.3125,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D10",
+     "type": "datetime",
+     "value": "2025-10-07T10:00:00",
+     "display": "2025/10/07 10:00",
+     "serial": 45937.416666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E10",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.10416666666424135,
+     "number_format": "[h]:mm",
+     "formula": "=D10-C10",
+     "refs": [
+      "作業記録!D10",
+      "作業記録!C10"
+     ]
+    },
+    {
+     "addr": "F10",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G10",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H10",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "C-008",
+     "display": "C-008"
+    },
+    {
+     "addr": "C11",
+     "type": "datetime",
+     "value": "2025-10-01T09:00:00",
+     "display": "2025/10/01 09:00",
+     "serial": 45931.375,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D11",
+     "type": "datetime",
+     "value": "2025-10-01T14:00:00",
+     "display": "2025/10/01 14:00",
+     "serial": 45931.583333333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E11",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.20833333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D11-C11",
+     "refs": [
+      "作業記録!D11",
+      "作業記録!C11"
+     ]
+    },
+    {
+     "addr": "F11",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G11",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H11",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "C-009",
+     "display": "C-009"
+    },
+    {
+     "addr": "C12",
+     "type": "datetime",
+     "value": "2025-10-02T07:30:00",
+     "display": "2025/10/02 07:30",
+     "serial": 45932.3125,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D12",
+     "type": "datetime",
+     "value": "2025-10-02T12:00:00",
+     "display": "2025/10/02 12:00",
+     "serial": 45932.5,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E12",
+     "type": "duration",
+     "value": "04:30:00",
+     "display": "4:30",
+     "serial": 0.1875,
+     "number_format": "[h]:mm",
+     "formula": "=D12-C12",
+     "refs": [
+      "作業記録!D12",
+      "作業記録!C12"
+     ]
+    },
+    {
+     "addr": "F12",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G12",
+     "type": "text",
+     "value": "宮内",
+     "display": "宮内"
+    },
+    {
+     "addr": "H12",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "C-010",
+     "display": "C-010"
+    },
+    {
+     "addr": "C13",
+     "type": "datetime",
+     "value": "2025-10-03T22:00:00",
+     "display": "2025/10/03 22:00",
+     "serial": 45933.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D13",
+     "type": "datetime",
+     "value": "2025-10-04T03:00:00",
+     "display": "2025/10/04 03:00",
+     "serial": 45934.125,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E13",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.20833333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D13-C13",
+     "refs": [
+      "作業記録!D13",
+      "作業記録!C13"
+     ]
+    },
+    {
+     "addr": "F13",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G13",
+     "type": "text",
+     "value": "宮内",
+     "display": "宮内"
+    },
+    {
+     "addr": "H13",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B14",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "C14",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "D14",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E14",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "F14",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "G14",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "H14",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "C-011",
+     "display": "C-011"
+    },
+    {
+     "addr": "C15",
+     "type": "datetime",
+     "value": "2025-10-08T22:00:00",
+     "display": "2025/10/08 22:00",
+     "serial": 45938.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D15",
+     "type": "datetime",
+     "value": "2025-10-08T23:30:00",
+     "display": "2025/10/08 23:30",
+     "serial": 45938.979166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E15",
+     "type": "duration",
+     "value": "01:30:00",
+     "display": "1:30",
+     "serial": 0.0625,
+     "number_format": "[h]:mm",
+     "formula": "=D15-C15",
+     "refs": [
+      "作業記録!D15",
+      "作業記録!C15"
+     ]
+    },
+    {
+     "addr": "F15",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G15",
+     "type": "text",
+     "value": "宮内",
+     "display": "宮内"
+    },
+    {
+     "addr": "H15",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "C-012",
+     "display": "C-012"
+    },
+    {
+     "addr": "C16",
+     "type": "datetime",
+     "value": "2025-10-09T08:00:00",
+     "display": "2025/10/09 08:00",
+     "serial": 45939.333333333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D16",
+     "type": "datetime",
+     "value": "2025-10-09T09:30:00",
+     "display": "2025/10/09 09:30",
+     "serial": 45939.395833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E16",
+     "type": "duration",
+     "value": "01:30:00",
+     "display": "1:30",
+     "serial": 0.0625,
+     "number_format": "[h]:mm",
+     "formula": "=D16-C16",
+     "refs": [
+      "作業記録!D16",
+      "作業記録!C16"
+     ]
+    },
+    {
+     "addr": "F16",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G16",
+     "type": "text",
+     "value": "大森",
+     "display": "大森"
+    },
+    {
+     "addr": "H16",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B17",
+     "type": "text",
+     "value": "C-013",
+     "display": "C-013"
+    },
+    {
+     "addr": "C17",
+     "type": "datetime",
+     "value": "2025-10-10T09:00:00",
+     "display": "2025/10/10 09:00",
+     "serial": 45940.375,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D17",
+     "type": "datetime",
+     "value": "2025-10-10T12:30:00",
+     "display": "2025/10/10 12:30",
+     "serial": 45940.520833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E17",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D17-C17",
+     "refs": [
+      "作業記録!D17",
+      "作業記録!C17"
+     ]
+    },
+    {
+     "addr": "F17",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G17",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H17",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B18",
+     "type": "text",
+     "value": "C-014",
+     "display": "C-014"
+    },
+    {
+     "addr": "C18",
+     "type": "datetime",
+     "value": "2025-10-11T22:00:00",
+     "display": "2025/10/11 22:00",
+     "serial": 45941.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D18",
+     "type": "datetime",
+     "value": "2025-10-11T23:30:00",
+     "display": "2025/10/11 23:30",
+     "serial": 45941.979166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E18",
+     "type": "duration",
+     "value": "01:30:00",
+     "display": "1:30",
+     "serial": 0.0625,
+     "number_format": "[h]:mm",
+     "formula": "=D18-C18",
+     "refs": [
+      "作業記録!D18",
+      "作業記録!C18"
+     ]
+    },
+    {
+     "addr": "F18",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G18",
+     "type": "text",
+     "value": "大森",
+     "display": "大森"
+    },
+    {
+     "addr": "H18",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B19",
+     "type": "text",
+     "value": "C-015",
+     "display": "C-015"
+    },
+    {
+     "addr": "C19",
+     "type": "datetime",
+     "value": "2025-10-12T22:00:00",
+     "display": "2025/10/12 22:00",
+     "serial": 45942.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D19",
+     "type": "datetime",
+     "value": "2025-10-12T23:30:00",
+     "display": "2025/10/12 23:30",
+     "serial": 45942.979166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E19",
+     "type": "duration",
+     "value": "01:30:00",
+     "display": "1:30",
+     "serial": 0.0625,
+     "number_format": "[h]:mm",
+     "formula": "=D19-C19",
+     "refs": [
+      "作業記録!D19",
+      "作業記録!C19"
+     ]
+    },
+    {
+     "addr": "F19",
+     "type": "text",
+     "value": "みなと倉庫棟",
+     "display": "みなと倉庫棟"
+    },
+    {
+     "addr": "G19",
+     "type": "text",
+     "value": "宮内",
+     "display": "宮内"
+    },
+    {
+     "addr": "H19",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B20",
+     "type": "text",
+     "value": "C-016",
+     "display": "C-016"
+    },
+    {
+     "addr": "C20",
+     "type": "datetime",
+     "value": "2025-10-13T09:00:00",
+     "display": "2025/10/13 09:00",
+     "serial": 45943.375,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D20",
+     "type": "datetime",
+     "value": "2025-10-13T12:30:00",
+     "display": "2025/10/13 12:30",
+     "serial": 45943.520833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E20",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D20-C20",
+     "refs": [
+      "作業記録!D20",
+      "作業記録!C20"
+     ]
+    },
+    {
+     "addr": "F20",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G20",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H20",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B21",
+     "type": "text",
+     "value": "C-017",
+     "display": "C-017"
+    },
+    {
+     "addr": "C21",
+     "type": "datetime",
+     "value": "2025-10-14T22:00:00",
+     "display": "2025/10/14 22:00",
+     "serial": 45944.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D21",
+     "type": "datetime",
+     "value": "2025-10-15T02:30:00",
+     "display": "2025/10/15 02:30",
+     "serial": 45945.104166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E21",
+     "type": "duration",
+     "value": "04:30:00",
+     "display": "4:30",
+     "serial": 0.1875,
+     "number_format": "[h]:mm",
+     "formula": "=D21-C21",
+     "refs": [
+      "作業記録!D21",
+      "作業記録!C21"
+     ]
+    },
+    {
+     "addr": "F21",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G21",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H21",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B22",
+     "type": "text",
+     "value": "C-018",
+     "display": "C-018"
+    },
+    {
+     "addr": "C22",
+     "type": "datetime",
+     "value": "2025-10-08T08:00:00",
+     "display": "2025/10/08 08:00",
+     "serial": 45938.333333333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D22",
+     "type": "datetime",
+     "value": "2025-10-08T10:30:00",
+     "display": "2025/10/08 10:30",
+     "serial": 45938.4375,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E22",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.10416666666424135,
+     "number_format": "[h]:mm",
+     "formula": "=D22-C22",
+     "refs": [
+      "作業記録!D22",
+      "作業記録!C22"
+     ]
+    },
+    {
+     "addr": "F22",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G22",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H22",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "I22",
+     "type": "text",
+     "value": "追加請求の可能性あり（社内メモ）",
+     "display": "追加請求の可能性あり（社内メモ）"
+    },
+    {
+     "addr": "B23",
+     "type": "text",
+     "value": "C-019",
+     "display": "C-019"
+    },
+    {
+     "addr": "C23",
+     "type": "datetime",
+     "value": "2025-10-09T08:00:00",
+     "display": "2025/10/09 08:00",
+     "serial": 45939.333333333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D23",
+     "type": "datetime",
+     "value": "2025-10-09T10:30:00",
+     "display": "2025/10/09 10:30",
+     "serial": 45939.4375,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E23",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.10416666666424135,
+     "number_format": "[h]:mm",
+     "formula": "=D23-C23",
+     "refs": [
+      "作業記録!D23",
+      "作業記録!C23"
+     ]
+    },
+    {
+     "addr": "F23",
+     "type": "text",
+     "value": "みなと倉庫棟",
+     "display": "みなと倉庫棟"
+    },
+    {
+     "addr": "G23",
+     "type": "text",
+     "value": "佐野",
+     "display": "佐野"
+    },
+    {
+     "addr": "H23",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B24",
+     "type": "text",
+     "value": "C-020",
+     "display": "C-020"
+    },
+    {
+     "addr": "C24",
+     "type": "datetime",
+     "value": "2025-10-10T08:30:00",
+     "display": "2025/10/10 08:30",
+     "serial": 45940.354166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D24",
+     "type": "datetime",
+     "value": "2025-10-10T12:00:00",
+     "display": "2025/10/10 12:00",
+     "serial": 45940.5,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E24",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D24-C24",
+     "refs": [
+      "作業記録!D24",
+      "作業記録!C24"
+     ]
+    },
+    {
+     "addr": "F24",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G24",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H24",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B25",
+     "type": "text",
+     "value": "作業ID",
+     "display": "作業ID"
+    },
+    {
+     "addr": "C25",
+     "type": "text",
+     "value": "開始日時",
+     "display": "開始日時"
+    },
+    {
+     "addr": "D25",
+     "type": "text",
+     "value": "終了日時",
+     "display": "終了日時"
+    },
+    {
+     "addr": "E25",
+     "type": "text",
+     "value": "作業時間",
+     "display": "作業時間"
+    },
+    {
+     "addr": "F25",
+     "type": "text",
+     "value": "現場",
+     "display": "現場"
+    },
+    {
+     "addr": "G25",
+     "type": "text",
+     "value": "担当",
+     "display": "担当"
+    },
+    {
+     "addr": "H25",
+     "type": "text",
+     "value": "区分",
+     "display": "区分"
+    },
+    {
+     "addr": "B26",
+     "type": "text",
+     "value": "C-021",
+     "display": "C-021"
+    },
+    {
+     "addr": "C26",
+     "type": "datetime",
+     "value": "2025-10-15T13:30:00",
+     "display": "2025/10/15 13:30",
+     "serial": 45945.5625,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D26",
+     "type": "datetime",
+     "value": "2025-10-15T16:00:00",
+     "display": "2025/10/15 16:00",
+     "serial": 45945.666666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E26",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.10416666666424135,
+     "number_format": "[h]:mm",
+     "formula": "=D26-C26",
+     "refs": [
+      "作業記録!D26",
+      "作業記録!C26"
+     ]
+    },
+    {
+     "addr": "F26",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G26",
+     "type": "text",
+     "value": "大森",
+     "display": "大森"
+    },
+    {
+     "addr": "H26",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B27",
+     "type": "text",
+     "value": "C-022",
+     "display": "C-022"
+    },
+    {
+     "addr": "C27",
+     "type": "datetime",
+     "value": "2025-10-16T09:30:00",
+     "display": "2025/10/16 09:30",
+     "serial": 45946.395833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D27",
+     "type": "datetime",
+     "value": "2025-10-16T14:30:00",
+     "display": "2025/10/16 14:30",
+     "serial": 45946.604166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E27",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.2083333333284827,
+     "number_format": "[h]:mm",
+     "formula": "=D27-C27",
+     "refs": [
+      "作業記録!D27",
+      "作業記録!C27"
+     ]
+    },
+    {
+     "addr": "F27",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G27",
+     "type": "text",
+     "value": "佐野",
+     "display": "佐野"
+    },
+    {
+     "addr": "H27",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B28",
+     "type": "text",
+     "value": "C-023",
+     "display": "C-023"
+    },
+    {
+     "addr": "C28",
+     "type": "datetime",
+     "value": "2025-10-17T09:00:00",
+     "display": "2025/10/17 09:00",
+     "serial": 45947.375,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D28",
+     "type": "datetime",
+     "value": "2025-10-17T12:30:00",
+     "display": "2025/10/17 12:30",
+     "serial": 45947.520833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E28",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D28-C28",
+     "refs": [
+      "作業記録!D28",
+      "作業記録!C28"
+     ]
+    },
+    {
+     "addr": "F28",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G28",
+     "type": "text",
+     "value": "大森",
+     "display": "大森"
+    },
+    {
+     "addr": "H28",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B29",
+     "type": "text",
+     "value": "C-024",
+     "display": "C-024"
+    },
+    {
+     "addr": "C29",
+     "type": "datetime",
+     "value": "2025-10-18T22:00:00",
+     "display": "2025/10/18 22:00",
+     "serial": 45948.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D29",
+     "type": "datetime",
+     "value": "2025-10-19T02:30:00",
+     "display": "2025/10/19 02:30",
+     "serial": 45949.104166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E29",
+     "type": "duration",
+     "value": "04:30:00",
+     "display": "4:30",
+     "serial": 0.1875,
+     "number_format": "[h]:mm",
+     "formula": "=D29-C29",
+     "refs": [
+      "作業記録!D29",
+      "作業記録!C29"
+     ]
+    },
+    {
+     "addr": "F29",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G29",
+     "type": "text",
+     "value": "宮内",
+     "display": "宮内"
+    },
+    {
+     "addr": "H29",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B30",
+     "type": "text",
+     "value": "C-025",
+     "display": "C-025"
+    },
+    {
+     "addr": "C30",
+     "type": "datetime",
+     "value": "2025-10-19T22:00:00",
+     "display": "2025/10/19 22:00",
+     "serial": 45949.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D30",
+     "type": "datetime",
+     "value": "2025-10-20T01:30:00",
+     "display": "2025/10/20 01:30",
+     "serial": 45950.0625,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E30",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D30-C30",
+     "refs": [
+      "作業記録!D30",
+      "作業記録!C30"
+     ]
+    },
+    {
+     "addr": "F30",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G30",
+     "type": "text",
+     "value": "大森",
+     "display": "大森"
+    },
+    {
+     "addr": "H30",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B31",
+     "type": "text",
+     "value": "C-026",
+     "display": "C-026"
+    },
+    {
+     "addr": "C31",
+     "type": "datetime",
+     "value": "2025-10-20T13:00:00",
+     "display": "2025/10/20 13:00",
+     "serial": 45950.541666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D31",
+     "type": "datetime",
+     "value": "2025-10-20T18:00:00",
+     "display": "2025/10/20 18:00",
+     "serial": 45950.75,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E31",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.20833333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D31-C31",
+     "refs": [
+      "作業記録!D31",
+      "作業記録!C31"
+     ]
+    },
+    {
+     "addr": "F31",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G31",
+     "type": "text",
+     "value": "大森",
+     "display": "大森"
+    },
+    {
+     "addr": "H31",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B32",
+     "type": "text",
+     "value": "C-027",
+     "display": "C-027"
+    },
+    {
+     "addr": "C32",
+     "type": "datetime",
+     "value": "2025-10-21T22:00:00",
+     "display": "2025/10/21 22:00",
+     "serial": 45951.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D32",
+     "type": "datetime",
+     "value": "2025-10-22T00:30:00",
+     "display": "2025/10/22 00:30",
+     "serial": 45952.020833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E32",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.1041666666715173,
+     "number_format": "[h]:mm",
+     "formula": "=D32-C32",
+     "refs": [
+      "作業記録!D32",
+      "作業記録!C32"
+     ]
+    },
+    {
+     "addr": "F32",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G32",
+     "type": "text",
+     "value": "大森",
+     "display": "大森"
+    },
+    {
+     "addr": "H32",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B33",
+     "type": "text",
+     "value": "C-028",
+     "display": "C-028"
+    },
+    {
+     "addr": "C33",
+     "type": "datetime",
+     "value": "2025-10-15T13:30:00",
+     "display": "2025/10/15 13:30",
+     "serial": 45945.5625,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D33",
+     "type": "datetime",
+     "value": "2025-10-15T18:00:00",
+     "display": "2025/10/15 18:00",
+     "serial": 45945.75,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E33",
+     "type": "duration",
+     "value": "04:30:00",
+     "display": "4:30",
+     "serial": 0.1875,
+     "number_format": "[h]:mm",
+     "formula": "=D33-C33",
+     "refs": [
+      "作業記録!D33",
+      "作業記録!C33"
+     ]
+    },
+    {
+     "addr": "F33",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G33",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H33",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B34",
+     "type": "text",
+     "value": "C-029",
+     "display": "C-029"
+    },
+    {
+     "addr": "C34",
+     "type": "datetime",
+     "value": "2025-10-16T07:30:00",
+     "display": "2025/10/16 07:30",
+     "serial": 45946.3125,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D34",
+     "type": "datetime",
+     "value": "2025-10-16T12:30:00",
+     "display": "2025/10/16 12:30",
+     "serial": 45946.520833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E34",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.20833333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D34-C34",
+     "refs": [
+      "作業記録!D34",
+      "作業記録!C34"
+     ]
+    },
+    {
+     "addr": "F34",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G34",
+     "type": "text",
+     "value": "大森",
+     "display": "大森"
+    },
+    {
+     "addr": "H34",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B35",
+     "type": "text",
+     "value": "C-030",
+     "display": "C-030"
+    },
+    {
+     "addr": "C35",
+     "type": "datetime",
+     "value": "2025-10-17T13:00:00",
+     "display": "2025/10/17 13:00",
+     "serial": 45947.541666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D35",
+     "type": "datetime",
+     "value": "2025-10-17T18:00:00",
+     "display": "2025/10/17 18:00",
+     "serial": 45947.75,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E35",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.20833333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D35-C35",
+     "refs": [
+      "作業記録!D35",
+      "作業記録!C35"
+     ]
+    },
+    {
+     "addr": "F35",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G35",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H35",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B36",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "C36",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "D36",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E36",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "F36",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "G36",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "H36",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "B37",
+     "type": "text",
+     "value": "C-031",
+     "display": "C-031"
+    },
+    {
+     "addr": "C37",
+     "type": "datetime",
+     "value": "2025-10-22T08:30:00",
+     "display": "2025/10/22 08:30",
+     "serial": 45952.354166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D37",
+     "type": "datetime",
+     "value": "2025-10-22T11:00:00",
+     "display": "2025/10/22 11:00",
+     "serial": 45952.458333333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E37",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.1041666666715173,
+     "number_format": "[h]:mm",
+     "formula": "=D37-C37",
+     "refs": [
+      "作業記録!D37",
+      "作業記録!C37"
+     ]
+    },
+    {
+     "addr": "F37",
+     "type": "text",
+     "value": "みなと倉庫棟",
+     "display": "みなと倉庫棟"
+    },
+    {
+     "addr": "G37",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H37",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B38",
+     "type": "text",
+     "value": "C-032",
+     "display": "C-032"
+    },
+    {
+     "addr": "C38",
+     "type": "datetime",
+     "value": "2025-10-23T13:30:00",
+     "display": "2025/10/23 13:30",
+     "serial": 45953.5625,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D38",
+     "type": "datetime",
+     "value": "2025-10-23T17:00:00",
+     "display": "2025/10/23 17:00",
+     "serial": 45953.708333333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E38",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D38-C38",
+     "refs": [
+      "作業記録!D38",
+      "作業記録!C38"
+     ]
+    },
+    {
+     "addr": "F38",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G38",
+     "type": "text",
+     "value": "佐野",
+     "display": "佐野"
+    },
+    {
+     "addr": "H38",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B39",
+     "type": "text",
+     "value": "C-033",
+     "display": "C-033"
+    },
+    {
+     "addr": "C39",
+     "type": "datetime",
+     "value": "2025-10-24T08:30:00",
+     "display": "2025/10/24 08:30",
+     "serial": 45954.354166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D39",
+     "type": "datetime",
+     "value": "2025-10-24T12:00:00",
+     "display": "2025/10/24 12:00",
+     "serial": 45954.5,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E39",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D39-C39",
+     "refs": [
+      "作業記録!D39",
+      "作業記録!C39"
+     ]
+    },
+    {
+     "addr": "F39",
+     "type": "text",
+     "value": "みなと倉庫棟",
+     "display": "みなと倉庫棟"
+    },
+    {
+     "addr": "G39",
+     "type": "text",
+     "value": "佐野",
+     "display": "佐野"
+    },
+    {
+     "addr": "H39",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B40",
+     "type": "text",
+     "value": "C-034",
+     "display": "C-034"
+    },
+    {
+     "addr": "C40",
+     "type": "datetime",
+     "value": "2025-10-25T13:00:00",
+     "display": "2025/10/25 13:00",
+     "serial": 45955.541666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D40",
+     "type": "datetime",
+     "value": "2025-10-25T18:00:00",
+     "display": "2025/10/25 18:00",
+     "serial": 45955.75,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E40",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.20833333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D40-C40",
+     "refs": [
+      "作業記録!D40",
+      "作業記録!C40"
+     ]
+    },
+    {
+     "addr": "F40",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G40",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H40",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B41",
+     "type": "text",
+     "value": "C-035",
+     "display": "C-035"
+    },
+    {
+     "addr": "C41",
+     "type": "datetime",
+     "value": "2025-10-26T22:00:00",
+     "display": "2025/10/26 22:00",
+     "serial": 45956.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D41",
+     "type": "datetime",
+     "value": "2025-10-27T03:00:00",
+     "display": "2025/10/27 03:00",
+     "serial": 45957.125,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E41",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.20833333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D41-C41",
+     "refs": [
+      "作業記録!D41",
+      "作業記録!C41"
+     ]
+    },
+    {
+     "addr": "F41",
+     "type": "text",
+     "value": "みなと倉庫棟",
+     "display": "みなと倉庫棟"
+    },
+    {
+     "addr": "G41",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H41",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B42",
+     "type": "text",
+     "value": "C-036",
+     "display": "C-036"
+    },
+    {
+     "addr": "C42",
+     "type": "datetime",
+     "value": "2025-10-27T22:00:00",
+     "display": "2025/10/27 22:00",
+     "serial": 45957.916666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D42",
+     "type": "datetime",
+     "value": "2025-10-28T00:30:00",
+     "display": "2025/10/28 00:30",
+     "serial": 45958.020833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E42",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.1041666666715173,
+     "number_format": "[h]:mm",
+     "formula": "=D42-C42",
+     "refs": [
+      "作業記録!D42",
+      "作業記録!C42"
+     ]
+    },
+    {
+     "addr": "F42",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G42",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H42",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B43",
+     "type": "text",
+     "value": "C-037",
+     "display": "C-037"
+    },
+    {
+     "addr": "C43",
+     "type": "datetime",
+     "value": "2025-10-28T07:00:00",
+     "display": "2025/10/28 07:00",
+     "serial": 45958.291666666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D43",
+     "type": "datetime",
+     "value": "2025-10-28T10:30:00",
+     "display": "2025/10/28 10:30",
+     "serial": 45958.4375,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E43",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D43-C43",
+     "refs": [
+      "作業記録!D43",
+      "作業記録!C43"
+     ]
+    },
+    {
+     "addr": "F43",
+     "type": "text",
+     "value": "駅前第一ビル",
+     "display": "駅前第一ビル"
+    },
+    {
+     "addr": "G43",
+     "type": "text",
+     "value": "江口",
+     "display": "江口"
+    },
+    {
+     "addr": "H43",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B44",
+     "type": "text",
+     "value": "C-038",
+     "display": "C-038"
+    },
+    {
+     "addr": "C44",
+     "type": "datetime",
+     "value": "2025-10-22T08:30:00",
+     "display": "2025/10/22 08:30",
+     "serial": 45952.354166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D44",
+     "type": "datetime",
+     "value": "2025-10-22T12:00:00",
+     "display": "2025/10/22 12:00",
+     "serial": 45952.5,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E44",
+     "type": "duration",
+     "value": "03:30:00",
+     "display": "3:30",
+     "serial": 0.14583333333575865,
+     "number_format": "[h]:mm",
+     "formula": "=D44-C44",
+     "refs": [
+      "作業記録!D44",
+      "作業記録!C44"
+     ]
+    },
+    {
+     "addr": "F44",
+     "type": "text",
+     "value": "みなと倉庫棟",
+     "display": "みなと倉庫棟"
+    },
+    {
+     "addr": "G44",
+     "type": "text",
+     "value": "宮内",
+     "display": "宮内"
+    },
+    {
+     "addr": "H44",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B45",
+     "type": "text",
+     "value": "C-039",
+     "display": "C-039"
+    },
+    {
+     "addr": "C45",
+     "type": "datetime",
+     "value": "2025-10-23T09:30:00",
+     "display": "2025/10/23 09:30",
+     "serial": 45953.395833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D45",
+     "type": "datetime",
+     "value": "2025-10-23T14:30:00",
+     "display": "2025/10/23 14:30",
+     "serial": 45953.604166666664,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E45",
+     "type": "duration",
+     "value": "05:00:00",
+     "display": "5:00",
+     "serial": 0.2083333333284827,
+     "number_format": "[h]:mm",
+     "formula": "=D45-C45",
+     "refs": [
+      "作業記録!D45",
+      "作業記録!C45"
+     ]
+    },
+    {
+     "addr": "F45",
+     "type": "text",
+     "value": "北口オフィス",
+     "display": "北口オフィス"
+    },
+    {
+     "addr": "G45",
+     "type": "text",
+     "value": "千葉",
+     "display": "千葉"
+    },
+    {
+     "addr": "H45",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B46",
+     "type": "text",
+     "value": "C-040",
+     "display": "C-040"
+    },
+    {
+     "addr": "C46",
+     "type": "datetime",
+     "value": "2025-10-24T09:30:00",
+     "display": "2025/10/24 09:30",
+     "serial": 45954.395833333336,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "D46",
+     "type": "datetime",
+     "value": "2025-10-24T12:00:00",
+     "display": "2025/10/24 12:00",
+     "serial": 45954.5,
+     "number_format": "yyyy/mm/dd hh:mm"
+    },
+    {
+     "addr": "E46",
+     "type": "duration",
+     "value": "02:30:00",
+     "display": "2:30",
+     "serial": 0.10416666666424135,
+     "number_format": "[h]:mm",
+     "formula": "=D46-C46",
+     "refs": [
+      "作業記録!D46",
+      "作業記録!C46"
+     ]
+    },
+    {
+     "addr": "F46",
+     "type": "text",
+     "value": "さくら医療モール",
+     "display": "さくら医療モール"
+    },
+    {
+     "addr": "G46",
+     "type": "text",
+     "value": "佐野",
+     "display": "佐野"
+    },
+    {
+     "addr": "H46",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    }
+   ],
+   "protection": null,
+   "used_range": "A1:I10000"
+  },
+  {
+   "name": "集計",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "区分",
+     "display": "区分"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "件数",
+     "display": "件数"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "合計時間",
+     "display": "合計時間"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "日常",
+     "display": "日常"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 14,
+     "display": "14",
+     "formula": "=COUNTIF(作業記録!$H$4:$H$46,A2)",
+     "refs": [
+      "作業記録!H4:H46",
+      "集計!A2"
+     ]
+    },
+    {
+     "addr": "C2",
+     "type": "duration",
+     "value": "48:30:00",
+     "display": "48:30",
+     "serial": 2.0208333333503106,
+     "number_format": "[h]:mm",
+     "formula": "=SUMIF(作業記録!$H$4:$H$46,A2,作業記録!$E$4:$E$46)",
+     "refs": [
+      "作業記録!H4:H46",
+      "集計!A2",
+      "作業記録!E4:E46"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "定期",
+     "display": "定期"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 9,
+     "display": "9",
+     "formula": "=COUNTIF(作業記録!$H$4:$H$46,A3)",
+     "refs": [
+      "作業記録!H4:H46",
+      "集計!A3"
+     ]
+    },
+    {
+     "addr": "C3",
+     "type": "duration",
+     "value": "33:00:00",
+     "display": "33:00",
+     "serial": 1.375000000014552,
+     "number_format": "[h]:mm",
+     "formula": "=SUMIF(作業記録!$H$4:$H$46,A3,作業記録!$E$4:$E$46)",
+     "refs": [
+      "作業記録!H4:H46",
+      "集計!A3",
+      "作業記録!E4:E46"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "特別",
+     "display": "特別"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 17,
+     "display": "17",
+     "formula": "=COUNTIF(作業記録!$H$4:$H$46,A4)",
+     "refs": [
+      "作業記録!H4:H46",
+      "集計!A4"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "duration",
+     "value": "59:30:00",
+     "display": "59:30",
+     "serial": 2.4791666666787933,
+     "number_format": "[h]:mm",
+     "formula": "=SUMIF(作業記録!$H$4:$H$46,A4,作業記録!$E$4:$E$46)",
+     "refs": [
+      "作業記録!H4:H46",
+      "集計!A4",
+      "作業記録!E4:E46"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 40,
+     "display": "40",
+     "formula": "=SUM(B2:B4)",
+     "refs": [
+      "集計!B2:B4"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "duration",
+     "value": "141:00:00",
+     "display": "141:00",
+     "serial": 5.875000000043656,
+     "number_format": "[h]:mm",
+     "formula": "=SUM(C2:C4)",
+     "refs": [
+      "集計!C2:C4"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "作業記録",
+   "range": "B3:H46",
+   "header_rows": 1,
+   "columns": [
+    "作業ID",
+    "開始日時",
+    "終了日時",
+    "作業時間",
+    "現場",
+    "担当",
+    "区分"
+   ],
+   "data_rows": 40,
+   "title": "作業記録",
+   "route": "DB",
+   "note": "dòng trống [14, 36], dòng header lặp [25] không phải dữ liệu; E là công thức thời lượng; ô B..H từ dòng 47 tới 10000 chỉ có viền (trống)"
+  },
+  {
+   "id": "T2",
+   "sheet": "集計",
+   "range": "A1:C5",
+   "header_rows": 1,
+   "columns": [
+    "区分",
+    "件数",
+    "合計時間"
+   ],
+   "data_rows": 4,
+   "title": "区分別集計",
+   "route": "DB",
+   "note": "C là thời lượng [h]:mm, tổng > 24 giờ"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "作業記録",
+   "range": "I4:I46",
+   "kind": "internal_note_outside_print",
+   "route": "ignore",
+   "note": "cột I ngoài vùng in, ghi chú nội bộ"
+  }
+ ],
+ "relations": [
+  {
+   "target": "作業記録!E4",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D4-C4",
+   "sources": [
+    "作業記録!D4",
+    "作業記録!C4"
+   ]
+  },
+  {
+   "target": "作業記録!E5",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D5-C5",
+   "sources": [
+    "作業記録!D5",
+    "作業記録!C5"
+   ]
+  },
+  {
+   "target": "作業記録!E6",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D6-C6",
+   "sources": [
+    "作業記録!D6",
+    "作業記録!C6"
+   ]
+  },
+  {
+   "target": "作業記録!E7",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D7-C7",
+   "sources": [
+    "作業記録!D7",
+    "作業記録!C7"
+   ]
+  },
+  {
+   "target": "作業記録!E8",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D8-C8",
+   "sources": [
+    "作業記録!D8",
+    "作業記録!C8"
+   ]
+  },
+  {
+   "target": "作業記録!E9",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D9-C9",
+   "sources": [
+    "作業記録!D9",
+    "作業記録!C9"
+   ]
+  },
+  {
+   "target": "作業記録!E10",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D10-C10",
+   "sources": [
+    "作業記録!D10",
+    "作業記録!C10"
+   ]
+  },
+  {
+   "target": "作業記録!E11",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D11-C11",
+   "sources": [
+    "作業記録!D11",
+    "作業記録!C11"
+   ]
+  },
+  {
+   "target": "作業記録!E12",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D12-C12",
+   "sources": [
+    "作業記録!D12",
+    "作業記録!C12"
+   ]
+  },
+  {
+   "target": "作業記録!E13",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D13-C13",
+   "sources": [
+    "作業記録!D13",
+    "作業記録!C13"
+   ]
+  },
+  {
+   "target": "作業記録!E15",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D15-C15",
+   "sources": [
+    "作業記録!D15",
+    "作業記録!C15"
+   ]
+  },
+  {
+   "target": "作業記録!E16",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D16-C16",
+   "sources": [
+    "作業記録!D16",
+    "作業記録!C16"
+   ]
+  },
+  {
+   "target": "作業記録!E17",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D17-C17",
+   "sources": [
+    "作業記録!D17",
+    "作業記録!C17"
+   ]
+  },
+  {
+   "target": "作業記録!E18",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D18-C18",
+   "sources": [
+    "作業記録!D18",
+    "作業記録!C18"
+   ]
+  },
+  {
+   "target": "作業記録!E19",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D19-C19",
+   "sources": [
+    "作業記録!D19",
+    "作業記録!C19"
+   ]
+  },
+  {
+   "target": "作業記録!E20",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D20-C20",
+   "sources": [
+    "作業記録!D20",
+    "作業記録!C20"
+   ]
+  },
+  {
+   "target": "作業記録!E21",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D21-C21",
+   "sources": [
+    "作業記録!D21",
+    "作業記録!C21"
+   ]
+  },
+  {
+   "target": "作業記録!E22",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D22-C22",
+   "sources": [
+    "作業記録!D22",
+    "作業記録!C22"
+   ]
+  },
+  {
+   "target": "作業記録!E23",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D23-C23",
+   "sources": [
+    "作業記録!D23",
+    "作業記録!C23"
+   ]
+  },
+  {
+   "target": "作業記録!E24",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D24-C24",
+   "sources": [
+    "作業記録!D24",
+    "作業記録!C24"
+   ]
+  },
+  {
+   "target": "作業記録!E26",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D26-C26",
+   "sources": [
+    "作業記録!D26",
+    "作業記録!C26"
+   ]
+  },
+  {
+   "target": "作業記録!E27",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D27-C27",
+   "sources": [
+    "作業記録!D27",
+    "作業記録!C27"
+   ]
+  },
+  {
+   "target": "作業記録!E28",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D28-C28",
+   "sources": [
+    "作業記録!D28",
+    "作業記録!C28"
+   ]
+  },
+  {
+   "target": "作業記録!E29",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D29-C29",
+   "sources": [
+    "作業記録!D29",
+    "作業記録!C29"
+   ]
+  },
+  {
+   "target": "作業記録!E30",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D30-C30",
+   "sources": [
+    "作業記録!D30",
+    "作業記録!C30"
+   ]
+  },
+  {
+   "target": "作業記録!E31",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D31-C31",
+   "sources": [
+    "作業記録!D31",
+    "作業記録!C31"
+   ]
+  },
+  {
+   "target": "作業記録!E32",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D32-C32",
+   "sources": [
+    "作業記録!D32",
+    "作業記録!C32"
+   ]
+  },
+  {
+   "target": "作業記録!E33",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D33-C33",
+   "sources": [
+    "作業記録!D33",
+    "作業記録!C33"
+   ]
+  },
+  {
+   "target": "作業記録!E34",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D34-C34",
+   "sources": [
+    "作業記録!D34",
+    "作業記録!C34"
+   ]
+  },
+  {
+   "target": "作業記録!E35",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D35-C35",
+   "sources": [
+    "作業記録!D35",
+    "作業記録!C35"
+   ]
+  },
+  {
+   "target": "作業記録!E37",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D37-C37",
+   "sources": [
+    "作業記録!D37",
+    "作業記録!C37"
+   ]
+  },
+  {
+   "target": "作業記録!E38",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D38-C38",
+   "sources": [
+    "作業記録!D38",
+    "作業記録!C38"
+   ]
+  },
+  {
+   "target": "作業記録!E39",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D39-C39",
+   "sources": [
+    "作業記録!D39",
+    "作業記録!C39"
+   ]
+  },
+  {
+   "target": "作業記録!E40",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D40-C40",
+   "sources": [
+    "作業記録!D40",
+    "作業記録!C40"
+   ]
+  },
+  {
+   "target": "作業記録!E41",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D41-C41",
+   "sources": [
+    "作業記録!D41",
+    "作業記録!C41"
+   ]
+  },
+  {
+   "target": "作業記録!E42",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D42-C42",
+   "sources": [
+    "作業記録!D42",
+    "作業記録!C42"
+   ]
+  },
+  {
+   "target": "作業記録!E43",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D43-C43",
+   "sources": [
+    "作業記録!D43",
+    "作業記録!C43"
+   ]
+  },
+  {
+   "target": "作業記録!E44",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D44-C44",
+   "sources": [
+    "作業記録!D44",
+    "作業記録!C44"
+   ]
+  },
+  {
+   "target": "作業記録!E45",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D45-C45",
+   "sources": [
+    "作業記録!D45",
+    "作業記録!C45"
+   ]
+  },
+  {
+   "target": "作業記録!E46",
+   "meaning": "作業時間 = 終了日時 − 開始日時",
+   "formula": "=D46-C46",
+   "sources": [
+    "作業記録!D46",
+    "作業記録!C46"
+   ]
+  },
+  {
+   "target": "集計!B2",
+   "meaning": "件数(日常)",
+   "formula": "=COUNTIF(作業記録!$H$4:$H$46,A2)",
+   "sources": [
+    "作業記録!H4:H46",
+    "集計!A2"
+   ]
+  },
+  {
+   "target": "集計!C2",
+   "meaning": "合計時間(日常)",
+   "formula": "=SUMIF(作業記録!$H$4:$H$46,A2,作業記録!$E$4:$E$46)",
+   "sources": [
+    "作業記録!H4:H46",
+    "集計!A2",
+    "作業記録!E4:E46"
+   ]
+  },
+  {
+   "target": "集計!B3",
+   "meaning": "件数(定期)",
+   "formula": "=COUNTIF(作業記録!$H$4:$H$46,A3)",
+   "sources": [
+    "作業記録!H4:H46",
+    "集計!A3"
+   ]
+  },
+  {
+   "target": "集計!C3",
+   "meaning": "合計時間(定期)",
+   "formula": "=SUMIF(作業記録!$H$4:$H$46,A3,作業記録!$E$4:$E$46)",
+   "sources": [
+    "作業記録!H4:H46",
+    "集計!A3",
+    "作業記録!E4:E46"
+   ]
+  },
+  {
+   "target": "集計!B4",
+   "meaning": "件数(特別)",
+   "formula": "=COUNTIF(作業記録!$H$4:$H$46,A4)",
+   "sources": [
+    "作業記録!H4:H46",
+    "集計!A4"
+   ]
+  },
+  {
+   "target": "集計!C4",
+   "meaning": "合計時間(特別)",
+   "formula": "=SUMIF(作業記録!$H$4:$H$46,A4,作業記録!$E$4:$E$46)",
+   "sources": [
+    "作業記録!H4:H46",
+    "集計!A4",
+    "作業記録!E4:E46"
+   ]
+  },
+  {
+   "target": "集計!B5",
+   "meaning": "件数合計",
+   "formula": "=SUM(B2:B4)",
+   "sources": [
+    "集計!B2:B4"
+   ]
+  },
+  {
+   "target": "集計!C5",
+   "meaning": "合計時間 (>24h nên phải dùng [h]:mm)",
+   "formula": "=SUM(C2:C4)",
+   "sources": [
+    "集計!C2:C4"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

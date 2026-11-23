@@ -1,0 +1,297 @@
+{
+ "file": "B7_エラー値一覧.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "エラー値の一覧",
+ "description": "Bảng kiểm tra lỗi công thức (giả): đủ 7 loại lỗi (#DIV/0!, #VALUE!, #REF!, #NAME?, #NUM!, #N/A, #NULL!) dưới dạng công thức có giá trị lưu là lỗi, kèm công thức bọc IFERROR và ô chữ bình thường.",
+ "route": "DB",
+ "features": [
+  "7 loại ô lỗi",
+  "IFERROR che lỗi",
+  "ô lỗi trong cột số"
+ ],
+ "tool_notes": [],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "エラー",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "結果",
+     "display": "結果"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "式",
+     "display": "式"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "IFERRORで補正",
+     "display": "IFERRORで補正"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "error",
+     "value": "#DIV/0!",
+     "display": "#DIV/0!",
+     "formula": "=1/0",
+     "refs": []
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "1/0",
+     "display": "1/0"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "formula": "=IFERROR(B2,0)",
+     "refs": [
+      "エラー!B2"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "error",
+     "value": "#VALUE!",
+     "display": "#VALUE!",
+     "formula": "=\"a\"+1",
+     "refs": []
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "\"a\"+1",
+     "display": "\"a\"+1"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "formula": "=IFERROR(B3,0)",
+     "refs": [
+      "エラー!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "error",
+     "value": "#REF!",
+     "display": "#REF!",
+     "formula": "=#REF!",
+     "refs": []
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "#REF!",
+     "display": "#REF!"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "formula": "=IFERROR(B4,0)",
+     "refs": [
+      "エラー!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "error",
+     "value": "#NAME?",
+     "display": "#NAME?",
+     "formula": "=存在しない関数(1)",
+     "refs": []
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "存在しない関数(1)",
+     "display": "存在しない関数(1)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "formula": "=IFERROR(B5,0)",
+     "refs": [
+      "エラー!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B6",
+     "type": "error",
+     "value": "#NUM!",
+     "display": "#NUM!",
+     "formula": "=SQRT(-1)",
+     "refs": []
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "SQRT(-1)",
+     "display": "SQRT(-1)"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "formula": "=IFERROR(B6,0)",
+     "refs": [
+      "エラー!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "B7",
+     "type": "error",
+     "value": "#N/A",
+     "display": "#N/A",
+     "formula": "=NA()",
+     "refs": []
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "NA()",
+     "display": "NA()"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "formula": "=IFERROR(B7,0)",
+     "refs": [
+      "エラー!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "number",
+     "value": 7,
+     "display": "7"
+    },
+    {
+     "addr": "B8",
+     "type": "error",
+     "value": "#NULL!",
+     "display": "#NULL!",
+     "formula": "=SUM(F1:F2 G1:G2)",
+     "refs": [
+      "エラー!F1:F2",
+      "エラー!G1:G2"
+     ]
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "SUM(F1:F2 G1:G2)",
+     "display": "SUM(F1:F2 G1:G2)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "formula": "=IFERROR(B8,0)",
+     "refs": [
+      "エラー!B8"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "エラー",
+   "range": "A1:D8",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "結果",
+    "式",
+    "IFERRORで補正"
+   ],
+   "data_rows": 7,
+   "title": "エラー値の一覧",
+   "route": "DB",
+   "note": "B2:B8 là 7 ô lỗi (kiểu error); D2:D8 là 0 (IFERROR)"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": null
+}

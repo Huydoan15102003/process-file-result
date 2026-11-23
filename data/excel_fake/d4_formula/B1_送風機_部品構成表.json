@@ -1,0 +1,1763 @@
+{
+ "file": "B1_送風機_部品構成表.xlsx",
+ "group": "Structured",
+ "level": 1,
+ "level_rule": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+ "title": "小型送風機 部品構成表（BOM）",
+ "description": "Bảng định mức vật tư (BOM) của quạt thổi cỡ nhỏ: 1 sheet, 1 bảng từ A1, 20 dòng; cột 金額 và 構成比 là công thức điền xuống, lưu dạng shared formula như Excel (chỉ ô đầu có chữ công thức), 構成比 dùng tham chiếu tuyệt đối + tương đối ($E$2:$E$21 và E2).",
+ "route": "DB",
+ "features": [
+  "1 sheet, 1 bảng từ A1",
+  "shared formula (<f t=\"shared\">)",
+  "tham chiếu tuyệt đối / tương đối trộn",
+  "%"
+ ],
+ "tool_notes": [
+  "Cột 金額 (E2:E21) và 構成比 (F2:F21) lưu dạng shared formula: trong XML chỉ E2 có <f t=\"shared\" ref=\"E2:E21\" si=\"0\">C2*D2</f>, E3…E21 chỉ có <f t=\"shared\" si=\"0\"/>. openpyxl(data_only=False) tự dịch công thức cho ô con: E3 → '=C3*D3', F3 → '=E3/SUM($E$2:$E$21)' (giữ phần tuyệt đối). Bộ đọc tự viết bằng XML mà chỉ lấy chữ trong <f> sẽ thấy ô con không có công thức.",
+  "Giá trị lưu có ở mọi ô (kể cả ô con): data_only / pandas / calamine đọc được số. calamine trả float (2480.0), pandas(openpyxl) trả int.",
+  "構成比 là tỷ lệ 0.059… hiển thị 5.9%: công cụ trả số thập phân, không phải chữ '5.9%'.",
+  "LibreOffice tính lại shared formula đúng (F hiển thị giống giá trị lưu)."
+ ],
+ "plan_days": [
+  "D4"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [],
+ "names": [],
+ "external_links": [],
+ "shared_formulas": [
+  {
+   "sheet": "部品構成表",
+   "ref": "E2:E21",
+   "master": "E2",
+   "si": 0
+  },
+  {
+   "sheet": "部品構成表",
+   "ref": "F2:F21",
+   "master": "F2",
+   "si": 1
+  }
+ ],
+ "sheets": [
+  {
+   "name": "部品構成表",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "品番",
+     "display": "品番"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "部品名",
+     "display": "部品名"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "員数",
+     "display": "員数"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "構成比",
+     "display": "構成比"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "FB-M01",
+     "display": "FB-M01"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "モーター",
+     "display": "モーター"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 2480,
+     "display": "2,480",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 2480,
+     "display": "2,480",
+     "number_format": "#,##0",
+     "formula": "=C2*D2",
+     "refs": [
+      "部品構成表!C2",
+      "部品構成表!D2"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "master",
+      "formula_text_in_xml": "C2*D2"
+     }
+    },
+    {
+     "addr": "F2",
+     "type": "number",
+     "value": 0.40109978974607796,
+     "display": "40.1%",
+     "number_format": "0.0%",
+     "formula": "=E2/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E2",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "master",
+      "formula_text_in_xml": "E2/SUM($E$2:$E$21)"
+     }
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "FB-F02",
+     "display": "FB-F02"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "ファン羽根",
+     "display": "ファン羽根"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 365,
+     "display": "365",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 365,
+     "display": "365",
+     "number_format": "#,##0",
+     "formula": "=C3*D3",
+     "refs": [
+      "部品構成表!C3",
+      "部品構成表!D3"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F3",
+     "type": "number",
+     "value": 0.05903283195859615,
+     "display": "5.9%",
+     "number_format": "0.0%",
+     "formula": "=E3/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E3",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "FB-C03",
+     "display": "FB-C03"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "ケース上",
+     "display": "ケース上"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 410,
+     "display": "410",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 410,
+     "display": "410",
+     "number_format": "#,##0",
+     "formula": "=C4*D4",
+     "refs": [
+      "部品構成表!C4",
+      "部品構成表!D4"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 0.06631085233705321,
+     "display": "6.6%",
+     "number_format": "0.0%",
+     "formula": "=E4/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E4",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "FB-C04",
+     "display": "FB-C04"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "ケース下",
+     "display": "ケース下"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 430,
+     "display": "430",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 430,
+     "display": "430",
+     "number_format": "#,##0",
+     "formula": "=C5*D5",
+     "refs": [
+      "部品構成表!C5",
+      "部品構成表!D5"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 0.0695455280608119,
+     "display": "7.0%",
+     "number_format": "0.0%",
+     "formula": "=E5/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E5",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "FB-G05",
+     "display": "FB-G05"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "前面ガード",
+     "display": "前面ガード"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 220,
+     "display": "220",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 220,
+     "display": "220",
+     "number_format": "#,##0",
+     "formula": "=C6*D6",
+     "refs": [
+      "部品構成表!C6",
+      "部品構成表!D6"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 0.035581432961345624,
+     "display": "3.6%",
+     "number_format": "0.0%",
+     "formula": "=E6/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E6",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "FB-G06",
+     "display": "FB-G06"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "後面ガード",
+     "display": "後面ガード"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 205,
+     "display": "205",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 205,
+     "display": "205",
+     "number_format": "#,##0",
+     "formula": "=C7*D7",
+     "refs": [
+      "部品構成表!C7",
+      "部品構成表!D7"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 0.033155426168526604,
+     "display": "3.3%",
+     "number_format": "0.0%",
+     "formula": "=E7/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E7",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "FB-S07",
+     "display": "FB-S07"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "スイッチ",
+     "display": "スイッチ"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 145,
+     "display": "145",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 145,
+     "display": "145",
+     "number_format": "#,##0",
+     "formula": "=C8*D8",
+     "refs": [
+      "部品構成表!C8",
+      "部品構成表!D8"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 0.023451398997250527,
+     "display": "2.3%",
+     "number_format": "0.0%",
+     "formula": "=E8/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E8",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "FB-K08",
+     "display": "FB-K08"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "電源コード",
+     "display": "電源コード"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 190,
+     "display": "190",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 190,
+     "display": "190",
+     "number_format": "#,##0",
+     "formula": "=C9*D9",
+     "refs": [
+      "部品構成表!C9",
+      "部品構成表!D9"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 0.030729419375707584,
+     "display": "3.1%",
+     "number_format": "0.0%",
+     "formula": "=E9/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E9",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "FB-N09",
+     "display": "FB-N09"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "ネジM4",
+     "display": "ネジM4"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 3,
+     "display": "3",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 36,
+     "display": "36",
+     "number_format": "#,##0",
+     "formula": "=C10*D10",
+     "refs": [
+      "部品構成表!C10",
+      "部品構成表!D10"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 0.005822416302765648,
+     "display": "0.6%",
+     "number_format": "0.0%",
+     "formula": "=E10/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E10",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "FB-N10",
+     "display": "FB-N10"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "ネジM3",
+     "display": "ネジM3"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 8,
+     "display": "8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 16,
+     "display": "16",
+     "number_format": "#,##0",
+     "formula": "=C11*D11",
+     "refs": [
+      "部品構成表!C11",
+      "部品構成表!D11"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 0.0025877405790069546,
+     "display": "0.3%",
+     "number_format": "0.0%",
+     "formula": "=E11/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E11",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "FB-W11",
+     "display": "FB-W11"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "ワッシャー",
+     "display": "ワッシャー"
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0",
+     "formula": "=C12*D12",
+     "refs": [
+      "部品構成表!C12",
+      "部品構成表!D12"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 0.0019408054342552159,
+     "display": "0.2%",
+     "number_format": "0.0%",
+     "formula": "=E12/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E12",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "FB-R12",
+     "display": "FB-R12"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "防振ゴム",
+     "display": "防振ゴム"
+    },
+    {
+     "addr": "C13",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 18,
+     "display": "18",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 72,
+     "display": "72",
+     "number_format": "#,##0",
+     "formula": "=C13*D13",
+     "refs": [
+      "部品構成表!C13",
+      "部品構成表!D13"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F13",
+     "type": "number",
+     "value": 0.011644832605531296,
+     "display": "1.2%",
+     "number_format": "0.0%",
+     "formula": "=E13/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E13",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "FB-P13",
+     "display": "FB-P13"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "制御基板",
+     "display": "制御基板"
+    },
+    {
+     "addr": "C14",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 860,
+     "display": "860",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 860,
+     "display": "860",
+     "number_format": "#,##0",
+     "formula": "=C14*D14",
+     "refs": [
+      "部品構成表!C14",
+      "部品構成表!D14"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 0.1390910561216238,
+     "display": "13.9%",
+     "number_format": "0.0%",
+     "formula": "=E14/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E14",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A15",
+     "type": "text",
+     "value": "FB-E14",
+     "display": "FB-E14"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "コンデンサ",
+     "display": "コンデンサ"
+    },
+    {
+     "addr": "C15",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D15",
+     "type": "number",
+     "value": 42,
+     "display": "42",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E15",
+     "type": "number",
+     "value": 84,
+     "display": "84",
+     "number_format": "#,##0",
+     "formula": "=C15*D15",
+     "refs": [
+      "部品構成表!C15",
+      "部品構成表!D15"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F15",
+     "type": "number",
+     "value": 0.013585638039786511,
+     "display": "1.4%",
+     "number_format": "0.0%",
+     "formula": "=E15/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E15",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A16",
+     "type": "text",
+     "value": "FB-L15",
+     "display": "FB-L15"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "銘板ラベル",
+     "display": "銘板ラベル"
+    },
+    {
+     "addr": "C16",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D16",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E16",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0",
+     "formula": "=C16*D16",
+     "refs": [
+      "部品構成表!C16",
+      "部品構成表!D16"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F16",
+     "type": "number",
+     "value": 0.0019408054342552159,
+     "display": "0.2%",
+     "number_format": "0.0%",
+     "formula": "=E16/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E16",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A17",
+     "type": "text",
+     "value": "FB-D16",
+     "display": "FB-D16"
+    },
+    {
+     "addr": "B17",
+     "type": "text",
+     "value": "取扱説明書",
+     "display": "取扱説明書"
+    },
+    {
+     "addr": "C17",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D17",
+     "type": "number",
+     "value": 35,
+     "display": "35",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E17",
+     "type": "number",
+     "value": 35,
+     "display": "35",
+     "number_format": "#,##0",
+     "formula": "=C17*D17",
+     "refs": [
+      "部品構成表!C17",
+      "部品構成表!D17"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F17",
+     "type": "number",
+     "value": 0.005660682516577713,
+     "display": "0.6%",
+     "number_format": "0.0%",
+     "formula": "=E17/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E17",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A18",
+     "type": "text",
+     "value": "FB-B17",
+     "display": "FB-B17"
+    },
+    {
+     "addr": "B18",
+     "type": "text",
+     "value": "化粧箱",
+     "display": "化粧箱"
+    },
+    {
+     "addr": "C18",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D18",
+     "type": "number",
+     "value": 120,
+     "display": "120",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E18",
+     "type": "number",
+     "value": 120,
+     "display": "120",
+     "number_format": "#,##0",
+     "formula": "=C18*D18",
+     "refs": [
+      "部品構成表!C18",
+      "部品構成表!D18"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F18",
+     "type": "number",
+     "value": 0.019408054342552158,
+     "display": "1.9%",
+     "number_format": "0.0%",
+     "formula": "=E18/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E18",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A19",
+     "type": "text",
+     "value": "FB-B18",
+     "display": "FB-B18"
+    },
+    {
+     "addr": "B19",
+     "type": "text",
+     "value": "緩衝材",
+     "display": "緩衝材"
+    },
+    {
+     "addr": "C19",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D19",
+     "type": "number",
+     "value": 28,
+     "display": "28",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E19",
+     "type": "number",
+     "value": 56,
+     "display": "56",
+     "number_format": "#,##0",
+     "formula": "=C19*D19",
+     "refs": [
+      "部品構成表!C19",
+      "部品構成表!D19"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F19",
+     "type": "number",
+     "value": 0.009057092026524341,
+     "display": "0.9%",
+     "number_format": "0.0%",
+     "formula": "=E19/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E19",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A20",
+     "type": "text",
+     "value": "FB-T19",
+     "display": "FB-T19"
+    },
+    {
+     "addr": "B20",
+     "type": "text",
+     "value": "脚部",
+     "display": "脚部"
+    },
+    {
+     "addr": "C20",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D20",
+     "type": "number",
+     "value": 260,
+     "display": "260",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E20",
+     "type": "number",
+     "value": 260,
+     "display": "260",
+     "number_format": "#,##0",
+     "formula": "=C20*D20",
+     "refs": [
+      "部品構成表!C20",
+      "部品構成表!D20"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F20",
+     "type": "number",
+     "value": 0.042050784408863014,
+     "display": "4.2%",
+     "number_format": "0.0%",
+     "formula": "=E20/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E20",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A21",
+     "type": "text",
+     "value": "FB-H20",
+     "display": "FB-H20"
+    },
+    {
+     "addr": "B21",
+     "type": "text",
+     "value": "首振りギア",
+     "display": "首振りギア"
+    },
+    {
+     "addr": "C21",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D21",
+     "type": "number",
+     "value": 175,
+     "display": "175",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E21",
+     "type": "number",
+     "value": 175,
+     "display": "175",
+     "number_format": "#,##0",
+     "formula": "=C21*D21",
+     "refs": [
+      "部品構成表!C21",
+      "部品構成表!D21"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "E2:E21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F21",
+     "type": "number",
+     "value": 0.028303412582888564,
+     "display": "2.8%",
+     "number_format": "0.0%",
+     "formula": "=E21/SUM($E$2:$E$21)",
+     "refs": [
+      "部品構成表!E21",
+      "部品構成表!E2:E21"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "F2:F21",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "部品構成表",
+   "range": "A1:F21",
+   "header_rows": 1,
+   "columns": [
+    "品番",
+    "部品名",
+    "員数",
+    "単価",
+    "金額",
+    "構成比"
+   ],
+   "data_rows": 20,
+   "title": "部品構成表",
+   "route": "DB",
+   "note": "E, F là shared formula: trong XML chỉ E2 / F2 có chữ công thức"
+  }
+ ],
+ "regions": [],
+ "relations": [
+  {
+   "target": "部品構成表!E2",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C2*D2",
+   "sources": [
+    "部品構成表!C2",
+    "部品構成表!D2"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F2",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E2/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E2",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E3",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C3*D3",
+   "sources": [
+    "部品構成表!C3",
+    "部品構成表!D3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F3",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E3/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E3",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E4",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C4*D4",
+   "sources": [
+    "部品構成表!C4",
+    "部品構成表!D4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F4",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E4/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E4",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E5",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C5*D5",
+   "sources": [
+    "部品構成表!C5",
+    "部品構成表!D5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F5",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E5/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E5",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E6",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C6*D6",
+   "sources": [
+    "部品構成表!C6",
+    "部品構成表!D6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F6",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E6/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E6",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E7",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C7*D7",
+   "sources": [
+    "部品構成表!C7",
+    "部品構成表!D7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F7",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E7/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E7",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E8",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C8*D8",
+   "sources": [
+    "部品構成表!C8",
+    "部品構成表!D8"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F8",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E8/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E8",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E9",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C9*D9",
+   "sources": [
+    "部品構成表!C9",
+    "部品構成表!D9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F9",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E9/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E9",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E10",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C10*D10",
+   "sources": [
+    "部品構成表!C10",
+    "部品構成表!D10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F10",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E10/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E10",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E11",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C11*D11",
+   "sources": [
+    "部品構成表!C11",
+    "部品構成表!D11"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F11",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E11/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E11",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E12",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C12*D12",
+   "sources": [
+    "部品構成表!C12",
+    "部品構成表!D12"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F12",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E12/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E12",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E13",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C13*D13",
+   "sources": [
+    "部品構成表!C13",
+    "部品構成表!D13"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F13",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E13/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E13",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E14",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C14*D14",
+   "sources": [
+    "部品構成表!C14",
+    "部品構成表!D14"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F14",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E14/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E14",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E15",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C15*D15",
+   "sources": [
+    "部品構成表!C15",
+    "部品構成表!D15"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F15",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E15/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E15",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E16",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C16*D16",
+   "sources": [
+    "部品構成表!C16",
+    "部品構成表!D16"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F16",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E16/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E16",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E17",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C17*D17",
+   "sources": [
+    "部品構成表!C17",
+    "部品構成表!D17"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F17",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E17/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E17",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E18",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C18*D18",
+   "sources": [
+    "部品構成表!C18",
+    "部品構成表!D18"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F18",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E18/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E18",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E19",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C19*D19",
+   "sources": [
+    "部品構成表!C19",
+    "部品構成表!D19"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F19",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E19/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E19",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E20",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C20*D20",
+   "sources": [
+    "部品構成表!C20",
+    "部品構成表!D20"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F20",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E20/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E20",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "部品構成表!E21",
+   "meaning": "金額 = 員数 × 単価",
+   "formula": "=C21*D21",
+   "sources": [
+    "部品構成表!C21",
+    "部品構成表!D21"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "部品構成表!F21",
+   "meaning": "構成比 = 金額 / 金額合計 (tuyệt đối $E$2:$E$21)",
+   "formula": "=E21/SUM($E$2:$E$21)",
+   "sources": [
+    "部品構成表!E21",
+    "部品構成表!E2:E21"
+   ],
+   "dependency_depth": 2
+  }
+ ],
+ "table_relations": []
+}

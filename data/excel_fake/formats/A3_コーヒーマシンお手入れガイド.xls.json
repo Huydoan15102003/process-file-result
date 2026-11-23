@@ -1,0 +1,461 @@
+{
+ "file": "A3_コーヒーマシンお手入れガイド.xls",
+ "group": "Knowledge/Text",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "業務用コーヒーマシン お手入れガイド",
+ "description": "Hướng dẫn bảo dưỡng máy: tiêu đề mục là ô gộp ngang, các bước là chữ gộp nhiều cột, dòng trống giữa các mục, một bảng nhỏ nằm giữa văn bản, comment chứa điều kiện bổ sung; sheet thứ hai có header 2 cấp.",
+ "route": "RAG",
+ "features": [
+  "ô gộp ngang (đoạn văn)",
+  "tiêu đề mục",
+  "bảng nằm giữa văn bản",
+  "comment",
+  "header 2 cấp",
+  "nhiều sheet"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "お手入れ",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A13:F13",
+    "A19:F19",
+    "A1:F1",
+    "A2:F2",
+    "A4:F4",
+    "A9:F9",
+    "B10:F10",
+    "B11:F11",
+    "B5:F5",
+    "B6:F6",
+    "B7:F7",
+    "D14:F14",
+    "D15:F15",
+    "D16:F16",
+    "D17:F17"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "B6",
+     "text": "塩素系の洗剤は使用しないでください（部品が変色します）。"
+    },
+    {
+     "addr": "D15",
+     "text": "硬水地域では1か月ごとに交換してください。"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "業務用コーヒーマシン　お手入れガイド",
+     "display": "業務用コーヒーマシン　お手入れガイド",
+     "merged": "A1:F1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "対象機種: CM-500 シリーズ　／　改訂: 2025年8月",
+     "display": "対象機種: CM-500 シリーズ　／　改訂: 2025年8月",
+     "merged": "A2:F2"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "1. 毎日のお手入れ",
+     "display": "1. 毎日のお手入れ",
+     "merged": "A4:F4"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "営業終了後、電源を切り、本体が冷めてから作業してください。",
+     "display": "営業終了後、電源を切り、本体が冷めてから作業してください。",
+     "merged": "B5:F5"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "ドリップトレイとカストラを取り外し、中性洗剤で洗います。",
+     "display": "ドリップトレイとカストラを取り外し、中性洗剤で洗います。",
+     "merged": "B6:F6"
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "スチームノズルは使用のたびに濡れ布巾で拭き、空吹かしをします。",
+     "display": "スチームノズルは使用のたびに濡れ布巾で拭き、空吹かしをします。",
+     "merged": "B7:F7"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "2. 週1回のお手入れ",
+     "display": "2. 週1回のお手入れ",
+     "merged": "A9:F9"
+    },
+    {
+     "addr": "A10",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "抽出ユニットを取り外し、ぬるま湯で洗います。",
+     "display": "抽出ユニットを取り外し、ぬるま湯で洗います。",
+     "merged": "B10:F10"
+    },
+    {
+     "addr": "A11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "専用洗浄剤を使った自動洗浄プログラムを実行します（約15分）。",
+     "display": "専用洗浄剤を使った自動洗浄プログラムを実行します（約15分）。",
+     "merged": "B11:F11"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "3. 部品ごとの交換・清掃の目安",
+     "display": "3. 部品ごとの交換・清掃の目安",
+     "merged": "A13:F13"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "部品",
+     "display": "部品"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "頻度",
+     "display": "頻度"
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "方法",
+     "display": "方法",
+     "merged": "D14:F14"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "浄水フィルター",
+     "display": "浄水フィルター"
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "3か月",
+     "display": "3か月"
+    },
+    {
+     "addr": "D15",
+     "type": "text",
+     "value": "カートリッジを交換する",
+     "display": "カートリッジを交換する",
+     "merged": "D15:F15"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "ガスケット",
+     "display": "ガスケット"
+    },
+    {
+     "addr": "C16",
+     "type": "text",
+     "value": "6か月",
+     "display": "6か月"
+    },
+    {
+     "addr": "D16",
+     "type": "text",
+     "value": "サービス担当に依頼する",
+     "display": "サービス担当に依頼する",
+     "merged": "D16:F16"
+    },
+    {
+     "addr": "B17",
+     "type": "text",
+     "value": "給水タンク",
+     "display": "給水タンク"
+    },
+    {
+     "addr": "C17",
+     "type": "text",
+     "value": "毎日",
+     "display": "毎日"
+    },
+    {
+     "addr": "D17",
+     "type": "text",
+     "value": "水を入れ替え、内側を洗う",
+     "display": "水を入れ替え、内側を洗う",
+     "merged": "D17:F17"
+    },
+    {
+     "addr": "A19",
+     "type": "text",
+     "value": "※ 不明な点は保守窓口（0120-000-000）までお問い合わせください。",
+     "display": "※ 不明な点は保守窓口（0120-000-000）までお問い合わせください。",
+     "merged": "A19:F19"
+    }
+   ]
+  },
+  {
+   "name": "トラブル対応",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:A2",
+    "B1:B2",
+    "C1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "症状",
+     "display": "症状",
+     "merged": "A1:A2"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "主な原因",
+     "display": "主な原因",
+     "merged": "B1:B2"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "対処",
+     "display": "対処",
+     "merged": "C1:D1"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "利用者",
+     "display": "利用者"
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "サービス担当",
+     "display": "サービス担当"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "抽出が遅い",
+     "display": "抽出が遅い"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "フィルターの詰まり",
+     "display": "フィルターの詰まり"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "フィルターを交換する",
+     "display": "フィルターを交換する"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "ポンプ圧を点検する",
+     "display": "ポンプ圧を点検する"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "スチームが出ない",
+     "display": "スチームが出ない"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "ノズルの詰まり",
+     "display": "ノズルの詰まり"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "ノズル先端を針で掃除する",
+     "display": "ノズル先端を針で掃除する"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "ボイラーを点検する",
+     "display": "ボイラーを点検する"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "水漏れ",
+     "display": "水漏れ"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "ガスケットの劣化",
+     "display": "ガスケットの劣化"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "使用を中止する",
+     "display": "使用を中止する"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "ガスケットを交換する",
+     "display": "ガスケットを交換する"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "お手入れ",
+   "range": "B14:F17",
+   "header_rows": 1,
+   "columns": [
+    "部品",
+    "頻度",
+    "方法"
+   ],
+   "data_rows": 3,
+   "title": "部品ごとの目安",
+   "route": "RAG",
+   "note": "bảng nằm giữa văn bản; cột 方法 gộp D:F"
+  },
+  {
+   "id": "T1",
+   "sheet": "トラブル対応",
+   "range": "A1:D5",
+   "header_rows": 2,
+   "columns": [
+    "症状",
+    "主な原因",
+    "対処/利用者",
+    "対処/サービス担当"
+   ],
+   "data_rows": 3,
+   "title": "トラブル対応",
+   "route": "RAG",
+   "note": "header 2 cấp"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "お手入れ",
+   "range": "A4:F7",
+   "kind": "text_section",
+   "route": "RAG",
+   "note": "1. 毎日のお手入れ"
+  },
+  {
+   "sheet": "お手入れ",
+   "range": "A9:F11",
+   "kind": "text_section",
+   "route": "RAG",
+   "note": "2. 週1回のお手入れ"
+  },
+  {
+   "sheet": "お手入れ",
+   "range": "A13:F17",
+   "kind": "table_in_text",
+   "route": "RAG",
+   "note": ""
+  },
+  {
+   "sheet": "お手入れ",
+   "range": "A19:F19",
+   "kind": "note",
+   "route": "RAG",
+   "note": ""
+  }
+ ],
+ "relations": [],
+ "source_file": "A3_コーヒーマシンお手入れガイド.xlsx",
+ "format": "xls (BIFF8, Excel 97–2003)",
+ "plan_days": [
+  "D2",
+  "D3"
+ ],
+ "format_notes": [
+  "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+  "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+  "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+  "Giữ được (đọc lại xác nhận): 18 vùng gộp, 2 comment."
+ ],
+ "source_tool_notes": [
+  "Đoạn văn gộp B:F: pandas đặt chữ ở cột B, các cột C–F là NaN; nếu không biết vùng gộp sẽ tưởng là bảng 5 cột thưa.",
+  "Cấu trúc mục (1. / 2. / 3.) chỉ nhận ra qua ô gộp, chữ đậm và dòng trống; không công cụ nào trả về 'mục'.",
+  "Bảng 「部品 / 頻度 / 方法」 nằm giữa văn bản: công cụ đoán bảng dễ gộp nó với các đoạn văn trên/dưới.",
+  "Comment ở D15 và B6 chứa điều kiện quan trọng (nước cứng, dùng chất tẩy): chỉ openpyxl đọc comment.",
+  "Sheet 「トラブル対応」 có header 2 cấp (対処 → 利用者 / サービス担当): đọc 1 dòng header sẽ mất tầng trên."
+ ],
+ "tool_notes": [
+  "openpyxl 3.1.5: lỗi InvalidFileException: openpyxl does not support the old .xls file format, please use xlrd to read this file, or convert it to the mo.",
+  "python-calamine 0.9.1: mở được; sheet ['お手入れ', 'トラブル対応'].",
+  "xlrd 2.0.2: mở được; sheet ['お手入れ', 'トラブル対応'].",
+  "pandas engine=openpyxl: lỗi BadZipFile: File is not a zip file.",
+  "pandas 3.1.1 engine=calamine: đọc được 2 sheet (kích thước [(19, 4), (5, 4)]); không báo sheet ẩn.",
+  "pandas engine=xlrd: pandas 3.1.1 cảnh báo engine này đã lỗi thời (sẽ bị bỏ, khuyên dùng calamine).",
+  "pandas 3.1.1 engine=xlrd: đọc được 2 sheet (kích thước [(19, 4), (5, 4)]); không báo sheet ẩn."
+ ]
+}

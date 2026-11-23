@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "raw_reply": "{\"tables\":[{\"sheet\":\"出荷明細\",\"range\":\"A1:F14\"},{\"sheet\":\"月別集計\",\"range\":\"A1:D14\"},{\"sheet\":\"ピボット\",\"range\":\"A1:E8\"}]}",
+ "tables_found_complete": 3,
+ "tables_clean": 3,
+ "tables_expected": 3,
+ "flags": {
+  "uncovered_cells": 0,
+  "overlap_cells": 0
+ },
+ "seconds": 16.0
+}

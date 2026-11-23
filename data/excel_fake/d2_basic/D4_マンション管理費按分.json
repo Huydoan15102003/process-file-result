@@ -1,0 +1,1036 @@
+{
+ "file": "D4_マンション管理費按分.xlsx",
+ "group": "Mixed",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "マンション管理費 按分ルールと計算",
+ "description": "Phân bổ phí quản lý chung cư (giả): sheet 按分計算 bị khoá, có 2 bảng nằm cạnh nhau trên cùng các dòng (費目 | 住戸), tỷ lệ sở hữu 0.00%, phí tháng = ROUND, chia 3 toà 10000/3 hiển thị 3,333 ×3 nhưng tổng 10,000; công thức trả \"\"; một số đơn giá lấy từ sheet 原価 ẩn kiểu very hidden; ghi chú nội bộ ngoài vùng in; sheet 説明 là quy tắc dạng chữ.",
+ "route": "Rules (説明, công thức) + DB (住戸) ; 原価 = ignore",
+ "features": [
+  "sheet very hidden",
+  "sheet bị khoá",
+  "2 bảng cạnh nhau",
+  "% 2 số lẻ",
+  "1/3 hiển thị làm tròn",
+  "tổng hiển thị ≠ cộng các số hiển thị",
+  "công thức trả \"\"",
+  "công thức lấy từ sheet very hidden",
+  "ngoài vùng in",
+  "quy tắc dạng chữ"
+ ],
+ "tool_notes": [
+  "Sheet 原価 very hidden: pandas sheet_name=None vẫn trả cả 3 sheet ('按分計算', '説明', '原価') mà không báo ẩn; python-calamine sheets_metadata ghi VeryHidden; openpyxl sheet_state 'veryHidden'. Bộ đọc không lọc sẽ đưa giá vốn nội bộ ra ngoài.",
+  "B5 =原価!B3*12 và B19 =原価!B2: giá trị lưu đọc được ở mọi công cụ; nguồn (sheet very hidden) chỉ thấy khi đọc công thức (openpyxl data_only=False).",
+  "2 bảng cạnh nhau trên cùng dòng (A3:C8 và E3:I9, cột D trống): pandas header=2 gộp thành 1 DataFrame 11 cột ('Unnamed: 3' ở giữa) và còn lấy ghi chú K3 làm tên cột; phải tách bảng theo cột trống.",
+  "持分割合 0.00%: số thô (0.1890909090909091). B14:B16 =10000/3 trả 3333.3333333333335 (Excel hiện 3,333), B17 = 10000.",
+  "I4 công thức trả \"\": openpyxl data_only=True None, python-calamine '', pandas NaN.",
+  "住戸 '101' … là chữ: pandas giữ str ở đây chỉ vì cột có chữ '合計' (so với B2: cột chữ toàn chữ số bị đổi thành số).",
+  "Ngoài vùng in (K3): chỉ openpyxl biết vùng in '按分計算'!$A$1:$I$19. Sheet bị khoá: đọc bình thường."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "按分計算",
+   "state": "visible",
+   "print_area": "A1:I19",
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "管理費按分計算（2025年度・架空）",
+     "display": "管理費按分計算（2025年度・架空）"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "費目",
+     "display": "費目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "年額",
+     "display": "年額"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "按分方法",
+     "display": "按分方法"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "住戸",
+     "display": "住戸"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "面積(㎡)",
+     "display": "面積(㎡)"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "持分割合",
+     "display": "持分割合"
+    },
+    {
+     "addr": "H3",
+     "type": "text",
+     "value": "月額管理費",
+     "display": "月額管理費"
+    },
+    {
+     "addr": "I3",
+     "type": "text",
+     "value": "備考",
+     "display": "備考"
+    },
+    {
+     "addr": "K3",
+     "type": "text",
+     "value": "社内メモ：清掃単価は原価シートで管理。来期は5%値上げ交渉中。",
+     "display": "社内メモ：清掃単価は原価シートで管理。来期は5%値上げ交渉中。"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "管理委託費",
+     "display": "管理委託費"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 2400000,
+     "display": "2,400,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "面積比",
+     "display": "面積比"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "101",
+     "display": "101"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 62.4,
+     "display": "62.40",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 0.1890909090909091,
+     "display": "18.91%",
+     "number_format": "0.00%",
+     "formula": "=F4/SUM($F$4:$F$8)",
+     "refs": [
+      "按分計算!F4",
+      "按分計算!F4:F8"
+     ]
+    },
+    {
+     "addr": "H4",
+     "type": "number",
+     "value": 92087,
+     "display": "92,087",
+     "number_format": "#,##0",
+     "formula": "=ROUND($B$8*G4/12,0)",
+     "refs": [
+      "按分計算!B8",
+      "按分計算!G4"
+     ]
+    },
+    {
+     "addr": "I4",
+     "type": "text",
+     "value": "",
+     "display": "",
+     "formula": "=IF(F4<50,\"小規模住戸\",\"\")",
+     "refs": [
+      "按分計算!F4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "清掃費",
+     "display": "清掃費"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 2184000,
+     "display": "2,184,000",
+     "number_format": "#,##0",
+     "formula": "=原価!B3*12",
+     "refs": [
+      "原価!B3"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "面積比",
+     "display": "面積比"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "102",
+     "display": "102"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 71.85,
+     "display": "71.85",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 0.2177272727272727,
+     "display": "21.77%",
+     "number_format": "0.00%",
+     "formula": "=F5/SUM($F$4:$F$8)",
+     "refs": [
+      "按分計算!F5",
+      "按分計算!F4:F8"
+     ]
+    },
+    {
+     "addr": "H5",
+     "type": "number",
+     "value": 106033,
+     "display": "106,033",
+     "number_format": "#,##0",
+     "formula": "=ROUND($B$8*G5/12,0)",
+     "refs": [
+      "按分計算!B8",
+      "按分計算!G5"
+     ]
+    },
+    {
+     "addr": "I5",
+     "type": "text",
+     "value": "",
+     "display": "",
+     "formula": "=IF(F5<50,\"小規模住戸\",\"\")",
+     "refs": [
+      "按分計算!F5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "共用部電気代",
+     "display": "共用部電気代"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 960000,
+     "display": "960,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "面積比",
+     "display": "面積比"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "201",
+     "display": "201"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 62.4,
+     "display": "62.40",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 0.1890909090909091,
+     "display": "18.91%",
+     "number_format": "0.00%",
+     "formula": "=F6/SUM($F$4:$F$8)",
+     "refs": [
+      "按分計算!F6",
+      "按分計算!F4:F8"
+     ]
+    },
+    {
+     "addr": "H6",
+     "type": "number",
+     "value": 92087,
+     "display": "92,087",
+     "number_format": "#,##0",
+     "formula": "=ROUND($B$8*G6/12,0)",
+     "refs": [
+      "按分計算!B8",
+      "按分計算!G6"
+     ]
+    },
+    {
+     "addr": "I6",
+     "type": "text",
+     "value": "",
+     "display": "",
+     "formula": "=IF(F6<50,\"小規模住戸\",\"\")",
+     "refs": [
+      "按分計算!F6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "保険料",
+     "display": "保険料"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 300000,
+     "display": "300,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "面積比",
+     "display": "面積比"
+    },
+    {
+     "addr": "E7",
+     "type": "text",
+     "value": "202",
+     "display": "202"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 88.1,
+     "display": "88.10",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 0.26696969696969697,
+     "display": "26.70%",
+     "number_format": "0.00%",
+     "formula": "=F7/SUM($F$4:$F$8)",
+     "refs": [
+      "按分計算!F7",
+      "按分計算!F4:F8"
+     ]
+    },
+    {
+     "addr": "H7",
+     "type": "number",
+     "value": 130014,
+     "display": "130,014",
+     "number_format": "#,##0",
+     "formula": "=ROUND($B$8*G7/12,0)",
+     "refs": [
+      "按分計算!B8",
+      "按分計算!G7"
+     ]
+    },
+    {
+     "addr": "I7",
+     "type": "text",
+     "value": "",
+     "display": "",
+     "formula": "=IF(F7<50,\"小規模住戸\",\"\")",
+     "refs": [
+      "按分計算!F7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 5844000,
+     "display": "5,844,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(B4:B7)",
+     "refs": [
+      "按分計算!B4:B7"
+     ]
+    },
+    {
+     "addr": "C8",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "301",
+     "display": "301"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 45.25,
+     "display": "45.25",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 0.13712121212121212,
+     "display": "13.71%",
+     "number_format": "0.00%",
+     "formula": "=F8/SUM($F$4:$F$8)",
+     "refs": [
+      "按分計算!F8",
+      "按分計算!F4:F8"
+     ]
+    },
+    {
+     "addr": "H8",
+     "type": "number",
+     "value": 66778,
+     "display": "66,778",
+     "number_format": "#,##0",
+     "formula": "=ROUND($B$8*G8/12,0)",
+     "refs": [
+      "按分計算!B8",
+      "按分計算!G8"
+     ]
+    },
+    {
+     "addr": "I8",
+     "type": "text",
+     "value": "小規模住戸",
+     "display": "小規模住戸",
+     "formula": "=IF(F8<50,\"小規模住戸\",\"\")",
+     "refs": [
+      "按分計算!F8"
+     ]
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 330,
+     "display": "330.00",
+     "number_format": "0.00",
+     "formula": "=SUM(F4:F8)",
+     "refs": [
+      "按分計算!F4:F8"
+     ]
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 1.0,
+     "display": "100.00%",
+     "number_format": "0.00%",
+     "formula": "=SUM(G4:G8)",
+     "refs": [
+      "按分計算!G4:G8"
+     ]
+    },
+    {
+     "addr": "H9",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "I9",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "共用灯（3棟按分）",
+     "display": "共用灯（3棟按分）"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "区分",
+     "display": "区分"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "年額",
+     "display": "年額"
+    },
+    {
+     "addr": "B13",
+     "type": "number",
+     "value": 10000,
+     "display": "10,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "A棟",
+     "display": "A棟"
+    },
+    {
+     "addr": "B14",
+     "type": "number",
+     "value": 3333.3333333333335,
+     "display": "3,333",
+     "number_format": "#,##0",
+     "formula": "=$B$13/3",
+     "refs": [
+      "按分計算!B13"
+     ]
+    },
+    {
+     "addr": "A15",
+     "type": "text",
+     "value": "B棟",
+     "display": "B棟"
+    },
+    {
+     "addr": "B15",
+     "type": "number",
+     "value": 3333.3333333333335,
+     "display": "3,333",
+     "number_format": "#,##0",
+     "formula": "=$B$13/3",
+     "refs": [
+      "按分計算!B13"
+     ]
+    },
+    {
+     "addr": "A16",
+     "type": "text",
+     "value": "C棟",
+     "display": "C棟"
+    },
+    {
+     "addr": "B16",
+     "type": "number",
+     "value": 3333.3333333333335,
+     "display": "3,333",
+     "number_format": "#,##0",
+     "formula": "=$B$13/3",
+     "refs": [
+      "按分計算!B13"
+     ]
+    },
+    {
+     "addr": "A17",
+     "type": "text",
+     "value": "3棟合計",
+     "display": "3棟合計"
+    },
+    {
+     "addr": "B17",
+     "type": "number",
+     "value": 10000,
+     "display": "10,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(B14:B16)",
+     "refs": [
+      "按分計算!B14:B16"
+     ]
+    },
+    {
+     "addr": "A19",
+     "type": "text",
+     "value": "管理会社手数料率",
+     "display": "管理会社手数料率"
+    },
+    {
+     "addr": "B19",
+     "type": "number",
+     "value": 0.085,
+     "display": "8.50%",
+     "number_format": "0.00%",
+     "formula": "=原価!B2",
+     "refs": [
+      "原価!B2"
+     ]
+    }
+   ],
+   "protection": {
+    "sheet": true,
+    "password": "anbun-lock",
+    "note": "mật khẩu do bộ sinh đặt, ghi ra để kiểm; không cần đoán"
+   },
+   "used_range": null
+  },
+  {
+   "name": "説明",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "按分ルール",
+     "display": "按分ルール"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "管理費は費目の年額合計を各住戸の専有面積比（持分割合）で按分し、12で割って円未満を四捨五入する。",
+     "display": "管理費は費目の年額合計を各住戸の専有面積比（持分割合）で按分し、12で割って円未満を四捨五入する。"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "専有面積が50㎡未満の住戸は「小規模住戸」として備考に表示する（金額は変わらない）。",
+     "display": "専有面積が50㎡未満の住戸は「小規模住戸」として備考に表示する（金額は変わらない）。"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "共用灯の電気代は3棟で均等に按分する。端数は表示上切り捨てられるが、合計は年額と一致させる。",
+     "display": "共用灯の電気代は3棟で均等に按分する。端数は表示上切り捨てられるが、合計は年額と一致させる。"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "持分割合は小数点以下2桁のパーセントで表示する。",
+     "display": "持分割合は小数点以下2桁のパーセントで表示する。"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "原価",
+   "state": "veryHidden",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "管理会社手数料率",
+     "display": "管理会社手数料率"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 0.085,
+     "display": "0.085",
+     "number_format": "0.000"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "清掃単価(円/月)",
+     "display": "清掃単価(円/月)"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 182000,
+     "display": "182,000",
+     "number_format": "#,##0"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "按分計算",
+   "range": "A3:C8",
+   "header_rows": 1,
+   "columns": [
+    "費目",
+    "年額",
+    "按分方法"
+   ],
+   "data_rows": 5,
+   "title": "費目別年額",
+   "route": "DB",
+   "note": "dòng 8 là tổng; B5 lấy từ sheet very hidden 原価"
+  },
+  {
+   "id": "T2",
+   "sheet": "按分計算",
+   "range": "E3:I9",
+   "header_rows": 1,
+   "columns": [
+    "住戸",
+    "面積(㎡)",
+    "持分割合",
+    "月額管理費",
+    "備考"
+   ],
+   "data_rows": 6,
+   "title": "住戸別管理費",
+   "route": "DB",
+   "note": "nằm cạnh T1 trên cùng dòng 3–8 (cột D trống ngăn cách); dòng 9 là tổng; I là \"\" trừ 301; G là tỷ lệ số thực"
+  },
+  {
+   "id": "T3",
+   "sheet": "按分計算",
+   "range": "A12:B17",
+   "header_rows": 1,
+   "columns": [
+    "区分",
+    "金額"
+   ],
+   "data_rows": 5,
+   "title": "共用灯按分",
+   "route": "Rules",
+   "note": "B14:B16 = 3333.333…: hiển thị 3,333 nhưng B17 = 10,000"
+  },
+  {
+   "id": "T1",
+   "sheet": "説明",
+   "range": "A1:B5",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "按分ルール"
+   ],
+   "data_rows": 4,
+   "title": "按分ルール",
+   "route": "Rules",
+   "note": ""
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "原価",
+   "range": "A1:B3",
+   "kind": "internal_cost",
+   "route": "ignore",
+   "note": "sheet very hidden: giá vốn nội bộ, không đưa cho người dùng nhưng công thức dùng tới"
+  },
+  {
+   "sheet": "按分計算",
+   "range": "K3",
+   "kind": "internal_note_outside_print",
+   "route": "ignore",
+   "note": "ngoài vùng in A1:I19"
+  },
+  {
+   "sheet": "按分計算",
+   "range": "A19:B19",
+   "kind": "rate_from_hidden_sheet",
+   "route": "ignore",
+   "note": "tỷ lệ phí nội bộ lấy từ sheet very hidden"
+  }
+ ],
+ "relations": [
+  {
+   "target": "按分計算!B5",
+   "meaning": "清掃費 = 原価!B3 (sheet very hidden) × 12",
+   "formula": "=原価!B3*12",
+   "sources": [
+    "原価!B3"
+   ]
+  },
+  {
+   "target": "按分計算!B8",
+   "meaning": "年額合計",
+   "formula": "=SUM(B4:B7)",
+   "sources": [
+    "按分計算!B4:B7"
+   ]
+  },
+  {
+   "target": "按分計算!G4",
+   "meaning": "持分割合 = 面積 / 面積合計",
+   "formula": "=F4/SUM($F$4:$F$8)",
+   "sources": [
+    "按分計算!F4",
+    "按分計算!F4:F8"
+   ]
+  },
+  {
+   "target": "按分計算!H4",
+   "meaning": "月額管理費 = ROUND(年額合計 × 持分割合 / 12)",
+   "formula": "=ROUND($B$8*G4/12,0)",
+   "sources": [
+    "按分計算!B8",
+    "按分計算!G4"
+   ]
+  },
+  {
+   "target": "按分計算!I4",
+   "meaning": "備考: 50㎡未満なら「小規模住戸」, còn lại \"\"",
+   "formula": "=IF(F4<50,\"小規模住戸\",\"\")",
+   "sources": [
+    "按分計算!F4"
+   ]
+  },
+  {
+   "target": "按分計算!G5",
+   "meaning": "持分割合 = 面積 / 面積合計",
+   "formula": "=F5/SUM($F$4:$F$8)",
+   "sources": [
+    "按分計算!F5",
+    "按分計算!F4:F8"
+   ]
+  },
+  {
+   "target": "按分計算!H5",
+   "meaning": "月額管理費 = ROUND(年額合計 × 持分割合 / 12)",
+   "formula": "=ROUND($B$8*G5/12,0)",
+   "sources": [
+    "按分計算!B8",
+    "按分計算!G5"
+   ]
+  },
+  {
+   "target": "按分計算!I5",
+   "meaning": "備考: 50㎡未満なら「小規模住戸」, còn lại \"\"",
+   "formula": "=IF(F5<50,\"小規模住戸\",\"\")",
+   "sources": [
+    "按分計算!F5"
+   ]
+  },
+  {
+   "target": "按分計算!G6",
+   "meaning": "持分割合 = 面積 / 面積合計",
+   "formula": "=F6/SUM($F$4:$F$8)",
+   "sources": [
+    "按分計算!F6",
+    "按分計算!F4:F8"
+   ]
+  },
+  {
+   "target": "按分計算!H6",
+   "meaning": "月額管理費 = ROUND(年額合計 × 持分割合 / 12)",
+   "formula": "=ROUND($B$8*G6/12,0)",
+   "sources": [
+    "按分計算!B8",
+    "按分計算!G6"
+   ]
+  },
+  {
+   "target": "按分計算!I6",
+   "meaning": "備考: 50㎡未満なら「小規模住戸」, còn lại \"\"",
+   "formula": "=IF(F6<50,\"小規模住戸\",\"\")",
+   "sources": [
+    "按分計算!F6"
+   ]
+  },
+  {
+   "target": "按分計算!G7",
+   "meaning": "持分割合 = 面積 / 面積合計",
+   "formula": "=F7/SUM($F$4:$F$8)",
+   "sources": [
+    "按分計算!F7",
+    "按分計算!F4:F8"
+   ]
+  },
+  {
+   "target": "按分計算!H7",
+   "meaning": "月額管理費 = ROUND(年額合計 × 持分割合 / 12)",
+   "formula": "=ROUND($B$8*G7/12,0)",
+   "sources": [
+    "按分計算!B8",
+    "按分計算!G7"
+   ]
+  },
+  {
+   "target": "按分計算!I7",
+   "meaning": "備考: 50㎡未満なら「小規模住戸」, còn lại \"\"",
+   "formula": "=IF(F7<50,\"小規模住戸\",\"\")",
+   "sources": [
+    "按分計算!F7"
+   ]
+  },
+  {
+   "target": "按分計算!G8",
+   "meaning": "持分割合 = 面積 / 面積合計",
+   "formula": "=F8/SUM($F$4:$F$8)",
+   "sources": [
+    "按分計算!F8",
+    "按分計算!F4:F8"
+   ]
+  },
+  {
+   "target": "按分計算!H8",
+   "meaning": "月額管理費 = ROUND(年額合計 × 持分割合 / 12)",
+   "formula": "=ROUND($B$8*G8/12,0)",
+   "sources": [
+    "按分計算!B8",
+    "按分計算!G8"
+   ]
+  },
+  {
+   "target": "按分計算!I8",
+   "meaning": "備考: 50㎡未満なら「小規模住戸」, còn lại \"\"",
+   "formula": "=IF(F8<50,\"小規模住戸\",\"\")",
+   "sources": [
+    "按分計算!F8"
+   ]
+  },
+  {
+   "target": "按分計算!F9",
+   "meaning": "面積合計",
+   "formula": "=SUM(F4:F8)",
+   "sources": [
+    "按分計算!F4:F8"
+   ]
+  },
+  {
+   "target": "按分計算!G9",
+   "meaning": "持分合計",
+   "formula": "=SUM(G4:G8)",
+   "sources": [
+    "按分計算!G4:G8"
+   ]
+  },
+  {
+   "target": "按分計算!B14",
+   "meaning": "1棟分 = 年額 / 3 (3333.333…, hiển thị 3,333)",
+   "formula": "=$B$13/3",
+   "sources": [
+    "按分計算!B13"
+   ]
+  },
+  {
+   "target": "按分計算!B15",
+   "meaning": "1棟分 = 年額 / 3 (3333.333…, hiển thị 3,333)",
+   "formula": "=$B$13/3",
+   "sources": [
+    "按分計算!B13"
+   ]
+  },
+  {
+   "target": "按分計算!B16",
+   "meaning": "1棟分 = 年額 / 3 (3333.333…, hiển thị 3,333)",
+   "formula": "=$B$13/3",
+   "sources": [
+    "按分計算!B13"
+   ]
+  },
+  {
+   "target": "按分計算!B17",
+   "meaning": "3棟合計 = 10,000 (cộng 3 số hiển thị 3,333 sẽ ra 9,999)",
+   "formula": "=SUM(B14:B16)",
+   "sources": [
+    "按分計算!B14:B16"
+   ]
+  },
+  {
+   "target": "按分計算!B19",
+   "meaning": "手数料率 ← 原価!B2 (very hidden)",
+   "formula": "=原価!B2",
+   "sources": [
+    "原価!B2"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

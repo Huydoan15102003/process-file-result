@@ -1,0 +1,1451 @@
+{
+ "file": "D3_車検整備見積.xlsx",
+ "group": "Mixed",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "車検・整備 料金ルールと見積（1シート1件）",
+ "description": "Bảng giá kiểm định – bảo dưỡng xe (giả): sheet 料金ルール có bảng giá header 2 tầng gộp ô + quy tắc dạng chữ ①②③; 3 sheet báo giá (mỗi sheet một báo giá, tên có khoảng trắng / ngoặc / ＆) lấy giá cơ bản từ sheet quy tắc; giảm giá số âm ▲ ở một báo giá, và gõ dạng CHỮ '▲3,000' ở báo giá khác (SUM bỏ qua).",
+ "route": "Rules (料金ルール) + JSON (báo giá)",
+ "features": [
+  "1 báo giá / 1 sheet",
+  "tên sheet có ký hiệu",
+  "▲ số âm",
+  "▲ gõ dạng chữ (SUM bỏ qua)",
+  "header 2 tầng gộp ô",
+  "công thức khác sheet",
+  "quy tắc dạng chữ ①②③"
+ ],
+ "tool_notes": [
+  "見積② D12 là CHỮ '▲3,000': mọi công cụ trả str '▲3,000'; 小計 =SUM(D7:D12) lưu 37400 (không trừ 3000) → đúng theo công thức nhưng sai theo quy tắc ②. Phép kiểm 'cộng dòng = tiểu kế' chỉ bắt được nếu đổi ô chữ ▲ thành số âm rồi so.",
+  "見積① C11 / D11 là số −3000 định dạng ▲: mọi công cụ trả -3000.",
+  "単価 lấy từ sheet khác (=料金ルール!B6): giá trị lưu 19000 đọc được ở mọi công cụ; nguồn chỉ thấy với openpyxl data_only=False.",
+  "Tên sheet '見積① 軽 (R7-11)', '見積② 小型＆代車' (＆ toàn góc), '見積③-保留(再見積)': đọc đúng ở mọi công cụ.",
+  "Header 2 tầng ở 料金ルール (gộp A3:A4, B3:C3, D3:E3): pandas cần header=[2,3]."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "料金ルール",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:E1",
+    "A3:A4",
+    "B3:C3",
+    "D3:E3"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "車検・整備 料金表（税抜・架空）",
+     "display": "車検・整備 料金表（税抜・架空）",
+     "merged": "A1:E1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "車種区分",
+     "display": "車種区分",
+     "merged": "A3:A4"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "当社手数料",
+     "display": "当社手数料",
+     "merged": "B3:C3"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "部品・油脂（目安）",
+     "display": "部品・油脂（目安）",
+     "merged": "D3:E3"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "基本点検料",
+     "display": "基本点検料"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "代行手数料",
+     "display": "代行手数料"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "エンジンオイル",
+     "display": "エンジンオイル"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "ワイパー",
+     "display": "ワイパー"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "軽自動車",
+     "display": "軽自動車"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 16000,
+     "display": "16,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 3800,
+     "display": "3,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 2200,
+     "display": "2,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "小型乗用",
+     "display": "小型乗用"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 19000,
+     "display": "19,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 4600,
+     "display": "4,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 2600,
+     "display": "2,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "中型乗用",
+     "display": "中型乗用"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 22000,
+     "display": "22,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 11000,
+     "display": "11,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 5400,
+     "display": "5,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 2800,
+     "display": "2,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "大型乗用",
+     "display": "大型乗用"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 26000,
+     "display": "26,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 11000,
+     "display": "11,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 6800,
+     "display": "6,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 3200,
+     "display": "3,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "①見積の基本点検料・代行手数料は上表の車種区分による。",
+     "display": "①見積の基本点検料・代行手数料は上表の車種区分による。"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "②リピーター割引：前回も当社で車検を受けた場合、3,000円を値引きする。",
+     "display": "②リピーター割引：前回も当社で車検を受けた場合、3,000円を値引きする。"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "③代車は1日1,100円（3日目以降は無料）。",
+     "display": "③代車は1日1,100円（3日目以降は無料）。"
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "④部品・油脂は目安であり、実際の交換内容により変わる。",
+     "display": "④部品・油脂は目安であり、実際の交換内容により変わる。"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "見積① 軽 (R7-11)",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "車検・整備 御見積書",
+     "display": "車検・整備 御見積書",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "山口 健 様",
+     "display": "山口 健 様"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "車種区分：軽自動車",
+     "display": "車種区分：軽自動車"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "基本点検料",
+     "display": "基本点検料"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 16000,
+     "display": "16,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=料金ルール!B5",
+     "refs": [
+      "料金ルール!B5"
+     ]
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 16000,
+     "display": "16,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B7*C7",
+     "refs": [
+      "見積① 軽 (R7-11)!B7",
+      "見積① 軽 (R7-11)!C7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "代行手数料",
+     "display": "代行手数料"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=料金ルール!C5",
+     "refs": [
+      "料金ルール!C5"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B8*C8",
+     "refs": [
+      "見積① 軽 (R7-11)!B8",
+      "見積① 軽 (R7-11)!C8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "エンジンオイル交換",
+     "display": "エンジンオイル交換"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 3800,
+     "display": "3,800",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 3800,
+     "display": "3,800",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B9*C9",
+     "refs": [
+      "見積① 軽 (R7-11)!B9",
+      "見積① 軽 (R7-11)!C9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "ブレーキフルード交換",
+     "display": "ブレーキフルード交換"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 4500,
+     "display": "4,500",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 4500,
+     "display": "4,500",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B10*C10",
+     "refs": [
+      "見積① 軽 (R7-11)!B10",
+      "見積① 軽 (R7-11)!C10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "リピーター割引",
+     "display": "リピーター割引"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -3000,
+     "display": "▲3,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": -3000,
+     "display": "▲3,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B11*C11",
+     "refs": [
+      "見積① 軽 (R7-11)!B11",
+      "見積① 軽 (R7-11)!C11"
+     ]
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "小計",
+     "display": "小計"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 30300,
+     "display": "30,300",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=SUM(D7:D11)",
+     "refs": [
+      "見積① 軽 (R7-11)!D7:D11"
+     ]
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "消費税",
+     "display": "消費税"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 3030,
+     "display": "3,030",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=ROUNDDOWN(D12*0.1,0)",
+     "refs": [
+      "見積① 軽 (R7-11)!D12"
+     ]
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 33330,
+     "display": "33,330",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=D12+D13",
+     "refs": [
+      "見積① 軽 (R7-11)!D12",
+      "見積① 軽 (R7-11)!D13"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "見積② 小型＆代車",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "車検・整備 御見積書",
+     "display": "車検・整備 御見積書",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "有限会社 さくら運送 御中",
+     "display": "有限会社 さくら運送 御中"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "車種区分：小型乗用",
+     "display": "車種区分：小型乗用"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "基本点検料",
+     "display": "基本点検料"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 19000,
+     "display": "19,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=料金ルール!B6",
+     "refs": [
+      "料金ルール!B6"
+     ]
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 19000,
+     "display": "19,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B7*C7",
+     "refs": [
+      "見積② 小型＆代車!B7",
+      "見積② 小型＆代車!C7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "代行手数料",
+     "display": "代行手数料"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=料金ルール!C6",
+     "refs": [
+      "料金ルール!C6"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B8*C8",
+     "refs": [
+      "見積② 小型＆代車!B8",
+      "見積② 小型＆代車!C8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "エンジンオイル交換",
+     "display": "エンジンオイル交換"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 4600,
+     "display": "4,600",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 4600,
+     "display": "4,600",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B9*C9",
+     "refs": [
+      "見積② 小型＆代車!B9",
+      "見積② 小型＆代車!C9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "ワイパーゴム交換",
+     "display": "ワイパーゴム交換"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 1300,
+     "display": "1,300",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 2600,
+     "display": "2,600",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B10*C10",
+     "refs": [
+      "見積② 小型＆代車!B10",
+      "見積② 小型＆代車!C10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "代車（3日）",
+     "display": "代車（3日）"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 1100,
+     "display": "1,100",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 2200,
+     "display": "2,200",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B11*C11",
+     "refs": [
+      "見積② 小型＆代車!B11",
+      "見積② 小型＆代車!C11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "リピーター割引",
+     "display": "リピーター割引"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "▲3,000",
+     "display": "▲3,000"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "小計",
+     "display": "小計"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 37400,
+     "display": "37,400",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=SUM(D7:D12)",
+     "refs": [
+      "見積② 小型＆代車!D7:D12"
+     ]
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "消費税",
+     "display": "消費税"
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 3740,
+     "display": "3,740",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=ROUNDDOWN(D13*0.1,0)",
+     "refs": [
+      "見積② 小型＆代車!D13"
+     ]
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D15",
+     "type": "number",
+     "value": 41140,
+     "display": "41,140",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=D13+D14",
+     "refs": [
+      "見積② 小型＆代車!D13",
+      "見積② 小型＆代車!D14"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "見積③-保留(再見積)",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "車検・整備 御見積書",
+     "display": "車検・整備 御見積書",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "中村 美咲 様",
+     "display": "中村 美咲 様"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "車種区分：中型乗用",
+     "display": "車種区分：中型乗用"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "基本点検料",
+     "display": "基本点検料"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 22000,
+     "display": "22,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=料金ルール!B7",
+     "refs": [
+      "料金ルール!B7"
+     ]
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 22000,
+     "display": "22,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B7*C7",
+     "refs": [
+      "見積③-保留(再見積)!B7",
+      "見積③-保留(再見積)!C7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "代行手数料",
+     "display": "代行手数料"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 11000,
+     "display": "11,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=料金ルール!C7",
+     "refs": [
+      "料金ルール!C7"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 11000,
+     "display": "11,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B8*C8",
+     "refs": [
+      "見積③-保留(再見積)!B8",
+      "見積③-保留(再見積)!C8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "バッテリー交換",
+     "display": "バッテリー交換"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 18500,
+     "display": "18,500",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 18500,
+     "display": "18,500",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B9*C9",
+     "refs": [
+      "見積③-保留(再見積)!B9",
+      "見積③-保留(再見積)!C9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "タイヤ4本交換",
+     "display": "タイヤ4本交換"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 12800,
+     "display": "12,800",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 51200,
+     "display": "51,200",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=B10*C10",
+     "refs": [
+      "見積③-保留(再見積)!B10",
+      "見積③-保留(再見積)!C10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "小計",
+     "display": "小計"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 102700,
+     "display": "102,700",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=SUM(D7:D10)",
+     "refs": [
+      "見積③-保留(再見積)!D7:D10"
+     ]
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "消費税",
+     "display": "消費税"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 10270,
+     "display": "10,270",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=ROUNDDOWN(D11*0.1,0)",
+     "refs": [
+      "見積③-保留(再見積)!D11"
+     ]
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 112970,
+     "display": "112,970",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=D11+D12",
+     "refs": [
+      "見積③-保留(再見積)!D11",
+      "見積③-保留(再見積)!D12"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "料金ルール",
+   "range": "A3:E8",
+   "header_rows": 2,
+   "columns": [
+    "車種区分",
+    "当社手数料/基本点検料",
+    "当社手数料/代行手数料",
+    "部品・油脂（目安）/エンジンオイル",
+    "部品・油脂（目安）/ワイパー"
+   ],
+   "data_rows": 4,
+   "title": "料金表",
+   "route": "DB",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "sheet": "見積① 軽 (R7-11)",
+   "range": "A6:D11",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "数量",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 5,
+   "title": "見積明細 見積① 軽 (R7-11)",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "sheet": "見積② 小型＆代車",
+   "range": "A6:D12",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "数量",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 6,
+   "title": "見積明細 見積② 小型＆代車",
+   "route": "JSON",
+   "note": "D12 là CHỮ '▲3,000': SUM bỏ qua, khoản giảm theo quy tắc ② KHÔNG được trừ — cần gắn cờ"
+  },
+  {
+   "id": "T1",
+   "sheet": "見積③-保留(再見積)",
+   "range": "A6:D10",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "数量",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 4,
+   "title": "見積明細 見積③-保留(再見積)",
+   "route": "JSON",
+   "note": ""
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "料金ルール",
+   "range": "A11:A14",
+   "kind": "rules_text",
+   "route": "Rules",
+   "note": "quy tắc dạng chữ; ② tương ứng dòng 値引き trong báo giá"
+  },
+  {
+   "sheet": "見積① 軽 (R7-11)",
+   "range": "A1:D4",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "見積① 軽 (R7-11)",
+   "range": "C12:D14",
+   "kind": "totals",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "見積② 小型＆代車",
+   "range": "A1:D4",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "見積② 小型＆代車",
+   "range": "C13:D15",
+   "kind": "totals",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "見積③-保留(再見積)",
+   "range": "A1:D4",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "見積③-保留(再見積)",
+   "range": "C11:D13",
+   "kind": "totals",
+   "route": "JSON",
+   "note": ""
+  }
+ ],
+ "relations": [
+  {
+   "target": "見積① 軽 (R7-11)!C7",
+   "meaning": "単価 ← 料金ルール (軽自動車)",
+   "formula": "=料金ルール!B5",
+   "sources": [
+    "料金ルール!B5"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!D7",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B7*C7",
+   "sources": [
+    "見積① 軽 (R7-11)!B7",
+    "見積① 軽 (R7-11)!C7"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!C8",
+   "meaning": "単価 ← 料金ルール (軽自動車)",
+   "formula": "=料金ルール!C5",
+   "sources": [
+    "料金ルール!C5"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!D8",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B8*C8",
+   "sources": [
+    "見積① 軽 (R7-11)!B8",
+    "見積① 軽 (R7-11)!C8"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!D9",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B9*C9",
+   "sources": [
+    "見積① 軽 (R7-11)!B9",
+    "見積① 軽 (R7-11)!C9"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!D10",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B10*C10",
+   "sources": [
+    "見積① 軽 (R7-11)!B10",
+    "見積① 軽 (R7-11)!C10"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!D11",
+   "meaning": "値引き（数値）",
+   "formula": "=B11*C11",
+   "sources": [
+    "見積① 軽 (R7-11)!B11",
+    "見積① 軽 (R7-11)!C11"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!D12",
+   "meaning": "小計 = 金額の合計",
+   "formula": "=SUM(D7:D11)",
+   "sources": [
+    "見積① 軽 (R7-11)!D7:D11"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!D13",
+   "meaning": "消費税 = ROUNDDOWN(小計 × 10%)",
+   "formula": "=ROUNDDOWN(D12*0.1,0)",
+   "sources": [
+    "見積① 軽 (R7-11)!D12"
+   ]
+  },
+  {
+   "target": "見積① 軽 (R7-11)!D14",
+   "meaning": "合計 = 小計 + 消費税",
+   "formula": "=D12+D13",
+   "sources": [
+    "見積① 軽 (R7-11)!D12",
+    "見積① 軽 (R7-11)!D13"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!C7",
+   "meaning": "単価 ← 料金ルール (小型乗用)",
+   "formula": "=料金ルール!B6",
+   "sources": [
+    "料金ルール!B6"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!D7",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B7*C7",
+   "sources": [
+    "見積② 小型＆代車!B7",
+    "見積② 小型＆代車!C7"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!C8",
+   "meaning": "単価 ← 料金ルール (小型乗用)",
+   "formula": "=料金ルール!C6",
+   "sources": [
+    "料金ルール!C6"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!D8",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B8*C8",
+   "sources": [
+    "見積② 小型＆代車!B8",
+    "見積② 小型＆代車!C8"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!D9",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B9*C9",
+   "sources": [
+    "見積② 小型＆代車!B9",
+    "見積② 小型＆代車!C9"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!D10",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B10*C10",
+   "sources": [
+    "見積② 小型＆代車!B10",
+    "見積② 小型＆代車!C10"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!D11",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B11*C11",
+   "sources": [
+    "見積② 小型＆代車!B11",
+    "見積② 小型＆代車!C11"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!D13",
+   "meaning": "小計 = 金額の合計（文字の▲は加算されない）",
+   "formula": "=SUM(D7:D12)",
+   "sources": [
+    "見積② 小型＆代車!D7:D12"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!D14",
+   "meaning": "消費税 = ROUNDDOWN(小計 × 10%)",
+   "formula": "=ROUNDDOWN(D13*0.1,0)",
+   "sources": [
+    "見積② 小型＆代車!D13"
+   ]
+  },
+  {
+   "target": "見積② 小型＆代車!D15",
+   "meaning": "合計 = 小計 + 消費税",
+   "formula": "=D13+D14",
+   "sources": [
+    "見積② 小型＆代車!D13",
+    "見積② 小型＆代車!D14"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!C7",
+   "meaning": "単価 ← 料金ルール (中型乗用)",
+   "formula": "=料金ルール!B7",
+   "sources": [
+    "料金ルール!B7"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!D7",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B7*C7",
+   "sources": [
+    "見積③-保留(再見積)!B7",
+    "見積③-保留(再見積)!C7"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!C8",
+   "meaning": "単価 ← 料金ルール (中型乗用)",
+   "formula": "=料金ルール!C7",
+   "sources": [
+    "料金ルール!C7"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!D8",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B8*C8",
+   "sources": [
+    "見積③-保留(再見積)!B8",
+    "見積③-保留(再見積)!C8"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!D9",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B9*C9",
+   "sources": [
+    "見積③-保留(再見積)!B9",
+    "見積③-保留(再見積)!C9"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!D10",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=B10*C10",
+   "sources": [
+    "見積③-保留(再見積)!B10",
+    "見積③-保留(再見積)!C10"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!D11",
+   "meaning": "小計 = 金額の合計",
+   "formula": "=SUM(D7:D10)",
+   "sources": [
+    "見積③-保留(再見積)!D7:D10"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!D12",
+   "meaning": "消費税 = ROUNDDOWN(小計 × 10%)",
+   "formula": "=ROUNDDOWN(D11*0.1,0)",
+   "sources": [
+    "見積③-保留(再見積)!D11"
+   ]
+  },
+  {
+   "target": "見積③-保留(再見積)!D13",
+   "meaning": "合計 = 小計 + 消費税",
+   "formula": "=D11+D12",
+   "sources": [
+    "見積③-保留(再見積)!D11",
+    "見積③-保留(再見積)!D12"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

@@ -1,0 +1,1096 @@
+{
+ "file": "B2_顧客リスト.xls",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "顧客リスト（工具販売）",
+ "description": "Danh sách khách hàng: tiêu đề ở trên, header ở dòng 4; mã khách hàng là số hiển thị có số 0 ở đầu; mã bưu chính và số điện thoại là chữ; ngày 和暦 (định dạng dựng sẵn 58 và định dạng tự khai báo); %; bool; ô trống; cột ẩn ghi chú nội bộ; sheet ẩn khách ngừng giao dịch.",
+ "route": "DB",
+ "features": [
+  "header ở dòng 4",
+  "số hiển thị có số 0 ở đầu",
+  "chữ dạng số",
+  "ngày 和暦 (built-in 58)",
+  "ngày 和暦 (format tự khai báo)",
+  "%",
+  "bool",
+  "ô trống",
+  "cột ẩn",
+  "sheet ẩn",
+  "freeze pane",
+  "autofilter"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "顧客一覧",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [
+    "J"
+   ],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "顧客一覧（2025年11月末時点）",
+     "display": "顧客一覧（2025年11月末時点）"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "作成: 営業部",
+     "display": "作成: 営業部"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "顧客番号",
+     "display": "顧客番号"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "会社名",
+     "display": "会社名"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "郵便番号",
+     "display": "郵便番号"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "電話番号",
+     "display": "電話番号"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "取引開始日",
+     "display": "取引開始日"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "最終取引日",
+     "display": "最終取引日"
+    },
+    {
+     "addr": "G4",
+     "type": "text",
+     "value": "割引率",
+     "display": "割引率"
+    },
+    {
+     "addr": "H4",
+     "type": "text",
+     "value": "取引中",
+     "display": "取引中"
+    },
+    {
+     "addr": "I4",
+     "type": "text",
+     "value": "担当",
+     "display": "担当"
+    },
+    {
+     "addr": "J4",
+     "type": "text",
+     "value": "内部メモ",
+     "display": "内部メモ"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 101,
+     "display": "00101",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "株式会社北斗建設",
+     "display": "株式会社北斗建設"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "640-9516",
+     "display": "640-9516",
+     "number_format": "@"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "058-718-8766",
+     "display": "058-718-8766",
+     "number_format": "@"
+    },
+    {
+     "addr": "E5",
+     "type": "date",
+     "value": "2024-08-19",
+     "display": "令和6年08月19日",
+     "serial": 45523,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F5",
+     "type": "date",
+     "value": "2025-11-05",
+     "display": "令和7年11月5日",
+     "serial": 45966,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 0,
+     "display": "0%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H5",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "I5",
+     "type": "text",
+     "value": "佐藤",
+     "display": "佐藤"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 108,
+     "display": "00108",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "株式会社みなと設備",
+     "display": "株式会社みなと設備"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "734-7704",
+     "display": "734-7704",
+     "number_format": "@"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "081-339-4141",
+     "display": "081-339-4141",
+     "number_format": "@"
+    },
+    {
+     "addr": "E6",
+     "type": "date",
+     "value": "2025-05-01",
+     "display": "令和7年05月01日",
+     "serial": 45778,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F6",
+     "type": "date",
+     "value": "2025-10-09",
+     "display": "令和7年10月9日",
+     "serial": 45939,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 0.1,
+     "display": "10%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H6",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "I6",
+     "type": "text",
+     "value": "鈴木",
+     "display": "鈴木"
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 115,
+     "display": "00115",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "株式会社青葉工務店",
+     "display": "株式会社青葉工務店"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "399-0248",
+     "display": "399-0248",
+     "number_format": "@"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "092-255-9571",
+     "display": "092-255-9571",
+     "number_format": "@"
+    },
+    {
+     "addr": "E7",
+     "type": "date",
+     "value": "2025-04-21",
+     "display": "令和7年04月21日",
+     "serial": 45768,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F7",
+     "type": "date",
+     "value": "2025-08-08",
+     "display": "令和7年8月8日",
+     "serial": 45877,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 0,
+     "display": "0%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H7",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "I7",
+     "type": "text",
+     "value": "高橋",
+     "display": "高橋"
+    },
+    {
+     "addr": "A8",
+     "type": "number",
+     "value": 122,
+     "display": "00122",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "株式会社白樺電工",
+     "display": "株式会社白樺電工"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "843-4414",
+     "display": "843-4414",
+     "number_format": "@"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "049-898-1508",
+     "display": "049-898-1508",
+     "number_format": "@"
+    },
+    {
+     "addr": "E8",
+     "type": "date",
+     "value": "2021-07-25",
+     "display": "令和3年07月25日",
+     "serial": 44402,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F8",
+     "type": "date",
+     "value": "2025-11-02",
+     "display": "令和7年11月2日",
+     "serial": 45963,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 0.1,
+     "display": "10%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H8",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=FALSE()",
+     "refs": [],
+     "display_libreoffice": "0",
+     "format_change": "giá trị bool lưu thành công thức =FALSE()"
+    },
+    {
+     "addr": "A9",
+     "type": "number",
+     "value": 129,
+     "display": "00129",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "株式会社東和プラント",
+     "display": "株式会社東和プラント"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "807-6994",
+     "display": "807-6994",
+     "number_format": "@"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "0120-123-456",
+     "display": "0120-123-456",
+     "number_format": "@"
+    },
+    {
+     "addr": "E9",
+     "type": "date",
+     "value": "2025-05-24",
+     "display": "令和7年05月24日",
+     "serial": 45801,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F9",
+     "type": "date",
+     "value": "2025-10-23",
+     "display": "令和7年10月23日",
+     "serial": 45953,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 0.1,
+     "display": "10%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H9",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "I9",
+     "type": "text",
+     "value": "佐藤",
+     "display": "佐藤"
+    },
+    {
+     "addr": "A10",
+     "type": "number",
+     "value": 136,
+     "display": "00136",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "株式会社さくら住設",
+     "display": "株式会社さくら住設"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "099-0587",
+     "display": "099-0587",
+     "number_format": "@"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "028-999-6988",
+     "display": "028-999-6988",
+     "number_format": "@"
+    },
+    {
+     "addr": "E10",
+     "type": "date",
+     "value": "2025-06-26",
+     "display": "令和7年06月26日",
+     "serial": 45834,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F10",
+     "type": "date",
+     "value": "2025-11-15",
+     "display": "令和7年11月15日",
+     "serial": 45976,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 0.03,
+     "display": "3%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H10",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "I10",
+     "type": "text",
+     "value": "鈴木",
+     "display": "鈴木"
+    },
+    {
+     "addr": "A11",
+     "type": "number",
+     "value": 143,
+     "display": "00143",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "株式会社大地土木",
+     "display": "株式会社大地土木"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "431-8310",
+     "display": "431-8310",
+     "number_format": "@"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "066-897-5932",
+     "display": "066-897-5932",
+     "number_format": "@"
+    },
+    {
+     "addr": "E11",
+     "type": "date",
+     "value": "2022-12-07",
+     "display": "令和4年12月07日",
+     "serial": 44902,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F11",
+     "type": "date",
+     "value": "2025-09-22",
+     "display": "令和7年9月22日",
+     "serial": 45922,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 0.1,
+     "display": "10%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H11",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "I11",
+     "type": "text",
+     "value": "高橋",
+     "display": "高橋"
+    },
+    {
+     "addr": "J11",
+     "type": "text",
+     "value": "支払遅延あり",
+     "display": "支払遅延あり"
+    },
+    {
+     "addr": "A12",
+     "type": "number",
+     "value": 150,
+     "display": "00150",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "株式会社丸山製作所",
+     "display": "株式会社丸山製作所"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "925-5517",
+     "display": "925-5517",
+     "number_format": "@"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "063-698-4807",
+     "display": "063-698-4807",
+     "number_format": "@"
+    },
+    {
+     "addr": "E12",
+     "type": "date",
+     "value": "2025-05-12",
+     "display": "令和7年05月12日",
+     "serial": 45789,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F12",
+     "type": "date",
+     "value": "2025-11-19",
+     "display": "令和7年11月19日",
+     "serial": 45980,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G12",
+     "type": "number",
+     "value": 0,
+     "display": "0%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H12",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "A13",
+     "type": "number",
+     "value": 157,
+     "display": "00157",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "株式会社光陽メンテナンス",
+     "display": "株式会社光陽メンテナンス"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "730-3459",
+     "display": "730-3459",
+     "number_format": "@"
+    },
+    {
+     "addr": "D13",
+     "type": "text",
+     "value": "052-654-2705",
+     "display": "052-654-2705",
+     "number_format": "@"
+    },
+    {
+     "addr": "E13",
+     "type": "date",
+     "value": "2025-03-20",
+     "display": "令和7年03月20日",
+     "serial": 45736,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F13",
+     "type": "date",
+     "value": "2025-08-23",
+     "display": "令和7年8月23日",
+     "serial": 45892,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G13",
+     "type": "number",
+     "value": 0.05,
+     "display": "5%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H13",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=FALSE()",
+     "refs": [],
+     "display_libreoffice": "0",
+     "format_change": "giá trị bool lưu thành công thức =FALSE()"
+    },
+    {
+     "addr": "I13",
+     "type": "text",
+     "value": "佐藤",
+     "display": "佐藤"
+    },
+    {
+     "addr": "A14",
+     "type": "number",
+     "value": 164,
+     "display": "00164",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "株式会社旭テック",
+     "display": "株式会社旭テック"
+    },
+    {
+     "addr": "C14",
+     "type": "text",
+     "value": "352-1091",
+     "display": "352-1091",
+     "number_format": "@"
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "092-595-2450",
+     "display": "092-595-2450",
+     "number_format": "@"
+    },
+    {
+     "addr": "E14",
+     "type": "date",
+     "value": "2023-09-04",
+     "display": "令和5年09月04日",
+     "serial": 45173,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F14",
+     "type": "date",
+     "value": "2025-07-16",
+     "display": "令和7年7月16日",
+     "serial": 45854,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G14",
+     "type": "number",
+     "value": 0.1,
+     "display": "10%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H14",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "I14",
+     "type": "text",
+     "value": "鈴木",
+     "display": "鈴木"
+    },
+    {
+     "addr": "A15",
+     "type": "number",
+     "value": 171,
+     "display": "00171",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "株式会社富士見リフォーム",
+     "display": "株式会社富士見リフォーム"
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "045-9912",
+     "display": "045-9912",
+     "number_format": "@"
+    },
+    {
+     "addr": "D15",
+     "type": "text",
+     "value": "064-993-2948",
+     "display": "064-993-2948",
+     "number_format": "@"
+    },
+    {
+     "addr": "E15",
+     "type": "date",
+     "value": "2025-02-01",
+     "display": "令和7年02月01日",
+     "serial": 45689,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F15",
+     "type": "date",
+     "value": "2025-09-14",
+     "display": "令和7年9月14日",
+     "serial": 45914,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G15",
+     "type": "number",
+     "value": 0,
+     "display": "0%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H15",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    },
+    {
+     "addr": "I15",
+     "type": "text",
+     "value": "高橋",
+     "display": "高橋"
+    },
+    {
+     "addr": "A16",
+     "type": "number",
+     "value": 178,
+     "display": "00178",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "株式会社清流工業",
+     "display": "株式会社清流工業"
+    },
+    {
+     "addr": "C16",
+     "type": "text",
+     "value": "241-0590",
+     "display": "241-0590",
+     "number_format": "@"
+    },
+    {
+     "addr": "D16",
+     "type": "text",
+     "value": "081-385-9280",
+     "display": "081-385-9280",
+     "number_format": "@"
+    },
+    {
+     "addr": "E16",
+     "type": "date",
+     "value": "2025-04-23",
+     "display": "令和7年04月23日",
+     "serial": 45770,
+     "number_format": "[$-1030411]ggge\\年mm\\月dd\\日",
+     "format_change": "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日"
+    },
+    {
+     "addr": "F16",
+     "type": "date",
+     "value": "2025-11-11",
+     "display": "令和7年11月11日",
+     "serial": 45972,
+     "number_format": "[$-411]ggge\"年\"m\"月\"d\"日\""
+    },
+    {
+     "addr": "G16",
+     "type": "number",
+     "value": 0.05,
+     "display": "5%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "H16",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=TRUE()",
+     "refs": [],
+     "display_libreoffice": "1",
+     "format_change": "giá trị bool lưu thành công thức =TRUE()"
+    }
+   ]
+  },
+  {
+   "name": "取引停止",
+   "state": "hidden",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "顧客番号",
+     "display": "顧客番号"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "会社名",
+     "display": "会社名"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "停止日",
+     "display": "停止日"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "理由",
+     "display": "理由"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 87,
+     "display": "00087",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "株式会社旧川商事",
+     "display": "株式会社旧川商事"
+    },
+    {
+     "addr": "C2",
+     "type": "date",
+     "value": "2025-03-31",
+     "display": "2025/03/31",
+     "serial": 45747,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "廃業",
+     "display": "廃業"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 95,
+     "display": "00095",
+     "number_format": "00000"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "有限会社山辺工機",
+     "display": "有限会社山辺工機"
+    },
+    {
+     "addr": "C3",
+     "type": "date",
+     "value": "2025-07-15",
+     "display": "2025/07/15",
+     "serial": 45853,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "与信超過",
+     "display": "与信超過"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "顧客一覧",
+   "range": "A4:J16",
+   "header_rows": 1,
+   "columns": [
+    "顧客番号",
+    "会社名",
+    "郵便番号",
+    "電話番号",
+    "取引開始日",
+    "最終取引日",
+    "割引率",
+    "取引中",
+    "担当",
+    "内部メモ"
+   ],
+   "data_rows": 12,
+   "title": "顧客一覧",
+   "route": "DB",
+   "note": "cột J ẩn (内部メモ)"
+  },
+  {
+   "id": "T1",
+   "sheet": "取引停止",
+   "range": "A1:D3",
+   "header_rows": 1,
+   "columns": [
+    "顧客番号",
+    "会社名",
+    "停止日",
+    "理由"
+   ],
+   "data_rows": 2,
+   "title": "取引停止",
+   "route": "DB",
+   "note": "sheet ẩn"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "顧客一覧",
+   "range": "A1:A2",
+   "kind": "title",
+   "route": "ignore",
+   "note": "tiêu đề, không phải dữ liệu"
+  }
+ ],
+ "relations": [],
+ "names_added_by_writer": [
+  "_FilterDatabase"
+ ],
+ "source_file": "B2_顧客リスト.xlsx",
+ "format": "xls (BIFF8, Excel 97–2003)",
+ "plan_days": [
+  "D2",
+  "D3"
+ ],
+ "format_notes": [
+  "BIFF8 (Excel 97–2003): tối đa 65.536 dòng × 256 cột (IV), 32.767 ký tự / ô; không có Excel Table (ListObject) và structured reference; hàm mới từ Excel 2007 (SUMIFS, IFERROR…) được lưu dưới tên add-in _xlfn.*.",
+  "File do LibreOffice ghi (lưu thành 'MS Excel 97', không tính lại công thức trước khi ghi), KHÔNG phải Excel thật: Excel ghi .xls có thể khác (định dạng số, công thức dùng chung, giá trị lưu).",
+  "Mọi giá trị và chữ hiển thị đã kiểm lại bằng cách đọc file .xls (xlrd, bản ghi BIFF) và LibreOffice tính lại.",
+  "định dạng ngày dựng sẵn 58 thành định dạng tự khai báo [$-1030411]ggge\\年mm\\月dd\\日: 12 ô (vd ['顧客一覧!E5', '顧客一覧!E6', '顧客一覧!E7', '顧客一覧!E8']).",
+  "giá trị bool lưu thành công thức =TRUE(): 10 ô (vd ['顧客一覧!H5', '顧客一覧!H6', '顧客一覧!H7', '顧客一覧!H9']).",
+  "giá trị bool lưu thành công thức =FALSE(): 2 ô (vd ['顧客一覧!H8', '顧客一覧!H13']).",
+  "Tên do bộ ghi file tự thêm: ['_FilterDatabase'].",
+  "Giữ được (đọc lại xác nhận): 1 sheet ẩn, 1 cột ẩn, 12 ô công thức."
+ ],
+ "source_tool_notes": [
+  "顧客番号 là số 123 với định dạng 00000 → Excel hiển thị 00123. Công cụ trả 123; nếu dùng làm khoá so với hệ thống khác (\"00123\") sẽ không khớp.",
+  "郵便番号 / 電話番号 là chữ: phải giữ số 0 ở đầu; nếu đọc qua CSV rồi suy kiểu sẽ mất số 0.",
+  "取引開始日 dùng định dạng ngày dựng sẵn 58 của Excel tiếng Nhật: openpyxl và pandas(openpyxl) trả số seri (vd 45658), calamine trả ngày.",
+  "最終取引日 dùng định dạng 和暦 tự khai báo ([$-411]ggge…): openpyxl nhận là ngày.",
+  "Header ở dòng 4: pandas cần header=3.",
+  "Cột J 内部メモ bị ẩn và sheet 「取引停止」 bị ẩn: pandas / calamine không báo cột ẩn; pandas không báo sheet ẩn.",
+  "取引中 là bool TRUE/FALSE; 割引率 là 0.05 hiển thị 5%."
+ ],
+ "tool_notes": [
+  "openpyxl 3.1.5: lỗi InvalidFileException: openpyxl does not support the old .xls file format, please use xlrd to read this file, or convert it to the mo.",
+  "python-calamine 0.9.1: mở được; sheet ['顧客一覧', '取引停止(ẩn)'].",
+  "xlrd 2.0.2: mở được; sheet ['顧客一覧', '取引停止'].",
+  "pandas engine=openpyxl: lỗi BadZipFile: File is not a zip file.",
+  "pandas 3.1.1 engine=calamine: đọc được 2 sheet (kích thước [(16, 10), (3, 4)]); không báo sheet ẩn.",
+  "pandas engine=xlrd: pandas 3.1.1 cảnh báo engine này đã lỗi thời (sẽ bị bỏ, khuyên dùng calamine).",
+  "pandas 3.1.1 engine=xlrd: đọc được 2 sheet (kích thước [(16, 10), (3, 4)]); không báo sheet ẩn.",
+  "Ô 顧客一覧!A5 (zero-padded): calamine 101; xlrd 101.0.",
+  "Ô 顧客一覧!E5 (date [$-1030411]ggge\\年mm\\月dd\\日): calamine datetime.date(2024, 8, 19); xlrd 45523.0.",
+  "Ô 顧客一覧!F5 (date [$-411]ggge\"年\"m\"月\"d\"日\"): calamine datetime.date(2025, 11, 5); xlrd 45966.0.",
+  "Ô 顧客一覧!H5 (bool): calamine True; xlrd 1.",
+  "Ô 顧客一覧!E6 (đổi: định dạng ngày dựng sẵn 58 thành định dạng tự): calamine datetime.date(2025, 5, 1); xlrd 45778.0.",
+  "Ô 顧客一覧!H6 (đổi: giá trị bool lưu thành công thức =TRUE()): calamine True; xlrd 1.",
+  "Ô 顧客一覧!H8 (đổi: giá trị bool lưu thành công thức =FALSE()): calamine False; xlrd 0."
+ ]
+}

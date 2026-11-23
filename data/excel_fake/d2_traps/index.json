@@ -1,0 +1,232 @@
+{
+ "levels": {
+  "1": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+  "2": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+  "3": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+  "4": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi"
+ },
+ "routes": {
+  "DB": "Database (dữ liệu có cấu trúc)",
+  "RAG": "RAG (văn bản tra cứu)",
+  "Rules": "Rules (điều kiện / cách tính)",
+  "JSON": "Structured JSON (tài liệu: báo giá, hoá đơn)",
+  "ignore": "Không đưa vào (bản cũ, bảng phụ, dữ liệu nội bộ cần gắn cờ)"
+ },
+ "files": [
+  {
+   "file": "B1_商品区分コード表_NA値.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "商品区分コード表",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 68,
+   "formulas": 13,
+   "tables": 1,
+   "features": [
+    "chữ NA / N/A / n/a / None / NULL / null / nan",
+    "chữ '#N/A' gõ tay vs ô lỗi thật",
+    "ô trống thật",
+    "bảng từ A1"
+   ]
+  },
+  {
+   "file": "B2_ロット管理_大きな数値.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "ロット管理台帳（桁数が大きい値）",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 30,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "số 15 chữ số",
+    "số 16–18 chữ số biểu diễn chính xác (2.0251101e16, 1e17)",
+    "số 17 chữ số gõ vào mất 2 chữ số cuối",
+    "mã 18–20 chữ số dạng chữ",
+    "số thực rất nhỏ / rất lớn",
+    "0.1+0.2"
+   ]
+  },
+  {
+   "file": "B3_月次集計_数値と文字の混在列.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "月次集計（入力ゆれのある列）",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 55,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "cột trộn số / chữ",
+    "số gõ dạng chữ",
+    "chữ toàn góc số",
+    "bool thật vs chữ 'TRUE'",
+    "cột ngày trộn chữ",
+    "cột số nguyên có ô trống"
+   ]
+  },
+  {
+   "file": "B4_拠点別売上_ずれた表.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "拠点別売上（表がA1にない）",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 53,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "bảng bắt đầu ở E10",
+    "dòng trống giữa bảng",
+    "cột trống giữa bảng",
+    "ô lẻ ở xa bảng",
+    "vùng định dạng dài (used range)"
+   ]
+  },
+  {
+   "file": "B5_日付システム1904.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "受注一覧（1904年方式のブック）",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 24,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "hệ ngày 1904",
+    "ngày",
+    "ngày giờ",
+    "giờ"
+   ]
+  },
+  {
+   "file": "B6_古い日付と年号境界.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "記念日・改元日一覧",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 40,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "ngày sát biên 1900",
+    "ngày trước 1989",
+    "ngày sát đổi niên hiệu",
+    "ngày trước 1900 gõ dạng chữ"
+   ]
+  },
+  {
+   "file": "A1_特殊文字と空白_備忘録.xlsx",
+   "group": "Knowledge/Text",
+   "level": 2,
+   "title": "入力ルール備忘録（文字の癖）",
+   "route": "RAG",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 60,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "khoảng trắng đầu / cuối",
+    "khoảng trắng toàn góc",
+    "tab",
+    "xuống dòng",
+    "chữ dài 3000 ký tự",
+    "emoji",
+    "chữ ngoài BMP",
+    "kana tổ hợp NFD",
+    "chữ bắt đầu bằng =",
+    "chữ trông như số",
+    "rich text",
+    "chuỗi rỗng"
+   ]
+  },
+  {
+   "file": "B7_エラー値一覧.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "エラー値の一覧",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 32,
+   "formulas": 14,
+   "tables": 1,
+   "features": [
+    "7 loại ô lỗi",
+    "IFERROR che lỗi",
+    "ô lỗi trong cột số"
+   ]
+  },
+  {
+   "file": "B8_表示と値が違う数値.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "実績集計（表示と実値の差）",
+   "route": "DB",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 1,
+   "cells": 35,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "hiển thị làm tròn",
+    "0.1+0.2",
+    "số âm ▲",
+    "thời lượng > 24 giờ",
+    "khoa học",
+    "%"
+   ]
+  },
+  {
+   "file": "A2_改訂履歴_隠し行と隠し列.xlsx",
+   "group": "Knowledge/Text",
+   "level": 2,
+   "title": "規程の改訂履歴（非表示の行・列・シート）",
+   "route": "RAG",
+   "plan_days": [
+    "D2"
+   ],
+   "sheets": 3,
+   "cells": 147,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "dòng ẩn liền nhau và rời",
+    "dòng ẩn do bộ lọc",
+    "cột ẩn",
+    "sheet ẩn có dữ liệu",
+    "sheet very hidden"
+   ]
+  }
+ ]
+}

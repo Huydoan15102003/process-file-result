@@ -1,0 +1,75 @@
+{
+ "file": "F1_店舗別日次売上_300列.xlsx",
+ "tools": {
+  "sheet": {
+   "seconds": 0.3,
+   "counts": {},
+   "version": "0.6.4",
+   "ran": "2026-11-20T11:38:26"
+  },
+  "openpyxl": {
+   "seconds": 1.4,
+   "counts": {
+    "cells": 1851,
+    "formulas": 306,
+    "merged": 0
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T11:38:27"
+  },
+  "pandas_openpyxl": {
+   "seconds": 0.4,
+   "counts": {
+    "sheets": 2,
+    "shape": [
+     [
+      7,
+      302
+     ],
+     [
+      70000,
+      5
+     ]
+    ],
+    "cells": 1851,
+    "numbers": 1523,
+    "dates": 300
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:27"
+  },
+  "pandas_calamine": {
+   "seconds": 0.4,
+   "counts": {
+    "sheets": 2,
+    "shape": [
+     [
+      7,
+      302
+     ],
+     [
+      70000,
+      5
+     ]
+    ],
+    "cells": 1851,
+    "numbers": 1523,
+    "dates": 300
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:28"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 2,
+    "cells": 1851,
+    "merged": 0,
+    "dates": 300
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T11:38:28"
+  }
+ },
+ "source": "data/excel_fake/formats/F1_店舗別日次売上_300列.xlsx"
+}

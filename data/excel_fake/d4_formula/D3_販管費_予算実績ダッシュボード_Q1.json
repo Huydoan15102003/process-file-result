@@ -1,0 +1,3575 @@
+{
+ "file": "D3_販管費_予算実績ダッシュボード_Q1.xlsx",
+ "group": "Mixed",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "販管費 予算実績ダッシュボード（第1四半期）",
+ "description": "Báo cáo chi phí bán hàng & quản lý quý 1: 仕訳明細 (giao dịch, 費目名 tra từ 費目マスタ) → 3 sheet tháng (SUMIFS) → 「四半期集計」 (3-D SUM('4月:6月'!D4)) → 「ダッシュボード」 (tỷ lệ tiêu ngân sách, tháng mới nhất bằng OFFSET + COUNT); tổng quý được dùng ở nhiều nơi; đoạn nhận xét gộp.",
+ "route": "DB (giao dịch, ngân sách) + Rules (cách tổng hợp) + RAG (nhận xét)",
+ "features": [
+  "chuỗi phụ thuộc ≥3 tầng qua nhiều sheet",
+  "tham chiếu 3-D",
+  "OFFSET + COUNT (tháng mới nhất)",
+  "bảng tra cứu → bảng giao dịch (VLOOKUP)",
+  "SUMIFS khác sheet",
+  "một tổng được tham chiếu ở nhiều nơi",
+  "công thức trả về chữ",
+  "shared formula",
+  "đoạn văn gộp"
+ ],
+ "tool_notes": [
+  "Chuỗi phụ thuộc 5 tầng qua 5 sheet: 仕訳明細!B (月 = MONTH(日付)&\"月\", 1) → tháng!D4 SUMIFS (2) → 四半期集計!C4 3-D SUM('4月:6月'!D4) (3) → 四半期集計!C8 (4) → ダッシュボード!B4 (5). Chỉ openpyxl (data_only=False) cho thấy chuỗi này; pandas / calamine thấy các số rời nhau.",
+  "四半期集計!C8 có 2 đường: SUM(C4:C7) theo 費目 và B11+C11+D11 theo tháng (B11:D11 là ='4月'!D8…); ダッシュボード!B3 lại tham chiếu C8. Cùng một tổng xuất hiện nhiều nơi, không được cộng thêm.",
+  "ダッシュボード!B5, B6 = OFFSET(四半期集計!$A$10,0,COUNT(四半期集計!$B$11:$D$11)): ô thật sự dùng (D10 / D11) chỉ biết khi tính; openpyxl trả nguyên chuỗi.",
+  "仕訳明細!B (=MONTH(A2)&\"月\", chữ) và D (VLOOKUP sang 費目マスタ) là shared formula: openpyxl dịch đúng ô con (B3 → '=MONTH(A3)&\"月\"').",
+  "Đoạn nhận xét gộp A8:F10 ở ダッシュボード là văn bản cho RAG."
+ ],
+ "plan_days": [
+  "D4",
+  "D5"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [],
+ "names": [],
+ "external_links": [],
+ "shared_formulas": [
+  {
+   "sheet": "仕訳明細",
+   "ref": "B2:B16",
+   "master": "B2",
+   "si": 0
+  },
+  {
+   "sheet": "仕訳明細",
+   "ref": "D2:D16",
+   "master": "D2",
+   "si": 1
+  }
+ ],
+ "sheets": [
+  {
+   "name": "費目マスタ",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "費目コード",
+     "display": "費目コード"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "費目名",
+     "display": "費目名"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "区分",
+     "display": "区分"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "販管費",
+     "display": "販管費"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 620,
+     "display": "620"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "販管費",
+     "display": "販管費"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 630,
+     "display": "630"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "通信費",
+     "display": "通信費"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "販管費",
+     "display": "販管費"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 640,
+     "display": "640"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "消耗品費",
+     "display": "消耗品費"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "販管費",
+     "display": "販管費"
+    }
+   ]
+  },
+  {
+   "name": "仕訳明細",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "日付",
+     "display": "日付"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "月",
+     "display": "月"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "費目コード",
+     "display": "費目コード"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "費目名",
+     "display": "費目名"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "摘要",
+     "display": "摘要"
+    },
+    {
+     "addr": "A2",
+     "type": "date",
+     "value": "2026-04-03",
+     "display": "2026/04/03",
+     "serial": 46115,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "4月",
+     "display": "4月",
+     "formula": "=MONTH(A2)&\"月\"",
+     "refs": [
+      "仕訳明細!A2"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "master",
+      "formula_text_in_xml": "MONTH(A2)&\"月\""
+     }
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=VLOOKUP(C2,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C2"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "master",
+      "formula_text_in_xml": "VLOOKUP(C2,費目マスタ!$A$2:$B$5,2,FALSE)"
+     }
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 84200,
+     "display": "84,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F2",
+     "type": "text",
+     "value": "大阪出張",
+     "display": "大阪出張"
+    },
+    {
+     "addr": "A3",
+     "type": "date",
+     "value": "2026-04-10",
+     "display": "2026/04/10",
+     "serial": 46122,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "4月",
+     "display": "4月",
+     "formula": "=MONTH(A3)&\"月\"",
+     "refs": [
+      "仕訳明細!A3"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 620,
+     "display": "620"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費",
+     "formula": "=VLOOKUP(C3,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C3"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 350000,
+     "display": "350,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "新聞広告",
+     "display": "新聞広告"
+    },
+    {
+     "addr": "A4",
+     "type": "date",
+     "value": "2026-04-18",
+     "display": "2026/04/18",
+     "serial": 46130,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "4月",
+     "display": "4月",
+     "formula": "=MONTH(A4)&\"月\"",
+     "refs": [
+      "仕訳明細!A4"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 630,
+     "display": "630"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "通信費",
+     "display": "通信費",
+     "formula": "=VLOOKUP(C4,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C4"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 46800,
+     "display": "46,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "回線費4月",
+     "display": "回線費4月"
+    },
+    {
+     "addr": "A5",
+     "type": "date",
+     "value": "2026-04-25",
+     "display": "2026/04/25",
+     "serial": 46137,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "4月",
+     "display": "4月",
+     "formula": "=MONTH(A5)&\"月\"",
+     "refs": [
+      "仕訳明細!A5"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 640,
+     "display": "640"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "消耗品費",
+     "display": "消耗品費",
+     "formula": "=VLOOKUP(C5,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C5"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 27350,
+     "display": "27,350",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "A6",
+     "type": "date",
+     "value": "2026-04-28",
+     "display": "2026/04/28",
+     "serial": 46140,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "4月",
+     "display": "4月",
+     "formula": "=MONTH(A6)&\"月\"",
+     "refs": [
+      "仕訳明細!A6"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=VLOOKUP(C6,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C6"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 15600,
+     "display": "15,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F6",
+     "type": "text",
+     "value": "近隣交通費",
+     "display": "近隣交通費"
+    },
+    {
+     "addr": "A7",
+     "type": "date",
+     "value": "2026-05-09",
+     "display": "2026/05/09",
+     "serial": 46151,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "5月",
+     "display": "5月",
+     "formula": "=MONTH(A7)&\"月\"",
+     "refs": [
+      "仕訳明細!A7"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 620,
+     "display": "620"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費",
+     "formula": "=VLOOKUP(C7,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C7"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 1280000,
+     "display": "1,280,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F7",
+     "type": "text",
+     "value": "展示会出展",
+     "display": "展示会出展"
+    },
+    {
+     "addr": "A8",
+     "type": "date",
+     "value": "2026-05-14",
+     "display": "2026/05/14",
+     "serial": 46156,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "5月",
+     "display": "5月",
+     "formula": "=MONTH(A8)&\"月\"",
+     "refs": [
+      "仕訳明細!A8"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=VLOOKUP(C8,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C8"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 126400,
+     "display": "126,400",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F8",
+     "type": "text",
+     "value": "福岡出張",
+     "display": "福岡出張"
+    },
+    {
+     "addr": "A9",
+     "type": "date",
+     "value": "2026-05-18",
+     "display": "2026/05/18",
+     "serial": 46160,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "5月",
+     "display": "5月",
+     "formula": "=MONTH(A9)&\"月\"",
+     "refs": [
+      "仕訳明細!A9"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 630,
+     "display": "630"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "通信費",
+     "display": "通信費",
+     "formula": "=VLOOKUP(C9,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C9"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 46800,
+     "display": "46,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "回線費5月",
+     "display": "回線費5月"
+    },
+    {
+     "addr": "A10",
+     "type": "date",
+     "value": "2026-05-22",
+     "display": "2026/05/22",
+     "serial": 46164,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "5月",
+     "display": "5月",
+     "formula": "=MONTH(A10)&\"月\"",
+     "refs": [
+      "仕訳明細!A10"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 640,
+     "display": "640"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "消耗品費",
+     "display": "消耗品費",
+     "formula": "=VLOOKUP(C10,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C10"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 61900,
+     "display": "61,900",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F10",
+     "type": "text",
+     "value": "トナー一括",
+     "display": "トナー一括"
+    },
+    {
+     "addr": "A11",
+     "type": "date",
+     "value": "2026-05-30",
+     "display": "2026/05/30",
+     "serial": 46172,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "5月",
+     "display": "5月",
+     "formula": "=MONTH(A11)&\"月\"",
+     "refs": [
+      "仕訳明細!A11"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 620,
+     "display": "620"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費",
+     "formula": "=VLOOKUP(C11,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C11"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 98000,
+     "display": "98,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "text",
+     "value": "Web広告",
+     "display": "Web広告"
+    },
+    {
+     "addr": "A12",
+     "type": "date",
+     "value": "2026-06-04",
+     "display": "2026/06/04",
+     "serial": 46177,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "6月",
+     "display": "6月",
+     "formula": "=MONTH(A12)&\"月\"",
+     "refs": [
+      "仕訳明細!A12"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=VLOOKUP(C12,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C12"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 52300,
+     "display": "52,300",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F12",
+     "type": "text",
+     "value": "名古屋出張",
+     "display": "名古屋出張"
+    },
+    {
+     "addr": "A13",
+     "type": "date",
+     "value": "2026-06-11",
+     "display": "2026/06/11",
+     "serial": 46184,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "6月",
+     "display": "6月",
+     "formula": "=MONTH(A13)&\"月\"",
+     "refs": [
+      "仕訳明細!A13"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C13",
+     "type": "number",
+     "value": 630,
+     "display": "630"
+    },
+    {
+     "addr": "D13",
+     "type": "text",
+     "value": "通信費",
+     "display": "通信費",
+     "formula": "=VLOOKUP(C13,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C13"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 46800,
+     "display": "46,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F13",
+     "type": "text",
+     "value": "回線費6月",
+     "display": "回線費6月"
+    },
+    {
+     "addr": "A14",
+     "type": "date",
+     "value": "2026-06-16",
+     "display": "2026/06/16",
+     "serial": 46189,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "6月",
+     "display": "6月",
+     "formula": "=MONTH(A14)&\"月\"",
+     "refs": [
+      "仕訳明細!A14"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C14",
+     "type": "number",
+     "value": 640,
+     "display": "640"
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "消耗品費",
+     "display": "消耗品費",
+     "formula": "=VLOOKUP(C14,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C14"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 18450,
+     "display": "18,450",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F14",
+     "type": "text",
+     "value": "事務用品",
+     "display": "事務用品"
+    },
+    {
+     "addr": "A15",
+     "type": "date",
+     "value": "2026-06-20",
+     "display": "2026/06/20",
+     "serial": 46193,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "6月",
+     "display": "6月",
+     "formula": "=MONTH(A15)&\"月\"",
+     "refs": [
+      "仕訳明細!A15"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C15",
+     "type": "number",
+     "value": 620,
+     "display": "620"
+    },
+    {
+     "addr": "D15",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費",
+     "formula": "=VLOOKUP(C15,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C15"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E15",
+     "type": "number",
+     "value": 240000,
+     "display": "240,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F15",
+     "type": "text",
+     "value": "雑誌広告",
+     "display": "雑誌広告"
+    },
+    {
+     "addr": "A16",
+     "type": "date",
+     "value": "2026-06-27",
+     "display": "2026/06/27",
+     "serial": 46200,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "B16",
+     "type": "text",
+     "value": "6月",
+     "display": "6月",
+     "formula": "=MONTH(A16)&\"月\"",
+     "refs": [
+      "仕訳明細!A16"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B2:B16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C16",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "D16",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=VLOOKUP(C16,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "仕訳明細!C16"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "D2:D16",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E16",
+     "type": "number",
+     "value": 9800,
+     "display": "9,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F16",
+     "type": "text",
+     "value": "近隣交通費",
+     "display": "近隣交通費"
+    }
+   ]
+  },
+  {
+   "name": "4月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "4月 販管費 予算実績",
+     "display": "4月 販管費 予算実績"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "費目コード",
+     "display": "費目コード"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "費目名",
+     "display": "費目名"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "差異",
+     "display": "差異"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=VLOOKUP($A4,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "4月!A4"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 120000,
+     "display": "120,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 99800,
+     "display": "99,800",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"4月\",仕訳明細!$C$2:$C$16,$A4)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "4月!A4"
+     ]
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 20200,
+     "display": "20,200",
+     "number_format": "#,##0",
+     "formula": "=C4-D4",
+     "refs": [
+      "4月!C4",
+      "4月!D4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 620,
+     "display": "620"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費",
+     "formula": "=VLOOKUP($A5,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "4月!A5"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 400000,
+     "display": "400,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 350000,
+     "display": "350,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"4月\",仕訳明細!$C$2:$C$16,$A5)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "4月!A5"
+     ]
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 50000,
+     "display": "50,000",
+     "number_format": "#,##0",
+     "formula": "=C5-D5",
+     "refs": [
+      "4月!C5",
+      "4月!D5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 630,
+     "display": "630"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "通信費",
+     "display": "通信費",
+     "formula": "=VLOOKUP($A6,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "4月!A6"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 50000,
+     "display": "50,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 46800,
+     "display": "46,800",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"4月\",仕訳明細!$C$2:$C$16,$A6)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "4月!A6"
+     ]
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 3200,
+     "display": "3,200",
+     "number_format": "#,##0",
+     "formula": "=C6-D6",
+     "refs": [
+      "4月!C6",
+      "4月!D6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 640,
+     "display": "640"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "消耗品費",
+     "display": "消耗品費",
+     "formula": "=VLOOKUP($A7,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "4月!A7"
+     ]
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 40000,
+     "display": "40,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 27350,
+     "display": "27,350",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"4月\",仕訳明細!$C$2:$C$16,$A7)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "4月!A7"
+     ]
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 12650,
+     "display": "12,650",
+     "number_format": "#,##0",
+     "formula": "=C7-D7",
+     "refs": [
+      "4月!C7",
+      "4月!D7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 610000,
+     "display": "610,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(C4:C7)",
+     "refs": [
+      "4月!C4:C7"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 523950,
+     "display": "523,950",
+     "number_format": "#,##0",
+     "formula": "=SUM(D4:D7)",
+     "refs": [
+      "4月!D4:D7"
+     ]
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 86050,
+     "display": "86,050",
+     "number_format": "#,##0",
+     "formula": "=SUM(E4:E7)",
+     "refs": [
+      "4月!E4:E7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "5月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "5月 販管費 予算実績",
+     "display": "5月 販管費 予算実績"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "費目コード",
+     "display": "費目コード"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "費目名",
+     "display": "費目名"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "差異",
+     "display": "差異"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=VLOOKUP($A4,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "5月!A4"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 150000,
+     "display": "150,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 126400,
+     "display": "126,400",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"5月\",仕訳明細!$C$2:$C$16,$A4)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "5月!A4"
+     ]
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 23600,
+     "display": "23,600",
+     "number_format": "#,##0",
+     "formula": "=C4-D4",
+     "refs": [
+      "5月!C4",
+      "5月!D4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 620,
+     "display": "620"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費",
+     "formula": "=VLOOKUP($A5,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "5月!A5"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1000000,
+     "display": "1,000,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 1378000,
+     "display": "1,378,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"5月\",仕訳明細!$C$2:$C$16,$A5)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "5月!A5"
+     ]
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": -378000,
+     "display": "-378,000",
+     "number_format": "#,##0",
+     "formula": "=C5-D5",
+     "refs": [
+      "5月!C5",
+      "5月!D5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 630,
+     "display": "630"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "通信費",
+     "display": "通信費",
+     "formula": "=VLOOKUP($A6,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "5月!A6"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 50000,
+     "display": "50,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 46800,
+     "display": "46,800",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"5月\",仕訳明細!$C$2:$C$16,$A6)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "5月!A6"
+     ]
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 3200,
+     "display": "3,200",
+     "number_format": "#,##0",
+     "formula": "=C6-D6",
+     "refs": [
+      "5月!C6",
+      "5月!D6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 640,
+     "display": "640"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "消耗品費",
+     "display": "消耗品費",
+     "formula": "=VLOOKUP($A7,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "5月!A7"
+     ]
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 40000,
+     "display": "40,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 61900,
+     "display": "61,900",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"5月\",仕訳明細!$C$2:$C$16,$A7)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "5月!A7"
+     ]
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": -21900,
+     "display": "-21,900",
+     "number_format": "#,##0",
+     "formula": "=C7-D7",
+     "refs": [
+      "5月!C7",
+      "5月!D7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 1240000,
+     "display": "1,240,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(C4:C7)",
+     "refs": [
+      "5月!C4:C7"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 1613100,
+     "display": "1,613,100",
+     "number_format": "#,##0",
+     "formula": "=SUM(D4:D7)",
+     "refs": [
+      "5月!D4:D7"
+     ]
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": -373100,
+     "display": "-373,100",
+     "number_format": "#,##0",
+     "formula": "=SUM(E4:E7)",
+     "refs": [
+      "5月!E4:E7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "6月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "6月 販管費 予算実績",
+     "display": "6月 販管費 予算実績"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "費目コード",
+     "display": "費目コード"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "費目名",
+     "display": "費目名"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "差異",
+     "display": "差異"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 610,
+     "display": "610"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=VLOOKUP($A4,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "6月!A4"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 120000,
+     "display": "120,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 62100,
+     "display": "62,100",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"6月\",仕訳明細!$C$2:$C$16,$A4)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "6月!A4"
+     ]
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 57900,
+     "display": "57,900",
+     "number_format": "#,##0",
+     "formula": "=C4-D4",
+     "refs": [
+      "6月!C4",
+      "6月!D4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 620,
+     "display": "620"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費",
+     "formula": "=VLOOKUP($A5,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "6月!A5"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 300000,
+     "display": "300,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 240000,
+     "display": "240,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"6月\",仕訳明細!$C$2:$C$16,$A5)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "6月!A5"
+     ]
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 60000,
+     "display": "60,000",
+     "number_format": "#,##0",
+     "formula": "=C5-D5",
+     "refs": [
+      "6月!C5",
+      "6月!D5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 630,
+     "display": "630"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "通信費",
+     "display": "通信費",
+     "formula": "=VLOOKUP($A6,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "6月!A6"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 50000,
+     "display": "50,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 46800,
+     "display": "46,800",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"6月\",仕訳明細!$C$2:$C$16,$A6)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "6月!A6"
+     ]
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 3200,
+     "display": "3,200",
+     "number_format": "#,##0",
+     "formula": "=C6-D6",
+     "refs": [
+      "6月!C6",
+      "6月!D6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 640,
+     "display": "640"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "消耗品費",
+     "display": "消耗品費",
+     "formula": "=VLOOKUP($A7,費目マスタ!$A$2:$B$5,2,FALSE)",
+     "refs": [
+      "費目マスタ!A2:B5",
+      "6月!A7"
+     ]
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 40000,
+     "display": "40,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 18450,
+     "display": "18,450",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"6月\",仕訳明細!$C$2:$C$16,$A7)",
+     "refs": [
+      "仕訳明細!E2:E16",
+      "仕訳明細!B2:B16",
+      "仕訳明細!C2:C16",
+      "6月!A7"
+     ]
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 21550,
+     "display": "21,550",
+     "number_format": "#,##0",
+     "formula": "=C7-D7",
+     "refs": [
+      "6月!C7",
+      "6月!D7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 510000,
+     "display": "510,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(C4:C7)",
+     "refs": [
+      "6月!C4:C7"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 367350,
+     "display": "367,350",
+     "number_format": "#,##0",
+     "formula": "=SUM(D4:D7)",
+     "refs": [
+      "6月!D4:D7"
+     ]
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 142650,
+     "display": "142,650",
+     "number_format": "#,##0",
+     "formula": "=SUM(E4:E7)",
+     "refs": [
+      "6月!E4:E7"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "四半期集計",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "第1四半期 集計",
+     "display": "第1四半期 集計"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "費目",
+     "display": "費目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異",
+     "display": "差異"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "旅費交通費",
+     "display": "旅費交通費",
+     "formula": "=費目マスタ!B2",
+     "refs": [
+      "費目マスタ!B2"
+     ]
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 390000,
+     "display": "390,000",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:6月'!C4)",
+     "refs": [
+      "4月:6月!C4"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 288300,
+     "display": "288,300",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:6月'!D4)",
+     "refs": [
+      "4月:6月!D4"
+     ]
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 101700,
+     "display": "101,700",
+     "number_format": "#,##0",
+     "formula": "=B4-C4",
+     "refs": [
+      "四半期集計!B4",
+      "四半期集計!C4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "広告宣伝費",
+     "display": "広告宣伝費",
+     "formula": "=費目マスタ!B3",
+     "refs": [
+      "費目マスタ!B3"
+     ]
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 1700000,
+     "display": "1,700,000",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:6月'!C5)",
+     "refs": [
+      "4月:6月!C5"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1968000,
+     "display": "1,968,000",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:6月'!D5)",
+     "refs": [
+      "4月:6月!D5"
+     ]
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": -268000,
+     "display": "-268,000",
+     "number_format": "#,##0",
+     "formula": "=B5-C5",
+     "refs": [
+      "四半期集計!B5",
+      "四半期集計!C5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "通信費",
+     "display": "通信費",
+     "formula": "=費目マスタ!B4",
+     "refs": [
+      "費目マスタ!B4"
+     ]
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 150000,
+     "display": "150,000",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:6月'!C6)",
+     "refs": [
+      "4月:6月!C6"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 140400,
+     "display": "140,400",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:6月'!D6)",
+     "refs": [
+      "4月:6月!D6"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 9600,
+     "display": "9,600",
+     "number_format": "#,##0",
+     "formula": "=B6-C6",
+     "refs": [
+      "四半期集計!B6",
+      "四半期集計!C6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "消耗品費",
+     "display": "消耗品費",
+     "formula": "=費目マスタ!B5",
+     "refs": [
+      "費目マスタ!B5"
+     ]
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 120000,
+     "display": "120,000",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:6月'!C7)",
+     "refs": [
+      "4月:6月!C7"
+     ]
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 107700,
+     "display": "107,700",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:6月'!D7)",
+     "refs": [
+      "4月:6月!D7"
+     ]
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 12300,
+     "display": "12,300",
+     "number_format": "#,##0",
+     "formula": "=B7-C7",
+     "refs": [
+      "四半期集計!B7",
+      "四半期集計!C7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 2360000,
+     "display": "2,360,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(B4:B7)",
+     "refs": [
+      "四半期集計!B4:B7"
+     ]
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 2504400,
+     "display": "2,504,400",
+     "number_format": "#,##0",
+     "formula": "=SUM(C4:C7)",
+     "refs": [
+      "四半期集計!C4:C7"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": -144400,
+     "display": "-144,400",
+     "number_format": "#,##0",
+     "formula": "=SUM(D4:D7)",
+     "refs": [
+      "四半期集計!D4:D7"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "月別推移",
+     "display": "月別推移"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "4月",
+     "display": "4月"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "5月",
+     "display": "5月"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "6月",
+     "display": "6月"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "実績合計",
+     "display": "実績合計"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 523950,
+     "display": "523,950",
+     "number_format": "#,##0",
+     "formula": "='4月'!D8",
+     "refs": [
+      "4月!D8"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 1613100,
+     "display": "1,613,100",
+     "number_format": "#,##0",
+     "formula": "='5月'!D8",
+     "refs": [
+      "5月!D8"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 367350,
+     "display": "367,350",
+     "number_format": "#,##0",
+     "formula": "='6月'!D8",
+     "refs": [
+      "6月!D8"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "ダッシュボード",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A8:F10"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "販管費ダッシュボード（第1四半期）",
+     "display": "販管費ダッシュボード（第1四半期）"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "四半期 実績合計",
+     "display": "四半期 実績合計"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 2504400,
+     "display": "2,504,400",
+     "number_format": "#,##0",
+     "formula": "=四半期集計!C8",
+     "refs": [
+      "四半期集計!C8"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "予算消化率",
+     "display": "予算消化率"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 1.061186440677966,
+     "display": "106.1%",
+     "number_format": "0.0%",
+     "formula": "=四半期集計!C8/四半期集計!B8",
+     "refs": [
+      "四半期集計!C8",
+      "四半期集計!B8"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "最新月",
+     "display": "最新月"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "6月",
+     "display": "6月",
+     "formula": "=OFFSET(四半期集計!$A$10,0,COUNT(四半期集計!$B$11:$D$11))",
+     "refs": [
+      "四半期集計!A10",
+      "四半期集計!B11:D11"
+     ],
+     "resolved_refs": [
+      "四半期集計!D10"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "最新月の実績",
+     "display": "最新月の実績"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 367350,
+     "display": "367,350",
+     "number_format": "#,##0",
+     "formula": "=OFFSET(四半期集計!$A$11,0,COUNT(四半期集計!$B$11:$D$11))",
+     "refs": [
+      "四半期集計!A11",
+      "四半期集計!B11:D11"
+     ],
+     "resolved_refs": [
+      "四半期集計!D11"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "コメント：広告宣伝費は5月の展示会出展により月次予算を超過しましたが、四半期では予算内に収まっています。旅費交通費は出張増加により予算をやや上回りました。",
+     "display": "コメント：広告宣伝費は5月の展示会出展により月次予算を超過しましたが、四半期では予算内に収まっています。旅費交通費は出張増加により予算をやや上回りました。",
+     "merged": "A8:F10"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "費目マスタ",
+   "range": "A1:C5",
+   "header_rows": 1,
+   "columns": [
+    "費目コード",
+    "費目名",
+    "区分"
+   ],
+   "data_rows": 4,
+   "title": "費目マスタ",
+   "route": "DB",
+   "note": "bảng tra cứu"
+  },
+  {
+   "id": "T1",
+   "sheet": "仕訳明細",
+   "range": "A1:F16",
+   "header_rows": 1,
+   "columns": [
+    "日付",
+    "月",
+    "費目コード",
+    "費目名",
+    "金額",
+    "摘要"
+   ],
+   "data_rows": 15,
+   "title": "仕訳明細",
+   "route": "DB",
+   "note": "B, D là công thức (shared)"
+  },
+  {
+   "id": "T1",
+   "sheet": "4月",
+   "range": "A3:E7",
+   "header_rows": 1,
+   "columns": [
+    "費目コード",
+    "費目名",
+    "予算",
+    "実績",
+    "差異"
+   ],
+   "data_rows": 4,
+   "title": "4月",
+   "route": "DB",
+   "note": "dòng 8 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "5月",
+   "range": "A3:E7",
+   "header_rows": 1,
+   "columns": [
+    "費目コード",
+    "費目名",
+    "予算",
+    "実績",
+    "差異"
+   ],
+   "data_rows": 4,
+   "title": "5月",
+   "route": "DB",
+   "note": "dòng 8 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "6月",
+   "range": "A3:E7",
+   "header_rows": 1,
+   "columns": [
+    "費目コード",
+    "費目名",
+    "予算",
+    "実績",
+    "差異"
+   ],
+   "data_rows": 4,
+   "title": "6月",
+   "route": "DB",
+   "note": "dòng 8 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "四半期集計",
+   "range": "A3:D7",
+   "header_rows": 1,
+   "columns": [
+    "費目",
+    "予算",
+    "実績",
+    "差異"
+   ],
+   "data_rows": 4,
+   "title": "四半期集計",
+   "route": "DB",
+   "note": "dòng 8 là tổng"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "四半期集計",
+   "range": "A10:D11",
+   "kind": "trend",
+   "route": "DB",
+   "note": "B11:D11 là bản sao tổng tháng; cộng B11:D11 = C8 (không cộng thêm)"
+  },
+  {
+   "sheet": "ダッシュボード",
+   "range": "A3:B6",
+   "kind": "kpi",
+   "route": "Rules",
+   "note": "B3 = 四半期集計!C8; B5/B6 dùng OFFSET (vùng tham chiếu chỉ biết lúc chạy)"
+  },
+  {
+   "sheet": "ダッシュボード",
+   "range": "A8:F10",
+   "kind": "comment_text",
+   "route": "RAG",
+   "note": ""
+  }
+ ],
+ "relations": [
+  {
+   "target": "仕訳明細!B2",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A2)&\"月\"",
+   "sources": [
+    "仕訳明細!A2"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D2",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C2,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C2"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B3",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A3)&\"月\"",
+   "sources": [
+    "仕訳明細!A3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D3",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C3,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B4",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A4)&\"月\"",
+   "sources": [
+    "仕訳明細!A4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D4",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C4,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B5",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A5)&\"月\"",
+   "sources": [
+    "仕訳明細!A5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D5",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C5,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B6",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A6)&\"月\"",
+   "sources": [
+    "仕訳明細!A6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D6",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C6,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B7",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A7)&\"月\"",
+   "sources": [
+    "仕訳明細!A7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D7",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C7,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B8",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A8)&\"月\"",
+   "sources": [
+    "仕訳明細!A8"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D8",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C8,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C8"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B9",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A9)&\"月\"",
+   "sources": [
+    "仕訳明細!A9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D9",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C9,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B10",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A10)&\"月\"",
+   "sources": [
+    "仕訳明細!A10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D10",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C10,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B11",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A11)&\"月\"",
+   "sources": [
+    "仕訳明細!A11"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D11",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C11,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C11"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B12",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A12)&\"月\"",
+   "sources": [
+    "仕訳明細!A12"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D12",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C12,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C12"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B13",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A13)&\"月\"",
+   "sources": [
+    "仕訳明細!A13"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D13",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C13,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C13"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B14",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A14)&\"月\"",
+   "sources": [
+    "仕訳明細!A14"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D14",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C14,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C14"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B15",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A15)&\"月\"",
+   "sources": [
+    "仕訳明細!A15"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D15",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C15,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C15"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!B16",
+   "meaning": "月 = MONTH(日付) & \"月\" (chữ)",
+   "formula": "=MONTH(A16)&\"月\"",
+   "sources": [
+    "仕訳明細!A16"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "仕訳明細!D16",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP(C16,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "仕訳明細!C16"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!B4",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A4,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "4月!A4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!D4",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=4月, 費目コード=A4)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"4月\",仕訳明細!$C$2:$C$16,$A4)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "4月!A4"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "4月!E4",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C4-D4",
+   "sources": [
+    "4月!C4",
+    "4月!D4"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "4月!B5",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A5,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "4月!A5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!D5",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=4月, 費目コード=A5)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"4月\",仕訳明細!$C$2:$C$16,$A5)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "4月!A5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "4月!E5",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C5-D5",
+   "sources": [
+    "4月!C5",
+    "4月!D5"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "4月!B6",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A6,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "4月!A6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!D6",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=4月, 費目コード=A6)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"4月\",仕訳明細!$C$2:$C$16,$A6)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "4月!A6"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "4月!E6",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C6-D6",
+   "sources": [
+    "4月!C6",
+    "4月!D6"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "4月!B7",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A7,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "4月!A7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!D7",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=4月, 費目コード=A7)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"4月\",仕訳明細!$C$2:$C$16,$A7)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "4月!A7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "4月!E7",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C7-D7",
+   "sources": [
+    "4月!C7",
+    "4月!D7"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "4月!C8",
+   "meaning": "4月 予算合計",
+   "formula": "=SUM(C4:C7)",
+   "sources": [
+    "4月!C4:C7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!D8",
+   "meaning": "4月 実績合計",
+   "formula": "=SUM(D4:D7)",
+   "sources": [
+    "4月!D4:D7"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "4月!E8",
+   "meaning": "4月 差異合計",
+   "formula": "=SUM(E4:E7)",
+   "sources": [
+    "4月!E4:E7"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "5月!B4",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A4,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "5月!A4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!D4",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=5月, 費目コード=A4)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"5月\",仕訳明細!$C$2:$C$16,$A4)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "5月!A4"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "5月!E4",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C4-D4",
+   "sources": [
+    "5月!C4",
+    "5月!D4"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "5月!B5",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A5,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "5月!A5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!D5",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=5月, 費目コード=A5)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"5月\",仕訳明細!$C$2:$C$16,$A5)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "5月!A5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "5月!E5",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C5-D5",
+   "sources": [
+    "5月!C5",
+    "5月!D5"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "5月!B6",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A6,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "5月!A6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!D6",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=5月, 費目コード=A6)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"5月\",仕訳明細!$C$2:$C$16,$A6)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "5月!A6"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "5月!E6",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C6-D6",
+   "sources": [
+    "5月!C6",
+    "5月!D6"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "5月!B7",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A7,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "5月!A7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!D7",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=5月, 費目コード=A7)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"5月\",仕訳明細!$C$2:$C$16,$A7)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "5月!A7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "5月!E7",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C7-D7",
+   "sources": [
+    "5月!C7",
+    "5月!D7"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "5月!C8",
+   "meaning": "5月 予算合計",
+   "formula": "=SUM(C4:C7)",
+   "sources": [
+    "5月!C4:C7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!D8",
+   "meaning": "5月 実績合計",
+   "formula": "=SUM(D4:D7)",
+   "sources": [
+    "5月!D4:D7"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "5月!E8",
+   "meaning": "5月 差異合計",
+   "formula": "=SUM(E4:E7)",
+   "sources": [
+    "5月!E4:E7"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "6月!B4",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A4,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "6月!A4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!D4",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=6月, 費目コード=A4)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"6月\",仕訳明細!$C$2:$C$16,$A4)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "6月!A4"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "6月!E4",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C4-D4",
+   "sources": [
+    "6月!C4",
+    "6月!D4"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "6月!B5",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A5,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "6月!A5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!D5",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=6月, 費目コード=A5)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"6月\",仕訳明細!$C$2:$C$16,$A5)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "6月!A5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "6月!E5",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C5-D5",
+   "sources": [
+    "6月!C5",
+    "6月!D5"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "6月!B6",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A6,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "6月!A6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!D6",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=6月, 費目コード=A6)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"6月\",仕訳明細!$C$2:$C$16,$A6)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "6月!A6"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "6月!E6",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C6-D6",
+   "sources": [
+    "6月!C6",
+    "6月!D6"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "6月!B7",
+   "meaning": "費目名 = 費目マスタ から検索",
+   "formula": "=VLOOKUP($A7,費目マスタ!$A$2:$B$5,2,FALSE)",
+   "sources": [
+    "費目マスタ!A2:B5",
+    "6月!A7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!D7",
+   "meaning": "実績 = SUMIFS(仕訳明細 金額; 月=6月, 費目コード=A7)",
+   "formula": "=SUMIFS(仕訳明細!$E$2:$E$16,仕訳明細!$B$2:$B$16,\"6月\",仕訳明細!$C$2:$C$16,$A7)",
+   "sources": [
+    "仕訳明細!E2:E16",
+    "仕訳明細!B2:B16",
+    "仕訳明細!C2:C16",
+    "6月!A7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "6月!E7",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=C7-D7",
+   "sources": [
+    "6月!C7",
+    "6月!D7"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "6月!C8",
+   "meaning": "6月 予算合計",
+   "formula": "=SUM(C4:C7)",
+   "sources": [
+    "6月!C4:C7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!D8",
+   "meaning": "6月 実績合計",
+   "formula": "=SUM(D4:D7)",
+   "sources": [
+    "6月!D4:D7"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "6月!E8",
+   "meaning": "6月 差異合計",
+   "formula": "=SUM(E4:E7)",
+   "sources": [
+    "6月!E4:E7"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "四半期集計!A4",
+   "meaning": "費目名 = 費目マスタ (chữ)",
+   "formula": "=費目マスタ!B2",
+   "sources": [
+    "費目マスタ!B2"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "四半期集計!B4",
+   "meaning": "予算: 3-D cộng C4 của 4月〜6月",
+   "formula": "=SUM('4月:6月'!C4)",
+   "sources": [
+    "4月:6月!C4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "四半期集計!C4",
+   "meaning": "実績: 3-D cộng D4 của 4月〜6月",
+   "formula": "=SUM('4月:6月'!D4)",
+   "sources": [
+    "4月:6月!D4"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "四半期集計!D4",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=B4-C4",
+   "sources": [
+    "四半期集計!B4",
+    "四半期集計!C4"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "四半期集計!A5",
+   "meaning": "費目名 = 費目マスタ (chữ)",
+   "formula": "=費目マスタ!B3",
+   "sources": [
+    "費目マスタ!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "四半期集計!B5",
+   "meaning": "予算: 3-D cộng C5 của 4月〜6月",
+   "formula": "=SUM('4月:6月'!C5)",
+   "sources": [
+    "4月:6月!C5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "四半期集計!C5",
+   "meaning": "実績: 3-D cộng D5 của 4月〜6月",
+   "formula": "=SUM('4月:6月'!D5)",
+   "sources": [
+    "4月:6月!D5"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "四半期集計!D5",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=B5-C5",
+   "sources": [
+    "四半期集計!B5",
+    "四半期集計!C5"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "四半期集計!A6",
+   "meaning": "費目名 = 費目マスタ (chữ)",
+   "formula": "=費目マスタ!B4",
+   "sources": [
+    "費目マスタ!B4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "四半期集計!B6",
+   "meaning": "予算: 3-D cộng C6 của 4月〜6月",
+   "formula": "=SUM('4月:6月'!C6)",
+   "sources": [
+    "4月:6月!C6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "四半期集計!C6",
+   "meaning": "実績: 3-D cộng D6 của 4月〜6月",
+   "formula": "=SUM('4月:6月'!D6)",
+   "sources": [
+    "4月:6月!D6"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "四半期集計!D6",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=B6-C6",
+   "sources": [
+    "四半期集計!B6",
+    "四半期集計!C6"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "四半期集計!A7",
+   "meaning": "費目名 = 費目マスタ (chữ)",
+   "formula": "=費目マスタ!B5",
+   "sources": [
+    "費目マスタ!B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "四半期集計!B7",
+   "meaning": "予算: 3-D cộng C7 của 4月〜6月",
+   "formula": "=SUM('4月:6月'!C7)",
+   "sources": [
+    "4月:6月!C7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "四半期集計!C7",
+   "meaning": "実績: 3-D cộng D7 của 4月〜6月",
+   "formula": "=SUM('4月:6月'!D7)",
+   "sources": [
+    "4月:6月!D7"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "四半期集計!D7",
+   "meaning": "差異 = 予算 − 実績",
+   "formula": "=B7-C7",
+   "sources": [
+    "四半期集計!B7",
+    "四半期集計!C7"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "四半期集計!B8",
+   "meaning": "四半期 予算合計",
+   "formula": "=SUM(B4:B7)",
+   "sources": [
+    "四半期集計!B4:B7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "四半期集計!C8",
+   "meaning": "四半期 実績合計 (được dùng ở ダッシュボード B3, B4 và bằng tổng B11:D11)",
+   "formula": "=SUM(C4:C7)",
+   "sources": [
+    "四半期集計!C4:C7"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "四半期集計!D8",
+   "meaning": "四半期 差異合計",
+   "formula": "=SUM(D4:D7)",
+   "sources": [
+    "四半期集計!D4:D7"
+   ],
+   "dependency_depth": 5
+  },
+  {
+   "target": "四半期集計!B11",
+   "meaning": "4月 実績合計 (tham chiếu lại '4月'!D8)",
+   "formula": "='4月'!D8",
+   "sources": [
+    "4月!D8"
+   ],
+   "dependency_depth": 4,
+   "kind": "reference_copy",
+   "same_as": "4月!D8"
+  },
+  {
+   "target": "四半期集計!C11",
+   "meaning": "5月 実績合計 (tham chiếu lại '5月'!D8)",
+   "formula": "='5月'!D8",
+   "sources": [
+    "5月!D8"
+   ],
+   "dependency_depth": 4,
+   "kind": "reference_copy",
+   "same_as": "5月!D8"
+  },
+  {
+   "target": "四半期集計!D11",
+   "meaning": "6月 実績合計 (tham chiếu lại '6月'!D8)",
+   "formula": "='6月'!D8",
+   "sources": [
+    "6月!D8"
+   ],
+   "dependency_depth": 4,
+   "kind": "reference_copy",
+   "same_as": "6月!D8"
+  },
+  {
+   "target": "ダッシュボード!B3",
+   "meaning": "= 四半期集計!C8 (tham chiếu, không phải số mới)",
+   "formula": "=四半期集計!C8",
+   "sources": [
+    "四半期集計!C8"
+   ],
+   "dependency_depth": 5,
+   "kind": "reference_copy",
+   "same_as": "四半期集計!C8"
+  },
+  {
+   "target": "ダッシュボード!B4",
+   "meaning": "予算消化率 = 実績合計 / 予算合計",
+   "formula": "=四半期集計!C8/四半期集計!B8",
+   "sources": [
+    "四半期集計!C8",
+    "四半期集計!B8"
+   ],
+   "dependency_depth": 5
+  },
+  {
+   "target": "ダッシュボード!B5",
+   "meaning": "最新月 = OFFSET(A10, 0, số tháng có số liệu) → 四半期集計!D10 (tính lúc chạy)",
+   "formula": "=OFFSET(四半期集計!$A$10,0,COUNT(四半期集計!$B$11:$D$11))",
+   "sources": [
+    "四半期集計!A10",
+    "四半期集計!B11:D11",
+    "四半期集計!D10"
+   ],
+   "dependency_depth": 5,
+   "resolved_at_run_time": [
+    "四半期集計!D10"
+   ]
+  },
+  {
+   "target": "ダッシュボード!B6",
+   "meaning": "最新月の実績 = OFFSET(A11, 0, COUNT) → 四半期集計!D11",
+   "formula": "=OFFSET(四半期集計!$A$11,0,COUNT(四半期集計!$B$11:$D$11))",
+   "sources": [
+    "四半期集計!A11",
+    "四半期集計!B11:D11",
+    "四半期集計!D11"
+   ],
+   "dependency_depth": 5,
+   "resolved_at_run_time": [
+    "四半期集計!D11"
+   ]
+  },
+  {
+   "target": "四半期集計!C8",
+   "sources": [
+    "四半期集計!B11:D11"
+   ],
+   "meaning": "cùng một tổng theo 2 đường: C8 = SUM(C4:C7) (theo 費目) = B11+C11+D11 (theo tháng); không được cộng cả hai",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "kind": "same_total_two_paths",
+   "holds": true
+  }
+ ],
+ "table_relations": [
+  {
+   "lookup_table": "費目マスタ!A1:C5",
+   "key": "費目コード",
+   "transaction_table": "仕訳明細!A1:F16",
+   "key_column": "仕訳明細!C2:C16",
+   "via": "VLOOKUP",
+   "looked_up": [
+    "費目名"
+   ],
+   "unmatched_keys": []
+  }
+ ]
+}

@@ -1,0 +1,521 @@
+{
+ "file": "B1_商品区分コード表_NA値.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "商品区分コード表",
+ "description": "Bảng mã phân loại hàng hoá (giả) có nhiều giá trị là CHỮ trùng với danh sách giá trị thiếu của pandas: NA (mã khu vực Bắc Mỹ), N/A, n/a, None, NULL, null, nan, và chữ '#N/A' gõ tay (KHÔNG phải ô lỗi); đối chứng: 'なし', '-', 'NAN-01'. Một ô lỗi thật nằm ở cột công thức.",
+ "route": "DB",
+ "features": [
+  "chữ NA / N/A / n/a / None / NULL / null / nan",
+  "chữ '#N/A' gõ tay vs ô lỗi thật",
+  "ô trống thật",
+  "bảng từ A1"
+ ],
+ "tool_notes": [],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "区分",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "区分コード",
+     "display": "区分コード"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "区分名",
+     "display": "区分名"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "備考",
+     "display": "備考"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "確認",
+     "display": "確認"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "NA",
+     "display": "NA"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "北米向け",
+     "display": "北米向け"
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "地域コード（North America）",
+     "display": "地域コード（North America）"
+    },
+    {
+     "addr": "E2",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B2=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B2"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "N/A",
+     "display": "N/A"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "対象外",
+     "display": "対象外"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "対象外の意味",
+     "display": "対象外の意味"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B3=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "n/a",
+     "display": "n/a"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "対象外（小文字）",
+     "display": "対象外（小文字）"
+    },
+    {
+     "addr": "D4",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B4=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "None",
+     "display": "None"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "区分なし（英語）",
+     "display": "区分なし（英語）"
+    },
+    {
+     "addr": "D5",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B5=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "NULL",
+     "display": "NULL"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "未設定（DB由来）",
+     "display": "未設定（DB由来）"
+    },
+    {
+     "addr": "D6",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B6=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "null",
+     "display": "null"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "未設定（小文字）",
+     "display": "未設定（小文字）"
+    },
+    {
+     "addr": "D7",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E7",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B7=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "number",
+     "value": 7,
+     "display": "7"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "nan",
+     "display": "nan"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "数値でない（出力由来）",
+     "display": "数値でない（出力由来）"
+    },
+    {
+     "addr": "D8",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B8=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "number",
+     "value": 8,
+     "display": "8"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "#N/A",
+     "display": "#N/A",
+     "means": "chữ gõ tay '#N/A', ô kiểu chuỗi"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "手入力の文字",
+     "display": "手入力の文字"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "エラー値ではなく文字",
+     "display": "エラー値ではなく文字"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B9=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "なし",
+     "display": "なし"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "区分なし（日本語）",
+     "display": "区分なし（日本語）"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "対照",
+     "display": "対照"
+    },
+    {
+     "addr": "E10",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B10=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "-",
+     "display": "-"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "ハイフン",
+     "display": "ハイフン"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "対照",
+     "display": "対照"
+    },
+    {
+     "addr": "E11",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B11=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "NAN-01",
+     "display": "NAN-01"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "NANで始まるコード",
+     "display": "NANで始まるコード"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "対照",
+     "display": "対照"
+    },
+    {
+     "addr": "E12",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B12=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B12"
+     ]
+    },
+    {
+     "addr": "A13",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "NaN",
+     "display": "NaN"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "NaN（大文字小文字混在）",
+     "display": "NaN（大文字小文字混在）"
+    },
+    {
+     "addr": "D13",
+     "type": "empty",
+     "value": null,
+     "display": ""
+    },
+    {
+     "addr": "E13",
+     "type": "text",
+     "value": "確認済",
+     "display": "確認済",
+     "formula": "=IF(B13=\"\",\"\",\"確認済\")",
+     "refs": [
+      "区分!B13"
+     ]
+    },
+    {
+     "addr": "A15",
+     "type": "text",
+     "value": "エラー値の対照:",
+     "display": "エラー値の対照:"
+    },
+    {
+     "addr": "B15",
+     "type": "error",
+     "value": "#N/A",
+     "display": "#N/A",
+     "formula": "=NA()",
+     "refs": []
+    },
+    {
+     "addr": "C15",
+     "type": "text",
+     "value": "← 関数 NA() の結果（本物のエラー値）",
+     "display": "← 関数 NA() の結果（本物のエラー値）"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "区分",
+   "range": "A1:E13",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "区分コード",
+    "区分名",
+    "備考",
+    "確認"
+   ],
+   "data_rows": 12,
+   "title": "区分コード表",
+   "route": "DB",
+   "note": "B2:B8, B13 là chữ trùng danh sách NA mặc định của pandas; B9 là chữ '#N/A' (kiểu chuỗi); ô lỗi thật ở B15"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": null
+}

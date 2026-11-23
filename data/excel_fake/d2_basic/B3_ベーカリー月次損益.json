@@ -1,0 +1,6120 @@
+{
+ "file": "B3_ベーカリー月次損益.xlsx",
+ "group": "Structured",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "ベーカリー 月次損益（12か月）",
+ "description": "Lãi lỗ hằng tháng của chuỗi tiệm bánh (giả): 12 sheet tháng 4月…3月 cùng một mẫu (tiêu đề gộp ô, dòng tính bằng công thức), số âm hiển thị (1,234) và ▲1,234; sheet 年間 cộng 12 sheet bằng tham chiếu 3D SUM('4月:3月'!C4).",
+ "route": "DB",
+ "features": [
+  "12 sheet cùng mẫu",
+  "số âm (1,000)",
+  "số âm ▲1,000",
+  "tham chiếu 3D giữa sheet",
+  "ô gộp tiêu đề",
+  "tên sheet bắt đầu bằng số"
+ ],
+ "tool_notes": [
+  "12 sheet tháng + 年間: pandas sheet_name=None trả 13 DataFrame cùng cột; openpyxl / python-calamine liệt kê đủ 13 sheet. Không công cụ nào báo các sheet cùng mẫu; phải tự nhận (header giống nhau) để gộp, và không cộng thêm 年間.",
+  "Số âm (1,234) và ▲1,234 chỉ là định dạng: mọi công cụ trả số âm thô (-47880, -252960; python-calamine -47880.0). Qua LibreOffice (CSV như hiển thị) thì ra chữ '(47,880)' / '▲252,960', phải đổi ngược.",
+  "年間 dùng tham chiếu 3D =SUM('4月:3月'!C4): openpyxl data_only=False trả nguyên chuỗi công thức; giá trị lưu đọc được bằng data_only=True / python-calamine / pandas.",
+  "Tiêu đề gộp A1:D1: python-calamine merged_cell_ranges [((0,0),(0,3))]; pandas cần header=2."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "4月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年4月",
+     "display": "月次損益計算書　2025年4月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 2931000,
+     "display": "2,931,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 3148000,
+     "display": "3,148,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 217000,
+     "display": "217,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "4月!C4",
+      "4月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 937920,
+     "display": "937,920",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 975880,
+     "display": "975,880",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 37960,
+     "display": "37,960",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "4月!C5",
+      "4月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1993080,
+     "display": "1,993,080",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "4月!B4",
+      "4月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2172120,
+     "display": "2,172,120",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "4月!C4",
+      "4月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 179040,
+     "display": "179,040",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "4月!C6",
+      "4月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1102000,
+     "display": "1,102,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1087000,
+     "display": "1,087,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": -15000,
+     "display": "▲15,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "4月!C7",
+      "4月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "4月!C8",
+      "4月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 132000,
+     "display": "132,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 134000,
+     "display": "134,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 2000,
+     "display": "2,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "4月!C9",
+      "4月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 104000,
+     "display": "104,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 549000,
+     "display": "549,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 445000,
+     "display": "445,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "4月!C10",
+      "4月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 205080,
+     "display": "205,080",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "4月!B6",
+      "4月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -47880,
+     "display": "(47,880)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "4月!C6",
+      "4月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": -252960,
+     "display": "▲252,960",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "4月!C11",
+      "4月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "5月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年5月",
+     "display": "月次損益計算書　2025年5月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 2819000,
+     "display": "2,819,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 2671000,
+     "display": "2,671,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": -148000,
+     "display": "▲148,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "5月!C4",
+      "5月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 845700,
+     "display": "845,700",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 881430,
+     "display": "881,430",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 35730,
+     "display": "35,730",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "5月!C5",
+      "5月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1973300,
+     "display": "1,973,300",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "5月!B4",
+      "5月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1789570,
+     "display": "1,789,570",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "5月!C4",
+      "5月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -183730,
+     "display": "▲183,730",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "5月!C6",
+      "5月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 944000,
+     "display": "944,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 946000,
+     "display": "946,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 2000,
+     "display": "2,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "5月!C7",
+      "5月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "5月!C8",
+      "5月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 231000,
+     "display": "231,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 228000,
+     "display": "228,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": -3000,
+     "display": "▲3,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "5月!C9",
+      "5月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 458000,
+     "display": "458,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 90000,
+     "display": "90,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": -368000,
+     "display": "▲368,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "5月!C10",
+      "5月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": -109700,
+     "display": "(109,700)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "5月!B6",
+      "5月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 75570,
+     "display": "75,570",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "5月!C6",
+      "5月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 185270,
+     "display": "185,270",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "5月!C11",
+      "5月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "6月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年6月",
+     "display": "月次損益計算書　2025年6月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 3179000,
+     "display": "3,179,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 2650000,
+     "display": "2,650,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": -529000,
+     "display": "▲529,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "6月!C4",
+      "6月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 985490,
+     "display": "985,490",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 874500,
+     "display": "874,500",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": -110990,
+     "display": "▲110,990",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "6月!C5",
+      "6月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 2193510,
+     "display": "2,193,510",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "6月!B4",
+      "6月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1775500,
+     "display": "1,775,500",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "6月!C4",
+      "6月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -418010,
+     "display": "▲418,010",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "6月!C6",
+      "6月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1014000,
+     "display": "1,014,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 923000,
+     "display": "923,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": -91000,
+     "display": "▲91,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "6月!C7",
+      "6月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "6月!C8",
+      "6月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 135000,
+     "display": "135,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 154000,
+     "display": "154,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 19000,
+     "display": "19,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "6月!C9",
+      "6月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 436000,
+     "display": "436,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 326000,
+     "display": "326,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": -110000,
+     "display": "▲110,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "6月!C10",
+      "6月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 158510,
+     "display": "158,510",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "6月!B6",
+      "6月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -77500,
+     "display": "(77,500)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "6月!C6",
+      "6月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": -236010,
+     "display": "▲236,010",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "6月!C11",
+      "6月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "7月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年7月",
+     "display": "月次損益計算書　2025年7月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 3029000,
+     "display": "3,029,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 3173000,
+     "display": "3,173,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 144000,
+     "display": "144,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "7月!C4",
+      "7月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 969280,
+     "display": "969,280",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1015360,
+     "display": "1,015,360",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 46080,
+     "display": "46,080",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "7月!C5",
+      "7月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 2059720,
+     "display": "2,059,720",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "7月!B4",
+      "7月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2157640,
+     "display": "2,157,640",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "7月!C4",
+      "7月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 97920,
+     "display": "97,920",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "7月!C6",
+      "7月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1176000,
+     "display": "1,176,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 952000,
+     "display": "952,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": -224000,
+     "display": "▲224,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "7月!C7",
+      "7月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "7月!C8",
+      "7月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 150000,
+     "display": "150,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 168000,
+     "display": "168,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 18000,
+     "display": "18,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "7月!C9",
+      "7月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 345000,
+     "display": "345,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 411000,
+     "display": "411,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 66000,
+     "display": "66,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "7月!C10",
+      "7月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": -61280,
+     "display": "(61,280)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "7月!B6",
+      "7月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 176640,
+     "display": "176,640",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "7月!C6",
+      "7月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 237920,
+     "display": "237,920",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "7月!C11",
+      "7月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "8月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年8月",
+     "display": "月次損益計算書　2025年8月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 2699000,
+     "display": "2,699,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 3108000,
+     "display": "3,108,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 409000,
+     "display": "409,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "8月!C4",
+      "8月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 836690,
+     "display": "836,690",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1118880,
+     "display": "1,118,880",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 282190,
+     "display": "282,190",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "8月!C5",
+      "8月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1862310,
+     "display": "1,862,310",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "8月!B4",
+      "8月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1989120,
+     "display": "1,989,120",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "8月!C4",
+      "8月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 126810,
+     "display": "126,810",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "8月!C6",
+      "8月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1188000,
+     "display": "1,188,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1060000,
+     "display": "1,060,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": -128000,
+     "display": "▲128,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "8月!C7",
+      "8月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "8月!C8",
+      "8月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 135000,
+     "display": "135,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 239000,
+     "display": "239,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 104000,
+     "display": "104,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "8月!C9",
+      "8月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 240000,
+     "display": "240,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 494000,
+     "display": "494,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 254000,
+     "display": "254,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "8月!C10",
+      "8月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": -150690,
+     "display": "(150,690)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "8月!B6",
+      "8月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -253880,
+     "display": "(253,880)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "8月!C6",
+      "8月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": -103190,
+     "display": "▲103,190",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "8月!C11",
+      "8月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "9月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年9月",
+     "display": "月次損益計算書　2025年9月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 2970000,
+     "display": "2,970,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 2683000,
+     "display": "2,683,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": -287000,
+     "display": "▲287,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "9月!C4",
+      "9月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 1009800,
+     "display": "1,009,800",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 912220,
+     "display": "912,220",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": -97580,
+     "display": "▲97,580",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "9月!C5",
+      "9月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1960200,
+     "display": "1,960,200",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "9月!B4",
+      "9月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1770780,
+     "display": "1,770,780",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "9月!C4",
+      "9月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -189420,
+     "display": "▲189,420",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "9月!C6",
+      "9月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1027000,
+     "display": "1,027,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1168000,
+     "display": "1,168,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 141000,
+     "display": "141,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "9月!C7",
+      "9月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "9月!C8",
+      "9月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 166000,
+     "display": "166,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 246000,
+     "display": "246,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 80000,
+     "display": "80,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "9月!C9",
+      "9月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 279000,
+     "display": "279,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 381000,
+     "display": "381,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 102000,
+     "display": "102,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "9月!C10",
+      "9月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 38200,
+     "display": "38,200",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "9月!B6",
+      "9月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -474220,
+     "display": "(474,220)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "9月!C6",
+      "9月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": -512420,
+     "display": "▲512,420",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "9月!C11",
+      "9月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "10月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年10月",
+     "display": "月次損益計算書　2025年10月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 3346000,
+     "display": "3,346,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 3124000,
+     "display": "3,124,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": -222000,
+     "display": "▲222,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "10月!C4",
+      "10月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 1238020,
+     "display": "1,238,020",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1124640,
+     "display": "1,124,640",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": -113380,
+     "display": "▲113,380",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "10月!C5",
+      "10月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 2107980,
+     "display": "2,107,980",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "10月!B4",
+      "10月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1999360,
+     "display": "1,999,360",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "10月!C4",
+      "10月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -108620,
+     "display": "▲108,620",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "10月!C6",
+      "10月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1047000,
+     "display": "1,047,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 984000,
+     "display": "984,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": -63000,
+     "display": "▲63,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "10月!C7",
+      "10月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "10月!C8",
+      "10月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 138000,
+     "display": "138,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 207000,
+     "display": "207,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 69000,
+     "display": "69,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "10月!C9",
+      "10月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 150000,
+     "display": "150,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 185000,
+     "display": "185,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 35000,
+     "display": "35,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "10月!C10",
+      "10月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 322980,
+     "display": "322,980",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "10月!B6",
+      "10月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 173360,
+     "display": "173,360",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "10月!C6",
+      "10月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": -149620,
+     "display": "▲149,620",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "10月!C11",
+      "10月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "11月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年11月",
+     "display": "月次損益計算書　2025年11月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 3100000,
+     "display": "3,100,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 2948000,
+     "display": "2,948,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": -152000,
+     "display": "▲152,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "11月!C4",
+      "11月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 1116000,
+     "display": "1,116,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1031800,
+     "display": "1,031,800",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": -84200,
+     "display": "▲84,200",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "11月!C5",
+      "11月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1984000,
+     "display": "1,984,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "11月!B4",
+      "11月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1916200,
+     "display": "1,916,200",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "11月!C4",
+      "11月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -67800,
+     "display": "▲67,800",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "11月!C6",
+      "11月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 920000,
+     "display": "920,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1154000,
+     "display": "1,154,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 234000,
+     "display": "234,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "11月!C7",
+      "11月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "11月!C8",
+      "11月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 139000,
+     "display": "139,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 236000,
+     "display": "236,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 97000,
+     "display": "97,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "11月!C9",
+      "11月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 351000,
+     "display": "351,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 100000,
+     "display": "100,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": -251000,
+     "display": "▲251,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "11月!C10",
+      "11月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 124000,
+     "display": "124,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "11月!B6",
+      "11月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -23800,
+     "display": "(23,800)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "11月!C6",
+      "11月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": -147800,
+     "display": "▲147,800",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "11月!C11",
+      "11月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "12月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2025年12月",
+     "display": "月次損益計算書　2025年12月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 2695000,
+     "display": "2,695,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 3348000,
+     "display": "3,348,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 653000,
+     "display": "653,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "12月!C4",
+      "12月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 916300,
+     "display": "916,300",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1138320,
+     "display": "1,138,320",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 222020,
+     "display": "222,020",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "12月!C5",
+      "12月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1778700,
+     "display": "1,778,700",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "12月!B4",
+      "12月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2209680,
+     "display": "2,209,680",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "12月!C4",
+      "12月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 430980,
+     "display": "430,980",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "12月!C6",
+      "12月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1142000,
+     "display": "1,142,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1195000,
+     "display": "1,195,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 53000,
+     "display": "53,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "12月!C7",
+      "12月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "12月!C8",
+      "12月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 136000,
+     "display": "136,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 234000,
+     "display": "234,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 98000,
+     "display": "98,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "12月!C9",
+      "12月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 92000,
+     "display": "92,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 321000,
+     "display": "321,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 229000,
+     "display": "229,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "12月!C10",
+      "12月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": -41300,
+     "display": "(41,300)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "12月!B6",
+      "12月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 9680,
+     "display": "9,680",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "12月!C6",
+      "12月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 50980,
+     "display": "50,980",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "12月!C11",
+      "12月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "1月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2026年1月",
+     "display": "月次損益計算書　2026年1月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 3333000,
+     "display": "3,333,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 2963000,
+     "display": "2,963,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": -370000,
+     "display": "▲370,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "1月!C4",
+      "1月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 1199880,
+     "display": "1,199,880",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 948160,
+     "display": "948,160",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": -251720,
+     "display": "▲251,720",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "1月!C5",
+      "1月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 2133120,
+     "display": "2,133,120",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "1月!B4",
+      "1月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2014840,
+     "display": "2,014,840",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "1月!C4",
+      "1月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -118280,
+     "display": "▲118,280",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "1月!C6",
+      "1月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 1077000,
+     "display": "1,077,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 959000,
+     "display": "959,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": -118000,
+     "display": "▲118,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "1月!C7",
+      "1月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "1月!C8",
+      "1月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 125000,
+     "display": "125,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 246000,
+     "display": "246,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 121000,
+     "display": "121,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "1月!C9",
+      "1月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 502000,
+     "display": "502,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 90000,
+     "display": "90,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": -412000,
+     "display": "▲412,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "1月!C10",
+      "1月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": -20880,
+     "display": "(20,880)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "1月!B6",
+      "1月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 269840,
+     "display": "269,840",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "1月!C6",
+      "1月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 290720,
+     "display": "290,720",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "1月!C11",
+      "1月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "2月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2026年2月",
+     "display": "月次損益計算書　2026年2月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 2823000,
+     "display": "2,823,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 3000000,
+     "display": "3,000,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 177000,
+     "display": "177,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "2月!C4",
+      "2月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 959820,
+     "display": "959,820",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1110000,
+     "display": "1,110,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 150180,
+     "display": "150,180",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "2月!C5",
+      "2月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1863180,
+     "display": "1,863,180",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "2月!B4",
+      "2月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1890000,
+     "display": "1,890,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "2月!C4",
+      "2月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 26820,
+     "display": "26,820",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "2月!C6",
+      "2月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 966000,
+     "display": "966,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 941000,
+     "display": "941,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": -25000,
+     "display": "▲25,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "2月!C7",
+      "2月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "2月!C8",
+      "2月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 183000,
+     "display": "183,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 162000,
+     "display": "162,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": -21000,
+     "display": "▲21,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "2月!C9",
+      "2月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 437000,
+     "display": "437,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 489000,
+     "display": "489,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 52000,
+     "display": "52,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "2月!C10",
+      "2月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": -172820,
+     "display": "(172,820)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "2月!B6",
+      "2月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -152000,
+     "display": "(152,000)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "2月!C6",
+      "2月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 20820,
+     "display": "20,820",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "2月!C11",
+      "2月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "3月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "月次損益計算書　2026年3月",
+     "display": "月次損益計算書　2026年3月",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 3011000,
+     "display": "3,011,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 2885000,
+     "display": "2,885,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": -126000,
+     "display": "▲126,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "3月!C4",
+      "3月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 1023740,
+     "display": "1,023,740",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1038600,
+     "display": "1,038,600",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 14860,
+     "display": "14,860",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "3月!C5",
+      "3月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 1987260,
+     "display": "1,987,260",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B4-B5",
+     "refs": [
+      "3月!B4",
+      "3月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 1846400,
+     "display": "1,846,400",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C4-C5",
+     "refs": [
+      "3月!C4",
+      "3月!C5"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -140860,
+     "display": "▲140,860",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "3月!C6",
+      "3月!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 970000,
+     "display": "970,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1083000,
+     "display": "1,083,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 113000,
+     "display": "113,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "3月!C7",
+      "3月!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 450000,
+     "display": "450,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "3月!C8",
+      "3月!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 230000,
+     "display": "230,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 217000,
+     "display": "217,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": -13000,
+     "display": "▲13,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "3月!C9",
+      "3月!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 593000,
+     "display": "593,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 266000,
+     "display": "266,000",
+     "number_format": "#,##0;(#,##0)"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": -327000,
+     "display": "▲327,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "3月!C10",
+      "3月!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": -255740,
+     "display": "(255,740)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=B6-SUM(B7:B10)",
+     "refs": [
+      "3月!B6",
+      "3月!B7:B10"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -169600,
+     "display": "(169,600)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=C6-SUM(C7:C10)",
+     "refs": [
+      "3月!C6",
+      "3月!C7:C10"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 86140,
+     "display": "86,140",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "3月!C11",
+      "3月!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "年間",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:D1"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "年間損益計算書　2025年度",
+     "display": "年間損益計算書　2025年度",
+     "merged": "A1:D1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "単位：円",
+     "display": "単位：円"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "科目",
+     "display": "科目"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "予算",
+     "display": "予算"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "実績",
+     "display": "実績"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "差異(実績−予算)",
+     "display": "差異(実績−予算)"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "売上高",
+     "display": "売上高"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 35935000,
+     "display": "35,935,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!B4)",
+     "refs": [
+      "4月:3月!B4"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 35701000,
+     "display": "35,701,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!C4)",
+     "refs": [
+      "4月:3月!C4"
+     ]
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": -234000,
+     "display": "▲234,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C4-B4",
+     "refs": [
+      "年間!C4",
+      "年間!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "売上原価",
+     "display": "売上原価"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 12038640,
+     "display": "12,038,640",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!B5)",
+     "refs": [
+      "4月:3月!B5"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 12169790,
+     "display": "12,169,790",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!C5)",
+     "refs": [
+      "4月:3月!C5"
+     ]
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 131150,
+     "display": "131,150",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C5-B5",
+     "refs": [
+      "年間!C5",
+      "年間!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "売上総利益",
+     "display": "売上総利益"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 23896360,
+     "display": "23,896,360",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!B6)",
+     "refs": [
+      "4月:3月!B6"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 23531210,
+     "display": "23,531,210",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!C6)",
+     "refs": [
+      "4月:3月!C6"
+     ]
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -365150,
+     "display": "▲365,150",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C6-B6",
+     "refs": [
+      "年間!C6",
+      "年間!B6"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "人件費",
+     "display": "人件費"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 12573000,
+     "display": "12,573,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!B7)",
+     "refs": [
+      "4月:3月!B7"
+     ]
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 12452000,
+     "display": "12,452,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!C7)",
+     "refs": [
+      "4月:3月!C7"
+     ]
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": -121000,
+     "display": "▲121,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C7-B7",
+     "refs": [
+      "年間!C7",
+      "年間!B7"
+     ]
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "家賃",
+     "display": "家賃"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 5400000,
+     "display": "5,400,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!B8)",
+     "refs": [
+      "4月:3月!B8"
+     ]
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 5400000,
+     "display": "5,400,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!C8)",
+     "refs": [
+      "4月:3月!C8"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C8-B8",
+     "refs": [
+      "年間!C8",
+      "年間!B8"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "水道光熱費",
+     "display": "水道光熱費"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 1900000,
+     "display": "1,900,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!B9)",
+     "refs": [
+      "4月:3月!B9"
+     ]
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 2471000,
+     "display": "2,471,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!C9)",
+     "refs": [
+      "4月:3月!C9"
+     ]
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 571000,
+     "display": "571,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C9-B9",
+     "refs": [
+      "年間!C9",
+      "年間!B9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "販促費",
+     "display": "販促費"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 3987000,
+     "display": "3,987,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!B10)",
+     "refs": [
+      "4月:3月!B10"
+     ]
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 3702000,
+     "display": "3,702,000",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!C10)",
+     "refs": [
+      "4月:3月!C10"
+     ]
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": -285000,
+     "display": "▲285,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10-B10",
+     "refs": [
+      "年間!C10",
+      "年間!B10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "営業利益",
+     "display": "営業利益"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 36360,
+     "display": "36,360",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!B11)",
+     "refs": [
+      "4月:3月!B11"
+     ]
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": -493790,
+     "display": "(493,790)",
+     "number_format": "#,##0;(#,##0)",
+     "formula": "=SUM('4月:3月'!C11)",
+     "refs": [
+      "4月:3月!C11"
+     ]
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": -530150,
+     "display": "▲530,150",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11-B11",
+     "refs": [
+      "年間!C11",
+      "年間!B11"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "4月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年4月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "5月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年5月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "6月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年6月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "7月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年7月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "8月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年8月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "9月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年9月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "10月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年10月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "11月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年11月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "12月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2025年12月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "1月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2026年1月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "2月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2026年2月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "3月",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "月次損益計算書　2026年3月",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  },
+  {
+   "id": "T1",
+   "sheet": "年間",
+   "range": "A3:D11",
+   "header_rows": 1,
+   "columns": [
+    "科目",
+    "予算",
+    "実績",
+    "差異(実績−予算)"
+   ],
+   "data_rows": 8,
+   "title": "年間損益計算書　2025年度",
+   "route": "DB",
+   "note": "B/C hiển thị số âm bằng ngoặc, D bằng ▲"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "*",
+   "range": "A1:D11",
+   "kind": "same_template_x12",
+   "route": "DB",
+   "note": "12 sheet tháng cùng bố cục: nên gộp thành 1 bảng dài (tháng, 科目, 予算, 実績, 差異); 年間 là tổng, không cộng thêm lần nữa"
+  }
+ ],
+ "relations": [
+  {
+   "target": "4月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "4月!C4",
+    "4月!B4"
+   ]
+  },
+  {
+   "target": "4月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "4月!C5",
+    "4月!B5"
+   ]
+  },
+  {
+   "target": "4月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "4月!B4",
+    "4月!B5"
+   ]
+  },
+  {
+   "target": "4月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "4月!C4",
+    "4月!C5"
+   ]
+  },
+  {
+   "target": "4月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "4月!C6",
+    "4月!B6"
+   ]
+  },
+  {
+   "target": "4月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "4月!C7",
+    "4月!B7"
+   ]
+  },
+  {
+   "target": "4月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "4月!C8",
+    "4月!B8"
+   ]
+  },
+  {
+   "target": "4月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "4月!C9",
+    "4月!B9"
+   ]
+  },
+  {
+   "target": "4月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "4月!C10",
+    "4月!B10"
+   ]
+  },
+  {
+   "target": "4月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "4月!B6",
+    "4月!B7:B10"
+   ]
+  },
+  {
+   "target": "4月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "4月!C6",
+    "4月!C7:C10"
+   ]
+  },
+  {
+   "target": "4月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "4月!C11",
+    "4月!B11"
+   ]
+  },
+  {
+   "target": "5月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "5月!C4",
+    "5月!B4"
+   ]
+  },
+  {
+   "target": "5月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "5月!C5",
+    "5月!B5"
+   ]
+  },
+  {
+   "target": "5月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "5月!B4",
+    "5月!B5"
+   ]
+  },
+  {
+   "target": "5月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "5月!C4",
+    "5月!C5"
+   ]
+  },
+  {
+   "target": "5月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "5月!C6",
+    "5月!B6"
+   ]
+  },
+  {
+   "target": "5月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "5月!C7",
+    "5月!B7"
+   ]
+  },
+  {
+   "target": "5月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "5月!C8",
+    "5月!B8"
+   ]
+  },
+  {
+   "target": "5月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "5月!C9",
+    "5月!B9"
+   ]
+  },
+  {
+   "target": "5月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "5月!C10",
+    "5月!B10"
+   ]
+  },
+  {
+   "target": "5月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "5月!B6",
+    "5月!B7:B10"
+   ]
+  },
+  {
+   "target": "5月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "5月!C6",
+    "5月!C7:C10"
+   ]
+  },
+  {
+   "target": "5月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "5月!C11",
+    "5月!B11"
+   ]
+  },
+  {
+   "target": "6月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "6月!C4",
+    "6月!B4"
+   ]
+  },
+  {
+   "target": "6月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "6月!C5",
+    "6月!B5"
+   ]
+  },
+  {
+   "target": "6月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "6月!B4",
+    "6月!B5"
+   ]
+  },
+  {
+   "target": "6月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "6月!C4",
+    "6月!C5"
+   ]
+  },
+  {
+   "target": "6月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "6月!C6",
+    "6月!B6"
+   ]
+  },
+  {
+   "target": "6月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "6月!C7",
+    "6月!B7"
+   ]
+  },
+  {
+   "target": "6月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "6月!C8",
+    "6月!B8"
+   ]
+  },
+  {
+   "target": "6月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "6月!C9",
+    "6月!B9"
+   ]
+  },
+  {
+   "target": "6月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "6月!C10",
+    "6月!B10"
+   ]
+  },
+  {
+   "target": "6月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "6月!B6",
+    "6月!B7:B10"
+   ]
+  },
+  {
+   "target": "6月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "6月!C6",
+    "6月!C7:C10"
+   ]
+  },
+  {
+   "target": "6月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "6月!C11",
+    "6月!B11"
+   ]
+  },
+  {
+   "target": "7月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "7月!C4",
+    "7月!B4"
+   ]
+  },
+  {
+   "target": "7月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "7月!C5",
+    "7月!B5"
+   ]
+  },
+  {
+   "target": "7月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "7月!B4",
+    "7月!B5"
+   ]
+  },
+  {
+   "target": "7月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "7月!C4",
+    "7月!C5"
+   ]
+  },
+  {
+   "target": "7月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "7月!C6",
+    "7月!B6"
+   ]
+  },
+  {
+   "target": "7月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "7月!C7",
+    "7月!B7"
+   ]
+  },
+  {
+   "target": "7月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "7月!C8",
+    "7月!B8"
+   ]
+  },
+  {
+   "target": "7月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "7月!C9",
+    "7月!B9"
+   ]
+  },
+  {
+   "target": "7月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "7月!C10",
+    "7月!B10"
+   ]
+  },
+  {
+   "target": "7月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "7月!B6",
+    "7月!B7:B10"
+   ]
+  },
+  {
+   "target": "7月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "7月!C6",
+    "7月!C7:C10"
+   ]
+  },
+  {
+   "target": "7月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "7月!C11",
+    "7月!B11"
+   ]
+  },
+  {
+   "target": "8月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "8月!C4",
+    "8月!B4"
+   ]
+  },
+  {
+   "target": "8月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "8月!C5",
+    "8月!B5"
+   ]
+  },
+  {
+   "target": "8月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "8月!B4",
+    "8月!B5"
+   ]
+  },
+  {
+   "target": "8月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "8月!C4",
+    "8月!C5"
+   ]
+  },
+  {
+   "target": "8月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "8月!C6",
+    "8月!B6"
+   ]
+  },
+  {
+   "target": "8月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "8月!C7",
+    "8月!B7"
+   ]
+  },
+  {
+   "target": "8月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "8月!C8",
+    "8月!B8"
+   ]
+  },
+  {
+   "target": "8月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "8月!C9",
+    "8月!B9"
+   ]
+  },
+  {
+   "target": "8月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "8月!C10",
+    "8月!B10"
+   ]
+  },
+  {
+   "target": "8月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "8月!B6",
+    "8月!B7:B10"
+   ]
+  },
+  {
+   "target": "8月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "8月!C6",
+    "8月!C7:C10"
+   ]
+  },
+  {
+   "target": "8月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "8月!C11",
+    "8月!B11"
+   ]
+  },
+  {
+   "target": "9月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "9月!C4",
+    "9月!B4"
+   ]
+  },
+  {
+   "target": "9月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "9月!C5",
+    "9月!B5"
+   ]
+  },
+  {
+   "target": "9月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "9月!B4",
+    "9月!B5"
+   ]
+  },
+  {
+   "target": "9月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "9月!C4",
+    "9月!C5"
+   ]
+  },
+  {
+   "target": "9月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "9月!C6",
+    "9月!B6"
+   ]
+  },
+  {
+   "target": "9月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "9月!C7",
+    "9月!B7"
+   ]
+  },
+  {
+   "target": "9月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "9月!C8",
+    "9月!B8"
+   ]
+  },
+  {
+   "target": "9月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "9月!C9",
+    "9月!B9"
+   ]
+  },
+  {
+   "target": "9月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "9月!C10",
+    "9月!B10"
+   ]
+  },
+  {
+   "target": "9月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "9月!B6",
+    "9月!B7:B10"
+   ]
+  },
+  {
+   "target": "9月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "9月!C6",
+    "9月!C7:C10"
+   ]
+  },
+  {
+   "target": "9月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "9月!C11",
+    "9月!B11"
+   ]
+  },
+  {
+   "target": "10月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "10月!C4",
+    "10月!B4"
+   ]
+  },
+  {
+   "target": "10月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "10月!C5",
+    "10月!B5"
+   ]
+  },
+  {
+   "target": "10月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "10月!B4",
+    "10月!B5"
+   ]
+  },
+  {
+   "target": "10月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "10月!C4",
+    "10月!C5"
+   ]
+  },
+  {
+   "target": "10月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "10月!C6",
+    "10月!B6"
+   ]
+  },
+  {
+   "target": "10月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "10月!C7",
+    "10月!B7"
+   ]
+  },
+  {
+   "target": "10月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "10月!C8",
+    "10月!B8"
+   ]
+  },
+  {
+   "target": "10月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "10月!C9",
+    "10月!B9"
+   ]
+  },
+  {
+   "target": "10月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "10月!C10",
+    "10月!B10"
+   ]
+  },
+  {
+   "target": "10月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "10月!B6",
+    "10月!B7:B10"
+   ]
+  },
+  {
+   "target": "10月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "10月!C6",
+    "10月!C7:C10"
+   ]
+  },
+  {
+   "target": "10月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "10月!C11",
+    "10月!B11"
+   ]
+  },
+  {
+   "target": "11月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "11月!C4",
+    "11月!B4"
+   ]
+  },
+  {
+   "target": "11月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "11月!C5",
+    "11月!B5"
+   ]
+  },
+  {
+   "target": "11月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "11月!B4",
+    "11月!B5"
+   ]
+  },
+  {
+   "target": "11月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "11月!C4",
+    "11月!C5"
+   ]
+  },
+  {
+   "target": "11月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "11月!C6",
+    "11月!B6"
+   ]
+  },
+  {
+   "target": "11月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "11月!C7",
+    "11月!B7"
+   ]
+  },
+  {
+   "target": "11月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "11月!C8",
+    "11月!B8"
+   ]
+  },
+  {
+   "target": "11月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "11月!C9",
+    "11月!B9"
+   ]
+  },
+  {
+   "target": "11月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "11月!C10",
+    "11月!B10"
+   ]
+  },
+  {
+   "target": "11月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "11月!B6",
+    "11月!B7:B10"
+   ]
+  },
+  {
+   "target": "11月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "11月!C6",
+    "11月!C7:C10"
+   ]
+  },
+  {
+   "target": "11月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "11月!C11",
+    "11月!B11"
+   ]
+  },
+  {
+   "target": "12月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "12月!C4",
+    "12月!B4"
+   ]
+  },
+  {
+   "target": "12月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "12月!C5",
+    "12月!B5"
+   ]
+  },
+  {
+   "target": "12月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "12月!B4",
+    "12月!B5"
+   ]
+  },
+  {
+   "target": "12月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "12月!C4",
+    "12月!C5"
+   ]
+  },
+  {
+   "target": "12月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "12月!C6",
+    "12月!B6"
+   ]
+  },
+  {
+   "target": "12月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "12月!C7",
+    "12月!B7"
+   ]
+  },
+  {
+   "target": "12月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "12月!C8",
+    "12月!B8"
+   ]
+  },
+  {
+   "target": "12月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "12月!C9",
+    "12月!B9"
+   ]
+  },
+  {
+   "target": "12月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "12月!C10",
+    "12月!B10"
+   ]
+  },
+  {
+   "target": "12月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "12月!B6",
+    "12月!B7:B10"
+   ]
+  },
+  {
+   "target": "12月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "12月!C6",
+    "12月!C7:C10"
+   ]
+  },
+  {
+   "target": "12月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "12月!C11",
+    "12月!B11"
+   ]
+  },
+  {
+   "target": "1月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "1月!C4",
+    "1月!B4"
+   ]
+  },
+  {
+   "target": "1月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "1月!C5",
+    "1月!B5"
+   ]
+  },
+  {
+   "target": "1月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "1月!B4",
+    "1月!B5"
+   ]
+  },
+  {
+   "target": "1月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "1月!C4",
+    "1月!C5"
+   ]
+  },
+  {
+   "target": "1月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "1月!C6",
+    "1月!B6"
+   ]
+  },
+  {
+   "target": "1月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "1月!C7",
+    "1月!B7"
+   ]
+  },
+  {
+   "target": "1月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "1月!C8",
+    "1月!B8"
+   ]
+  },
+  {
+   "target": "1月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "1月!C9",
+    "1月!B9"
+   ]
+  },
+  {
+   "target": "1月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "1月!C10",
+    "1月!B10"
+   ]
+  },
+  {
+   "target": "1月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "1月!B6",
+    "1月!B7:B10"
+   ]
+  },
+  {
+   "target": "1月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "1月!C6",
+    "1月!C7:C10"
+   ]
+  },
+  {
+   "target": "1月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "1月!C11",
+    "1月!B11"
+   ]
+  },
+  {
+   "target": "2月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "2月!C4",
+    "2月!B4"
+   ]
+  },
+  {
+   "target": "2月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "2月!C5",
+    "2月!B5"
+   ]
+  },
+  {
+   "target": "2月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "2月!B4",
+    "2月!B5"
+   ]
+  },
+  {
+   "target": "2月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "2月!C4",
+    "2月!C5"
+   ]
+  },
+  {
+   "target": "2月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "2月!C6",
+    "2月!B6"
+   ]
+  },
+  {
+   "target": "2月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "2月!C7",
+    "2月!B7"
+   ]
+  },
+  {
+   "target": "2月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "2月!C8",
+    "2月!B8"
+   ]
+  },
+  {
+   "target": "2月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "2月!C9",
+    "2月!B9"
+   ]
+  },
+  {
+   "target": "2月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "2月!C10",
+    "2月!B10"
+   ]
+  },
+  {
+   "target": "2月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "2月!B6",
+    "2月!B7:B10"
+   ]
+  },
+  {
+   "target": "2月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "2月!C6",
+    "2月!C7:C10"
+   ]
+  },
+  {
+   "target": "2月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "2月!C11",
+    "2月!B11"
+   ]
+  },
+  {
+   "target": "3月!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "3月!C4",
+    "3月!B4"
+   ]
+  },
+  {
+   "target": "3月!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "3月!C5",
+    "3月!B5"
+   ]
+  },
+  {
+   "target": "3月!B6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=B4-B5",
+   "sources": [
+    "3月!B4",
+    "3月!B5"
+   ]
+  },
+  {
+   "target": "3月!C6",
+   "meaning": "売上総利益 = 売上高 − 売上原価",
+   "formula": "=C4-C5",
+   "sources": [
+    "3月!C4",
+    "3月!C5"
+   ]
+  },
+  {
+   "target": "3月!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "3月!C6",
+    "3月!B6"
+   ]
+  },
+  {
+   "target": "3月!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "3月!C7",
+    "3月!B7"
+   ]
+  },
+  {
+   "target": "3月!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "3月!C8",
+    "3月!B8"
+   ]
+  },
+  {
+   "target": "3月!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "3月!C9",
+    "3月!B9"
+   ]
+  },
+  {
+   "target": "3月!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "3月!C10",
+    "3月!B10"
+   ]
+  },
+  {
+   "target": "3月!B11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=B6-SUM(B7:B10)",
+   "sources": [
+    "3月!B6",
+    "3月!B7:B10"
+   ]
+  },
+  {
+   "target": "3月!C11",
+   "meaning": "営業利益 = 売上総利益 − 販管費",
+   "formula": "=C6-SUM(C7:C10)",
+   "sources": [
+    "3月!C6",
+    "3月!C7:C10"
+   ]
+  },
+  {
+   "target": "3月!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "3月!C11",
+    "3月!B11"
+   ]
+  },
+  {
+   "target": "年間!B4",
+   "meaning": "年間売上高 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!B4)",
+   "sources": [
+    "4月:3月!B4"
+   ]
+  },
+  {
+   "target": "年間!C4",
+   "meaning": "年間売上高 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!C4)",
+   "sources": [
+    "4月:3月!C4"
+   ]
+  },
+  {
+   "target": "年間!D4",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C4-B4",
+   "sources": [
+    "年間!C4",
+    "年間!B4"
+   ]
+  },
+  {
+   "target": "年間!B5",
+   "meaning": "年間売上原価 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!B5)",
+   "sources": [
+    "4月:3月!B5"
+   ]
+  },
+  {
+   "target": "年間!C5",
+   "meaning": "年間売上原価 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!C5)",
+   "sources": [
+    "4月:3月!C5"
+   ]
+  },
+  {
+   "target": "年間!D5",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C5-B5",
+   "sources": [
+    "年間!C5",
+    "年間!B5"
+   ]
+  },
+  {
+   "target": "年間!B6",
+   "meaning": "年間売上総利益 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!B6)",
+   "sources": [
+    "4月:3月!B6"
+   ]
+  },
+  {
+   "target": "年間!C6",
+   "meaning": "年間売上総利益 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!C6)",
+   "sources": [
+    "4月:3月!C6"
+   ]
+  },
+  {
+   "target": "年間!D6",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C6-B6",
+   "sources": [
+    "年間!C6",
+    "年間!B6"
+   ]
+  },
+  {
+   "target": "年間!B7",
+   "meaning": "年間人件費 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!B7)",
+   "sources": [
+    "4月:3月!B7"
+   ]
+  },
+  {
+   "target": "年間!C7",
+   "meaning": "年間人件費 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!C7)",
+   "sources": [
+    "4月:3月!C7"
+   ]
+  },
+  {
+   "target": "年間!D7",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C7-B7",
+   "sources": [
+    "年間!C7",
+    "年間!B7"
+   ]
+  },
+  {
+   "target": "年間!B8",
+   "meaning": "年間家賃 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!B8)",
+   "sources": [
+    "4月:3月!B8"
+   ]
+  },
+  {
+   "target": "年間!C8",
+   "meaning": "年間家賃 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!C8)",
+   "sources": [
+    "4月:3月!C8"
+   ]
+  },
+  {
+   "target": "年間!D8",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C8-B8",
+   "sources": [
+    "年間!C8",
+    "年間!B8"
+   ]
+  },
+  {
+   "target": "年間!B9",
+   "meaning": "年間水道光熱費 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!B9)",
+   "sources": [
+    "4月:3月!B9"
+   ]
+  },
+  {
+   "target": "年間!C9",
+   "meaning": "年間水道光熱費 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!C9)",
+   "sources": [
+    "4月:3月!C9"
+   ]
+  },
+  {
+   "target": "年間!D9",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C9-B9",
+   "sources": [
+    "年間!C9",
+    "年間!B9"
+   ]
+  },
+  {
+   "target": "年間!B10",
+   "meaning": "年間販促費 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!B10)",
+   "sources": [
+    "4月:3月!B10"
+   ]
+  },
+  {
+   "target": "年間!C10",
+   "meaning": "年間販促費 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!C10)",
+   "sources": [
+    "4月:3月!C10"
+   ]
+  },
+  {
+   "target": "年間!D10",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C10-B10",
+   "sources": [
+    "年間!C10",
+    "年間!B10"
+   ]
+  },
+  {
+   "target": "年間!B11",
+   "meaning": "年間営業利益 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!B11)",
+   "sources": [
+    "4月:3月!B11"
+   ]
+  },
+  {
+   "target": "年間!C11",
+   "meaning": "年間営業利益 = 12か月の合計",
+   "formula": "=SUM('4月:3月'!C11)",
+   "sources": [
+    "4月:3月!C11"
+   ]
+  },
+  {
+   "target": "年間!D11",
+   "meaning": "差異 = 実績 − 予算",
+   "formula": "=C11-B11",
+   "sources": [
+    "年間!C11",
+    "年間!B11"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

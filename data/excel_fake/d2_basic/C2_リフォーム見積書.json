@@ -1,0 +1,1531 @@
+{
+ "file": "C2_リフォーム見積書.xlsx",
+ "group": "Semi-structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "住宅リフォーム 見積書（1シート1件）",
+ "description": "Báo giá sửa nhà (giả): mỗi sheet một báo giá, tên sheet có khoảng trắng và ký hiệu (No.101 (田中様), No.102 鈴木様 #2, No.103 & 追加工事); ngày báo giá là CHỮ mỗi sheet một kiểu; địa chỉ số toàn góc, 〒, ㈱; giảm giá là số âm hiển thị ▲; sheet 一覧 lấy tổng từ từng sheet bằng tham chiếu có dấu nháy.",
+ "route": "JSON",
+ "features": [
+  "1 báo giá / 1 sheet",
+  "tên sheet có khoảng trắng / ký hiệu",
+  "ngày lưu dạng chữ",
+  "số toàn góc trong chữ",
+  "〒 ㈱",
+  "▲ số âm",
+  "tham chiếu sheet có dấu nháy",
+  "header không ở dòng 1"
+ ],
+ "tool_notes": [
+  "Tên sheet có khoảng trắng / ngoặc / # / &: cả 3 công cụ trả đúng tên ('No.102 鈴木様 #2', 'No.103 & 追加工事'); công thức trên 一覧 có dấu nháy (='No.102 鈴木様 #2'!F5), openpyxl data_only=False trả nguyên chuỗi này.",
+  "Ngày báo giá là CHỮ ('令和7年11月12日', 'R7.11.14', '2025年11月20日'): mọi công cụ trả str; cần đổi sang ngày (khoá means trong JSON).",
+  "Số toàn góc ('〒９９０－０８１２', 'Ｗ２５５０') và ㈱ giữ nguyên ở mọi công cụ.",
+  "Giảm giá −20000 hiển thị ▲20,000: mọi công cụ trả -20000 (python-calamine -20000.0).",
+  "Công thức 一覧!B/C/D trả chữ từ sheet khác: data_only=True / python-calamine / pandas trả chuỗi đã lưu ('No.102', 'R7.11.14')."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "一覧",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "シート",
+     "display": "シート"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "見積No.",
+     "display": "見積No."
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "宛名",
+     "display": "宛名"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "見積日（文字）",
+     "display": "見積日（文字）"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "No.101 (田中様)",
+     "display": "No.101 (田中様)"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "No.101",
+     "display": "No.101",
+     "formula": "='No.101 (田中様)'!F5",
+     "refs": [
+      "No.101 (田中様)!F5"
+     ]
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "田中 一郎 様",
+     "display": "田中 一郎 様",
+     "formula": "='No.101 (田中様)'!A5",
+     "refs": [
+      "No.101 (田中様)!A5"
+     ]
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "令和7年11月12日",
+     "display": "令和7年11月12日",
+     "formula": "='No.101 (田中様)'!F3",
+     "refs": [
+      "No.101 (田中様)!F3"
+     ]
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": 1189100,
+     "display": "1,189,100",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "='No.101 (田中様)'!F16",
+     "refs": [
+      "No.101 (田中様)!F16"
+     ]
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "No.102 鈴木様 #2",
+     "display": "No.102 鈴木様 #2"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "No.102",
+     "display": "No.102",
+     "formula": "='No.102 鈴木様 #2'!F5",
+     "refs": [
+      "No.102 鈴木様 #2!F5"
+     ]
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "鈴木 花子 様",
+     "display": "鈴木 花子 様",
+     "formula": "='No.102 鈴木様 #2'!A5",
+     "refs": [
+      "No.102 鈴木様 #2!A5"
+     ]
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "R7.11.14",
+     "display": "R7.11.14",
+     "formula": "='No.102 鈴木様 #2'!F3",
+     "refs": [
+      "No.102 鈴木様 #2!F3"
+     ]
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 899800,
+     "display": "899,800",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "='No.102 鈴木様 #2'!F16",
+     "refs": [
+      "No.102 鈴木様 #2!F16"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "No.103 & 追加工事",
+     "display": "No.103 & 追加工事"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "No.103",
+     "display": "No.103",
+     "formula": "='No.103 & 追加工事'!F5",
+     "refs": [
+      "No.103 & 追加工事!F5"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "㈱みのり商会 御中",
+     "display": "㈱みのり商会 御中",
+     "formula": "='No.103 & 追加工事'!A5",
+     "refs": [
+      "No.103 & 追加工事!A5"
+     ]
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "2025年11月20日",
+     "display": "2025年11月20日",
+     "formula": "='No.103 & 追加工事'!F3",
+     "refs": [
+      "No.103 & 追加工事!F3"
+     ]
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 551760,
+     "display": "551,760",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "='No.103 & 追加工事'!F15",
+     "refs": [
+      "No.103 & 追加工事!F15"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "No.101 (田中様)",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "御見積書",
+     "display": "御見積書"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "〒９９０－０８１２",
+     "display": "〒９９０－０８１２"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "見積日",
+     "display": "見積日"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "令和7年11月12日",
+     "display": "令和7年11月12日",
+     "means": "2025-11-12"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "架空県すずらん市あおば町３－１２－５",
+     "display": "架空県すずらん市あおば町３－１２－５"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "有効期限",
+     "display": "有効期限"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "発行日より３０日",
+     "display": "発行日より３０日"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "田中 一郎 様",
+     "display": "田中 一郎 様"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "見積No.",
+     "display": "見積No."
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "No.101",
+     "display": "No.101"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "下記の通りお見積り申し上げます。",
+     "display": "下記の通りお見積り申し上げます。"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "工事項目",
+     "display": "工事項目"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "単位",
+     "display": "単位"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A10",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "システムキッチン交換（Ｗ２５５０）",
+     "display": "システムキッチン交換（Ｗ２５５０）"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "式",
+     "display": "式"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 980000,
+     "display": "980,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 980000,
+     "display": "980,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10*E10",
+     "refs": [
+      "No.101 (田中様)!C10",
+      "No.101 (田中様)!E10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "給排水管 切替工事",
+     "display": "給排水管 切替工事"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "式",
+     "display": "式"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 85000,
+     "display": "85,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 85000,
+     "display": "85,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11*E11",
+     "refs": [
+      "No.101 (田中様)!C11",
+      "No.101 (田中様)!E11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "内装（クロス張替）",
+     "display": "内装（クロス張替）"
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 24,
+     "display": "24"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "㎡",
+     "display": "㎡"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 1500,
+     "display": "1,500",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 36000,
+     "display": "36,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C12*E12",
+     "refs": [
+      "No.101 (田中様)!C12",
+      "No.101 (田中様)!E12"
+     ]
+    },
+    {
+     "addr": "A13",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "お値引き",
+     "display": "お値引き"
+    },
+    {
+     "addr": "C13",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D13",
+     "type": "text",
+     "value": "式",
+     "display": "式"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": -20000,
+     "display": "▲20,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F13",
+     "type": "number",
+     "value": -20000,
+     "display": "▲20,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C13*E13",
+     "refs": [
+      "No.101 (田中様)!C13",
+      "No.101 (田中様)!E13"
+     ]
+    },
+    {
+     "addr": "E14",
+     "type": "text",
+     "value": "小計",
+     "display": "小計"
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 1081000,
+     "display": "1,081,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=SUM(F10:F13)",
+     "refs": [
+      "No.101 (田中様)!F10:F13"
+     ]
+    },
+    {
+     "addr": "E15",
+     "type": "text",
+     "value": "消費税(10%)",
+     "display": "消費税(10%)"
+    },
+    {
+     "addr": "F15",
+     "type": "number",
+     "value": 108100,
+     "display": "108,100",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=ROUNDDOWN(F14*0.1,0)",
+     "refs": [
+      "No.101 (田中様)!F14"
+     ]
+    },
+    {
+     "addr": "E16",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "F16",
+     "type": "number",
+     "value": 1189100,
+     "display": "1,189,100",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=F14+F15",
+     "refs": [
+      "No.101 (田中様)!F14",
+      "No.101 (田中様)!F15"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "No.102 鈴木様 #2",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "御見積書",
+     "display": "御見積書"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "〒９９０－０１０５",
+     "display": "〒９９０－０１０５"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "見積日",
+     "display": "見積日"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "R7.11.14",
+     "display": "R7.11.14",
+     "means": "2025-11-14"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "架空県すずらん市みなみ台１丁目８番地",
+     "display": "架空県すずらん市みなみ台１丁目８番地"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "有効期限",
+     "display": "有効期限"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "発行日より３０日",
+     "display": "発行日より３０日"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "鈴木 花子 様",
+     "display": "鈴木 花子 様"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "見積No.",
+     "display": "見積No."
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "No.102",
+     "display": "No.102"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "下記の通りお見積り申し上げます。",
+     "display": "下記の通りお見積り申し上げます。"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "工事項目",
+     "display": "工事項目"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "単位",
+     "display": "単位"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A10",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "ユニットバス交換（１６１６サイズ）",
+     "display": "ユニットバス交換（１６１６サイズ）"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "台",
+     "display": "台"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 720000,
+     "display": "720,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 720000,
+     "display": "720,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10*E10",
+     "refs": [
+      "No.102 鈴木様 #2!C10",
+      "No.102 鈴木様 #2!E10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "浴室ドア交換",
+     "display": "浴室ドア交換"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "枚",
+     "display": "枚"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 68000,
+     "display": "68,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 68000,
+     "display": "68,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11*E11",
+     "refs": [
+      "No.102 鈴木様 #2!C11",
+      "No.102 鈴木様 #2!E11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "既存撤去・処分費",
+     "display": "既存撤去・処分費"
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "式",
+     "display": "式"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 45000,
+     "display": "45,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 45000,
+     "display": "45,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C12*E12",
+     "refs": [
+      "No.102 鈴木様 #2!C12",
+      "No.102 鈴木様 #2!E12"
+     ]
+    },
+    {
+     "addr": "A13",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "お値引き",
+     "display": "お値引き"
+    },
+    {
+     "addr": "C13",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D13",
+     "type": "text",
+     "value": "式",
+     "display": "式"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": -15000,
+     "display": "▲15,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F13",
+     "type": "number",
+     "value": -15000,
+     "display": "▲15,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C13*E13",
+     "refs": [
+      "No.102 鈴木様 #2!C13",
+      "No.102 鈴木様 #2!E13"
+     ]
+    },
+    {
+     "addr": "E14",
+     "type": "text",
+     "value": "小計",
+     "display": "小計"
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 818000,
+     "display": "818,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=SUM(F10:F13)",
+     "refs": [
+      "No.102 鈴木様 #2!F10:F13"
+     ]
+    },
+    {
+     "addr": "E15",
+     "type": "text",
+     "value": "消費税(10%)",
+     "display": "消費税(10%)"
+    },
+    {
+     "addr": "F15",
+     "type": "number",
+     "value": 81800,
+     "display": "81,800",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=ROUNDDOWN(F14*0.1,0)",
+     "refs": [
+      "No.102 鈴木様 #2!F14"
+     ]
+    },
+    {
+     "addr": "E16",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "F16",
+     "type": "number",
+     "value": 899800,
+     "display": "899,800",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=F14+F15",
+     "refs": [
+      "No.102 鈴木様 #2!F14",
+      "No.102 鈴木様 #2!F15"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  },
+  {
+   "name": "No.103 & 追加工事",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "御見積書",
+     "display": "御見積書"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "〒９９０－２２３１",
+     "display": "〒９９０－２２３１"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "見積日",
+     "display": "見積日"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "2025年11月20日",
+     "display": "2025年11月20日",
+     "means": "2025-11-20"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "架空県すずらん市かわせみ町５５－２ ㈱みのり商会ビル２Ｆ",
+     "display": "架空県すずらん市かわせみ町５５－２ ㈱みのり商会ビル２Ｆ"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "有効期限",
+     "display": "有効期限"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "発行日より３０日",
+     "display": "発行日より３０日"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "㈱みのり商会 御中",
+     "display": "㈱みのり商会 御中"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "見積No.",
+     "display": "見積No."
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "No.103",
+     "display": "No.103"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "下記の通りお見積り申し上げます。",
+     "display": "下記の通りお見積り申し上げます。"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "工事項目",
+     "display": "工事項目"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "単位",
+     "display": "単位"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "A10",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "事務所床 タイルカーペット",
+     "display": "事務所床 タイルカーペット"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 48,
+     "display": "48"
+    },
+    {
+     "addr": "D10",
+     "type": "text",
+     "value": "㎡",
+     "display": "㎡"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 6200,
+     "display": "6,200",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 297600,
+     "display": "297,600",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C10*E10",
+     "refs": [
+      "No.103 & 追加工事!C10",
+      "No.103 & 追加工事!E10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "ＬＥＤ照明器具 交換",
+     "display": "ＬＥＤ照明器具 交換"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "D11",
+     "type": "text",
+     "value": "台",
+     "display": "台"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 14500,
+     "display": "14,500",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 174000,
+     "display": "174,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C11*E11",
+     "refs": [
+      "No.103 & 追加工事!C11",
+      "No.103 & 追加工事!E11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "夜間作業割増",
+     "display": "夜間作業割増"
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D12",
+     "type": "text",
+     "value": "式",
+     "display": "式"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 30000,
+     "display": "30,000",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 30000,
+     "display": "30,000",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=C12*E12",
+     "refs": [
+      "No.103 & 追加工事!C12",
+      "No.103 & 追加工事!E12"
+     ]
+    },
+    {
+     "addr": "E13",
+     "type": "text",
+     "value": "小計",
+     "display": "小計"
+    },
+    {
+     "addr": "F13",
+     "type": "number",
+     "value": 501600,
+     "display": "501,600",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=SUM(F10:F12)",
+     "refs": [
+      "No.103 & 追加工事!F10:F12"
+     ]
+    },
+    {
+     "addr": "E14",
+     "type": "text",
+     "value": "消費税(10%)",
+     "display": "消費税(10%)"
+    },
+    {
+     "addr": "F14",
+     "type": "number",
+     "value": 50160,
+     "display": "50,160",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=ROUNDDOWN(F13*0.1,0)",
+     "refs": [
+      "No.103 & 追加工事!F13"
+     ]
+    },
+    {
+     "addr": "E15",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "F15",
+     "type": "number",
+     "value": 551760,
+     "display": "551,760",
+     "number_format": "#,##0;\"▲\"#,##0",
+     "formula": "=F13+F14",
+     "refs": [
+      "No.103 & 追加工事!F13",
+      "No.103 & 追加工事!F14"
+     ]
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "No.101 (田中様)",
+   "range": "A9:F13",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "工事項目",
+    "数量",
+    "単位",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 4,
+   "title": "見積明細 No.101",
+   "route": "JSON",
+   "note": "値引きは数値 −20,000（▲表示）"
+  },
+  {
+   "id": "T1",
+   "sheet": "No.102 鈴木様 #2",
+   "range": "A9:F13",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "工事項目",
+    "数量",
+    "単位",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 4,
+   "title": "見積明細 No.102",
+   "route": "JSON",
+   "note": "値引きは数値 −15,000（▲表示）"
+  },
+  {
+   "id": "T1",
+   "sheet": "No.103 & 追加工事",
+   "range": "A9:F12",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "工事項目",
+    "数量",
+    "単位",
+    "単価",
+    "金額"
+   ],
+   "data_rows": 3,
+   "title": "見積明細 No.103",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "id": "T0",
+   "sheet": "一覧",
+   "range": "A1:E4",
+   "header_rows": 1,
+   "columns": [
+    "シート",
+    "見積No.",
+    "宛名",
+    "見積日（文字）",
+    "合計"
+   ],
+   "data_rows": 3,
+   "title": "見積一覧",
+   "route": "ignore",
+   "note": "bảng phụ lấy lại số từ các sheet báo giá (công thức có dấu nháy quanh tên sheet)"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "No.101 (田中様)",
+   "range": "A1:F7",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": "宛先・見積日（文字）・見積No."
+  },
+  {
+   "sheet": "No.101 (田中様)",
+   "range": "E14:F16",
+   "kind": "totals",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "No.102 鈴木様 #2",
+   "range": "A1:F7",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": "宛先・見積日（文字）・見積No."
+  },
+  {
+   "sheet": "No.102 鈴木様 #2",
+   "range": "E14:F16",
+   "kind": "totals",
+   "route": "JSON",
+   "note": ""
+  },
+  {
+   "sheet": "No.103 & 追加工事",
+   "range": "A1:F7",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": "宛先・見積日（文字）・見積No."
+  },
+  {
+   "sheet": "No.103 & 追加工事",
+   "range": "E13:F15",
+   "kind": "totals",
+   "route": "JSON",
+   "note": ""
+  }
+ ],
+ "relations": [
+  {
+   "target": "No.101 (田中様)!F10",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C10*E10",
+   "sources": [
+    "No.101 (田中様)!C10",
+    "No.101 (田中様)!E10"
+   ]
+  },
+  {
+   "target": "No.101 (田中様)!F11",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C11*E11",
+   "sources": [
+    "No.101 (田中様)!C11",
+    "No.101 (田中様)!E11"
+   ]
+  },
+  {
+   "target": "No.101 (田中様)!F12",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C12*E12",
+   "sources": [
+    "No.101 (田中様)!C12",
+    "No.101 (田中様)!E12"
+   ]
+  },
+  {
+   "target": "No.101 (田中様)!F13",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C13*E13",
+   "sources": [
+    "No.101 (田中様)!C13",
+    "No.101 (田中様)!E13"
+   ]
+  },
+  {
+   "target": "No.101 (田中様)!F14",
+   "meaning": "小計 = 金額の合計",
+   "formula": "=SUM(F10:F13)",
+   "sources": [
+    "No.101 (田中様)!F10:F13"
+   ]
+  },
+  {
+   "target": "No.101 (田中様)!F15",
+   "meaning": "消費税 = ROUNDDOWN(小計 × 10%)",
+   "formula": "=ROUNDDOWN(F14*0.1,0)",
+   "sources": [
+    "No.101 (田中様)!F14"
+   ]
+  },
+  {
+   "target": "No.101 (田中様)!F16",
+   "meaning": "合計 = 小計 + 消費税",
+   "formula": "=F14+F15",
+   "sources": [
+    "No.101 (田中様)!F14",
+    "No.101 (田中様)!F15"
+   ]
+  },
+  {
+   "target": "No.102 鈴木様 #2!F10",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C10*E10",
+   "sources": [
+    "No.102 鈴木様 #2!C10",
+    "No.102 鈴木様 #2!E10"
+   ]
+  },
+  {
+   "target": "No.102 鈴木様 #2!F11",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C11*E11",
+   "sources": [
+    "No.102 鈴木様 #2!C11",
+    "No.102 鈴木様 #2!E11"
+   ]
+  },
+  {
+   "target": "No.102 鈴木様 #2!F12",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C12*E12",
+   "sources": [
+    "No.102 鈴木様 #2!C12",
+    "No.102 鈴木様 #2!E12"
+   ]
+  },
+  {
+   "target": "No.102 鈴木様 #2!F13",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C13*E13",
+   "sources": [
+    "No.102 鈴木様 #2!C13",
+    "No.102 鈴木様 #2!E13"
+   ]
+  },
+  {
+   "target": "No.102 鈴木様 #2!F14",
+   "meaning": "小計 = 金額の合計",
+   "formula": "=SUM(F10:F13)",
+   "sources": [
+    "No.102 鈴木様 #2!F10:F13"
+   ]
+  },
+  {
+   "target": "No.102 鈴木様 #2!F15",
+   "meaning": "消費税 = ROUNDDOWN(小計 × 10%)",
+   "formula": "=ROUNDDOWN(F14*0.1,0)",
+   "sources": [
+    "No.102 鈴木様 #2!F14"
+   ]
+  },
+  {
+   "target": "No.102 鈴木様 #2!F16",
+   "meaning": "合計 = 小計 + 消費税",
+   "formula": "=F14+F15",
+   "sources": [
+    "No.102 鈴木様 #2!F14",
+    "No.102 鈴木様 #2!F15"
+   ]
+  },
+  {
+   "target": "No.103 & 追加工事!F10",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C10*E10",
+   "sources": [
+    "No.103 & 追加工事!C10",
+    "No.103 & 追加工事!E10"
+   ]
+  },
+  {
+   "target": "No.103 & 追加工事!F11",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C11*E11",
+   "sources": [
+    "No.103 & 追加工事!C11",
+    "No.103 & 追加工事!E11"
+   ]
+  },
+  {
+   "target": "No.103 & 追加工事!F12",
+   "meaning": "金額 = 数量 × 単価",
+   "formula": "=C12*E12",
+   "sources": [
+    "No.103 & 追加工事!C12",
+    "No.103 & 追加工事!E12"
+   ]
+  },
+  {
+   "target": "No.103 & 追加工事!F13",
+   "meaning": "小計 = 金額の合計",
+   "formula": "=SUM(F10:F12)",
+   "sources": [
+    "No.103 & 追加工事!F10:F12"
+   ]
+  },
+  {
+   "target": "No.103 & 追加工事!F14",
+   "meaning": "消費税 = ROUNDDOWN(小計 × 10%)",
+   "formula": "=ROUNDDOWN(F13*0.1,0)",
+   "sources": [
+    "No.103 & 追加工事!F13"
+   ]
+  },
+  {
+   "target": "No.103 & 追加工事!F15",
+   "meaning": "合計 = 小計 + 消費税",
+   "formula": "=F13+F14",
+   "sources": [
+    "No.103 & 追加工事!F13",
+    "No.103 & 追加工事!F14"
+   ]
+  },
+  {
+   "target": "一覧!E2",
+   "meaning": "合計 ← シート「No.101 (田中様)」",
+   "formula": "='No.101 (田中様)'!F16",
+   "sources": [
+    "No.101 (田中様)!F16"
+   ]
+  },
+  {
+   "target": "一覧!E3",
+   "meaning": "合計 ← シート「No.102 鈴木様 #2」",
+   "formula": "='No.102 鈴木様 #2'!F16",
+   "sources": [
+    "No.102 鈴木様 #2!F16"
+   ]
+  },
+  {
+   "target": "一覧!E4",
+   "meaning": "合計 ← シート「No.103 & 追加工事」",
+   "formula": "='No.103 & 追加工事'!F15",
+   "sources": [
+    "No.103 & 追加工事!F15"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

@@ -1,0 +1,785 @@
+{
+ "file": "A2_倉庫業務マニュアル.xlsx",
+ "group": "Knowledge/Text",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "倉庫業務マニュアル",
+ "description": "Sổ tay nghiệp vụ kho: mục lục có hyperlink tới các sheet, 2 sheet quy trình, bảng thuật ngữ, 1 sheet ẩn chứa bản cũ, 1 dòng ẩn, chữ có định dạng (rich text).",
+ "route": "RAG",
+ "features": [
+  "nhiều sheet",
+  "sheet ẩn (bản cũ)",
+  "dòng ẩn",
+  "hyperlink nội bộ",
+  "rich text",
+  "header ở dòng 3"
+ ],
+ "tool_notes": [
+  "Sheet ẩn 「旧版_入荷手順」 là bản cũ: công cụ đọc ra như sheet thường; nếu đưa vào RAG sẽ trả lời theo quy trình cũ. Cần đọc trạng thái sheet (openpyxl, calamine có; pandas không).",
+  "Dòng 7 của 「出荷手順」 bị ẩn (bước đã bỏ): pandas và calamine không biết dòng ẩn.",
+  "Hyperlink ở 「目次」: chỉ openpyxl đọc được đích của link; pandas / calamine chỉ có chữ.",
+  "Header bắt đầu ở dòng 3 (dòng 1 là tiêu đề, dòng 2 là ngày cập nhật): pandas mặc định lấy dòng 1 làm header.",
+  "Rich text (một phần chữ in đậm): giá trị chữ không đổi, chỉ mất định dạng."
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "目次",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [
+    {
+     "addr": "B5",
+     "target": "internal:'入荷手順'!A1"
+    },
+    {
+     "addr": "B6",
+     "target": "internal:'出荷手順'!A1"
+    },
+    {
+     "addr": "B7",
+     "target": "internal:'用語集'!A1"
+    }
+   ],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "倉庫業務マニュアル",
+     "display": "倉庫業務マニュアル"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "第3版　最終更新",
+     "display": "第3版　最終更新"
+    },
+    {
+     "addr": "C2",
+     "type": "date",
+     "value": "2025-09-01",
+     "display": "2025/09/01",
+     "serial": 45901,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "章",
+     "display": "章"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "シート",
+     "display": "シート"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "内容",
+     "display": "内容"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "入荷手順",
+     "display": "入荷手順",
+     "hyperlink": "internal:'入荷手順'!A1"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "トラック到着から棚入れまで",
+     "display": "トラック到着から棚入れまで"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "出荷手順",
+     "display": "出荷手順",
+     "hyperlink": "internal:'出荷手順'!A1"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "ピッキングから出荷検品まで",
+     "display": "ピッキングから出荷検品まで"
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "用語集",
+     "display": "用語集",
+     "hyperlink": "internal:'用語集'!A1"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "倉庫で使う用語",
+     "display": "倉庫で使う用語"
+    }
+   ]
+  },
+  {
+   "name": "入荷手順",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "入荷手順",
+     "display": "入荷手順"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "更新日",
+     "display": "更新日"
+    },
+    {
+     "addr": "B2",
+     "type": "date",
+     "value": "2025-09-01",
+     "display": "2025/09/01",
+     "serial": 45901,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "手順No",
+     "display": "手順No"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "作業",
+     "display": "作業"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "注意点",
+     "display": "注意点"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "担当",
+     "display": "担当"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "車両の受付",
+     "display": "車両の受付"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "入館証を発行し、到着時刻を記録する。",
+     "display": "入館証を発行し、到着時刻を記録する。"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "受付",
+     "display": "受付"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "荷降ろし",
+     "display": "荷降ろし"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "フォークリフト作業は有資格者のみ。",
+     "display": "フォークリフト作業は有資格者のみ。"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "作業員",
+     "display": "作業員"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "検品",
+     "display": "検品"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "伝票と数量を照合し、破損があれば写真を撮る。",
+     "display": "伝票と数量を照合し、破損があれば写真を撮る。"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "検品担当",
+     "display": "検品担当"
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "ラベル貼付",
+     "display": "ラベル貼付"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "ロケーションラベルを外箱の右上に貼る。",
+     "display": "ロケーションラベルを外箱の右上に貼る。"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "作業員",
+     "display": "作業員"
+    },
+    {
+     "addr": "A8",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "棚入れ",
+     "display": "棚入れ"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "重い物は下段、先入れ先出しを守る。",
+     "display": "重い物は下段、先入れ先出しを守る。"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "作業員",
+     "display": "作業員"
+    }
+   ]
+  },
+  {
+   "name": "出荷手順",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [
+    7
+   ],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "出荷手順",
+     "display": "出荷手順"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "更新日",
+     "display": "更新日"
+    },
+    {
+     "addr": "B2",
+     "type": "date",
+     "value": "2025-09-01",
+     "display": "2025/09/01",
+     "serial": 45901,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "手順No",
+     "display": "手順No"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "作業",
+     "display": "作業"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "注意点",
+     "display": "注意点"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "担当",
+     "display": "担当"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "出荷指示の確認",
+     "display": "出荷指示の確認"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "当日15時までの指示を当日出荷とする。",
+     "display": "当日15時までの指示を当日出荷とする。"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "事務",
+     "display": "事務"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "ピッキング",
+     "display": "ピッキング"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "ハンディ端末でスキャンしながら取り出す。",
+     "display": "ハンディ端末でスキャンしながら取り出す。"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "作業員",
+     "display": "作業員"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "検品",
+     "display": "検品"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "数量と品番をダブルチェックする。",
+     "display": "数量と品番をダブルチェックする。"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "検品担当",
+     "display": "検品担当"
+    },
+    {
+     "addr": "A7",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "手書き伝票の作成",
+     "display": "手書き伝票の作成"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "（廃止）システム伝票に移行済み。",
+     "display": "（廃止）システム伝票に移行済み。"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "事務",
+     "display": "事務"
+    },
+    {
+     "addr": "A8",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "梱包",
+     "display": "梱包"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "緩衝材は箱の隙間がなくなるまで入れる。",
+     "display": "緩衝材は箱の隙間がなくなるまで入れる。",
+     "rich_text": true
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "作業員",
+     "display": "作業員"
+    },
+    {
+     "addr": "A9",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "積込み",
+     "display": "積込み"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "配送ルート順に積み込む。",
+     "display": "配送ルート順に積み込む。"
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "ドライバー",
+     "display": "ドライバー"
+    }
+   ]
+  },
+  {
+   "name": "用語集",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "用語",
+     "display": "用語"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "意味",
+     "display": "意味"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "ロケーション",
+     "display": "ロケーション"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "棚の住所。例: A-03-2 は A列3番棚の2段目。",
+     "display": "棚の住所。例: A-03-2 は A列3番棚の2段目。"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "先入れ先出し",
+     "display": "先入れ先出し"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "先に入荷した物から出荷すること（FIFO）。",
+     "display": "先に入荷した物から出荷すること（FIFO）。"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "ピッキング",
+     "display": "ピッキング"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "出荷する商品を棚から取り出す作業。",
+     "display": "出荷する商品を棚から取り出す作業。"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "検品",
+     "display": "検品"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "数量・品番・状態を確認する作業。",
+     "display": "数量・品番・状態を確認する作業。"
+    }
+   ]
+  },
+  {
+   "name": "旧版_入荷手順",
+   "state": "hidden",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "入荷手順（第2版・廃止）",
+     "display": "入荷手順（第2版・廃止）"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "手順No",
+     "display": "手順No"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "作業",
+     "display": "作業"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "注意点",
+     "display": "注意点"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "車両の受付",
+     "display": "車両の受付"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "到着時刻は紙の台帳に記入する。",
+     "display": "到着時刻は紙の台帳に記入する。"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "検品",
+     "display": "検品"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "数量のみ確認する。",
+     "display": "数量のみ確認する。"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "目次",
+   "range": "A4:C7",
+   "header_rows": 1,
+   "columns": [
+    "章",
+    "シート",
+    "内容"
+   ],
+   "data_rows": 3,
+   "title": "目次",
+   "route": "RAG",
+   "note": "link tới các sheet"
+  },
+  {
+   "id": "T1",
+   "sheet": "入荷手順",
+   "range": "A3:D8",
+   "header_rows": 1,
+   "columns": [
+    "手順No",
+    "作業",
+    "注意点",
+    "担当"
+   ],
+   "data_rows": 5,
+   "title": "入荷手順",
+   "route": "RAG",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "sheet": "出荷手順",
+   "range": "A3:D9",
+   "header_rows": 1,
+   "columns": [
+    "手順No",
+    "作業",
+    "注意点",
+    "担当"
+   ],
+   "data_rows": 6,
+   "title": "出荷手順",
+   "route": "RAG",
+   "note": "dòng 7 bị ẩn: bước đã bỏ, không phải quy trình hiện hành"
+  },
+  {
+   "id": "T1",
+   "sheet": "用語集",
+   "range": "A1:B5",
+   "header_rows": 1,
+   "columns": [
+    "用語",
+    "意味"
+   ],
+   "data_rows": 4,
+   "title": "用語集",
+   "route": "RAG",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "sheet": "旧版_入荷手順",
+   "range": "A2:C4",
+   "header_rows": 1,
+   "columns": [
+    "手順No",
+    "作業",
+    "注意点"
+   ],
+   "data_rows": 2,
+   "title": "旧版",
+   "route": "ignore",
+   "note": "sheet ẩn, bản cũ"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "目次",
+   "range": "A1:C2",
+   "kind": "title",
+   "route": "RAG",
+   "note": ""
+  },
+  {
+   "sheet": "旧版_入荷手順",
+   "range": "A1:C4",
+   "kind": "outdated",
+   "route": "ignore",
+   "note": "sheet ẩn: không dùng làm câu trả lời hiện hành"
+  }
+ ],
+ "relations": []
+}

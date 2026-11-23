@@ -1,0 +1,258 @@
+{
+ "file": "B2_ロット管理_大きな数値.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "ロット管理台帳（桁数が大きい値）",
+ "description": "Sổ quản lý lô (giả): số nguyên từ 15 chữ số trở lên (đủ chính xác và đã mất chính xác), mã 18–20 chữ số dạng CHỮ, số thực rất nhỏ / rất lớn, 0.1+0.2 và -0 hiển thị.",
+ "route": "DB",
+ "features": [
+  "số 15 chữ số",
+  "số 16–18 chữ số biểu diễn chính xác (2.0251101e16, 1e17)",
+  "số 17 chữ số gõ vào mất 2 chữ số cuối",
+  "mã 18–20 chữ số dạng chữ",
+  "số thực rất nhỏ / rất lớn",
+  "0.1+0.2"
+ ],
+ "tool_notes": [],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "台帳",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "ロットID（文字）",
+     "display": "ロットID（文字）"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "通し番号（数値）",
+     "display": "通し番号（数値）"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "測定値",
+     "display": "測定値"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "備考",
+     "display": "備考"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "100000000000000001",
+     "display": "100000000000000001"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 123456789012345,
+     "display": "123456789012345",
+     "number_format": "0",
+     "means": "số lưu là số thực gần nhất của giá trị gõ vào"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 1.23e-07,
+     "display": "1.23E-07",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "E2",
+     "type": "text",
+     "value": "15桁（Excelが保持できる上限）",
+     "display": "15桁（Excelが保持できる上限）"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "20251101000000000001",
+     "display": "20251101000000000001"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1000000000000000,
+     "display": "1000000000000000",
+     "number_format": "0",
+     "means": "số lưu là số thực gần nhất của giá trị gõ vào"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 0.30000000000000004,
+     "display": "0.3"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "16桁の数値（10^15）、測定値は 0.1+0.2",
+     "display": "16桁の数値（10^15）、測定値は 0.1+0.2"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "99999999999999999999",
+     "display": "99999999999999999999"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 20251101000000000,
+     "display": "20251101000000000",
+     "number_format": "0",
+     "means": "số lưu là số thực gần nhất của giá trị gõ vào"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 1e+22,
+     "display": "1.00E+22",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "17桁の数値（正確に表せる）",
+     "display": "17桁の数値（正確に表せる）"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "000000000000000007",
+     "display": "000000000000000007"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 100000000000000000,
+     "display": "100000000000000000",
+     "number_format": "0",
+     "means": "số lưu là số thực gần nhất của giá trị gõ vào"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 1e-10,
+     "display": "1.00E-10",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "18桁の数値（10^17、2^53を超える）",
+     "display": "18桁の数値（10^17、2^53を超える）"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "123456789012345678",
+     "display": "123456789012345678"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 12345678901234500,
+     "display": "12345678901234500",
+     "number_format": "0",
+     "means": "số lưu là số thực gần nhất của giá trị gõ vào"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": -0.5,
+     "display": "-5.00E-01",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "17桁の入力: Excelは上位15桁だけ保持（末尾2桁は0）",
+     "display": "17桁の入力: Excelは上位15桁だけ保持（末尾2桁は0）"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "台帳",
+   "range": "A1:E6",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "ロットID（文字）",
+    "通し番号（数値）",
+    "測定値",
+    "備考"
+   ],
+   "data_rows": 5,
+   "title": "ロット管理台帳",
+   "route": "DB",
+   "note": "B là chữ (giữ số 0 đầu và 18–20 chữ số); C là số (các giá trị đều biểu diễn chính xác; quá 15 chữ số Excel hiện số 0 ở các chữ số sau); D dạng khoa học trừ D3 (0.1+0.2, hiện 0.3)"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": null
+}

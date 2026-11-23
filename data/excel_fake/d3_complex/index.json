@@ -1,0 +1,335 @@
+{
+ "levels": {
+  "1": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+  "2": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+  "3": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+  "4": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi"
+ },
+ "routes": {
+  "DB": "Database (dữ liệu có cấu trúc)",
+  "RAG": "RAG (văn bản tra cứu)",
+  "Rules": "Rules (điều kiện / cách tính)",
+  "JSON": "Structured JSON (tài liệu: báo giá, hoá đơn)",
+  "ignore": "Không đưa vào (bản cũ, bảng phụ, dữ liệu nội bộ cần gắn cờ)"
+ },
+ "files": [
+  {
+   "file": "A3_農薬散布作業基準.xlsx",
+   "group": "Knowledge/Text",
+   "level": 3,
+   "title": "農薬散布 作業基準",
+   "route": "RAG (+ Rules)",
+   "plan_days": [
+    "D3"
+   ],
+   "sheets": 1,
+   "cells": 38,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "chữ dọc 縦書き",
+    "ô gộp không đều / lồng nhau",
+    "màu nền mang nghĩa + chú giải trong sheet",
+    "gạch ngang = dòng đã huỷ",
+    "ghi chú (legacy note)"
+   ]
+  },
+  {
+   "file": "A4_ホテル客室清掃マニュアル.xlsx",
+   "group": "Knowledge/Text",
+   "level": 4,
+   "title": "ホテル客室清掃マニュアル",
+   "route": "RAG",
+   "plan_days": [
+    "D3"
+   ],
+   "sheets": 1,
+   "cells": 38,
+   "formulas": 1,
+   "tables": 1,
+   "features": [
+    "shape hình chữ nhật có chữ",
+    "mũi tên connector",
+    "mũi tên khối",
+    "nhóm shape",
+    "nhóm dòng (outline) thu gọn",
+    "giá trị trong ô gộp không ở ô trái-trên",
+    "ảnh trôi",
+    "ảnh gắn theo ô",
+    "ảnh trong ô (Place in cell)",
+    "nội dung chỉ có trong shape / ảnh"
+   ]
+  },
+  {
+   "file": "B3_部品寸法検査記録.xlsx",
+   "group": "Structured",
+   "level": 3,
+   "title": "部品寸法検査記録",
+   "route": "DB",
+   "plan_days": [
+    "D3",
+    "D4"
+   ],
+   "sheets": 1,
+   "cells": 131,
+   "formulas": 20,
+   "tables": 1,
+   "features": [
+    "header 3 cấp",
+    "màu nền mang nghĩa + chú giải trong sheet",
+    "freeze panes",
+    "AVERAGE",
+    "số thập phân 0.000 / 0.00",
+    "ô gộp dọc trong header"
+   ]
+  },
+  {
+   "file": "B4_生徒名簿_部活動.xlsx",
+   "group": "Structured",
+   "level": 4,
+   "title": "2年1組 名簿・部活動一覧",
+   "route": "DB",
+   "plan_days": [
+    "D3",
+    "D5"
+   ],
+   "sheets": 1,
+   "cells": 87,
+   "formulas": 0,
+   "tables": 2,
+   "features": [
+    "2 bảng sát nhau không có cột trống",
+    "furigana (phonetic)",
+    "gạch ngang = dòng đã huỷ",
+    "số điện thoại dạng chữ",
+    "tiêu đề gộp trên cả hai bảng"
+   ]
+  },
+  {
+   "file": "B5_ビル清掃_年間作業計画表.xlsx",
+   "group": "Structured",
+   "level": 3,
+   "title": "ビル清掃 年間作業計画表",
+   "route": "DB",
+   "plan_days": [
+    "D3",
+    "D4"
+   ],
+   "sheets": 1,
+   "cells": 168,
+   "formulas": 26,
+   "tables": 2,
+   "features": [
+    "header 2 tầng",
+    "ô gộp dọc lồng nhau (大分類 ⊃ 中分類)",
+    "số dòng gộp không đều",
+    "ký hiệu ○ / ◎ có chú giải",
+    "2 bảng xếp chồng dùng chung cột",
+    "COUNTA / SUM"
+   ]
+  },
+  {
+   "file": "C3_動物病院_診療明細書.xlsx",
+   "group": "Semi-structured",
+   "level": 3,
+   "title": "動物病院 診療明細書",
+   "route": "JSON",
+   "plan_days": [
+    "D3",
+    "D4"
+   ],
+   "sheets": 1,
+   "cells": 62,
+   "formulas": 12,
+   "tables": 1,
+   "features": [
+    "giá trị trong ô gộp không ở ô trái-trên",
+    "ô gộp lồng / không đều",
+    "chữ đỏ = cần chú ý",
+    "khối đầu gộp ô",
+    "công thức tổng / thuế"
+   ]
+  },
+  {
+   "file": "C4_設備定期点検見積書.xlsx",
+   "group": "Semi-structured",
+   "level": 4,
+   "title": "工場設備 定期点検 御見積書",
+   "route": "JSON",
+   "plan_days": [
+    "D3",
+    "D4",
+    "D5"
+   ],
+   "sheets": 1,
+   "cells": 89,
+   "formulas": 19,
+   "tables": 2,
+   "features": [
+    "2 bảng sát nhau không có cột trống",
+    "chữ dọc 縦書き",
+    "ô gộp không đều",
+    "print titles",
+    "ngắt trang thủ công",
+    "header / footer trang in",
+    "vùng in",
+    "tham chiếu ngược lên ô tóm tắt"
+   ]
+  },
+  {
+   "file": "C5_オフィス移転_御見積書.xlsx",
+   "group": "Semi-structured",
+   "level": 4,
+   "title": "オフィス移転 御見積書（方眼紙）",
+   "route": "JSON",
+   "plan_days": [
+    "D3",
+    "D4",
+    "D5"
+   ],
+   "sheets": 1,
+   "cells": 152,
+   "formulas": 44,
+   "tables": 2,
+   "features": [
+    "方眼紙 (cột rộng 2.3)",
+    "≈200 vùng gộp",
+    "2 bảng cạnh nhau dùng chung dòng",
+    "bản ghi cao 2 dòng",
+    "dòng tên nhóm cắt ngang 2 bảng",
+    "dòng trống có công thức (0 hiện trống)",
+    "nhãn : giá trị trong khối gộp",
+    "dải tổng ngang (key-value)",
+    "tham chiếu ngược lên ô tóm tắt",
+    "vùng in"
+   ]
+  },
+  {
+   "file": "C6_厨房機器リース_御見積書.xlsx",
+   "group": "Semi-structured",
+   "level": 4,
+   "title": "厨房機器 リース・設置 御見積書（方眼紙）",
+   "route": "JSON (báo giá) + ignore (giá vốn ngoài vùng in)",
+   "plan_days": [
+    "D3",
+    "D4",
+    "D5"
+   ],
+   "sheets": 1,
+   "cells": 254,
+   "formulas": 105,
+   "tables": 5,
+   "features": [
+    "方眼紙 (cột rộng 2.3)",
+    "≈290 vùng gộp",
+    "4 bảng dùng chung dòng (2 trong, 2 ngoài vùng in)",
+    "nhãn gộp dọc bao cả bảng",
+    "bản ghi cao 2 dòng",
+    "dòng tên nhóm cắt ngang",
+    "vùng ngoài vùng in",
+    "dòng trống có công thức (0 hiện trống)",
+    "dải tổng ngang (key-value)",
+    "2 kỳ tính tiền (月額 / 初期)",
+    "tham chiếu chéo giữa bảng cùng dòng"
+   ]
+  },
+  {
+   "file": "C7_展示会ブース施工_御見積書.xlsx",
+   "group": "Semi-structured",
+   "level": 4,
+   "title": "展示会ブース施工 御見積書（方眼紙）",
+   "route": "JSON",
+   "plan_days": [
+    "D3",
+    "D4",
+    "D5"
+   ],
+   "sheets": 1,
+   "cells": 189,
+   "formulas": 36,
+   "tables": 5,
+   "features": [
+    "方眼紙 (cột rộng 2.3)",
+    "≈200 vùng gộp",
+    "5 bảng trong 1 sheet",
+    "lưới cột khác nhau giữa các bảng",
+    "header 2 tầng gộp ngang",
+    "ô gộp dọc không đều",
+    "ghi chú gộp chen giữa bảng",
+    "bảng tổng hợp tham chiếu xuống tiểu kế",
+    "số âm (値引)",
+    "vùng in"
+   ]
+  },
+  {
+   "file": "D3_農産物出荷実績_ピボット.xlsx",
+   "group": "Mixed",
+   "level": 3,
+   "title": "農産物 出荷実績（ピボット・月別集計）",
+   "route": "DB (明細) + ignore (集計, pivot: số dẫn xuất)",
+   "plan_days": [
+    "D3",
+    "D4",
+    "D5"
+   ],
+   "sheets": 3,
+   "cells": 164,
+   "formulas": 26,
+   "tables": 3,
+   "features": [
+    "pivot table",
+    "nhóm dòng (outline) thu gọn",
+    "SUBTOTAL",
+    "SUMIFS khác sheet",
+    "ghi chú văn bản"
+   ]
+  },
+  {
+   "file": "D4_外来予約枠ルール.xlsx",
+   "group": "Mixed",
+   "level": 4,
+   "title": "外来予約枠 管理表と運用ルール",
+   "route": "DB (khung, số đặt) + Rules (quy tắc)",
+   "plan_days": [
+    "D3"
+   ],
+   "sheets": 2,
+   "cells": 75,
+   "formulas": 0,
+   "tables": 2,
+   "features": [
+    "header 3 cấp",
+    "định dạng có điều kiện đổi nghĩa",
+    "threaded comment (có trả lời)",
+    "legacy note",
+    "chú giải nghĩa định dạng bằng chữ",
+    "ô gộp dọc trong header"
+   ]
+  },
+  {
+   "file": "D5_福祉用具レンタル_料金表と規約.xlsx",
+   "group": "Mixed",
+   "level": 4,
+   "title": "福祉用具レンタル 料金表・ご利用規約（方眼紙）",
+   "route": "DB (料金表) + RAG (規約) + Rules (解約条件)",
+   "plan_days": [
+    "D3",
+    "D4"
+   ],
+   "sheets": 1,
+   "cells": 114,
+   "formulas": 30,
+   "tables": 2,
+   "features": [
+    "方眼紙 (cột rộng 2.3)",
+    "≈110 vùng gộp",
+    "header 2 tầng",
+    "品目 gộp dọc qua nhiều bản ghi",
+    "bản ghi cao 2 dòng",
+    "khối văn bản gộp nhiều dòng",
+    "bảng điều kiện có ô gộp dọc",
+    "quy tắc nằm trong cột 備考"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,534 @@
+{
+ "file": "C1_Translation_Invoice.xlsx",
+ "group": "Semi-structured",
+ "level": 1,
+ "level_rule": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+ "title": "Translation invoice (USD / EUR)",
+ "description": "Hoá đơn dịch thuật bằng tiếng Anh (giả) gửi khách nước ngoài: tiền USD \"$\"#,##0.00, chiết khấu 3.50% hiển thị trong ngoặc ($70.49), thuế 0.00%, quy đổi sang EUR \"€\"#,##0.00; ngày yyyy-mm-dd.",
+ "route": "JSON",
+ "features": [
+  "tiếng Anh",
+  "USD $#,##0.00",
+  "EUR €#,##0.00",
+  "âm trong ngoặc ($...)",
+  "% 2 số lẻ",
+  "ngày yyyy-mm-dd",
+  "số lẻ (0.12 × 12345)"
+ ],
+ "tool_notes": [
+  "Tiền \"$\"#,##0.00, (\"$\"…) và \"€\"#,##0.00: mọi công cụ trả số thô (1481.4, -70.49, 1797.65); ký hiệu tiền tệ chỉ có trong number_format (chỉ openpyxl đọc được) → chỉ đọc giá trị thì không biết ô nào USD, ô nào EUR.",
+  "Giảm giá −70.49 hiển thị ($70.49): chỉ khi đọc chữ hiển thị mới gặp ngoặc.",
+  "Ngày yyyy-mm-dd: openpyxl / pandas datetime, python-calamine date. 3.50% trả 0.035; Qty 6.5 trả 6.5."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "Invoice",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "INVOICE",
+     "display": "INVOICE"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "Kitsune Lingua Works (fictitious)",
+     "display": "Kitsune Lingua Works (fictitious)"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "Invoice No.",
+     "display": "Invoice No."
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "KLW-25-0417",
+     "display": "KLW-25-0417"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "Bill to: Kestrel Herbal GmbH (fictitious)",
+     "display": "Bill to: Kestrel Herbal GmbH (fictitious)"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "Invoice date",
+     "display": "Invoice date"
+    },
+    {
+     "addr": "E4",
+     "type": "date",
+     "value": "2025-11-12",
+     "display": "2025-11-12",
+     "serial": 45973,
+     "number_format": "yyyy-mm-dd"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "Due date",
+     "display": "Due date"
+    },
+    {
+     "addr": "E5",
+     "type": "date",
+     "value": "2025-12-12",
+     "display": "2025-12-12",
+     "serial": 46003,
+     "number_format": "yyyy-mm-dd"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "Description",
+     "display": "Description"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "Unit",
+     "display": "Unit"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "Qty",
+     "display": "Qty"
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "Rate (USD)",
+     "display": "Rate (USD)"
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "Amount (USD)",
+     "display": "Amount (USD)"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "Translation JA>EN, product leaflet",
+     "display": "Translation JA>EN, product leaflet"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "word",
+     "display": "word"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 12345,
+     "display": "12345"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 0.12,
+     "display": "$0.12",
+     "number_format": "\"$\"#,##0.00"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 1481.4,
+     "display": "$1,481.40",
+     "number_format": "\"$\"#,##0.00",
+     "formula": "=C9*D9",
+     "refs": [
+      "Invoice!C9",
+      "Invoice!D9"
+     ]
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "Proofreading by second linguist",
+     "display": "Proofreading by second linguist"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "hour",
+     "display": "hour"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 6.5,
+     "display": "6.5"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 45,
+     "display": "$45.00",
+     "number_format": "\"$\"#,##0.00"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 292.5,
+     "display": "$292.50",
+     "number_format": "\"$\"#,##0.00",
+     "formula": "=C10*D10",
+     "refs": [
+      "Invoice!C10",
+      "Invoice!D10"
+     ]
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "DTP layout",
+     "display": "DTP layout"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "page",
+     "display": "page"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 8,
+     "display": "8"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 30,
+     "display": "$30.00",
+     "number_format": "\"$\"#,##0.00"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 240,
+     "display": "$240.00",
+     "number_format": "\"$\"#,##0.00",
+     "formula": "=C11*D11",
+     "refs": [
+      "Invoice!C11",
+      "Invoice!D11"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "Terminology list update",
+     "display": "Terminology list update"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "item",
+     "display": "item"
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 0,
+     "display": "$0.00",
+     "number_format": "\"$\"#,##0.00"
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 0,
+     "display": "$0.00",
+     "number_format": "\"$\"#,##0.00",
+     "formula": "=C12*D12",
+     "refs": [
+      "Invoice!C12",
+      "Invoice!D12"
+     ]
+    },
+    {
+     "addr": "D14",
+     "type": "text",
+     "value": "Subtotal",
+     "display": "Subtotal"
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 2013.9,
+     "display": "$2,013.90",
+     "number_format": "\"$\"#,##0.00",
+     "formula": "=SUM(E9:E12)",
+     "refs": [
+      "Invoice!E9:E12"
+     ]
+    },
+    {
+     "addr": "C15",
+     "type": "number",
+     "value": 0.035,
+     "display": "3.50%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "D15",
+     "type": "text",
+     "value": "Discount",
+     "display": "Discount"
+    },
+    {
+     "addr": "E15",
+     "type": "number",
+     "value": -70.49,
+     "display": "($70.49)",
+     "number_format": "\"$\"#,##0.00;(\"$\"#,##0.00)",
+     "formula": "=-ROUND(E14*C15,2)",
+     "refs": [
+      "Invoice!E14",
+      "Invoice!C15"
+     ]
+    },
+    {
+     "addr": "C16",
+     "type": "number",
+     "value": 0,
+     "display": "0.00%",
+     "number_format": "0.00%"
+    },
+    {
+     "addr": "D16",
+     "type": "text",
+     "value": "Tax",
+     "display": "Tax"
+    },
+    {
+     "addr": "E16",
+     "type": "number",
+     "value": 0,
+     "display": "$0.00",
+     "number_format": "\"$\"#,##0.00",
+     "formula": "=ROUND((E14+E15)*C16,2)",
+     "refs": [
+      "Invoice!E14",
+      "Invoice!E15",
+      "Invoice!C16"
+     ]
+    },
+    {
+     "addr": "D17",
+     "type": "text",
+     "value": "Total (USD)",
+     "display": "Total (USD)"
+    },
+    {
+     "addr": "E17",
+     "type": "number",
+     "value": 1943.41,
+     "display": "$1,943.41",
+     "number_format": "\"$\"#,##0.00",
+     "formula": "=E14+E15+E16",
+     "refs": [
+      "Invoice!E14",
+      "Invoice!E15",
+      "Invoice!E16"
+     ]
+    },
+    {
+     "addr": "A19",
+     "type": "text",
+     "value": "For reference only: EUR equivalent at 0.9250 EUR per USD",
+     "display": "For reference only: EUR equivalent at 0.9250 EUR per USD"
+    },
+    {
+     "addr": "D19",
+     "type": "number",
+     "value": 0.925,
+     "display": "0.925"
+    },
+    {
+     "addr": "E19",
+     "type": "number",
+     "value": 1797.65,
+     "display": "€1,797.65",
+     "number_format": "\"€\"#,##0.00",
+     "formula": "=ROUND(E17*D19,2)",
+     "refs": [
+      "Invoice!E17",
+      "Invoice!D19"
+     ]
+    },
+    {
+     "addr": "A21",
+     "type": "text",
+     "value": "Payment: bank transfer within 30 days. Bank charges are borne by the payer.",
+     "display": "Payment: bank transfer within 30 days. Bank charges are borne by the payer."
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "Invoice",
+   "range": "A8:E12",
+   "header_rows": 1,
+   "columns": [
+    "Description",
+    "Unit",
+    "Qty",
+    "Rate (USD)",
+    "Amount (USD)"
+   ],
+   "data_rows": 4,
+   "title": "Line items",
+   "route": "JSON",
+   "note": "Qty E10 = 6.5; D12 = $0.00 (free item)"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "Invoice",
+   "range": "A1:E5",
+   "kind": "header_block",
+   "route": "JSON",
+   "note": "issuer, client, invoice no., dates"
+  },
+  {
+   "sheet": "Invoice",
+   "range": "C14:E17",
+   "kind": "totals",
+   "route": "JSON",
+   "note": "discount rate C, tax rate C (0.00%), total"
+  },
+  {
+   "sheet": "Invoice",
+   "range": "A19:E19",
+   "kind": "fx_reference",
+   "route": "JSON",
+   "note": "EUR only for reference; the invoice currency is USD"
+  },
+  {
+   "sheet": "Invoice",
+   "range": "A21",
+   "kind": "payment_terms",
+   "route": "RAG",
+   "note": ""
+  }
+ ],
+ "relations": [
+  {
+   "target": "Invoice!E9",
+   "meaning": "Amount = Qty × Rate",
+   "formula": "=C9*D9",
+   "sources": [
+    "Invoice!C9",
+    "Invoice!D9"
+   ]
+  },
+  {
+   "target": "Invoice!E10",
+   "meaning": "Amount = Qty × Rate",
+   "formula": "=C10*D10",
+   "sources": [
+    "Invoice!C10",
+    "Invoice!D10"
+   ]
+  },
+  {
+   "target": "Invoice!E11",
+   "meaning": "Amount = Qty × Rate",
+   "formula": "=C11*D11",
+   "sources": [
+    "Invoice!C11",
+    "Invoice!D11"
+   ]
+  },
+  {
+   "target": "Invoice!E12",
+   "meaning": "Amount = Qty × Rate",
+   "formula": "=C12*D12",
+   "sources": [
+    "Invoice!C12",
+    "Invoice!D12"
+   ]
+  },
+  {
+   "target": "Invoice!E14",
+   "meaning": "Subtotal = sum of amounts",
+   "formula": "=SUM(E9:E12)",
+   "sources": [
+    "Invoice!E9:E12"
+   ]
+  },
+  {
+   "target": "Invoice!E15",
+   "meaning": "Discount = −ROUND(Subtotal × rate, 2)",
+   "formula": "=-ROUND(E14*C15,2)",
+   "sources": [
+    "Invoice!E14",
+    "Invoice!C15"
+   ]
+  },
+  {
+   "target": "Invoice!E16",
+   "meaning": "Tax = (Subtotal + Discount) × rate (export: 0%)",
+   "formula": "=ROUND((E14+E15)*C16,2)",
+   "sources": [
+    "Invoice!E14",
+    "Invoice!E15",
+    "Invoice!C16"
+   ]
+  },
+  {
+   "target": "Invoice!E17",
+   "meaning": "Total = Subtotal + Discount + Tax",
+   "formula": "=E14+E15+E16",
+   "sources": [
+    "Invoice!E14",
+    "Invoice!E15",
+    "Invoice!E16"
+   ]
+  },
+  {
+   "target": "Invoice!E19",
+   "meaning": "EUR = ROUND(Total USD × rate, 2)",
+   "formula": "=ROUND(E17*D19,2)",
+   "sources": [
+    "Invoice!E17",
+    "Invoice!D19"
+   ]
+  }
+ ],
+ "workbook_protection": null
+}

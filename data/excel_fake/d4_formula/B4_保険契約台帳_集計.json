@@ -1,0 +1,1096 @@
+{
+ "file": "B4_保険契約台帳_集計.xlsx",
+ "group": "Structured",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "損害保険 契約台帳と集計",
+ "description": "Sổ hợp đồng bảo hiểm phi nhân thọ + sheet tổng hợp: UNIQUE / FILTER / SORT (mảng động, spill), LET, COUNTA trên tên động OFFSET; file lưu ở chế độ tính tay (calcMode=manual) sau khi sửa phí của 1 hợp đồng nên các ô tổng hợp đang lưu số CŨ (stale).",
+ "route": "DB (sổ hợp đồng) + Rules (cách tổng hợp)",
+ "features": [
+  "mảng động UNIQUE / FILTER / SORT (spill)",
+  "LET",
+  "OFFSET trong tên (dynamic named range)",
+  "named formula",
+  "giá trị lưu cũ (stale, calcMode=manual)",
+  "SUMIF / SUMIFS / COUNTIF"
+ ],
+ "tool_notes": [
+  "File lưu ở calcMode=manual: openpyxl wb.calculation.calcMode = 'manual' (đọc được); lưu ý openpyxl báo fullCalcOnLoad=True ngay cả khi XML không có thuộc tính này (giá trị mặc định của openpyxl), không dùng được để biết file có tính lại khi mở hay không.",
+  "契約一覧!D7 đã sửa 168,000 → 182,000 sau lần tính cuối (comment ở D7): B4, B5, B11 và ô spill I12 đang lưu số cũ. openpyxl data_only / pandas / calamine đều trả số cũ (B4 = 1,708,000; tính lại = 1,722,000). Chỉ tính lại (LibreOffice chế độ luôn tính lại) mới thấy lệch → phép kiểm 'giá trị lưu so với tính lại'.",
+  "A8, D8, I8 là mảng động (UNIQUE / FILTER / SORT(FILTER)) có cm=\"1\" và metadata.xml: openpyxl(data_only=False) trả ArrayFormula (ref = vùng spill, text = '=_xlfn.UNIQUE(…)' có tiền tố _xlfn./_xlws.), các ô còn lại trong vùng spill là giá trị thường (không công thức). pandas / calamine chỉ có giá trị; không ai cho biết A9:A11 là kết quả spill chứ không phải dữ liệu nhập.",
+  "LibreOffice 26.2 hỗ trợ UNIQUE / FILTER / SORT / LET. Ở chế độ 'không tính lại' LibreOffice vẫn tính lại công thức mảng khi mở: I12 hiện 182,000 (mới) trong khi ô SUMIF thường B4 vẫn giữ số cũ.",
+  "B5 dùng LET với tham số _xlpm.total / _xlpm.n: openpyxl trả nguyên chuỗi có tiền tố (=_xlfn.LET(_xlpm.total,…)); Excel hiển thị =LET(total,…).",
+  "B3 = COUNTA(証券範囲) với 証券範囲 là named formula OFFSET(契約一覧!$A$2,0,0,COUNTA(契約一覧!$A:$A)-1,1): vùng chỉ biết khi tính (契約一覧!A2:A13). openpyxl: wb.defined_names['証券範囲'].attr_text là chuỗi OFFSET."
+ ],
+ "plan_days": [
+  "D4"
+ ],
+ "calc": {
+  "mode": "manual",
+  "iterate": false
+ },
+ "named_ranges": [
+  {
+   "name": "証券範囲",
+   "refers_to": "OFFSET(契約一覧!$A$2,0,0,COUNTA(契約一覧!$A:$A)-1,1)"
+  }
+ ],
+ "names": [
+  {
+   "name": "証券範囲",
+   "scope": "workbook",
+   "refers_to": "OFFSET(契約一覧!$A$2,0,0,COUNTA(契約一覧!$A:$A)-1,1)",
+   "kind": "formula",
+   "depends_on": [
+    "契約一覧!A2:A13"
+   ],
+   "note": "named formula: vùng động bằng OFFSET + COUNTA (đọc lúc chạy = 契約一覧!A2:A13)"
+  }
+ ],
+ "external_links": [],
+ "shared_formulas": [],
+ "sheets": [
+  {
+   "name": "契約一覧",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "D7",
+     "text": "5/28 保険料訂正 168,000→182,000（再計算前に保存）"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "証券番号",
+     "display": "証券番号"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "契約者",
+     "display": "契約者"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "種目",
+     "display": "種目"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "年間保険料",
+     "display": "年間保険料"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "始期日",
+     "display": "始期日"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "状態",
+     "display": "状態"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "K-26001",
+     "display": "K-26001"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "（架空）朝霧食品株式会社",
+     "display": "（架空）朝霧食品株式会社"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "火災",
+     "display": "火災"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 186000,
+     "display": "186,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E2",
+     "type": "date",
+     "value": "2026-04-01",
+     "display": "2026/04/01",
+     "serial": 46113,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F2",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "K-26002",
+     "display": "K-26002"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "（架空）川端運輸有限会社",
+     "display": "（架空）川端運輸有限会社"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "自動車",
+     "display": "自動車"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 412000,
+     "display": "412,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E3",
+     "type": "date",
+     "value": "2026-04-01",
+     "display": "2026/04/01",
+     "serial": 46113,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "K-26003",
+     "display": "K-26003"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "（架空）北原歯科医院",
+     "display": "（架空）北原歯科医院"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "賠償責任",
+     "display": "賠償責任"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 58000,
+     "display": "58,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E4",
+     "type": "date",
+     "value": "2026-04-10",
+     "display": "2026/04/10",
+     "serial": 46122,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "K-26004",
+     "display": "K-26004"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "（架空）東雲工業株式会社",
+     "display": "（架空）東雲工業株式会社"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "火災",
+     "display": "火災"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 275000,
+     "display": "275,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E5",
+     "type": "date",
+     "value": "2026-04-15",
+     "display": "2026/04/15",
+     "serial": 46127,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "解約",
+     "display": "解約"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "K-26005",
+     "display": "K-26005"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "（架空）南風ホテル株式会社",
+     "display": "（架空）南風ホテル株式会社"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "賠償責任",
+     "display": "賠償責任"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 132000,
+     "display": "132,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E6",
+     "type": "date",
+     "value": "2026-04-20",
+     "display": "2026/04/20",
+     "serial": 46132,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F6",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "K-26006",
+     "display": "K-26006"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "（架空）白樺建設株式会社",
+     "display": "（架空）白樺建設株式会社"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "傷害",
+     "display": "傷害"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 182000,
+     "display": "182,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E7",
+     "type": "date",
+     "value": "2026-05-01",
+     "display": "2026/05/01",
+     "serial": 46143,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F7",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "K-26007",
+     "display": "K-26007"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "（架空）若葉保育園",
+     "display": "（架空）若葉保育園"
+    },
+    {
+     "addr": "C8",
+     "type": "text",
+     "value": "傷害",
+     "display": "傷害"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 74000,
+     "display": "74,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "date",
+     "value": "2026-05-01",
+     "display": "2026/05/01",
+     "serial": 46143,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F8",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "K-26008",
+     "display": "K-26008"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "（架空）青山精機株式会社",
+     "display": "（架空）青山精機株式会社"
+    },
+    {
+     "addr": "C9",
+     "type": "text",
+     "value": "火災",
+     "display": "火災"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 221000,
+     "display": "221,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E9",
+     "type": "date",
+     "value": "2026-05-08",
+     "display": "2026/05/08",
+     "serial": 46150,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "K-26009",
+     "display": "K-26009"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "（架空）星野商店",
+     "display": "（架空）星野商店"
+    },
+    {
+     "addr": "C10",
+     "type": "text",
+     "value": "自動車",
+     "display": "自動車"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 96000,
+     "display": "96,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E10",
+     "type": "date",
+     "value": "2026-05-12",
+     "display": "2026/05/12",
+     "serial": 46154,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F10",
+     "type": "text",
+     "value": "解約",
+     "display": "解約"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "K-26010",
+     "display": "K-26010"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "（架空）緑川農園",
+     "display": "（架空）緑川農園"
+    },
+    {
+     "addr": "C11",
+     "type": "text",
+     "value": "火災",
+     "display": "火災"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 64000,
+     "display": "64,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E11",
+     "type": "date",
+     "value": "2026-05-15",
+     "display": "2026/05/15",
+     "serial": 46157,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F11",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "K-26011",
+     "display": "K-26011"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "（架空）鈴蘭介護サービス",
+     "display": "（架空）鈴蘭介護サービス"
+    },
+    {
+     "addr": "C12",
+     "type": "text",
+     "value": "賠償責任",
+     "display": "賠償責任"
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 88000,
+     "display": "88,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E12",
+     "type": "date",
+     "value": "2026-05-20",
+     "display": "2026/05/20",
+     "serial": 46162,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F12",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "K-26012",
+     "display": "K-26012"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "（架空）大和田モータース",
+     "display": "（架空）大和田モータース"
+    },
+    {
+     "addr": "C13",
+     "type": "text",
+     "value": "自動車",
+     "display": "自動車"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 305000,
+     "display": "305,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E13",
+     "type": "date",
+     "value": "2026-05-25",
+     "display": "2026/05/25",
+     "serial": 46167,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "F13",
+     "type": "text",
+     "value": "有効",
+     "display": "有効"
+    }
+   ]
+  },
+  {
+   "name": "集計",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "契約集計（2026年5月末）",
+     "display": "契約集計（2026年5月末）"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "契約件数",
+     "display": "契約件数"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0",
+     "formula": "=COUNTA(証券範囲)",
+     "refs": [
+      "証券範囲"
+     ],
+     "resolved_refs": [
+      "契約一覧!A2:A13"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "保険料合計（有効）",
+     "display": "保険料合計（有効）"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 1708000,
+     "display": "1,708,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIF(契約一覧!$F$2:$F$13,\"有効\",契約一覧!$D$2:$D$13)",
+     "refs": [
+      "契約一覧!F2:F13",
+      "契約一覧!D2:D13"
+     ],
+     "stale": true,
+     "value_if_recalculated": 1722000,
+     "display_if_recalculated": "1,722,000"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "平均保険料（有効）",
+     "display": "平均保険料（有効）"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 170800,
+     "display": "170,800",
+     "number_format": "#,##0",
+     "formula": "=_xlfn.LET(_xlpm.total,SUMIF(契約一覧!$F$2:$F$13,\"有効\",契約一覧!$D$2:$D$13),_xlpm.n,COUNTIF(契約一覧!$F$2:$F$13,\"有効\"),ROUND(_xlpm.total/_xlpm.n,0))",
+     "refs": [
+      "契約一覧!F2:F13",
+      "契約一覧!D2:D13",
+      "契約一覧!F2:F13"
+     ],
+     "stale": true,
+     "value_if_recalculated": 172200,
+     "display_if_recalculated": "172,200"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "種目",
+     "display": "種目"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "保険料（有効）",
+     "display": "保険料（有効）"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "解約契約",
+     "display": "解約契約"
+    },
+    {
+     "addr": "I7",
+     "type": "text",
+     "value": "有効契約の保険料（高い順）",
+     "display": "有効契約の保険料（高い順）"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "火災",
+     "display": "火災",
+     "formula": "=_xlfn.UNIQUE(契約一覧!C2:C13)",
+     "formula_as_shown_in_excel": "=UNIQUE(契約一覧!C2:C13)",
+     "refs": [
+      "契約一覧!C2:C13"
+     ],
+     "dynamic_array": {
+      "spill_range": "A8:A11"
+     }
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 471000,
+     "display": "471,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(契約一覧!$D$2:$D$13,契約一覧!$C$2:$C$13,A8,契約一覧!$F$2:$F$13,\"有効\")",
+     "refs": [
+      "契約一覧!D2:D13",
+      "契約一覧!C2:C13",
+      "契約一覧!F2:F13",
+      "集計!A8"
+     ]
+    },
+    {
+     "addr": "D8",
+     "type": "text",
+     "value": "K-26004",
+     "display": "K-26004",
+     "formula": "=_xlfn._xlws.FILTER(契約一覧!A2:D13,契約一覧!F2:F13=\"解約\")",
+     "formula_as_shown_in_excel": "=FILTER(契約一覧!A2:D13,契約一覧!F2:F13=\"解約\")",
+     "refs": [
+      "契約一覧!A2:D13",
+      "契約一覧!F2:F13"
+     ],
+     "dynamic_array": {
+      "spill_range": "D8:G9"
+     },
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "text",
+     "value": "（架空）東雲工業株式会社",
+     "display": "（架空）東雲工業株式会社",
+     "spilled_from": "D8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F8",
+     "type": "text",
+     "value": "火災",
+     "display": "火災",
+     "spilled_from": "D8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 275000,
+     "display": "275,000",
+     "spilled_from": "D8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I8",
+     "type": "number",
+     "value": 412000,
+     "display": "412,000",
+     "formula": "=_xlfn._xlws.SORT(_xlfn._xlws.FILTER(契約一覧!$D$2:$D$13,契約一覧!$F$2:$F$13=\"有効\"),1,-1)",
+     "formula_as_shown_in_excel": "=SORT(FILTER(契約一覧!$D$2:$D$13,契約一覧!$F$2:$F$13=\"有効\"),1,-1)",
+     "refs": [
+      "契約一覧!D2:D13",
+      "契約一覧!F2:F13"
+     ],
+     "dynamic_array": {
+      "spill_range": "I8:I17"
+     },
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "自動車",
+     "display": "自動車",
+     "spilled_from": "A8"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 717000,
+     "display": "717,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(契約一覧!$D$2:$D$13,契約一覧!$C$2:$C$13,A9,契約一覧!$F$2:$F$13,\"有効\")",
+     "refs": [
+      "契約一覧!D2:D13",
+      "契約一覧!C2:C13",
+      "契約一覧!F2:F13",
+      "集計!A9"
+     ]
+    },
+    {
+     "addr": "D9",
+     "type": "text",
+     "value": "K-26009",
+     "display": "K-26009",
+     "spilled_from": "D8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E9",
+     "type": "text",
+     "value": "（架空）星野商店",
+     "display": "（架空）星野商店",
+     "spilled_from": "D8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "F9",
+     "type": "text",
+     "value": "自動車",
+     "display": "自動車",
+     "spilled_from": "D8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 96000,
+     "display": "96,000",
+     "spilled_from": "D8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I9",
+     "type": "number",
+     "value": 305000,
+     "display": "305,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "賠償責任",
+     "display": "賠償責任",
+     "spilled_from": "A8"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 278000,
+     "display": "278,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(契約一覧!$D$2:$D$13,契約一覧!$C$2:$C$13,A10,契約一覧!$F$2:$F$13,\"有効\")",
+     "refs": [
+      "契約一覧!D2:D13",
+      "契約一覧!C2:C13",
+      "契約一覧!F2:F13",
+      "集計!A10"
+     ]
+    },
+    {
+     "addr": "I10",
+     "type": "number",
+     "value": 221000,
+     "display": "221,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "傷害",
+     "display": "傷害",
+     "spilled_from": "A8"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 242000,
+     "display": "242,000",
+     "number_format": "#,##0",
+     "formula": "=SUMIFS(契約一覧!$D$2:$D$13,契約一覧!$C$2:$C$13,A11,契約一覧!$F$2:$F$13,\"有効\")",
+     "refs": [
+      "契約一覧!D2:D13",
+      "契約一覧!C2:C13",
+      "契約一覧!F2:F13",
+      "集計!A11"
+     ],
+     "stale": true,
+     "value_if_recalculated": 256000,
+     "display_if_recalculated": "256,000"
+    },
+    {
+     "addr": "I11",
+     "type": "number",
+     "value": 186000,
+     "display": "186,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I12",
+     "type": "number",
+     "value": 168000,
+     "display": "168,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0",
+     "stale": true,
+     "value_if_recalculated": 182000,
+     "display_if_recalculated": "182,000"
+    },
+    {
+     "addr": "I13",
+     "type": "number",
+     "value": 132000,
+     "display": "132,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I14",
+     "type": "number",
+     "value": 88000,
+     "display": "88,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I15",
+     "type": "number",
+     "value": 74000,
+     "display": "74,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I16",
+     "type": "number",
+     "value": 64000,
+     "display": "64,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "I17",
+     "type": "number",
+     "value": 58000,
+     "display": "58,000",
+     "spilled_from": "I8",
+     "number_format": "#,##0"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "契約一覧",
+   "range": "A1:F13",
+   "header_rows": 1,
+   "columns": [
+    "証券番号",
+    "契約者",
+    "種目",
+    "年間保険料",
+    "始期日",
+    "状態"
+   ],
+   "data_rows": 12,
+   "title": "契約一覧",
+   "route": "DB",
+   "note": "D7 đã sửa sau lần tính cuối (comment)"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "集計",
+   "range": "A3:B5",
+   "kind": "kpi",
+   "route": "Rules",
+   "note": "B4, B5 stale (giá trị lưu cũ)"
+  },
+  {
+   "sheet": "集計",
+   "range": "A7:I17",
+   "kind": "dynamic_arrays",
+   "route": "DB",
+   "note": "A8, D8, I8 là công thức mảng động; các ô còn lại trong vùng spill chỉ có giá trị"
+  }
+ ],
+ "relations": [
+  {
+   "target": "集計!B3",
+   "meaning": "契約件数 = COUNTA(証券範囲); 証券範囲 = OFFSET(...) tính lúc chạy → 契約一覧!A2:A13",
+   "formula": "=COUNTA(証券範囲)",
+   "sources": [
+    "証券範囲",
+    "契約一覧!A2:A13"
+   ],
+   "dependency_depth": 1,
+   "resolved_at_run_time": [
+    "契約一覧!A2:A13"
+   ]
+  },
+  {
+   "target": "集計!B4",
+   "meaning": "保険料合計（有効）= SUMIF(状態=有効)",
+   "formula": "=SUMIF(契約一覧!$F$2:$F$13,\"有効\",契約一覧!$D$2:$D$13)",
+   "sources": [
+    "契約一覧!F2:F13",
+    "契約一覧!D2:D13"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "集計!B5",
+   "meaning": "平均保険料 = LET(total=SUMIF, n=COUNTIF, ROUND(total/n,0))",
+   "formula": "=_xlfn.LET(_xlpm.total,SUMIF(契約一覧!$F$2:$F$13,\"有効\",契約一覧!$D$2:$D$13),_xlpm.n,COUNTIF(契約一覧!$F$2:$F$13,\"有効\"),ROUND(_xlpm.total/_xlpm.n,0))",
+   "sources": [
+    "契約一覧!F2:F13",
+    "契約一覧!D2:D13",
+    "契約一覧!F2:F13"
+   ],
+   "dependency_depth": 1,
+   "formula_as_shown_in_excel": "=LET(total,SUMIF(契約一覧!$F$2:$F$13,\"有効\",契約一覧!$D$2:$D$13),n,COUNTIF(契約一覧!$F$2:$F$13,\"有効\"),ROUND(total/n,0))"
+  },
+  {
+   "target": "集計!A8",
+   "meaning": "UNIQUE 種目 (spill)",
+   "formula": "=_xlfn.UNIQUE(契約一覧!C2:C13)",
+   "sources": [
+    "契約一覧!C2:C13"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "集計!B8",
+   "meaning": "保険料（有効）of 種目 ở A8 (ô spill của UNIQUE)",
+   "formula": "=SUMIFS(契約一覧!$D$2:$D$13,契約一覧!$C$2:$C$13,A8,契約一覧!$F$2:$F$13,\"有効\")",
+   "sources": [
+    "契約一覧!D2:D13",
+    "契約一覧!C2:C13",
+    "契約一覧!F2:F13",
+    "集計!A8"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "集計!D8",
+   "meaning": "FILTER: hợp đồng 状態=解約 (spill 4 cột)",
+   "formula": "=_xlfn._xlws.FILTER(契約一覧!A2:D13,契約一覧!F2:F13=\"解約\")",
+   "sources": [
+    "契約一覧!A2:D13",
+    "契約一覧!F2:F13"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "集計!I8",
+   "meaning": "SORT(FILTER(年間保険料, 状態=有効), giảm dần) (spill; 1 ô stale)",
+   "formula": "=_xlfn._xlws.SORT(_xlfn._xlws.FILTER(契約一覧!$D$2:$D$13,契約一覧!$F$2:$F$13=\"有効\"),1,-1)",
+   "sources": [
+    "契約一覧!D2:D13",
+    "契約一覧!F2:F13"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "集計!B9",
+   "meaning": "保険料（有効）of 種目 ở A9 (ô spill của UNIQUE)",
+   "formula": "=SUMIFS(契約一覧!$D$2:$D$13,契約一覧!$C$2:$C$13,A9,契約一覧!$F$2:$F$13,\"有効\")",
+   "sources": [
+    "契約一覧!D2:D13",
+    "契約一覧!C2:C13",
+    "契約一覧!F2:F13",
+    "集計!A9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "集計!B10",
+   "meaning": "保険料（有効）of 種目 ở A10 (ô spill của UNIQUE)",
+   "formula": "=SUMIFS(契約一覧!$D$2:$D$13,契約一覧!$C$2:$C$13,A10,契約一覧!$F$2:$F$13,\"有効\")",
+   "sources": [
+    "契約一覧!D2:D13",
+    "契約一覧!C2:C13",
+    "契約一覧!F2:F13",
+    "集計!A10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "集計!B11",
+   "meaning": "保険料（有効）of 種目 ở A11 (ô spill của UNIQUE)",
+   "formula": "=SUMIFS(契約一覧!$D$2:$D$13,契約一覧!$C$2:$C$13,A11,契約一覧!$F$2:$F$13,\"有効\")",
+   "sources": [
+    "契約一覧!D2:D13",
+    "契約一覧!C2:C13",
+    "契約一覧!F2:F13",
+    "集計!A11"
+   ],
+   "dependency_depth": 1
+  }
+ ],
+ "table_relations": []
+}

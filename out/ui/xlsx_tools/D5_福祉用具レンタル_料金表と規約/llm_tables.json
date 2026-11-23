@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "raw_reply": "{\"tables\":[{\"sheet\":\"料金表・規約\",\"range\":\"A6:AM26\"},{\"sheet\":\"料金表・規約\",\"range\":\"A44:AI53\"}]}",
+ "tables_found_complete": 1,
+ "tables_clean": 0,
+ "tables_expected": 2,
+ "flags": {
+  "uncovered_cells": 13,
+  "overlap_cells": 0
+ },
+ "seconds": 14.9
+}

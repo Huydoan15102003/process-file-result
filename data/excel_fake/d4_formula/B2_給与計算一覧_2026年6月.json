@@ -1,0 +1,2415 @@
+{
+ "file": "B2_給与計算一覧_2026年6月.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "給与計算一覧（2026年6月分）",
+ "description": "Bảng tính lương tháng: sheet 「社員マスタ」 là bảng tra cứu, sheet 「給与計算」 lấy 氏名 / 等級 / 基本給 bằng VLOOKUP bọc IFERROR (mã E099 không có trong master → 「未登録」 / 0), 役職手当 bằng CHOOSE theo 等級, cột bool 残業45h超; các cột điền xuống lưu dạng shared formula; một ô 残業代 bị gõ đè số tay lên cột công thức.",
+ "route": "DB",
+ "features": [
+  "bảng tra cứu → bảng giao dịch (VLOOKUP)",
+  "IFERROR che #N/A",
+  "CHOOSE",
+  "công thức trả về bool",
+  "công thức trả về chữ",
+  "shared formula",
+  "tham chiếu trộn ($A4)",
+  "số gõ đè lên cột công thức (formula inconsistency)",
+  "header ở dòng 3"
+ ],
+ "tool_notes": [
+  "給与計算!B:D tra 社員マスタ bằng VLOOKUP bọc IFERROR: E099 không có trong master → B12 = '未登録', C12 = D12 = 0. Mọi công cụ trả giá trị đã che, không thấy lỗi; quan hệ bảng tra cứu → bảng giao dịch chỉ đọc được từ công thức (openpyxl data_only=False).",
+  "G8 là số 70,000 gõ đè lên cột công thức =ROUND(D/160*1.25*F,0) (theo công thức sẽ ra 71,484): openpyxl(data_only=False) trả int 70000 thay vì chuỗi công thức; data_only / pandas / calamine trả 70000 như các ô khác. Chỉ so sánh với công thức của các ô cùng cột mới phát hiện được (phép kiểm tất định D4). LibreOffice tính lại cũng giữ 70,000 vì ô không có công thức.",
+  "Cột B, C, D, E, H, I và G (2 nhóm G4:G7, G9:G12 vì G8 cắt ngang) là shared formula: openpyxl dịch đúng công thức cho ô con (B5 → '=IFERROR(VLOOKUP($A5,…') ; tham chiếu trộn $A5 giữ đúng phần tuyệt đối.",
+  "E = IF(C=0,0,CHOOSE(C,0,15000,30000,50000)): bảng phụ cấp theo 等級 chỉ nằm trong công thức, không có ô nào chứa bảng này.",
+  "I (45h超) là bool từ công thức: data_only / pandas / calamine trả True/False; LibreOffice hiển thị TRUE/FALSE.",
+  "Header ở dòng 3, dòng 13 là tổng."
+ ],
+ "plan_days": [
+  "D4",
+  "D5"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [],
+ "names": [],
+ "external_links": [],
+ "shared_formulas": [
+  {
+   "sheet": "給与計算",
+   "ref": "B4:B12",
+   "master": "B4",
+   "si": 0
+  },
+  {
+   "sheet": "給与計算",
+   "ref": "C4:C12",
+   "master": "C4",
+   "si": 1
+  },
+  {
+   "sheet": "給与計算",
+   "ref": "D4:D12",
+   "master": "D4",
+   "si": 2
+  },
+  {
+   "sheet": "給与計算",
+   "ref": "E4:E12",
+   "master": "E4",
+   "si": 3
+  },
+  {
+   "sheet": "給与計算",
+   "ref": "H4:H12",
+   "master": "H4",
+   "si": 4
+  },
+  {
+   "sheet": "給与計算",
+   "ref": "I4:I12",
+   "master": "I4",
+   "si": 5
+  },
+  {
+   "sheet": "給与計算",
+   "ref": "G4:G7",
+   "master": "G4",
+   "si": 6
+  },
+  {
+   "sheet": "給与計算",
+   "ref": "G9:G12",
+   "master": "G9",
+   "si": 7
+  }
+ ],
+ "sheets": [
+  {
+   "name": "社員マスタ",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "社員番号",
+     "display": "社員番号"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "氏名",
+     "display": "氏名"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "等級",
+     "display": "等級"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "基本給",
+     "display": "基本給"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "E001",
+     "display": "E001"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "青木 透",
+     "display": "青木 透"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 412000,
+     "display": "412,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "E002",
+     "display": "E002"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "石田 薫",
+     "display": "石田 薫"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 356000,
+     "display": "356,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "E003",
+     "display": "E003"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "上野 誠",
+     "display": "上野 誠"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 298000,
+     "display": "298,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "E004",
+     "display": "E004"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "江口 舞",
+     "display": "江口 舞"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 245000,
+     "display": "245,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "E005",
+     "display": "E005"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "大川 拓",
+     "display": "大川 拓"
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 305000,
+     "display": "305,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "E006",
+     "display": "E006"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "金子 遥",
+     "display": "金子 遥"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 238000,
+     "display": "238,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "E007",
+     "display": "E007"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "木下 亮",
+     "display": "木下 亮"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 349000,
+     "display": "349,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "E008",
+     "display": "E008"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "工藤 杏",
+     "display": "工藤 杏"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 241000,
+     "display": "241,000",
+     "number_format": "#,##0"
+    }
+   ]
+  },
+  {
+   "name": "給与計算",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "2026年6月分 給与計算",
+     "display": "2026年6月分 給与計算"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "社員番号",
+     "display": "社員番号"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "氏名",
+     "display": "氏名"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "等級",
+     "display": "等級"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "基本給",
+     "display": "基本給"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "役職手当",
+     "display": "役職手当"
+    },
+    {
+     "addr": "F3",
+     "type": "text",
+     "value": "残業時間",
+     "display": "残業時間"
+    },
+    {
+     "addr": "G3",
+     "type": "text",
+     "value": "残業代",
+     "display": "残業代"
+    },
+    {
+     "addr": "H3",
+     "type": "text",
+     "value": "支給額",
+     "display": "支給額"
+    },
+    {
+     "addr": "I3",
+     "type": "text",
+     "value": "45h超",
+     "display": "45h超"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "E001",
+     "display": "E001"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "青木 透",
+     "display": "青木 透",
+     "formula": "=IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A4"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "master",
+      "formula_text_in_xml": "IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")"
+     }
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 4,
+     "display": "4",
+     "formula": "=IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A4"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "master",
+      "formula_text_in_xml": "IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,3,FALSE),0)"
+     }
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 412000,
+     "display": "412,000",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A4"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "master",
+      "formula_text_in_xml": "IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,4,FALSE),0)"
+     }
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": 50000,
+     "display": "50,000",
+     "number_format": "#,##0",
+     "formula": "=IF(C4=0,0,CHOOSE(C4,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C4",
+      "給与計算!C4"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "master",
+      "formula_text_in_xml": "IF(C4=0,0,CHOOSE(C4,0,15000,30000,50000))"
+     }
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 12,
+     "display": "12",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 38625,
+     "display": "38,625",
+     "number_format": "#,##0",
+     "formula": "=ROUND(D4/160*1.25*F4,0)",
+     "refs": [
+      "給与計算!D4",
+      "給与計算!F4"
+     ],
+     "shared_formula": {
+      "si": 6,
+      "ref": "G4:G7",
+      "role": "master",
+      "formula_text_in_xml": "ROUND(D4/160*1.25*F4,0)"
+     }
+    },
+    {
+     "addr": "H4",
+     "type": "number",
+     "value": 500625,
+     "display": "500,625",
+     "number_format": "#,##0",
+     "formula": "=D4+E4+G4",
+     "refs": [
+      "給与計算!D4",
+      "給与計算!E4",
+      "給与計算!G4"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "master",
+      "formula_text_in_xml": "D4+E4+G4"
+     }
+    },
+    {
+     "addr": "I4",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=F4>45",
+     "refs": [
+      "給与計算!F4"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "master",
+      "formula_text_in_xml": "F4>45"
+     }
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "E002",
+     "display": "E002"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "石田 薫",
+     "display": "石田 薫",
+     "formula": "=IFERROR(VLOOKUP($A5,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A5"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 3,
+     "display": "3",
+     "formula": "=IFERROR(VLOOKUP($A5,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A5"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 356000,
+     "display": "356,000",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A5,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A5"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 30000,
+     "display": "30,000",
+     "number_format": "#,##0",
+     "formula": "=IF(C5=0,0,CHOOSE(C5,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C5",
+      "給与計算!C5"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 48,
+     "display": "48",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 133500,
+     "display": "133,500",
+     "number_format": "#,##0",
+     "formula": "=ROUND(D5/160*1.25*F5,0)",
+     "refs": [
+      "給与計算!D5",
+      "給与計算!F5"
+     ],
+     "shared_formula": {
+      "si": 6,
+      "ref": "G4:G7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "H5",
+     "type": "number",
+     "value": 519500,
+     "display": "519,500",
+     "number_format": "#,##0",
+     "formula": "=D5+E5+G5",
+     "refs": [
+      "給与計算!D5",
+      "給与計算!E5",
+      "給与計算!G5"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "I5",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=F5>45",
+     "refs": [
+      "給与計算!F5"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "E003",
+     "display": "E003"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "上野 誠",
+     "display": "上野 誠",
+     "formula": "=IFERROR(VLOOKUP($A6,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A6"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "formula": "=IFERROR(VLOOKUP($A6,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A6"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "D6",
+     "type": "number",
+     "value": 298000,
+     "display": "298,000",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A6,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A6"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E6",
+     "type": "number",
+     "value": 15000,
+     "display": "15,000",
+     "number_format": "#,##0",
+     "formula": "=IF(C6=0,0,CHOOSE(C6,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C6",
+      "給与計算!C6"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 20,
+     "display": "20",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 46563,
+     "display": "46,563",
+     "number_format": "#,##0",
+     "formula": "=ROUND(D6/160*1.25*F6,0)",
+     "refs": [
+      "給与計算!D6",
+      "給与計算!F6"
+     ],
+     "shared_formula": {
+      "si": 6,
+      "ref": "G4:G7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "H6",
+     "type": "number",
+     "value": 359563,
+     "display": "359,563",
+     "number_format": "#,##0",
+     "formula": "=D6+E6+G6",
+     "refs": [
+      "給与計算!D6",
+      "給与計算!E6",
+      "給与計算!G6"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "I6",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=F6>45",
+     "refs": [
+      "給与計算!F6"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "E004",
+     "display": "E004"
+    },
+    {
+     "addr": "B7",
+     "type": "text",
+     "value": "江口 舞",
+     "display": "江口 舞",
+     "formula": "=IFERROR(VLOOKUP($A7,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A7"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=IFERROR(VLOOKUP($A7,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A7"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 245000,
+     "display": "245,000",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A7,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A7"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=IF(C7=0,0,CHOOSE(C7,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C7",
+      "給与計算!C7"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 5,
+     "display": "5",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 9570,
+     "display": "9,570",
+     "number_format": "#,##0",
+     "formula": "=ROUND(D7/160*1.25*F7,0)",
+     "refs": [
+      "給与計算!D7",
+      "給与計算!F7"
+     ],
+     "shared_formula": {
+      "si": 6,
+      "ref": "G4:G7",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "H7",
+     "type": "number",
+     "value": 254570,
+     "display": "254,570",
+     "number_format": "#,##0",
+     "formula": "=D7+E7+G7",
+     "refs": [
+      "給与計算!D7",
+      "給与計算!E7",
+      "給与計算!G7"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "I7",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=F7>45",
+     "refs": [
+      "給与計算!F7"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "E005",
+     "display": "E005"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "大川 拓",
+     "display": "大川 拓",
+     "formula": "=IFERROR(VLOOKUP($A8,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A8"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 2,
+     "display": "2",
+     "formula": "=IFERROR(VLOOKUP($A8,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A8"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 305000,
+     "display": "305,000",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A8,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A8"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 15000,
+     "display": "15,000",
+     "number_format": "#,##0",
+     "formula": "=IF(C8=0,0,CHOOSE(C8,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C8",
+      "給与計算!C8"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 30,
+     "display": "30",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 70000,
+     "display": "70,000",
+     "number_format": "#,##0",
+     "formula_inconsistency": {
+      "column_formula": "=ROUND(D8/160*1.25*F8,0)",
+      "value_by_column_formula": 71484,
+      "display_by_column_formula": "71,484"
+     }
+    },
+    {
+     "addr": "H8",
+     "type": "number",
+     "value": 390000,
+     "display": "390,000",
+     "number_format": "#,##0",
+     "formula": "=D8+E8+G8",
+     "refs": [
+      "給与計算!D8",
+      "給与計算!E8",
+      "給与計算!G8"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "I8",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=F8>45",
+     "refs": [
+      "給与計算!F8"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "E006",
+     "display": "E006"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "金子 遥",
+     "display": "金子 遥",
+     "formula": "=IFERROR(VLOOKUP($A9,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A9"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=IFERROR(VLOOKUP($A9,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A9"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 238000,
+     "display": "238,000",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A9,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A9"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=IF(C9=0,0,CHOOSE(C9,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C9",
+      "給与計算!C9"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=ROUND(D9/160*1.25*F9,0)",
+     "refs": [
+      "給与計算!D9",
+      "給与計算!F9"
+     ],
+     "shared_formula": {
+      "si": 7,
+      "ref": "G9:G12",
+      "role": "master",
+      "formula_text_in_xml": "ROUND(D9/160*1.25*F9,0)"
+     }
+    },
+    {
+     "addr": "H9",
+     "type": "number",
+     "value": 238000,
+     "display": "238,000",
+     "number_format": "#,##0",
+     "formula": "=D9+E9+G9",
+     "refs": [
+      "給与計算!D9",
+      "給与計算!E9",
+      "給与計算!G9"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "I9",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=F9>45",
+     "refs": [
+      "給与計算!F9"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "E007",
+     "display": "E007"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "木下 亮",
+     "display": "木下 亮",
+     "formula": "=IFERROR(VLOOKUP($A10,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A10"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 3,
+     "display": "3",
+     "formula": "=IFERROR(VLOOKUP($A10,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A10"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 349000,
+     "display": "349,000",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A10,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A10"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 30000,
+     "display": "30,000",
+     "number_format": "#,##0",
+     "formula": "=IF(C10=0,0,CHOOSE(C10,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C10",
+      "給与計算!C10"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 51,
+     "display": "51",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 139055,
+     "display": "139,055",
+     "number_format": "#,##0",
+     "formula": "=ROUND(D10/160*1.25*F10,0)",
+     "refs": [
+      "給与計算!D10",
+      "給与計算!F10"
+     ],
+     "shared_formula": {
+      "si": 7,
+      "ref": "G9:G12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "H10",
+     "type": "number",
+     "value": 518055,
+     "display": "518,055",
+     "number_format": "#,##0",
+     "formula": "=D10+E10+G10",
+     "refs": [
+      "給与計算!D10",
+      "給与計算!E10",
+      "給与計算!G10"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "I10",
+     "type": "bool",
+     "value": true,
+     "display": "TRUE",
+     "formula": "=F10>45",
+     "refs": [
+      "給与計算!F10"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "E008",
+     "display": "E008"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "工藤 杏",
+     "display": "工藤 杏",
+     "formula": "=IFERROR(VLOOKUP($A11,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A11"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 1,
+     "display": "1",
+     "formula": "=IFERROR(VLOOKUP($A11,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A11"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 241000,
+     "display": "241,000",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A11,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A11"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=IF(C11=0,0,CHOOSE(C11,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C11",
+      "給与計算!C11"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 16,
+     "display": "16",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 30125,
+     "display": "30,125",
+     "number_format": "#,##0",
+     "formula": "=ROUND(D11/160*1.25*F11,0)",
+     "refs": [
+      "給与計算!D11",
+      "給与計算!F11"
+     ],
+     "shared_formula": {
+      "si": 7,
+      "ref": "G9:G12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "H11",
+     "type": "number",
+     "value": 271125,
+     "display": "271,125",
+     "number_format": "#,##0",
+     "formula": "=D11+E11+G11",
+     "refs": [
+      "給与計算!D11",
+      "給与計算!E11",
+      "給与計算!G11"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "I11",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=F11>45",
+     "refs": [
+      "給与計算!F11"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "E099",
+     "display": "E099"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "未登録",
+     "display": "未登録",
+     "formula": "=IFERROR(VLOOKUP($A12,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A12"
+     ],
+     "shared_formula": {
+      "si": 0,
+      "ref": "B4:B12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "C12",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "formula": "=IFERROR(VLOOKUP($A12,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A12"
+     ],
+     "shared_formula": {
+      "si": 1,
+      "ref": "C4:C12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "D12",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=IFERROR(VLOOKUP($A12,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+     "refs": [
+      "社員マスタ!A2:D9",
+      "給与計算!A12"
+     ],
+     "shared_formula": {
+      "si": 2,
+      "ref": "D4:D12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "E12",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=IF(C12=0,0,CHOOSE(C12,0,15000,30000,50000))",
+     "refs": [
+      "給与計算!C12",
+      "給与計算!C12"
+     ],
+     "shared_formula": {
+      "si": 3,
+      "ref": "E4:E12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "F12",
+     "type": "number",
+     "value": 3,
+     "display": "3",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "G12",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=ROUND(D12/160*1.25*F12,0)",
+     "refs": [
+      "給与計算!D12",
+      "給与計算!F12"
+     ],
+     "shared_formula": {
+      "si": 7,
+      "ref": "G9:G12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "H12",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0",
+     "formula": "=D12+E12+G12",
+     "refs": [
+      "給与計算!D12",
+      "給与計算!E12",
+      "給与計算!G12"
+     ],
+     "shared_formula": {
+      "si": 4,
+      "ref": "H4:H12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "I12",
+     "type": "bool",
+     "value": false,
+     "display": "FALSE",
+     "formula": "=F12>45",
+     "refs": [
+      "給与計算!F12"
+     ],
+     "shared_formula": {
+      "si": 5,
+      "ref": "I4:I12",
+      "role": "child",
+      "formula_text_in_xml": null
+     }
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 2444000,
+     "display": "2,444,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(D4:D12)",
+     "refs": [
+      "給与計算!D4:D12"
+     ]
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 140000,
+     "display": "140,000",
+     "number_format": "#,##0",
+     "formula": "=SUM(E4:E12)",
+     "refs": [
+      "給与計算!E4:E12"
+     ]
+    },
+    {
+     "addr": "G13",
+     "type": "number",
+     "value": 467438,
+     "display": "467,438",
+     "number_format": "#,##0",
+     "formula": "=SUM(G4:G12)",
+     "refs": [
+      "給与計算!G4:G12"
+     ]
+    },
+    {
+     "addr": "H13",
+     "type": "number",
+     "value": 3051438,
+     "display": "3,051,438",
+     "number_format": "#,##0",
+     "formula": "=SUM(H4:H12)",
+     "refs": [
+      "給与計算!H4:H12"
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "社員マスタ",
+   "range": "A1:D9",
+   "header_rows": 1,
+   "columns": [
+    "社員番号",
+    "氏名",
+    "等級",
+    "基本給"
+   ],
+   "data_rows": 8,
+   "title": "社員マスタ",
+   "route": "DB",
+   "note": "bảng tra cứu"
+  },
+  {
+   "id": "T1",
+   "sheet": "給与計算",
+   "range": "A3:I12",
+   "header_rows": 1,
+   "columns": [
+    "社員番号",
+    "氏名",
+    "等級",
+    "基本給",
+    "役職手当",
+    "残業時間",
+    "残業代",
+    "支給額",
+    "45h超"
+   ],
+   "data_rows": 9,
+   "title": "給与計算",
+   "route": "DB",
+   "note": "dòng 13 là tổng; E099 không có trong master; G8 là số gõ tay"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "給与計算",
+   "range": "A13:I13",
+   "kind": "total",
+   "route": "ignore",
+   "note": "dòng tổng"
+  }
+ ],
+ "relations": [
+  {
+   "target": "給与計算!B4",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C4",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D4",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E4",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C4=0,0,CHOOSE(C4,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C4",
+    "給与計算!C4"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!G4",
+   "meaning": "残業代 = ROUND(基本給 / 160 × 1.25 × 残業時間, 0)",
+   "formula": "=ROUND(D4/160*1.25*F4,0)",
+   "sources": [
+    "給与計算!D4",
+    "給与計算!F4"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H4",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D4+E4+G4",
+   "sources": [
+    "給与計算!D4",
+    "給与計算!E4",
+    "給与計算!G4"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I4",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F4>45",
+   "sources": [
+    "給与計算!F4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!B5",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A5,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C5",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A5,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D5",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A5,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E5",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C5=0,0,CHOOSE(C5,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C5",
+    "給与計算!C5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!G5",
+   "meaning": "残業代 = ROUND(基本給 / 160 × 1.25 × 残業時間, 0)",
+   "formula": "=ROUND(D5/160*1.25*F5,0)",
+   "sources": [
+    "給与計算!D5",
+    "給与計算!F5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H5",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D5+E5+G5",
+   "sources": [
+    "給与計算!D5",
+    "給与計算!E5",
+    "給与計算!G5"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I5",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F5>45",
+   "sources": [
+    "給与計算!F5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!B6",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A6,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C6",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A6,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D6",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A6,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E6",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C6=0,0,CHOOSE(C6,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C6",
+    "給与計算!C6"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!G6",
+   "meaning": "残業代 = ROUND(基本給 / 160 × 1.25 × 残業時間, 0)",
+   "formula": "=ROUND(D6/160*1.25*F6,0)",
+   "sources": [
+    "給与計算!D6",
+    "給与計算!F6"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H6",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D6+E6+G6",
+   "sources": [
+    "給与計算!D6",
+    "給与計算!E6",
+    "給与計算!G6"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I6",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F6>45",
+   "sources": [
+    "給与計算!F6"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!B7",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A7,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C7",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A7,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D7",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A7,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E7",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C7=0,0,CHOOSE(C7,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C7",
+    "給与計算!C7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!G7",
+   "meaning": "残業代 = ROUND(基本給 / 160 × 1.25 × 残業時間, 0)",
+   "formula": "=ROUND(D7/160*1.25*F7,0)",
+   "sources": [
+    "給与計算!D7",
+    "給与計算!F7"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H7",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D7+E7+G7",
+   "sources": [
+    "給与計算!D7",
+    "給与計算!E7",
+    "給与計算!G7"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I7",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F7>45",
+   "sources": [
+    "給与計算!F7"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!B8",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A8,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A8"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C8",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A8,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A8"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D8",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A8,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A8"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E8",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C8=0,0,CHOOSE(C8,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C8",
+    "給与計算!C8"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H8",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D8+E8+G8",
+   "sources": [
+    "給与計算!D8",
+    "給与計算!E8",
+    "給与計算!G8"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I8",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F8>45",
+   "sources": [
+    "給与計算!F8"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!B9",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A9,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C9",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A9,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D9",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A9,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E9",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C9=0,0,CHOOSE(C9,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C9",
+    "給与計算!C9"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!G9",
+   "meaning": "残業代 = ROUND(基本給 / 160 × 1.25 × 残業時間, 0)",
+   "formula": "=ROUND(D9/160*1.25*F9,0)",
+   "sources": [
+    "給与計算!D9",
+    "給与計算!F9"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H9",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D9+E9+G9",
+   "sources": [
+    "給与計算!D9",
+    "給与計算!E9",
+    "給与計算!G9"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I9",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F9>45",
+   "sources": [
+    "給与計算!F9"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!B10",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A10,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C10",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A10,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D10",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A10,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E10",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C10=0,0,CHOOSE(C10,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C10",
+    "給与計算!C10"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!G10",
+   "meaning": "残業代 = ROUND(基本給 / 160 × 1.25 × 残業時間, 0)",
+   "formula": "=ROUND(D10/160*1.25*F10,0)",
+   "sources": [
+    "給与計算!D10",
+    "給与計算!F10"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H10",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D10+E10+G10",
+   "sources": [
+    "給与計算!D10",
+    "給与計算!E10",
+    "給与計算!G10"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I10",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F10>45",
+   "sources": [
+    "給与計算!F10"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!B11",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A11,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A11"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C11",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A11,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A11"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D11",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A11,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A11"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E11",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C11=0,0,CHOOSE(C11,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C11",
+    "給与計算!C11"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!G11",
+   "meaning": "残業代 = ROUND(基本給 / 160 × 1.25 × 残業時間, 0)",
+   "formula": "=ROUND(D11/160*1.25*F11,0)",
+   "sources": [
+    "給与計算!D11",
+    "給与計算!F11"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H11",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D11+E11+G11",
+   "sources": [
+    "給与計算!D11",
+    "給与計算!E11",
+    "給与計算!G11"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I11",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F11>45",
+   "sources": [
+    "給与計算!F11"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!B12",
+   "meaning": "氏名 = 社員マスタ から社員番号で検索 (không thấy → 「未登録」)",
+   "formula": "=IFERROR(VLOOKUP($A12,社員マスタ!$A$2:$D$9,2,FALSE),\"未登録\")",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A12"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!C12",
+   "meaning": "等級 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A12,社員マスタ!$A$2:$D$9,3,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A12"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D12",
+   "meaning": "基本給 = 社員マスタ から検索 (không thấy → 0)",
+   "formula": "=IFERROR(VLOOKUP($A12,社員マスタ!$A$2:$D$9,4,FALSE),0)",
+   "sources": [
+    "社員マスタ!A2:D9",
+    "給与計算!A12"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!E12",
+   "meaning": "役職手当 = CHOOSE(等級; 1→0, 2→15,000, 3→30,000, 4→50,000)",
+   "formula": "=IF(C12=0,0,CHOOSE(C12,0,15000,30000,50000))",
+   "sources": [
+    "給与計算!C12",
+    "給与計算!C12"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!G12",
+   "meaning": "残業代 = ROUND(基本給 / 160 × 1.25 × 残業時間, 0)",
+   "formula": "=ROUND(D12/160*1.25*F12,0)",
+   "sources": [
+    "給与計算!D12",
+    "給与計算!F12"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!H12",
+   "meaning": "支給額 = 基本給 + 役職手当 + 残業代",
+   "formula": "=D12+E12+G12",
+   "sources": [
+    "給与計算!D12",
+    "給与計算!E12",
+    "給与計算!G12"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!I12",
+   "meaning": "bool: 残業時間 > 45",
+   "formula": "=F12>45",
+   "sources": [
+    "給与計算!F12"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "給与計算!D13",
+   "meaning": "合計 基本給",
+   "formula": "=SUM(D4:D12)",
+   "sources": [
+    "給与計算!D4:D12"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "給与計算!E13",
+   "meaning": "合計 役職手当",
+   "formula": "=SUM(E4:E12)",
+   "sources": [
+    "給与計算!E4:E12"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!G13",
+   "meaning": "合計 残業代",
+   "formula": "=SUM(G4:G12)",
+   "sources": [
+    "給与計算!G4:G12"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "給与計算!H13",
+   "meaning": "合計 支給額",
+   "formula": "=SUM(H4:H12)",
+   "sources": [
+    "給与計算!H4:H12"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "給与計算!G8",
+   "sources": [
+    "給与計算!D8",
+    "給与計算!F8"
+   ],
+   "meaning": "残業代 theo công thức của cột = ROUND(基本給/160×1.25×残業時間,0); ô này là số gõ tay 70,000 (công thức sẽ ra 71,484)",
+   "formula": null,
+   "relation_without_formula": true,
+   "dependency_depth": null,
+   "difference": {
+    "typed": 70000,
+    "by_column_formula": 71484,
+    "diff": -1484
+   }
+  }
+ ],
+ "table_relations": [
+  {
+   "lookup_table": "社員マスタ!A1:D9",
+   "key": "社員番号",
+   "transaction_table": "給与計算!A3:I12",
+   "key_column": "給与計算!A4:A12",
+   "via": "VLOOKUP (IFERROR)",
+   "looked_up": [
+    "氏名",
+    "等級",
+    "基本給"
+   ],
+   "unmatched_keys": [
+    "E099"
+   ],
+   "note": "E099 không có trong master: IFERROR trả 「未登録」 / 0, không có lỗi hiện ra"
+  }
+ ]
+}

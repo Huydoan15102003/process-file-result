@@ -1,0 +1,304 @@
+{
+ "file": "B8_表示と値が違う数値.xlsx",
+ "group": "Structured",
+ "level": 2,
+ "level_rule": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+ "title": "実績集計（表示と実値の差）",
+ "description": "Bảng kết quả (giả) mà chữ hiển thị khác giá trị lưu: làm tròn (#,##0 / 0.00 / 0.0%), số thực 0.1+0.2, khoa học 0.00E+00, số âm ▲, số âm trong ngoặc, thời lượng quá 24 giờ ([h]:mm) và giờ.",
+ "route": "DB",
+ "features": [
+  "hiển thị làm tròn",
+  "0.1+0.2",
+  "số âm ▲",
+  "thời lượng > 24 giờ",
+  "khoa học",
+  "%"
+ ],
+ "tool_notes": [],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "実績",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "実績（円）",
+     "display": "実績（円）"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "達成率",
+     "display": "達成率"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "誤差",
+     "display": "誤差"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "増減",
+     "display": "増減"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "作業時間",
+     "display": "作業時間"
+    },
+    {
+     "addr": "G1",
+     "type": "text",
+     "value": "電力量",
+     "display": "電力量"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 1234.5678,
+     "display": "1,235",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C2",
+     "type": "number",
+     "value": 0.123456,
+     "display": "12.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "D2",
+     "type": "number",
+     "value": 2.6749,
+     "display": "2.67",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "E2",
+     "type": "number",
+     "value": -1500,
+     "display": "▲1,500",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F2",
+     "type": "duration",
+     "value": "30:15:00",
+     "display": "30:15",
+     "serial": 1.2604166666666667,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "G2",
+     "type": "number",
+     "value": 0.00012345,
+     "display": "1.23E-04",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 999.6,
+     "display": "1,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 0.9951,
+     "display": "99.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "D3",
+     "type": "number",
+     "value": 0.30000000000000004,
+     "display": "0.30",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "E3",
+     "type": "number",
+     "value": 2300,
+     "display": "2,300",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F3",
+     "type": "duration",
+     "value": "100:00:00",
+     "display": "100:00",
+     "serial": 4.166666666666667,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "G3",
+     "type": "number",
+     "value": 12345.678,
+     "display": "1.23E+04",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 0.4999,
+     "display": "0",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 0.0006,
+     "display": "0.1%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "D4",
+     "type": "number",
+     "value": 1.0051,
+     "display": "1.01",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "E4",
+     "type": "number",
+     "value": -80,
+     "display": "▲80",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F4",
+     "type": "duration",
+     "value": "27:30:00",
+     "display": "27:30",
+     "serial": 1.1458333333333333,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 0.5,
+     "display": "5.00E-01",
+     "number_format": "0.00E+00"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 333333.3333333333,
+     "display": "333,333",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 1.0,
+     "display": "100.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "D5",
+     "type": "number",
+     "value": 0.3333333333333333,
+     "display": "0.33",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "E5",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0;\"▲\"#,##0"
+    },
+    {
+     "addr": "F5",
+     "type": "duration",
+     "value": "08:30:00",
+     "display": "8:30",
+     "serial": 0.3541666666666667,
+     "number_format": "[h]:mm"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 6.02e+23,
+     "display": "6.02E+23",
+     "number_format": "0.00E+00"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "実績",
+   "range": "A1:G5",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "実績（円）",
+    "達成率",
+    "誤差",
+    "増減",
+    "作業時間",
+    "電力量"
+   ],
+   "data_rows": 4,
+   "title": "実績集計",
+   "route": "DB",
+   "note": "B hiển thị làm tròn số nguyên (giá trị lưu có phần thập phân); F là thời lượng (có > 24 giờ); G dạng khoa học"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": null
+}

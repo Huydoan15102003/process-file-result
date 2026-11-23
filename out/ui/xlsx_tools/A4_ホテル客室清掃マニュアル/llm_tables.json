@@ -1,0 +1,12 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "raw_reply": "{\"tables\":[{\"sheet\":\"客室清掃\",\"range\":\"B8:G21\"}]}",
+ "tables_found_complete": 1,
+ "tables_clean": 1,
+ "tables_expected": 1,
+ "flags": {
+  "uncovered_cells": 2,
+  "overlap_cells": 0
+ },
+ "seconds": 10.5
+}

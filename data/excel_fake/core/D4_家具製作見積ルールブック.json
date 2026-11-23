@@ -1,0 +1,784 @@
+{
+ "file": "D4_家具製作見積ルールブック.xlsx",
+ "group": "Mixed",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "家具製作 見積ルールブック",
+ "description": "Sổ quy tắc báo giá đồ gỗ trong 1 sheet: đoạn giới thiệu gộp, bảng đơn giá header 2 cấp, bảng hệ số theo số lượng, khối ví dụ tính có công thức mảng và SUMPRODUCT, data validation chọn chất liệu, các dòng giá cũ bị ẩn, ngoại lệ chỉ trong text box, thời gian sản xuất chỉ trong ảnh, ghi chú lợi nhuận mục tiêu ngoài vùng in.",
+ "route": "DB (đơn giá) + Rules (hệ số, cách tính) + RAG (giới thiệu, ngoại lệ, quy trình)",
+ "features": [
+  "nhiều vùng khác loại trong 1 sheet",
+  "header 2 cấp",
+  "công thức mảng",
+  "SUMPRODUCT",
+  "INDEX/MATCH 2 chiều",
+  "data validation",
+  "dòng ẩn (giá cũ)",
+  "text box",
+  "ảnh có chữ",
+  "ngoài vùng in",
+  "đoạn văn gộp"
+ ],
+ "tool_notes": [
+  "Một sheet có 5 loại nội dung (văn bản, bảng giá, bảng quy tắc, ví dụ tính, ghi chú): công cụ đọc theo bảng coi cả sheet là một bảng.",
+  "Dòng 13–15 ẩn là đơn giá năm 2024: nếu không đọc trạng thái dòng ẩn sẽ nhập 2 bộ giá cho cùng hạng mục.",
+  "F27 là công thức mảng {=SUM(D23:D25*E23:E25)}: openpyxl trả ArrayFormula (phải lấy .text); calamine/pandas chỉ có giá trị.",
+  "Thời gian sản xuất (設計 3 ngày, 製作 10 ngày, 納品 2 ngày) chỉ có trong ảnh: cần OCR / VLM.",
+  "Ngoại lệ 'kích thước đặc biệt báo giá riêng, phụ phí 20%' chỉ có trong text box.",
+  "Cột K (ngoài vùng in) ghi lợi nhuận mục tiêu nội bộ: không đưa vào câu trả lời cho khách.",
+  "B22 có data validation (オーク / ウォールナット / パイン) và là đầu vào của INDEX/MATCH."
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "ルールブック",
+   "state": "visible",
+   "print_area": "A1:I44",
+   "hidden_rows": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "hidden_cols": [],
+   "merged": [
+    "A1:I1",
+    "A2:I4",
+    "B6:B7",
+    "C6:E6",
+    "A18:I18"
+   ],
+   "images": [
+    {
+     "anchor": "A36",
+     "content": "標準リードタイム: 受注 → 設計 3営業日 → 製作 10営業日 → 納品 2営業日"
+    }
+   ],
+   "textboxes": [
+    {
+     "anchor": "A32",
+     "text": "【例外】幅2,400mmを超える特注サイズは個別見積とし、上記計算額に20%の特注加算を行う。"
+    }
+   ],
+   "comments": [],
+   "validations": [
+    {
+     "range": "C22",
+     "list": [
+      "オーク",
+      "ウォールナット",
+      "パイン"
+     ]
+    }
+   ],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "家具製作 見積ルールブック（2025年版）",
+     "display": "家具製作 見積ルールブック（2025年版）",
+     "merged": "A1:I1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "このシートは、オーダー家具の見積を作成する際の単価と計算方法をまとめたものです。単価は板1㎡あたり（税抜）で、数量による掛率を乗じて算出します。",
+     "display": "このシートは、オーダー家具の見積を作成する際の単価と計算方法をまとめたものです。単価は板1㎡あたり（税抜）で、数量による掛率を乗じて算出します。",
+     "merged": "A2:I4"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "部材",
+     "display": "部材",
+     "merged": "B6:B7"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "単価（円／㎡）",
+     "display": "単価（円／㎡）",
+     "merged": "C6:E6"
+    },
+    {
+     "addr": "H6",
+     "type": "text",
+     "value": "数量",
+     "display": "数量"
+    },
+    {
+     "addr": "I6",
+     "type": "text",
+     "value": "掛率",
+     "display": "掛率"
+    },
+    {
+     "addr": "K6",
+     "type": "text",
+     "value": "【社内】目標粗利率",
+     "display": "【社内】目標粗利率"
+    },
+    {
+     "addr": "C7",
+     "type": "text",
+     "value": "オーク",
+     "display": "オーク"
+    },
+    {
+     "addr": "D7",
+     "type": "text",
+     "value": "ウォールナット",
+     "display": "ウォールナット"
+    },
+    {
+     "addr": "E7",
+     "type": "text",
+     "value": "パイン",
+     "display": "パイン"
+    },
+    {
+     "addr": "H7",
+     "type": "text",
+     "value": "1〜4台",
+     "display": "1〜4台"
+    },
+    {
+     "addr": "I7",
+     "type": "number",
+     "value": 1,
+     "display": "100%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "K7",
+     "type": "number",
+     "value": 0.32,
+     "display": "32%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "B8",
+     "type": "text",
+     "value": "天板",
+     "display": "天板"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 18000,
+     "display": "18,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 26000,
+     "display": "26,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 9000,
+     "display": "9,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "H8",
+     "type": "text",
+     "value": "5〜9台",
+     "display": "5〜9台"
+    },
+    {
+     "addr": "I8",
+     "type": "number",
+     "value": 0.95,
+     "display": "95%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "K8",
+     "type": "text",
+     "value": "ウォールナットは仕入値上がりのため要確認",
+     "display": "ウォールナットは仕入値上がりのため要確認"
+    },
+    {
+     "addr": "B9",
+     "type": "text",
+     "value": "棚板",
+     "display": "棚板"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 12000,
+     "display": "12,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 17500,
+     "display": "17,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 6000,
+     "display": "6,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "H9",
+     "type": "text",
+     "value": "10台以上",
+     "display": "10台以上"
+    },
+    {
+     "addr": "I9",
+     "type": "number",
+     "value": 0.9,
+     "display": "90%",
+     "number_format": "0%"
+    },
+    {
+     "addr": "B10",
+     "type": "text",
+     "value": "扉",
+     "display": "扉"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 15000,
+     "display": "15,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 22000,
+     "display": "22,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 7500,
+     "display": "7,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "B11",
+     "type": "text",
+     "value": "側板",
+     "display": "側板"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 13000,
+     "display": "13,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 19000,
+     "display": "19,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 6500,
+     "display": "6,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "（2024年版・参考）",
+     "display": "（2024年版・参考）"
+    },
+    {
+     "addr": "B13",
+     "type": "text",
+     "value": "天板",
+     "display": "天板"
+    },
+    {
+     "addr": "C13",
+     "type": "number",
+     "value": 16500,
+     "display": "16,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D13",
+     "type": "number",
+     "value": 24000,
+     "display": "24,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E13",
+     "type": "number",
+     "value": 8500,
+     "display": "8,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "B14",
+     "type": "text",
+     "value": "棚板",
+     "display": "棚板"
+    },
+    {
+     "addr": "C14",
+     "type": "number",
+     "value": 11000,
+     "display": "11,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D14",
+     "type": "number",
+     "value": 16000,
+     "display": "16,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E14",
+     "type": "number",
+     "value": 5500,
+     "display": "5,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "B15",
+     "type": "text",
+     "value": "扉",
+     "display": "扉"
+    },
+    {
+     "addr": "C15",
+     "type": "number",
+     "value": 14000,
+     "display": "14,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "D15",
+     "type": "number",
+     "value": 20500,
+     "display": "20,500",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "E15",
+     "type": "number",
+     "value": 7000,
+     "display": "7,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A18",
+     "type": "text",
+     "value": "計算例",
+     "display": "計算例",
+     "merged": "A18:I18"
+    },
+    {
+     "addr": "B20",
+     "type": "text",
+     "value": "顧客",
+     "display": "顧客"
+    },
+    {
+     "addr": "C20",
+     "type": "text",
+     "value": "サンプル書店",
+     "display": "サンプル書店"
+    },
+    {
+     "addr": "B21",
+     "type": "text",
+     "value": "台数",
+     "display": "台数"
+    },
+    {
+     "addr": "C21",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "B22",
+     "type": "text",
+     "value": "材質",
+     "display": "材質"
+    },
+    {
+     "addr": "C22",
+     "type": "text",
+     "value": "ウォールナット",
+     "display": "ウォールナット"
+    },
+    {
+     "addr": "B23",
+     "type": "text",
+     "value": "部材",
+     "display": "部材"
+    },
+    {
+     "addr": "C23",
+     "type": "text",
+     "value": "面積(㎡)",
+     "display": "面積(㎡)"
+    },
+    {
+     "addr": "D23",
+     "type": "text",
+     "value": "単価",
+     "display": "単価"
+    },
+    {
+     "addr": "E23",
+     "type": "text",
+     "value": "金額",
+     "display": "金額"
+    },
+    {
+     "addr": "B24",
+     "type": "text",
+     "value": "天板",
+     "display": "天板"
+    },
+    {
+     "addr": "C24",
+     "type": "number",
+     "value": 0.6,
+     "display": "0.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "D24",
+     "type": "number",
+     "value": 26000,
+     "display": "26,000",
+     "number_format": "#,##0",
+     "formula": "=INDEX($C$8:$E$11,MATCH(B24,$B$8:$B$11,0),MATCH($C$22,$C$7:$E$7,0))",
+     "refs": [
+      "ルールブック!C8:E11",
+      "ルールブック!B24",
+      "ルールブック!B8:B11",
+      "ルールブック!C22",
+      "ルールブック!C7:E7"
+     ]
+    },
+    {
+     "addr": "E24",
+     "type": "number",
+     "value": 15600,
+     "display": "15,600",
+     "number_format": "#,##0",
+     "formula": "=C24*D24",
+     "refs": [
+      "ルールブック!C24",
+      "ルールブック!D24"
+     ]
+    },
+    {
+     "addr": "B25",
+     "type": "text",
+     "value": "棚板",
+     "display": "棚板"
+    },
+    {
+     "addr": "C25",
+     "type": "number",
+     "value": 1.8,
+     "display": "1.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "D25",
+     "type": "number",
+     "value": 17500,
+     "display": "17,500",
+     "number_format": "#,##0",
+     "formula": "=INDEX($C$8:$E$11,MATCH(B25,$B$8:$B$11,0),MATCH($C$22,$C$7:$E$7,0))",
+     "refs": [
+      "ルールブック!C8:E11",
+      "ルールブック!B25",
+      "ルールブック!B8:B11",
+      "ルールブック!C22",
+      "ルールブック!C7:E7"
+     ]
+    },
+    {
+     "addr": "E25",
+     "type": "number",
+     "value": 31500,
+     "display": "31,500",
+     "number_format": "#,##0",
+     "formula": "=C25*D25",
+     "refs": [
+      "ルールブック!C25",
+      "ルールブック!D25"
+     ]
+    },
+    {
+     "addr": "B26",
+     "type": "text",
+     "value": "側板",
+     "display": "側板"
+    },
+    {
+     "addr": "C26",
+     "type": "number",
+     "value": 1.2,
+     "display": "1.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "D26",
+     "type": "number",
+     "value": 19000,
+     "display": "19,000",
+     "number_format": "#,##0",
+     "formula": "=INDEX($C$8:$E$11,MATCH(B26,$B$8:$B$11,0),MATCH($C$22,$C$7:$E$7,0))",
+     "refs": [
+      "ルールブック!C8:E11",
+      "ルールブック!B26",
+      "ルールブック!B8:B11",
+      "ルールブック!C22",
+      "ルールブック!C7:E7"
+     ]
+    },
+    {
+     "addr": "E26",
+     "type": "number",
+     "value": 22800,
+     "display": "22,800",
+     "number_format": "#,##0",
+     "formula": "=C26*D26",
+     "refs": [
+      "ルールブック!C26",
+      "ルールブック!D26"
+     ]
+    },
+    {
+     "addr": "B28",
+     "type": "text",
+     "value": "1台あたり",
+     "display": "1台あたり"
+    },
+    {
+     "addr": "E28",
+     "type": "number",
+     "value": 69900,
+     "display": "69,900",
+     "number_format": "#,##0",
+     "formula": "{=SUM(C24:C26*D24:D26)}",
+     "array_formula": true,
+     "refs": [
+      "ルールブック!C24:C26",
+      "ルールブック!D24:D26"
+     ]
+    },
+    {
+     "addr": "B29",
+     "type": "text",
+     "value": "掛率",
+     "display": "掛率"
+    },
+    {
+     "addr": "E29",
+     "type": "number",
+     "value": 0.95,
+     "display": "95%",
+     "number_format": "0%",
+     "formula": "=IF(C21>=10,I9,IF(C21>=5,I8,I7))",
+     "refs": [
+      "ルールブック!C21",
+      "ルールブック!I9",
+      "ルールブック!C21",
+      "ルールブック!I8",
+      "ルールブック!I7"
+     ]
+    },
+    {
+     "addr": "B30",
+     "type": "text",
+     "value": "合計（税抜）",
+     "display": "合計（税抜）"
+    },
+    {
+     "addr": "E30",
+     "type": "number",
+     "value": 398430,
+     "display": "¥398,430",
+     "number_format": "\"¥\"#,##0;\"-¥\"#,##0",
+     "formula": "=ROUNDDOWN(SUMPRODUCT(C24:C26,D24:D26)*C21*E29,0)",
+     "refs": [
+      "ルールブック!C24:C26",
+      "ルールブック!D24:D26",
+      "ルールブック!C21",
+      "ルールブック!E29"
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "ルールブック",
+   "range": "B6:E11",
+   "header_rows": 2,
+   "columns": [
+    "部材",
+    "単価（円／㎡）/オーク",
+    "単価（円／㎡）/ウォールナット",
+    "単価（円／㎡）/パイン"
+   ],
+   "data_rows": 4,
+   "title": "単価表",
+   "route": "DB",
+   "note": ""
+  },
+  {
+   "id": "T2",
+   "sheet": "ルールブック",
+   "range": "H6:I9",
+   "header_rows": 1,
+   "columns": [
+    "数量",
+    "掛率"
+   ],
+   "data_rows": 3,
+   "title": "数量掛率",
+   "route": "Rules",
+   "note": "nằm cạnh bảng đơn giá, cùng dòng"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "ルールブック",
+   "range": "A1:I4",
+   "kind": "intro_text",
+   "route": "RAG",
+   "note": ""
+  },
+  {
+   "sheet": "ルールブック",
+   "range": "B12:E15",
+   "kind": "outdated_prices_hidden",
+   "route": "ignore",
+   "note": "giá cũ, dòng ẩn"
+  },
+  {
+   "sheet": "ルールブック",
+   "range": "A18:I30",
+   "kind": "calc_example",
+   "route": "Rules",
+   "note": "ví dụ tính: công thức thể hiện quy tắc"
+  },
+  {
+   "sheet": "ルールブック",
+   "range": "A32:I34",
+   "kind": "textbox_exception",
+   "route": "RAG",
+   "note": "ngoại lệ chỉ có trong text box"
+  },
+  {
+   "sheet": "ルールブック",
+   "range": "A36:I43",
+   "kind": "image_leadtime",
+   "route": "RAG",
+   "note": "thời gian sản xuất chỉ có trong ảnh"
+  },
+  {
+   "sheet": "ルールブック",
+   "range": "K6:K8",
+   "kind": "internal_note_outside_print",
+   "route": "ignore",
+   "note": "ngoài vùng in"
+  }
+ ],
+ "relations": [
+  {
+   "target": "ルールブック!D24",
+   "meaning": "単価 = 単価表(部材, 材質)",
+   "formula": "=INDEX($C$8:$E$11,MATCH(B24,$B$8:$B$11,0),MATCH($C$22,$C$7:$E$7,0))",
+   "sources": [
+    "ルールブック!C8:E11",
+    "ルールブック!B24",
+    "ルールブック!B8:B11",
+    "ルールブック!C22",
+    "ルールブック!C7:E7"
+   ]
+  },
+  {
+   "target": "ルールブック!D25",
+   "meaning": "単価 = 単価表(部材, 材質)",
+   "formula": "=INDEX($C$8:$E$11,MATCH(B25,$B$8:$B$11,0),MATCH($C$22,$C$7:$E$7,0))",
+   "sources": [
+    "ルールブック!C8:E11",
+    "ルールブック!B25",
+    "ルールブック!B8:B11",
+    "ルールブック!C22",
+    "ルールブック!C7:E7"
+   ]
+  },
+  {
+   "target": "ルールブック!D26",
+   "meaning": "単価 = 単価表(部材, 材質)",
+   "formula": "=INDEX($C$8:$E$11,MATCH(B26,$B$8:$B$11,0),MATCH($C$22,$C$7:$E$7,0))",
+   "sources": [
+    "ルールブック!C8:E11",
+    "ルールブック!B26",
+    "ルールブック!B8:B11",
+    "ルールブック!C22",
+    "ルールブック!C7:E7"
+   ]
+  },
+  {
+   "target": "ルールブック!E28",
+   "meaning": "1台あたり = Σ 面積 × 単価（配列数式）",
+   "formula": "{=SUM(C24:C26*D24:D26)}",
+   "sources": [
+    "ルールブック!C24:C26",
+    "ルールブック!D24:D26"
+   ]
+  },
+  {
+   "target": "ルールブック!E29",
+   "meaning": "掛率 = 台数による（数量掛率表）",
+   "formula": "=IF(C21>=10,I9,IF(C21>=5,I8,I7))",
+   "sources": [
+    "ルールブック!C21",
+    "ルールブック!I9",
+    "ルールブック!C21",
+    "ルールブック!I8",
+    "ルールブック!I7"
+   ]
+  },
+  {
+   "target": "ルールブック!E30",
+   "meaning": "合計 = 1台あたり × 台数 × 掛率（切捨て）",
+   "formula": "=ROUNDDOWN(SUMPRODUCT(C24:C26,D24:D26)*C21*E29,0)",
+   "sources": [
+    "ルールブック!C24:C26",
+    "ルールブック!D24:D26",
+    "ルールブック!C21",
+    "ルールブック!E29"
+   ]
+  }
+ ]
+}

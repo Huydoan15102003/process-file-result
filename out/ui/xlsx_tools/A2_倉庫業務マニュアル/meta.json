@@ -1,0 +1,99 @@
+{
+ "file": "A2_倉庫業務マニュアル.xlsx",
+ "tools": {
+  "sheet": {
+   "seconds": 0.2,
+   "counts": {},
+   "version": "0.6.4",
+   "ran": "2026-11-20T11:38:14"
+  },
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 93,
+    "formulas": 0,
+    "merged": 0
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T11:38:14"
+  },
+  "pandas_openpyxl": {
+   "seconds": 0.4,
+   "counts": {
+    "sheets": 5,
+    "shape": [
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "cells": 93,
+    "numbers": 16,
+    "dates": 3
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:14"
+  },
+  "pandas_calamine": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 5,
+    "shape": [
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    "cells": 93,
+    "numbers": 16,
+    "dates": 3
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T11:38:15"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 5,
+    "cells": 93,
+    "merged": 0,
+    "dates": 3
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T11:38:15"
+  }
+ },
+ "source": "data/excel_fake/core/A2_倉庫業務マニュアル.xlsx"
+}

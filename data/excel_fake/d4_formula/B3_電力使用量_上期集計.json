@@ -1,0 +1,1753 @@
+{
+ "file": "B3_電力使用量_上期集計.xlsx",
+ "group": "Structured",
+ "level": 3,
+ "level_rule": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+ "title": "拠点別 電力使用量（2026年度上期）",
+ "description": "Điện năng tiêu thụ theo cơ sở: 6 sheet tháng (4月〜9月) cùng bố cục, sheet 「上期集計」 cộng bằng tham chiếu 3-D SUM('4月:9月'!B3), chọn tháng bằng INDIRECT; đơn giá là tên 電力単価 ở cấp workbook (設定!B2) và một tên cùng tên ở cấp sheet 「9月」 (設定!B3, đơn giá mới); chuỗi phụ thuộc tháng → tổng tháng → tổng kỳ → so với năm trước.",
+ "route": "DB (số theo tháng) + Rules (đơn giá)",
+ "features": [
+  "tham chiếu 3-D SUM('4月:9月'!B3)",
+  "INDIRECT (tên sheet ở ô)",
+  "tên cấp sheet và cấp workbook trùng tên",
+  "named range",
+  "chuỗi phụ thuộc ≥3 tầng qua nhiều sheet",
+  "nhiều sheet cùng bố cục",
+  "data validation"
+ ],
+ "tool_notes": [
+  "上期集計!B4:C6 dùng tham chiếu 3-D =SUM('4月:9月'!B3): openpyxl trả nguyên chuỗi; muốn biết nguồn phải hiểu '4月:9月' là dải sheet theo THỨ TỰ sheet trong file (thêm sheet vào giữa sẽ đổi kết quả). Giá trị lưu đọc được ở mọi công cụ; LibreOffice tính lại ra cùng số.",
+  "B13, B14 = INDIRECT(\"'\"&B12&\"'!B6\"): phân tích tĩnh chỉ thấy ô B12; ô thật sự dùng ('7月'!B6) chỉ biết khi tính (ghi ở resolved_refs). Đổi B12 sang tháng khác thì giá trị đổi, công thức không đổi.",
+  "Tên 電力単価 có 2 định nghĩa: cấp workbook (設定!$B$2 = 27.50) và cấp sheet 「9月」 (設定!$B$3 = 29.00). Công thức ở mọi sheet tháng giống hệt nhau (=ROUND(B3*電力単価,0)) nhưng 9月 dùng đơn giá khác. openpyxl: wb.defined_names chỉ có bản workbook; bản cấp sheet nằm ở wb['9月'].defined_names. Bộ đọc chỉ xem wb.defined_names sẽ tính sai 9月.",
+  "Chuỗi phụ thuộc: tháng!C3 (1) → tháng!C6 / 上期集計!C4 (2) → 上期集計!C7 (3) → 上期集計!B10 前年比 (4).",
+  "calamine / pandas không đọc tên, không đọc công thức: chỉ có số đã lưu."
+ ],
+ "plan_days": [
+  "D4",
+  "D5"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [
+  {
+   "name": "電力単価",
+   "refers_to": "設定!$B$2"
+  }
+ ],
+ "names": [
+  {
+   "name": "電力単価",
+   "scope": "workbook",
+   "refers_to": "設定!$B$2",
+   "kind": "range",
+   "depends_on": [
+    "設定!$B$2"
+   ],
+   "note": "cấp workbook: dùng ở 4月〜8月"
+  },
+  {
+   "name": "電力単価",
+   "scope": "9月",
+   "refers_to": "設定!$B$3",
+   "kind": "range",
+   "depends_on": [
+    "設定!$B$3"
+   ],
+   "note": "cấp sheet 「9月」: cùng tên, trỏ đơn giá mới"
+  }
+ ],
+ "external_links": [],
+ "shared_formulas": [],
+ "sheets": [
+  {
+   "name": "設定",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "項目",
+     "display": "項目"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "単価（円/kWh）",
+     "display": "単価（円/kWh）"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "標準単価",
+     "display": "標準単価"
+    },
+    {
+     "addr": "B2",
+     "type": "number",
+     "value": 27.5,
+     "display": "27.50",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "9月改定単価",
+     "display": "9月改定単価"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 29,
+     "display": "29.00",
+     "number_format": "0.00"
+    }
+   ]
+  },
+  {
+   "name": "4月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "4月 電力使用量",
+     "display": "4月 電力使用量"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "使用量（kWh）",
+     "display": "使用量（kWh）"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "電気料金",
+     "display": "電気料金"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "第1工場",
+     "display": "第1工場"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 41200,
+     "display": "41,200",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1133000,
+     "display": "1,133,000",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B3*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "4月!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "第2工場",
+     "display": "第2工場"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 28650,
+     "display": "28,650",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 787875,
+     "display": "787,875",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "4月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "研究棟",
+     "display": "研究棟"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 9870,
+     "display": "9,870",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 271425,
+     "display": "271,425",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "4月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 79720,
+     "display": "79,720",
+     "number_format": "#,##0",
+     "formula": "=SUM(B3:B5)",
+     "refs": [
+      "4月!B3:B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2192300,
+     "display": "2,192,300",
+     "number_format": "#,##0",
+     "formula": "=SUM(C3:C5)",
+     "refs": [
+      "4月!C3:C5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "5月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "5月 電力使用量",
+     "display": "5月 電力使用量"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "使用量（kWh）",
+     "display": "使用量（kWh）"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "電気料金",
+     "display": "電気料金"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "第1工場",
+     "display": "第1工場"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 43800,
+     "display": "43,800",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1204500,
+     "display": "1,204,500",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B3*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "5月!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "第2工場",
+     "display": "第2工場"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 29910,
+     "display": "29,910",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 822525,
+     "display": "822,525",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "5月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "研究棟",
+     "display": "研究棟"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 10240,
+     "display": "10,240",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 281600,
+     "display": "281,600",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "5月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 83950,
+     "display": "83,950",
+     "number_format": "#,##0",
+     "formula": "=SUM(B3:B5)",
+     "refs": [
+      "5月!B3:B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2308625,
+     "display": "2,308,625",
+     "number_format": "#,##0",
+     "formula": "=SUM(C3:C5)",
+     "refs": [
+      "5月!C3:C5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "6月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "6月 電力使用量",
+     "display": "6月 電力使用量"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "使用量（kWh）",
+     "display": "使用量（kWh）"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "電気料金",
+     "display": "電気料金"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "第1工場",
+     "display": "第1工場"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 47350,
+     "display": "47,350",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1302125,
+     "display": "1,302,125",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B3*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "6月!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "第2工場",
+     "display": "第2工場"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 31480,
+     "display": "31,480",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 865700,
+     "display": "865,700",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "6月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "研究棟",
+     "display": "研究棟"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 11960,
+     "display": "11,960",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 328900,
+     "display": "328,900",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "6月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 90790,
+     "display": "90,790",
+     "number_format": "#,##0",
+     "formula": "=SUM(B3:B5)",
+     "refs": [
+      "6月!B3:B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2496725,
+     "display": "2,496,725",
+     "number_format": "#,##0",
+     "formula": "=SUM(C3:C5)",
+     "refs": [
+      "6月!C3:C5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "7月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "7月 電力使用量",
+     "display": "7月 電力使用量"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "使用量（kWh）",
+     "display": "使用量（kWh）"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "電気料金",
+     "display": "電気料金"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "第1工場",
+     "display": "第1工場"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 52600,
+     "display": "52,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1446500,
+     "display": "1,446,500",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B3*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "7月!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "第2工場",
+     "display": "第2工場"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 34720,
+     "display": "34,720",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 954800,
+     "display": "954,800",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "7月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "研究棟",
+     "display": "研究棟"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 13850,
+     "display": "13,850",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 380875,
+     "display": "380,875",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "7月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 101170,
+     "display": "101,170",
+     "number_format": "#,##0",
+     "formula": "=SUM(B3:B5)",
+     "refs": [
+      "7月!B3:B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2782175,
+     "display": "2,782,175",
+     "number_format": "#,##0",
+     "formula": "=SUM(C3:C5)",
+     "refs": [
+      "7月!C3:C5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "8月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "8月 電力使用量",
+     "display": "8月 電力使用量"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "使用量（kWh）",
+     "display": "使用量（kWh）"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "電気料金",
+     "display": "電気料金"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "第1工場",
+     "display": "第1工場"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 54180,
+     "display": "54,180",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1489950,
+     "display": "1,489,950",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B3*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "8月!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "第2工場",
+     "display": "第2工場"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 35290,
+     "display": "35,290",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 970475,
+     "display": "970,475",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "8月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "研究棟",
+     "display": "研究棟"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 14420,
+     "display": "14,420",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 396550,
+     "display": "396,550",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*電力単価,0)",
+     "refs": [
+      "電力単価",
+      "8月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 103890,
+     "display": "103,890",
+     "number_format": "#,##0",
+     "formula": "=SUM(B3:B5)",
+     "refs": [
+      "8月!B3:B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2856975,
+     "display": "2,856,975",
+     "number_format": "#,##0",
+     "formula": "=SUM(C3:C5)",
+     "refs": [
+      "8月!C3:C5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "9月",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "9月 電力使用量",
+     "display": "9月 電力使用量"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "使用量（kWh）",
+     "display": "使用量（kWh）"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "電気料金",
+     "display": "電気料金"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "第1工場",
+     "display": "第1工場"
+    },
+    {
+     "addr": "B3",
+     "type": "number",
+     "value": 48930,
+     "display": "48,930",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C3",
+     "type": "number",
+     "value": 1418970,
+     "display": "1,418,970",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B3*電力単価,0)",
+     "refs": [
+      "9月!電力単価",
+      "9月!B3"
+     ]
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "第2工場",
+     "display": "第2工場"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 32160,
+     "display": "32,160",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 932640,
+     "display": "932,640",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B4*電力単価,0)",
+     "refs": [
+      "9月!電力単価",
+      "9月!B4"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "研究棟",
+     "display": "研究棟"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 12310,
+     "display": "12,310",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 356990,
+     "display": "356,990",
+     "number_format": "#,##0",
+     "formula": "=ROUND(B5*電力単価,0)",
+     "refs": [
+      "9月!電力単価",
+      "9月!B5"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 93400,
+     "display": "93,400",
+     "number_format": "#,##0",
+     "formula": "=SUM(B3:B5)",
+     "refs": [
+      "9月!B3:B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2708600,
+     "display": "2,708,600",
+     "number_format": "#,##0",
+     "formula": "=SUM(C3:C5)",
+     "refs": [
+      "9月!C3:C5"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "上期集計",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [
+    {
+     "range": "B12",
+     "list": [
+      "4月",
+      "5月",
+      "6月",
+      "7月",
+      "8月",
+      "9月"
+     ]
+    }
+   ],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "上期（4月〜9月）電力集計",
+     "display": "上期（4月〜9月）電力集計"
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "拠点",
+     "display": "拠点"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "使用量合計（kWh）",
+     "display": "使用量合計（kWh）"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "電気料金合計",
+     "display": "電気料金合計"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "第1工場",
+     "display": "第1工場"
+    },
+    {
+     "addr": "B4",
+     "type": "number",
+     "value": 288060,
+     "display": "288,060",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:9月'!B3)",
+     "refs": [
+      "4月:9月!B3"
+     ]
+    },
+    {
+     "addr": "C4",
+     "type": "number",
+     "value": 7995045,
+     "display": "7,995,045",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:9月'!C3)",
+     "refs": [
+      "4月:9月!C3"
+     ]
+    },
+    {
+     "addr": "A5",
+     "type": "text",
+     "value": "第2工場",
+     "display": "第2工場"
+    },
+    {
+     "addr": "B5",
+     "type": "number",
+     "value": 192210,
+     "display": "192,210",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:9月'!B4)",
+     "refs": [
+      "4月:9月!B4"
+     ]
+    },
+    {
+     "addr": "C5",
+     "type": "number",
+     "value": 5334015,
+     "display": "5,334,015",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:9月'!C4)",
+     "refs": [
+      "4月:9月!C4"
+     ]
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "研究棟",
+     "display": "研究棟"
+    },
+    {
+     "addr": "B6",
+     "type": "number",
+     "value": 72650,
+     "display": "72,650",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:9月'!B5)",
+     "refs": [
+      "4月:9月!B5"
+     ]
+    },
+    {
+     "addr": "C6",
+     "type": "number",
+     "value": 2016340,
+     "display": "2,016,340",
+     "number_format": "#,##0",
+     "formula": "=SUM('4月:9月'!C5)",
+     "refs": [
+      "4月:9月!C5"
+     ]
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "合計",
+     "display": "合計"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 552920,
+     "display": "552,920",
+     "number_format": "#,##0",
+     "formula": "=SUM(B4:B6)",
+     "refs": [
+      "上期集計!B4:B6"
+     ]
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 15345400,
+     "display": "15,345,400",
+     "number_format": "#,##0",
+     "formula": "=SUM(C4:C6)",
+     "refs": [
+      "上期集計!C4:C6"
+     ]
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "前年同期 電気料金",
+     "display": "前年同期 電気料金"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 13650000,
+     "display": "13,650,000",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "前年比",
+     "display": "前年比"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 1.1242051282051282,
+     "display": "112.4%",
+     "number_format": "0.0%",
+     "formula": "=C7/B9",
+     "refs": [
+      "上期集計!C7",
+      "上期集計!B9"
+     ]
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "月を選択",
+     "display": "月を選択"
+    },
+    {
+     "addr": "B12",
+     "type": "text",
+     "value": "7月",
+     "display": "7月"
+    },
+    {
+     "addr": "A13",
+     "type": "text",
+     "value": "選択月の使用量合計",
+     "display": "選択月の使用量合計"
+    },
+    {
+     "addr": "B13",
+     "type": "number",
+     "value": 101170,
+     "display": "101,170",
+     "number_format": "#,##0",
+     "formula": "=INDIRECT(\"'\"&B12&\"'!B6\")",
+     "refs": [
+      "上期集計!B12"
+     ],
+     "resolved_refs": [
+      "7月!B6"
+     ]
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "選択月の電気料金",
+     "display": "選択月の電気料金"
+    },
+    {
+     "addr": "B14",
+     "type": "number",
+     "value": 2782175,
+     "display": "2,782,175",
+     "number_format": "#,##0",
+     "formula": "=INDIRECT(\"'\"&B12&\"'!C6\")",
+     "refs": [
+      "上期集計!B12"
+     ],
+     "resolved_refs": [
+      "7月!C6"
+     ]
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "設定",
+   "range": "A1:B3",
+   "header_rows": 1,
+   "columns": [
+    "項目",
+    "単価（円/kWh）"
+   ],
+   "data_rows": 2,
+   "title": "単価",
+   "route": "Rules",
+   "note": ""
+  },
+  {
+   "id": "T1",
+   "sheet": "4月",
+   "range": "A2:C5",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "使用量（kWh）",
+    "電気料金"
+   ],
+   "data_rows": 3,
+   "title": "4月",
+   "route": "DB",
+   "note": "dòng 6 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "5月",
+   "range": "A2:C5",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "使用量（kWh）",
+    "電気料金"
+   ],
+   "data_rows": 3,
+   "title": "5月",
+   "route": "DB",
+   "note": "dòng 6 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "6月",
+   "range": "A2:C5",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "使用量（kWh）",
+    "電気料金"
+   ],
+   "data_rows": 3,
+   "title": "6月",
+   "route": "DB",
+   "note": "dòng 6 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "7月",
+   "range": "A2:C5",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "使用量（kWh）",
+    "電気料金"
+   ],
+   "data_rows": 3,
+   "title": "7月",
+   "route": "DB",
+   "note": "dòng 6 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "8月",
+   "range": "A2:C5",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "使用量（kWh）",
+    "電気料金"
+   ],
+   "data_rows": 3,
+   "title": "8月",
+   "route": "DB",
+   "note": "dòng 6 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "9月",
+   "range": "A2:C5",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "使用量（kWh）",
+    "電気料金"
+   ],
+   "data_rows": 3,
+   "title": "9月",
+   "route": "DB",
+   "note": "dòng 6 là tổng"
+  },
+  {
+   "id": "T1",
+   "sheet": "上期集計",
+   "range": "A3:C6",
+   "header_rows": 1,
+   "columns": [
+    "拠点",
+    "使用量合計（kWh）",
+    "電気料金合計"
+   ],
+   "data_rows": 3,
+   "title": "上期集計",
+   "route": "DB",
+   "note": "dòng 7 là tổng; B4:C6 là 3-D SUM"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "上期集計",
+   "range": "A9:B14",
+   "kind": "kpi",
+   "route": "Rules",
+   "note": "前年比 và ô chọn tháng (INDIRECT)"
+  }
+ ],
+ "relations": [
+  {
+   "target": "4月!C3",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B3*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "4月!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!C4",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B4*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "4月!B4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!C5",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B5*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "4月!B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!B6",
+   "meaning": "4月 使用量合計",
+   "formula": "=SUM(B3:B5)",
+   "sources": [
+    "4月!B3:B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "4月!C6",
+   "meaning": "4月 電気料金合計",
+   "formula": "=SUM(C3:C5)",
+   "sources": [
+    "4月!C3:C5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "5月!C3",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B3*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "5月!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!C4",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B4*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "5月!B4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!C5",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B5*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "5月!B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!B6",
+   "meaning": "5月 使用量合計",
+   "formula": "=SUM(B3:B5)",
+   "sources": [
+    "5月!B3:B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "5月!C6",
+   "meaning": "5月 電気料金合計",
+   "formula": "=SUM(C3:C5)",
+   "sources": [
+    "5月!C3:C5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "6月!C3",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B3*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "6月!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!C4",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B4*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "6月!B4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!C5",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B5*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "6月!B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!B6",
+   "meaning": "6月 使用量合計",
+   "formula": "=SUM(B3:B5)",
+   "sources": [
+    "6月!B3:B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "6月!C6",
+   "meaning": "6月 電気料金合計",
+   "formula": "=SUM(C3:C5)",
+   "sources": [
+    "6月!C3:C5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "7月!C3",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B3*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "7月!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "7月!C4",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B4*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "7月!B4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "7月!C5",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B5*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "7月!B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "7月!B6",
+   "meaning": "7月 使用量合計",
+   "formula": "=SUM(B3:B5)",
+   "sources": [
+    "7月!B3:B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "7月!C6",
+   "meaning": "7月 電気料金合計",
+   "formula": "=SUM(C3:C5)",
+   "sources": [
+    "7月!C3:C5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "8月!C3",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B3*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "8月!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "8月!C4",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B4*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "8月!B4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "8月!C5",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp workbook → 設定!B2)",
+   "formula": "=ROUND(B5*電力単価,0)",
+   "sources": [
+    "電力単価",
+    "8月!B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "8月!B6",
+   "meaning": "8月 使用量合計",
+   "formula": "=SUM(B3:B5)",
+   "sources": [
+    "8月!B3:B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "8月!C6",
+   "meaning": "8月 電気料金合計",
+   "formula": "=SUM(C3:C5)",
+   "sources": [
+    "8月!C3:C5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "9月!C3",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp sheet 9月 → 設定!B3)",
+   "formula": "=ROUND(B3*電力単価,0)",
+   "sources": [
+    "9月!電力単価",
+    "9月!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "9月!C4",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp sheet 9月 → 設定!B3)",
+   "formula": "=ROUND(B4*電力単価,0)",
+   "sources": [
+    "9月!電力単価",
+    "9月!B4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "9月!C5",
+   "meaning": "電気料金 = 使用量 × 電力単価 (tên cấp sheet 9月 → 設定!B3)",
+   "formula": "=ROUND(B5*電力単価,0)",
+   "sources": [
+    "9月!電力単価",
+    "9月!B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "9月!B6",
+   "meaning": "9月 使用量合計",
+   "formula": "=SUM(B3:B5)",
+   "sources": [
+    "9月!B3:B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "9月!C6",
+   "meaning": "9月 電気料金合計",
+   "formula": "=SUM(C3:C5)",
+   "sources": [
+    "9月!C3:C5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "上期集計!B4",
+   "meaning": "第1工場 使用量: 3-D cộng ô B3 của 6 sheet 4月〜9月",
+   "formula": "=SUM('4月:9月'!B3)",
+   "sources": [
+    "4月:9月!B3"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "上期集計!C4",
+   "meaning": "第1工場 電気料金: 3-D cộng ô C3 của 6 sheet 4月〜9月",
+   "formula": "=SUM('4月:9月'!C3)",
+   "sources": [
+    "4月:9月!C3"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "上期集計!B5",
+   "meaning": "第2工場 使用量: 3-D cộng ô B4 của 6 sheet 4月〜9月",
+   "formula": "=SUM('4月:9月'!B4)",
+   "sources": [
+    "4月:9月!B4"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "上期集計!C5",
+   "meaning": "第2工場 電気料金: 3-D cộng ô C4 của 6 sheet 4月〜9月",
+   "formula": "=SUM('4月:9月'!C4)",
+   "sources": [
+    "4月:9月!C4"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "上期集計!B6",
+   "meaning": "研究棟 使用量: 3-D cộng ô B5 của 6 sheet 4月〜9月",
+   "formula": "=SUM('4月:9月'!B5)",
+   "sources": [
+    "4月:9月!B5"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "上期集計!C6",
+   "meaning": "研究棟 電気料金: 3-D cộng ô C5 của 6 sheet 4月〜9月",
+   "formula": "=SUM('4月:9月'!C5)",
+   "sources": [
+    "4月:9月!C5"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "上期集計!B7",
+   "meaning": "上期 使用量合計",
+   "formula": "=SUM(B4:B6)",
+   "sources": [
+    "上期集計!B4:B6"
+   ],
+   "dependency_depth": 2
+  },
+  {
+   "target": "上期集計!C7",
+   "meaning": "上期 電気料金合計",
+   "formula": "=SUM(C4:C6)",
+   "sources": [
+    "上期集計!C4:C6"
+   ],
+   "dependency_depth": 3
+  },
+  {
+   "target": "上期集計!B10",
+   "meaning": "前年比 = 上期電気料金合計 / 前年同期",
+   "formula": "=C7/B9",
+   "sources": [
+    "上期集計!C7",
+    "上期集計!B9"
+   ],
+   "dependency_depth": 4
+  },
+  {
+   "target": "上期集計!B13",
+   "meaning": "INDIRECT: tên sheet lấy từ B12 (「7月」) → '7月'!B6",
+   "formula": "=INDIRECT(\"'\"&B12&\"'!B6\")",
+   "sources": [
+    "上期集計!B12",
+    "7月!B6"
+   ],
+   "dependency_depth": 2,
+   "resolved_at_run_time": [
+    "7月!B6"
+   ]
+  },
+  {
+   "target": "上期集計!B14",
+   "meaning": "INDIRECT: '7月'!C6",
+   "formula": "=INDIRECT(\"'\"&B12&\"'!C6\")",
+   "sources": [
+    "上期集計!B12",
+    "7月!C6"
+   ],
+   "dependency_depth": 3,
+   "resolved_at_run_time": [
+    "7月!C6"
+   ]
+  }
+ ],
+ "table_relations": []
+}

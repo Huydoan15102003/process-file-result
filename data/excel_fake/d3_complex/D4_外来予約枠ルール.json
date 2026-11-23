@@ -1,0 +1,679 @@
+{
+ "file": "D4_外来予約枠ルール.xlsx",
+ "group": "Mixed",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "外来予約枠 管理表と運用ルール",
+ "description": "Bảng khung đặt lịch khám ngoại trú: header 3 cấp (曜日 → 午前/午後 → 枠/予約), 診療科 và 備考 gộp dọc 3 dòng; định dạng có điều kiện mang nghĩa (nền hồng = đã kín chỗ, ngừng nhận; nền xám = nghỉ khám khi 枠 = 0) với chú giải bằng chữ; 1 threaded comment có trả lời (H9) cạnh 1 ghi chú kiểu cũ (A10); sheet 「運用ルール」 là quy tắc bằng chữ.",
+ "route": "DB (khung, số đặt) + Rules (quy tắc)",
+ "features": [
+  "header 3 cấp",
+  "định dạng có điều kiện đổi nghĩa",
+  "threaded comment (có trả lời)",
+  "legacy note",
+  "chú giải nghĩa định dạng bằng chữ",
+  "ô gộp dọc trong header"
+ ],
+ "tool_notes": [
+  "Threaded comment H9: openpyxl chỉ thấy legacy note với đoạn mở đầu tiếng Anh '[Threaded comment] Your version of Excel…' và author 'tc={GUID}'; tên người viết / trả lời chỉ có trong xl/threadedComments và xl/persons. pandas / calamine không đọc comment. openpyxl save xoá threaded comment (đã thử).",
+  "Định dạng có điều kiện (満枠 / 休診): openpyxl trả 2 quy tắc ('AND(B7>0,C7>=B7)' và công thức INDEX/MOD), không trả ô nào thoả; nghĩa chỉ có khi tự đánh giá quy tắc. Chú giải A2 là chữ.",
+  "Header 3 cấp dòng 4–6: '月曜' chỉ ở B4, '午前' chỉ ở B5; pandas / calamine trống ở các ô còn lại của vùng gộp → fill ngang 2 cấp.",
+  "Legacy note A10 đọc được bằng openpyxl (author 担当者)."
+ ],
+ "plan_days": [
+  "D3"
+ ],
+ "named_ranges": [],
+ "format_meanings": [],
+ "sheets": [
+  {
+   "name": "予約枠",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:J1",
+    "A2:J2",
+    "A4:A6",
+    "J4:J6",
+    "B4:E4",
+    "F4:I4",
+    "B5:C5",
+    "D5:E5",
+    "F5:G5",
+    "H5:I5"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [
+    {
+     "addr": "A10",
+     "text": "予防接種の枠（各回4件）を含む。"
+    }
+   ],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "外来予約枠 管理表（11月第3週）",
+     "display": "外来予約枠 管理表（11月第3週）",
+     "merged": "A1:J1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "凡例: 予約欄が桃色 = 満枠（新規予約の受付停止）／ 灰色 = 休診（枠 0）",
+     "display": "凡例: 予約欄が桃色 = 満枠（新規予約の受付停止）／ 灰色 = 休診（枠 0）",
+     "merged": "A2:J2"
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "診療科",
+     "display": "診療科",
+     "merged": "A4:A6"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "月曜",
+     "display": "月曜",
+     "merged": "B4:E4"
+    },
+    {
+     "addr": "F4",
+     "type": "text",
+     "value": "火曜",
+     "display": "火曜",
+     "merged": "F4:I4"
+    },
+    {
+     "addr": "J4",
+     "type": "text",
+     "value": "備考",
+     "display": "備考",
+     "merged": "J4:J6"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "午前",
+     "display": "午前",
+     "merged": "B5:C5"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "午後",
+     "display": "午後",
+     "merged": "D5:E5"
+    },
+    {
+     "addr": "F5",
+     "type": "text",
+     "value": "午前",
+     "display": "午前",
+     "merged": "F5:G5"
+    },
+    {
+     "addr": "H5",
+     "type": "text",
+     "value": "午後",
+     "display": "午後",
+     "merged": "H5:I5"
+    },
+    {
+     "addr": "B6",
+     "type": "text",
+     "value": "枠",
+     "display": "枠"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "予約",
+     "display": "予約"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "枠",
+     "display": "枠"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "予約",
+     "display": "予約"
+    },
+    {
+     "addr": "F6",
+     "type": "text",
+     "value": "枠",
+     "display": "枠"
+    },
+    {
+     "addr": "G6",
+     "type": "text",
+     "value": "予約",
+     "display": "予約"
+    },
+    {
+     "addr": "H6",
+     "type": "text",
+     "value": "枠",
+     "display": "枠"
+    },
+    {
+     "addr": "I6",
+     "type": "text",
+     "value": "予約",
+     "display": "予約"
+    },
+    {
+     "addr": "A7",
+     "type": "text",
+     "value": "内科",
+     "display": "内科"
+    },
+    {
+     "addr": "B7",
+     "type": "number",
+     "value": 30,
+     "display": "30"
+    },
+    {
+     "addr": "C7",
+     "type": "number",
+     "value": 30,
+     "display": "30"
+    },
+    {
+     "addr": "D7",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "E7",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "F7",
+     "type": "number",
+     "value": 30,
+     "display": "30"
+    },
+    {
+     "addr": "G7",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "H7",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "I7",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "外科",
+     "display": "外科"
+    },
+    {
+     "addr": "B8",
+     "type": "number",
+     "value": 15,
+     "display": "15"
+    },
+    {
+     "addr": "C8",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "D8",
+     "type": "number",
+     "value": 0,
+     "display": "0"
+    },
+    {
+     "addr": "E8",
+     "type": "number",
+     "value": 0,
+     "display": "0"
+    },
+    {
+     "addr": "F8",
+     "type": "number",
+     "value": 15,
+     "display": "15"
+    },
+    {
+     "addr": "G8",
+     "type": "number",
+     "value": 15,
+     "display": "15"
+    },
+    {
+     "addr": "H8",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "I8",
+     "type": "number",
+     "value": 6,
+     "display": "6"
+    },
+    {
+     "addr": "J8",
+     "type": "text",
+     "value": "月曜午後は手術日",
+     "display": "月曜午後は手術日"
+    },
+    {
+     "addr": "A9",
+     "type": "text",
+     "value": "整形外科",
+     "display": "整形外科"
+    },
+    {
+     "addr": "B9",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "C9",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "D9",
+     "type": "number",
+     "value": 15,
+     "display": "15"
+    },
+    {
+     "addr": "E9",
+     "type": "number",
+     "value": 11,
+     "display": "11"
+    },
+    {
+     "addr": "F9",
+     "type": "number",
+     "value": 20,
+     "display": "20"
+    },
+    {
+     "addr": "G9",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "H9",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "I9",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "小児科",
+     "display": "小児科"
+    },
+    {
+     "addr": "B10",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "C10",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "D10",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "E10",
+     "type": "number",
+     "value": 8,
+     "display": "8"
+    },
+    {
+     "addr": "F10",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "G10",
+     "type": "number",
+     "value": 10,
+     "display": "10"
+    },
+    {
+     "addr": "H10",
+     "type": "number",
+     "value": 0,
+     "display": "0"
+    },
+    {
+     "addr": "I10",
+     "type": "number",
+     "value": 0,
+     "display": "0"
+    },
+    {
+     "addr": "A11",
+     "type": "text",
+     "value": "皮膚科",
+     "display": "皮膚科"
+    },
+    {
+     "addr": "B11",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "C11",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "D11",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "E11",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "F11",
+     "type": "number",
+     "value": 0,
+     "display": "0"
+    },
+    {
+     "addr": "G11",
+     "type": "number",
+     "value": 0,
+     "display": "0"
+    },
+    {
+     "addr": "H11",
+     "type": "number",
+     "value": 12,
+     "display": "12"
+    },
+    {
+     "addr": "I11",
+     "type": "number",
+     "value": 9,
+     "display": "9"
+    },
+    {
+     "addr": "J11",
+     "type": "text",
+     "value": "火曜午前は休診",
+     "display": "火曜午前は休診"
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [
+    {
+     "range": "C7:C11 E7:E11 G7:G11 I7:I11",
+     "rule": {
+      "type": "formula",
+      "criteria": "=AND(B7>0,C7>=B7)",
+      "multi_range": "C7:C11 E7:E11 G7:G11 I7:I11"
+     },
+     "style": {
+      "fill": "#FFC7CE"
+     },
+     "meaning": "満枠（予約 ≥ 枠）→ 新規予約の受付停止",
+     "cells_matching": [
+      "C7",
+      "I7",
+      "G8",
+      "C9",
+      "I9",
+      "C10",
+      "E11"
+     ]
+    },
+    {
+     "range": "B7:I11",
+     "rule": {
+      "type": "formula",
+      "criteria": "=INDEX($B7:$I7,1,(COLUMN(B7)-COLUMN($B7))-MOD(COLUMN(B7)-COLUMN($B7),2)+1)=0"
+     },
+     "style": {
+      "fill": "#D9D9D9"
+     },
+     "meaning": "休診（その時間帯の枠が 0）",
+     "cells_matching": [
+      "D8",
+      "E8",
+      "F11",
+      "G11",
+      "H10",
+      "I10"
+     ]
+    }
+   ],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": [
+    {
+     "addr": "H9",
+     "id": "{D3A45C8D-62A4-5FE9-A24F-73E4C01D3BBE}",
+     "legacy_note_text": "[Threaded comment]\n\nYour version of Excel allows you to read this threaded comment; however, any edits to it will get removed if the file is opened in a newer version of Excel. Learn more: https://go.microsoft.com/fwlink/?linkid=870924\n\nComment:\n    12月から火曜午後の枠を15に増やす予定です。\nReply:\n    承知しました。予約システムの設定変更は12/1に行います。",
+     "thread": [
+      {
+       "author": "整形外科 中村",
+       "time": "2025-11-10T09:12:00.00",
+       "text": "12月から火曜午後の枠を15に増やす予定です。",
+       "reply": false
+      },
+      {
+       "author": "医事課 佐々木",
+       "time": "2025-11-10T13:40:00.00",
+       "text": "承知しました。予約システムの設定変更は12/1に行います。",
+       "reply": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "運用ルール",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "ルール",
+     "display": "ルール"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "text",
+     "value": "予約数が枠に達した時間帯は、新規予約を受け付けない（当日の急患は別枠で対応）。",
+     "display": "予約数が枠に達した時間帯は、新規予約を受け付けない（当日の急患は別枠で対応）。"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "枠が 0 の時間帯は休診とし、予約システムでも選択できないようにする。",
+     "display": "枠が 0 の時間帯は休診とし、予約システムでも選択できないようにする。"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "text",
+     "value": "枠の変更は前月20日までに医事課へ申請する。",
+     "display": "枠の変更は前月20日までに医事課へ申請する。"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "text",
+     "value": "小児科の枠には予防接種の枠を含む。",
+     "display": "小児科の枠には予防接種の枠を含む。"
+    }
+   ],
+   "charts": [],
+   "pivots": [],
+   "outline_rows": [],
+   "outline_cols": [],
+   "page_setup": {
+    "print_title_rows": null,
+    "header": null,
+    "footer": null,
+    "row_breaks_after": []
+   },
+   "panes": null,
+   "conditional_formats": [],
+   "cell_images": [],
+   "shapes": [],
+   "shape_groups": [],
+   "threaded_comments": []
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "予約枠",
+   "range": "A4:J11",
+   "header_rows": 3,
+   "columns": [
+    "診療科",
+    "月曜/午前/枠",
+    "月曜/午前/予約",
+    "月曜/午後/枠",
+    "月曜/午後/予約",
+    "火曜/午前/枠",
+    "火曜/午前/予約",
+    "火曜/午後/枠",
+    "火曜/午後/予約",
+    "備考"
+   ],
+   "data_rows": 5,
+   "title": "外来予約枠",
+   "route": "DB",
+   "note": "header 3 cấp; nền hồng / xám đến từ định dạng có điều kiện (không lưu trong ô); H9 có threaded comment (kế hoạch tăng khung), A10 có note"
+  },
+  {
+   "id": "T1",
+   "sheet": "運用ルール",
+   "range": "A1:B5",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "ルール"
+   ],
+   "data_rows": 4,
+   "title": "運用ルール",
+   "route": "Rules",
+   "note": ""
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "予約枠",
+   "range": "A2:J2",
+   "kind": "legend_text",
+   "route": "Rules",
+   "note": "chú giải cho định dạng có điều kiện"
+  }
+ ],
+ "relations": []
+}

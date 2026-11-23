@@ -1,0 +1,4987 @@
+{
+ "file": "B1_太陽光発電量ログ.xlsx",
+ "group": "Structured",
+ "level": 1,
+ "level_rule": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+ "title": "太陽光発電所 日次発電量ログ",
+ "description": "Nhật ký phát điện hằng ngày của 50 nhà máy điện mặt trời (giả) × 1000 ngày: 1 sheet, bảng từ A1, 50,000 dòng × 12 cột, kiểu đơn giản. Dùng đo tốc độ / bộ nhớ của bộ đọc. File đáp án chỉ ghi ô mẫu + số dòng + tổng từng cột + checksum.",
+ "route": "DB",
+ "features": [
+  "50,000 dòng × 12 cột",
+  "1 bảng từ A1",
+  "ngày yyyy/mm/dd",
+  "số 0.0 / 0.00 / %",
+  "đáp án dạng mẫu + checksum"
+ ],
+ "tool_notes": [
+  "50.000 dòng × 12 cột, file 2,9 MB. Đo 1 lần trên máy dev (chỉ để so thứ tự, RSS tối đa của tiến trình): python-calamine to_python 0,32 s / ~69 MB; pandas engine=calamine 0,69 s / ~161 MB; openpyxl read_only=True + iter_rows 1,8 s / ~72 MB; openpyxl thường (data_only False hay True) 2,4–2,5 s / ~277 MB; pandas engine=openpyxl 3,4 s / ~123 MB.",
+  "Mọi công cụ đọc đủ 50.000 dòng dữ liệu, không cắt bớt.",
+  "python-calamine trả mọi số dạng float (No 1.0, 単価 32.0, 売電額 17129.0) và ngày dạng date; openpyxl trả int / float và datetime; pandas int64 / float64 và datetime64.",
+  "Tổng 発電量 cộng float trong pandas ra 170183181.2, khớp column_sums ở lần chạy này; khi chấm nên cộng bằng Decimal từ giá trị ô."
+ ],
+ "plan_days": [
+  "D2"
+ ],
+ "named_ranges": [],
+ "sheets": [
+  {
+   "name": "発電ログ",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "No",
+     "display": "No"
+    },
+    {
+     "addr": "B1",
+     "type": "text",
+     "value": "計測日",
+     "display": "計測日"
+    },
+    {
+     "addr": "C1",
+     "type": "text",
+     "value": "発電所コード",
+     "display": "発電所コード"
+    },
+    {
+     "addr": "D1",
+     "type": "text",
+     "value": "発電所名",
+     "display": "発電所名"
+    },
+    {
+     "addr": "E1",
+     "type": "text",
+     "value": "都道府県",
+     "display": "都道府県"
+    },
+    {
+     "addr": "F1",
+     "type": "text",
+     "value": "容量(kW)",
+     "display": "容量(kW)"
+    },
+    {
+     "addr": "G1",
+     "type": "text",
+     "value": "発電量(kWh)",
+     "display": "発電量(kWh)"
+    },
+    {
+     "addr": "H1",
+     "type": "text",
+     "value": "日射量(kWh/㎡)",
+     "display": "日射量(kWh/㎡)"
+    },
+    {
+     "addr": "I1",
+     "type": "text",
+     "value": "売電単価(円/kWh)",
+     "display": "売電単価(円/kWh)"
+    },
+    {
+     "addr": "J1",
+     "type": "text",
+     "value": "売電額(円)",
+     "display": "売電額(円)"
+    },
+    {
+     "addr": "K1",
+     "type": "text",
+     "value": "稼働率",
+     "display": "稼働率"
+    },
+    {
+     "addr": "L1",
+     "type": "text",
+     "value": "状態",
+     "display": "状態"
+    },
+    {
+     "addr": "A2",
+     "type": "number",
+     "value": 1,
+     "display": "1"
+    },
+    {
+     "addr": "B2",
+     "type": "date",
+     "value": "2023-01-01",
+     "display": "2023/01/01",
+     "serial": 44927,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C2",
+     "type": "text",
+     "value": "PV-001",
+     "display": "PV-001"
+    },
+    {
+     "addr": "D2",
+     "type": "text",
+     "value": "みどり第1発電所",
+     "display": "みどり第1発電所"
+    },
+    {
+     "addr": "E2",
+     "type": "text",
+     "value": "北海道",
+     "display": "北海道"
+    },
+    {
+     "addr": "F2",
+     "type": "number",
+     "value": 1809.6,
+     "display": "1809.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G2",
+     "type": "number",
+     "value": 535.3,
+     "display": "535.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H2",
+     "type": "number",
+     "value": 0.34,
+     "display": "0.34",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I2",
+     "type": "number",
+     "value": 32,
+     "display": "32"
+    },
+    {
+     "addr": "J2",
+     "type": "number",
+     "value": 17129,
+     "display": "17,129",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K2",
+     "type": "number",
+     "value": 0.955,
+     "display": "95.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L2",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A3",
+     "type": "number",
+     "value": 2,
+     "display": "2"
+    },
+    {
+     "addr": "B3",
+     "type": "date",
+     "value": "2023-01-01",
+     "display": "2023/01/01",
+     "serial": 44927,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C3",
+     "type": "text",
+     "value": "PV-002",
+     "display": "PV-002"
+    },
+    {
+     "addr": "D3",
+     "type": "text",
+     "value": "あおば第1発電所",
+     "display": "あおば第1発電所"
+    },
+    {
+     "addr": "E3",
+     "type": "text",
+     "value": "熊本県",
+     "display": "熊本県"
+    },
+    {
+     "addr": "F3",
+     "type": "number",
+     "value": 1403.7,
+     "display": "1403.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G3",
+     "type": "number",
+     "value": 1287.2,
+     "display": "1287.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H3",
+     "type": "number",
+     "value": 1.31,
+     "display": "1.31",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I3",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J3",
+     "type": "number",
+     "value": 20595,
+     "display": "20,595",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K3",
+     "type": "number",
+     "value": 0.973,
+     "display": "97.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L3",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A4",
+     "type": "number",
+     "value": 3,
+     "display": "3"
+    },
+    {
+     "addr": "B4",
+     "type": "date",
+     "value": "2023-01-01",
+     "display": "2023/01/01",
+     "serial": 44927,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C4",
+     "type": "text",
+     "value": "PV-003",
+     "display": "PV-003"
+    },
+    {
+     "addr": "D4",
+     "type": "text",
+     "value": "ひかり第1発電所",
+     "display": "ひかり第1発電所"
+    },
+    {
+     "addr": "E4",
+     "type": "text",
+     "value": "岐阜県",
+     "display": "岐阜県"
+    },
+    {
+     "addr": "F4",
+     "type": "number",
+     "value": 847.6,
+     "display": "847.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G4",
+     "type": "number",
+     "value": 4052.2,
+     "display": "4052.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H4",
+     "type": "number",
+     "value": 5.76,
+     "display": "5.76",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I4",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J4",
+     "type": "number",
+     "value": 64835,
+     "display": "64,835",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K4",
+     "type": "number",
+     "value": 0.955,
+     "display": "95.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L4",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A5",
+     "type": "number",
+     "value": 4,
+     "display": "4"
+    },
+    {
+     "addr": "B5",
+     "type": "date",
+     "value": "2023-01-01",
+     "display": "2023/01/01",
+     "serial": 44927,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C5",
+     "type": "text",
+     "value": "PV-004",
+     "display": "PV-004"
+    },
+    {
+     "addr": "D5",
+     "type": "text",
+     "value": "そよかぜ第1発電所",
+     "display": "そよかぜ第1発電所"
+    },
+    {
+     "addr": "E5",
+     "type": "text",
+     "value": "岩手県",
+     "display": "岩手県"
+    },
+    {
+     "addr": "F5",
+     "type": "number",
+     "value": 1443.2,
+     "display": "1443.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G5",
+     "type": "number",
+     "value": 3313.6,
+     "display": "3313.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H5",
+     "type": "number",
+     "value": 2.8,
+     "display": "2.80",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I5",
+     "type": "number",
+     "value": 36,
+     "display": "36"
+    },
+    {
+     "addr": "J5",
+     "type": "number",
+     "value": 119289,
+     "display": "119,289",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K5",
+     "type": "number",
+     "value": 0.992,
+     "display": "99.2%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L5",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A6",
+     "type": "number",
+     "value": 5,
+     "display": "5"
+    },
+    {
+     "addr": "B6",
+     "type": "date",
+     "value": "2023-01-01",
+     "display": "2023/01/01",
+     "serial": 44927,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C6",
+     "type": "text",
+     "value": "PV-005",
+     "display": "PV-005"
+    },
+    {
+     "addr": "D6",
+     "type": "text",
+     "value": "はなの第1発電所",
+     "display": "はなの第1発電所"
+    },
+    {
+     "addr": "E6",
+     "type": "text",
+     "value": "宮崎県",
+     "display": "宮崎県"
+    },
+    {
+     "addr": "F6",
+     "type": "number",
+     "value": 1784.9,
+     "display": "1784.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G6",
+     "type": "number",
+     "value": 6582.7,
+     "display": "6582.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H6",
+     "type": "number",
+     "value": 4.61,
+     "display": "4.61",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I6",
+     "type": "number",
+     "value": 36,
+     "display": "36"
+    },
+    {
+     "addr": "J6",
+     "type": "number",
+     "value": 236977,
+     "display": "236,977",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K6",
+     "type": "number",
+     "value": 0.995,
+     "display": "99.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L6",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A998",
+     "type": "number",
+     "value": 997,
+     "display": "997"
+    },
+    {
+     "addr": "B998",
+     "type": "date",
+     "value": "2023-01-20",
+     "display": "2023/01/20",
+     "serial": 44946,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C998",
+     "type": "text",
+     "value": "PV-047",
+     "display": "PV-047"
+    },
+    {
+     "addr": "D998",
+     "type": "text",
+     "value": "ほしぞら第5発電所",
+     "display": "ほしぞら第5発電所"
+    },
+    {
+     "addr": "E998",
+     "type": "text",
+     "value": "茨城県",
+     "display": "茨城県"
+    },
+    {
+     "addr": "F998",
+     "type": "number",
+     "value": 1523.8,
+     "display": "1523.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G998",
+     "type": "number",
+     "value": 5107.2,
+     "display": "5107.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H998",
+     "type": "number",
+     "value": 4.41,
+     "display": "4.41",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I998",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J998",
+     "type": "number",
+     "value": 107251,
+     "display": "107,251",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K998",
+     "type": "number",
+     "value": 0.982,
+     "display": "98.2%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L998",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A1995",
+     "type": "number",
+     "value": 1994,
+     "display": "1994"
+    },
+    {
+     "addr": "B1995",
+     "type": "date",
+     "value": "2023-02-09",
+     "display": "2023/02/09",
+     "serial": 44966,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C1995",
+     "type": "text",
+     "value": "PV-044",
+     "display": "PV-044"
+    },
+    {
+     "addr": "D1995",
+     "type": "text",
+     "value": "そよかぜ第5発電所",
+     "display": "そよかぜ第5発電所"
+    },
+    {
+     "addr": "E1995",
+     "type": "text",
+     "value": "岩手県",
+     "display": "岩手県"
+    },
+    {
+     "addr": "F1995",
+     "type": "number",
+     "value": 424.4,
+     "display": "424.4",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G1995",
+     "type": "number",
+     "value": 2166.6,
+     "display": "2166.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H1995",
+     "type": "number",
+     "value": 6.63,
+     "display": "6.63",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I1995",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J1995",
+     "type": "number",
+     "value": 45498,
+     "display": "45,498",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K1995",
+     "type": "number",
+     "value": 0.953,
+     "display": "95.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L1995",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A2992",
+     "type": "number",
+     "value": 2991,
+     "display": "2991"
+    },
+    {
+     "addr": "B2992",
+     "type": "date",
+     "value": "2023-03-01",
+     "display": "2023/03/01",
+     "serial": 44986,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C2992",
+     "type": "text",
+     "value": "PV-041",
+     "display": "PV-041"
+    },
+    {
+     "addr": "D2992",
+     "type": "text",
+     "value": "みどり第5発電所",
+     "display": "みどり第5発電所"
+    },
+    {
+     "addr": "E2992",
+     "type": "text",
+     "value": "北海道",
+     "display": "北海道"
+    },
+    {
+     "addr": "F2992",
+     "type": "number",
+     "value": 896,
+     "display": "896.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G2992",
+     "type": "number",
+     "value": 863.4,
+     "display": "863.4",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H2992",
+     "type": "number",
+     "value": 1.32,
+     "display": "1.32",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I2992",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J2992",
+     "type": "number",
+     "value": 15541,
+     "display": "15,541",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K2992",
+     "type": "number",
+     "value": 0.992,
+     "display": "99.2%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L2992",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A3989",
+     "type": "number",
+     "value": 3988,
+     "display": "3988"
+    },
+    {
+     "addr": "B3989",
+     "type": "date",
+     "value": "2023-03-21",
+     "display": "2023/03/21",
+     "serial": 45006,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C3989",
+     "type": "text",
+     "value": "PV-038",
+     "display": "PV-038"
+    },
+    {
+     "addr": "D3989",
+     "type": "text",
+     "value": "こはる第4発電所",
+     "display": "こはる第4発電所"
+    },
+    {
+     "addr": "E3989",
+     "type": "text",
+     "value": "鹿児島県",
+     "display": "鹿児島県"
+    },
+    {
+     "addr": "F3989",
+     "type": "number",
+     "value": 767.9,
+     "display": "767.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G3989",
+     "type": "number",
+     "value": 3764.2,
+     "display": "3764.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H3989",
+     "type": "number",
+     "value": 6.45,
+     "display": "6.45",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I3989",
+     "type": "number",
+     "value": 24,
+     "display": "24"
+    },
+    {
+     "addr": "J3989",
+     "type": "number",
+     "value": 90340,
+     "display": "90,340",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K3989",
+     "type": "number",
+     "value": 0.963,
+     "display": "96.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L3989",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A4986",
+     "type": "number",
+     "value": 4985,
+     "display": "4985"
+    },
+    {
+     "addr": "B4986",
+     "type": "date",
+     "value": "2023-04-10",
+     "display": "2023/04/10",
+     "serial": 45026,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C4986",
+     "type": "text",
+     "value": "PV-035",
+     "display": "PV-035"
+    },
+    {
+     "addr": "D4986",
+     "type": "text",
+     "value": "はなの第4発電所",
+     "display": "はなの第4発電所"
+    },
+    {
+     "addr": "E4986",
+     "type": "text",
+     "value": "宮崎県",
+     "display": "宮崎県"
+    },
+    {
+     "addr": "F4986",
+     "type": "number",
+     "value": 795.2,
+     "display": "795.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G4986",
+     "type": "number",
+     "value": 1145,
+     "display": "1145.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H4986",
+     "type": "number",
+     "value": 1.87,
+     "display": "1.87",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I4986",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "J4986",
+     "type": "number",
+     "value": 16030,
+     "display": "16,030",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K4986",
+     "type": "number",
+     "value": 0.968,
+     "display": "96.8%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L4986",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A5983",
+     "type": "number",
+     "value": 5982,
+     "display": "5982"
+    },
+    {
+     "addr": "B5983",
+     "type": "date",
+     "value": "2023-04-30",
+     "display": "2023/04/30",
+     "serial": 45046,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C5983",
+     "type": "text",
+     "value": "PV-032",
+     "display": "PV-032"
+    },
+    {
+     "addr": "D5983",
+     "type": "text",
+     "value": "あおば第4発電所",
+     "display": "あおば第4発電所"
+    },
+    {
+     "addr": "E5983",
+     "type": "text",
+     "value": "熊本県",
+     "display": "熊本県"
+    },
+    {
+     "addr": "F5983",
+     "type": "number",
+     "value": 1919.7,
+     "display": "1919.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G5983",
+     "type": "number",
+     "value": 2644.6,
+     "display": "2644.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H5983",
+     "type": "number",
+     "value": 1.64,
+     "display": "1.64",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I5983",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J5983",
+     "type": "number",
+     "value": 47602,
+     "display": "47,602",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K5983",
+     "type": "number",
+     "value": 0.97,
+     "display": "97.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L5983",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A6980",
+     "type": "number",
+     "value": 6979,
+     "display": "6979"
+    },
+    {
+     "addr": "B6980",
+     "type": "date",
+     "value": "2023-05-20",
+     "display": "2023/05/20",
+     "serial": 45066,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C6980",
+     "type": "text",
+     "value": "PV-029",
+     "display": "PV-029"
+    },
+    {
+     "addr": "D6980",
+     "type": "text",
+     "value": "いずみ第3発電所",
+     "display": "いずみ第3発電所"
+    },
+    {
+     "addr": "E6980",
+     "type": "text",
+     "value": "高知県",
+     "display": "高知県"
+    },
+    {
+     "addr": "F6980",
+     "type": "number",
+     "value": 1258.2,
+     "display": "1258.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G6980",
+     "type": "number",
+     "value": 6129.4,
+     "display": "6129.4",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H6980",
+     "type": "number",
+     "value": 6.41,
+     "display": "6.41",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I6980",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "J6980",
+     "type": "number",
+     "value": 85811,
+     "display": "85,811",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K6980",
+     "type": "number",
+     "value": 1,
+     "display": "100.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L6980",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A7977",
+     "type": "number",
+     "value": 7976,
+     "display": "7976"
+    },
+    {
+     "addr": "B7977",
+     "type": "date",
+     "value": "2023-06-09",
+     "display": "2023/06/09",
+     "serial": 45086,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C7977",
+     "type": "text",
+     "value": "PV-026",
+     "display": "PV-026"
+    },
+    {
+     "addr": "D7977",
+     "type": "text",
+     "value": "やまぶき第3発電所",
+     "display": "やまぶき第3発電所"
+    },
+    {
+     "addr": "E7977",
+     "type": "text",
+     "value": "岡山県",
+     "display": "岡山県"
+    },
+    {
+     "addr": "F7977",
+     "type": "number",
+     "value": 682.5,
+     "display": "682.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G7977",
+     "type": "number",
+     "value": 1365.5,
+     "display": "1365.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H7977",
+     "type": "number",
+     "value": 2.44,
+     "display": "2.44",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I7977",
+     "type": "number",
+     "value": 36,
+     "display": "36"
+    },
+    {
+     "addr": "J7977",
+     "type": "number",
+     "value": 49158,
+     "display": "49,158",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K7977",
+     "type": "number",
+     "value": 1,
+     "display": "100.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L7977",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A8974",
+     "type": "number",
+     "value": 8973,
+     "display": "8973"
+    },
+    {
+     "addr": "B8974",
+     "type": "date",
+     "value": "2023-06-29",
+     "display": "2023/06/29",
+     "serial": 45106,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C8974",
+     "type": "text",
+     "value": "PV-023",
+     "display": "PV-023"
+    },
+    {
+     "addr": "D8974",
+     "type": "text",
+     "value": "ひかり第3発電所",
+     "display": "ひかり第3発電所"
+    },
+    {
+     "addr": "E8974",
+     "type": "text",
+     "value": "岐阜県",
+     "display": "岐阜県"
+    },
+    {
+     "addr": "F8974",
+     "type": "number",
+     "value": 952.7,
+     "display": "952.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G8974",
+     "type": "number",
+     "value": 901.4,
+     "display": "901.4",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H8974",
+     "type": "number",
+     "value": 1.14,
+     "display": "1.14",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I8974",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J8974",
+     "type": "number",
+     "value": 18929,
+     "display": "18,929",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K8974",
+     "type": "number",
+     "value": 0.99,
+     "display": "99.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L8974",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A9971",
+     "type": "number",
+     "value": 9970,
+     "display": "9970"
+    },
+    {
+     "addr": "B9971",
+     "type": "date",
+     "value": "2023-07-19",
+     "display": "2023/07/19",
+     "serial": 45126,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C9971",
+     "type": "text",
+     "value": "PV-020",
+     "display": "PV-020"
+    },
+    {
+     "addr": "D9971",
+     "type": "text",
+     "value": "あさひ第2発電所",
+     "display": "あさひ第2発電所"
+    },
+    {
+     "addr": "E9971",
+     "type": "text",
+     "value": "長野県",
+     "display": "長野県"
+    },
+    {
+     "addr": "F9971",
+     "type": "number",
+     "value": 799.3,
+     "display": "799.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G9971",
+     "type": "number",
+     "value": 618.8,
+     "display": "618.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H9971",
+     "type": "number",
+     "value": 0.98,
+     "display": "0.98",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I9971",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J9971",
+     "type": "number",
+     "value": 12994,
+     "display": "12,994",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K9971",
+     "type": "number",
+     "value": 0.972,
+     "display": "97.2%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L9971",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A10968",
+     "type": "number",
+     "value": 10967,
+     "display": "10967"
+    },
+    {
+     "addr": "B10968",
+     "type": "date",
+     "value": "2023-08-08",
+     "display": "2023/08/08",
+     "serial": 45146,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C10968",
+     "type": "text",
+     "value": "PV-017",
+     "display": "PV-017"
+    },
+    {
+     "addr": "D10968",
+     "type": "text",
+     "value": "ほしぞら第2発電所",
+     "display": "ほしぞら第2発電所"
+    },
+    {
+     "addr": "E10968",
+     "type": "text",
+     "value": "茨城県",
+     "display": "茨城県"
+    },
+    {
+     "addr": "F10968",
+     "type": "number",
+     "value": 899.9,
+     "display": "899.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G10968",
+     "type": "number",
+     "value": 1559.1,
+     "display": "1559.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H10968",
+     "type": "number",
+     "value": 2.25,
+     "display": "2.25",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I10968",
+     "type": "number",
+     "value": 36,
+     "display": "36"
+    },
+    {
+     "addr": "J10968",
+     "type": "number",
+     "value": 56127,
+     "display": "56,127",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K10968",
+     "type": "number",
+     "value": 0.951,
+     "display": "95.1%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L10968",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A11965",
+     "type": "number",
+     "value": 11964,
+     "display": "11964"
+    },
+    {
+     "addr": "B11965",
+     "type": "date",
+     "value": "2023-08-28",
+     "display": "2023/08/28",
+     "serial": 45166,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C11965",
+     "type": "text",
+     "value": "PV-014",
+     "display": "PV-014"
+    },
+    {
+     "addr": "D11965",
+     "type": "text",
+     "value": "そよかぜ第2発電所",
+     "display": "そよかぜ第2発電所"
+    },
+    {
+     "addr": "E11965",
+     "type": "text",
+     "value": "岩手県",
+     "display": "岩手県"
+    },
+    {
+     "addr": "F11965",
+     "type": "number",
+     "value": 882.6,
+     "display": "882.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G11965",
+     "type": "number",
+     "value": 2054.7,
+     "display": "2054.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H11965",
+     "type": "number",
+     "value": 2.91,
+     "display": "2.91",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I11965",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J11965",
+     "type": "number",
+     "value": 32875,
+     "display": "32,875",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K11965",
+     "type": "number",
+     "value": 0.953,
+     "display": "95.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L11965",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A12962",
+     "type": "number",
+     "value": 12961,
+     "display": "12961"
+    },
+    {
+     "addr": "B12962",
+     "type": "date",
+     "value": "2023-09-17",
+     "display": "2023/09/17",
+     "serial": 45186,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C12962",
+     "type": "text",
+     "value": "PV-011",
+     "display": "PV-011"
+    },
+    {
+     "addr": "D12962",
+     "type": "text",
+     "value": "みどり第2発電所",
+     "display": "みどり第2発電所"
+    },
+    {
+     "addr": "E12962",
+     "type": "text",
+     "value": "北海道",
+     "display": "北海道"
+    },
+    {
+     "addr": "F12962",
+     "type": "number",
+     "value": 589.6,
+     "display": "589.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G12962",
+     "type": "number",
+     "value": 859.6,
+     "display": "859.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H12962",
+     "type": "number",
+     "value": 1.8,
+     "display": "1.80",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I12962",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J12962",
+     "type": "number",
+     "value": 18051,
+     "display": "18,051",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K12962",
+     "type": "number",
+     "value": 0.962,
+     "display": "96.2%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L12962",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A13959",
+     "type": "number",
+     "value": 13958,
+     "display": "13958"
+    },
+    {
+     "addr": "B13959",
+     "type": "date",
+     "value": "2023-10-07",
+     "display": "2023/10/07",
+     "serial": 45206,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C13959",
+     "type": "text",
+     "value": "PV-008",
+     "display": "PV-008"
+    },
+    {
+     "addr": "D13959",
+     "type": "text",
+     "value": "こはる第1発電所",
+     "display": "こはる第1発電所"
+    },
+    {
+     "addr": "E13959",
+     "type": "text",
+     "value": "鹿児島県",
+     "display": "鹿児島県"
+    },
+    {
+     "addr": "F13959",
+     "type": "number",
+     "value": 1658.3,
+     "display": "1658.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G13959",
+     "type": "number",
+     "value": 3039.3,
+     "display": "3039.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H13959",
+     "type": "number",
+     "value": 2.32,
+     "display": "2.32",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I13959",
+     "type": "number",
+     "value": 40,
+     "display": "40"
+    },
+    {
+     "addr": "J13959",
+     "type": "number",
+     "value": 121572,
+     "display": "121,572",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K13959",
+     "type": "number",
+     "value": 0.981,
+     "display": "98.1%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L13959",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A14956",
+     "type": "number",
+     "value": 14955,
+     "display": "14955"
+    },
+    {
+     "addr": "B14956",
+     "type": "date",
+     "value": "2023-10-27",
+     "display": "2023/10/27",
+     "serial": 45226,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C14956",
+     "type": "text",
+     "value": "PV-005",
+     "display": "PV-005"
+    },
+    {
+     "addr": "D14956",
+     "type": "text",
+     "value": "はなの第1発電所",
+     "display": "はなの第1発電所"
+    },
+    {
+     "addr": "E14956",
+     "type": "text",
+     "value": "宮崎県",
+     "display": "宮崎県"
+    },
+    {
+     "addr": "F14956",
+     "type": "number",
+     "value": 1784.9,
+     "display": "1784.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G14956",
+     "type": "number",
+     "value": 8819.2,
+     "display": "8819.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H14956",
+     "type": "number",
+     "value": 5.49,
+     "display": "5.49",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I14956",
+     "type": "number",
+     "value": 36,
+     "display": "36"
+    },
+    {
+     "addr": "J14956",
+     "type": "number",
+     "value": 317491,
+     "display": "317,491",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K14956",
+     "type": "number",
+     "value": 0.989,
+     "display": "98.9%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L14956",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A15953",
+     "type": "number",
+     "value": 15952,
+     "display": "15952"
+    },
+    {
+     "addr": "B15953",
+     "type": "date",
+     "value": "2023-11-16",
+     "display": "2023/11/16",
+     "serial": 45246,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C15953",
+     "type": "text",
+     "value": "PV-002",
+     "display": "PV-002"
+    },
+    {
+     "addr": "D15953",
+     "type": "text",
+     "value": "あおば第1発電所",
+     "display": "あおば第1発電所"
+    },
+    {
+     "addr": "E15953",
+     "type": "text",
+     "value": "熊本県",
+     "display": "熊本県"
+    },
+    {
+     "addr": "F15953",
+     "type": "number",
+     "value": 1403.7,
+     "display": "1403.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G15953",
+     "type": "number",
+     "value": 8941.6,
+     "display": "8941.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H15953",
+     "type": "number",
+     "value": 7,
+     "display": "7.00",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I15953",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J15953",
+     "type": "number",
+     "value": 143065,
+     "display": "143,065",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K15953",
+     "type": "number",
+     "value": 0.98,
+     "display": "98.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L15953",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A16950",
+     "type": "number",
+     "value": 16949,
+     "display": "16949"
+    },
+    {
+     "addr": "B16950",
+     "type": "date",
+     "value": "2023-12-05",
+     "display": "2023/12/05",
+     "serial": 45265,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C16950",
+     "type": "text",
+     "value": "PV-049",
+     "display": "PV-049"
+    },
+    {
+     "addr": "D16950",
+     "type": "text",
+     "value": "いずみ第5発電所",
+     "display": "いずみ第5発電所"
+    },
+    {
+     "addr": "E16950",
+     "type": "text",
+     "value": "高知県",
+     "display": "高知県"
+    },
+    {
+     "addr": "F16950",
+     "type": "number",
+     "value": 1011.5,
+     "display": "1011.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G16950",
+     "type": "number",
+     "value": 4574.5,
+     "display": "4574.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H16950",
+     "type": "number",
+     "value": 6.03,
+     "display": "6.03",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I16950",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J16950",
+     "type": "number",
+     "value": 82341,
+     "display": "82,341",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K16950",
+     "type": "number",
+     "value": 0.995,
+     "display": "99.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L16950",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A17947",
+     "type": "number",
+     "value": 17946,
+     "display": "17946"
+    },
+    {
+     "addr": "B17947",
+     "type": "date",
+     "value": "2023-12-25",
+     "display": "2023/12/25",
+     "serial": 45285,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C17947",
+     "type": "text",
+     "value": "PV-046",
+     "display": "PV-046"
+    },
+    {
+     "addr": "D17947",
+     "type": "text",
+     "value": "やまぶき第5発電所",
+     "display": "やまぶき第5発電所"
+    },
+    {
+     "addr": "E17947",
+     "type": "text",
+     "value": "岡山県",
+     "display": "岡山県"
+    },
+    {
+     "addr": "F17947",
+     "type": "number",
+     "value": 1211.9,
+     "display": "1211.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G17947",
+     "type": "number",
+     "value": 2842.9,
+     "display": "2842.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H17947",
+     "type": "number",
+     "value": 3.17,
+     "display": "3.17",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I17947",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J17947",
+     "type": "number",
+     "value": 45486,
+     "display": "45,486",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K17947",
+     "type": "number",
+     "value": 0.953,
+     "display": "95.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L17947",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A18944",
+     "type": "number",
+     "value": 18943,
+     "display": "18943"
+    },
+    {
+     "addr": "B18944",
+     "type": "date",
+     "value": "2024-01-14",
+     "display": "2024/01/14",
+     "serial": 45305,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C18944",
+     "type": "text",
+     "value": "PV-043",
+     "display": "PV-043"
+    },
+    {
+     "addr": "D18944",
+     "type": "text",
+     "value": "ひかり第5発電所",
+     "display": "ひかり第5発電所"
+    },
+    {
+     "addr": "E18944",
+     "type": "text",
+     "value": "岐阜県",
+     "display": "岐阜県"
+    },
+    {
+     "addr": "F18944",
+     "type": "number",
+     "value": 1943.9,
+     "display": "1943.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G18944",
+     "type": "number",
+     "value": 3966.5,
+     "display": "3966.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H18944",
+     "type": "number",
+     "value": 2.65,
+     "display": "2.65",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I18944",
+     "type": "number",
+     "value": 32,
+     "display": "32"
+    },
+    {
+     "addr": "J18944",
+     "type": "number",
+     "value": 126928,
+     "display": "126,928",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K18944",
+     "type": "number",
+     "value": 0.976,
+     "display": "97.6%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L18944",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A19941",
+     "type": "number",
+     "value": 19940,
+     "display": "19940"
+    },
+    {
+     "addr": "B19941",
+     "type": "date",
+     "value": "2024-02-03",
+     "display": "2024/02/03",
+     "serial": 45325,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C19941",
+     "type": "text",
+     "value": "PV-040",
+     "display": "PV-040"
+    },
+    {
+     "addr": "D19941",
+     "type": "text",
+     "value": "あさひ第4発電所",
+     "display": "あさひ第4発電所"
+    },
+    {
+     "addr": "E19941",
+     "type": "text",
+     "value": "長野県",
+     "display": "長野県"
+    },
+    {
+     "addr": "F19941",
+     "type": "number",
+     "value": 550.4,
+     "display": "550.4",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G19941",
+     "type": "number",
+     "value": 3028.3,
+     "display": "3028.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H19941",
+     "type": "number",
+     "value": 6.55,
+     "display": "6.55",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I19941",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J19941",
+     "type": "number",
+     "value": 48452,
+     "display": "48,452",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K19941",
+     "type": "number",
+     "value": 0.969,
+     "display": "96.9%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L19941",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A20938",
+     "type": "number",
+     "value": 20937,
+     "display": "20937"
+    },
+    {
+     "addr": "B20938",
+     "type": "date",
+     "value": "2024-02-23",
+     "display": "2024/02/23",
+     "serial": 45345,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C20938",
+     "type": "text",
+     "value": "PV-037",
+     "display": "PV-037"
+    },
+    {
+     "addr": "D20938",
+     "type": "text",
+     "value": "ほしぞら第4発電所",
+     "display": "ほしぞら第4発電所"
+    },
+    {
+     "addr": "E20938",
+     "type": "text",
+     "value": "茨城県",
+     "display": "茨城県"
+    },
+    {
+     "addr": "F20938",
+     "type": "number",
+     "value": 1487.5,
+     "display": "1487.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G20938",
+     "type": "number",
+     "value": 0,
+     "display": "0.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H20938",
+     "type": "number",
+     "value": 2.57,
+     "display": "2.57",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I20938",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J20938",
+     "type": "number",
+     "value": 0,
+     "display": "0",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K20938",
+     "type": "number",
+     "value": 0,
+     "display": "0.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L20938",
+     "type": "text",
+     "value": "停止",
+     "display": "停止"
+    },
+    {
+     "addr": "A21935",
+     "type": "number",
+     "value": 21934,
+     "display": "21934"
+    },
+    {
+     "addr": "B21935",
+     "type": "date",
+     "value": "2024-03-14",
+     "display": "2024/03/14",
+     "serial": 45365,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C21935",
+     "type": "text",
+     "value": "PV-034",
+     "display": "PV-034"
+    },
+    {
+     "addr": "D21935",
+     "type": "text",
+     "value": "そよかぜ第4発電所",
+     "display": "そよかぜ第4発電所"
+    },
+    {
+     "addr": "E21935",
+     "type": "text",
+     "value": "岩手県",
+     "display": "岩手県"
+    },
+    {
+     "addr": "F21935",
+     "type": "number",
+     "value": 1124.6,
+     "display": "1124.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G21935",
+     "type": "number",
+     "value": 5093.3,
+     "display": "5093.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H21935",
+     "type": "number",
+     "value": 6.47,
+     "display": "6.47",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I21935",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J21935",
+     "type": "number",
+     "value": 106959,
+     "display": "106,959",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K21935",
+     "type": "number",
+     "value": 0.985,
+     "display": "98.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L21935",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A22932",
+     "type": "number",
+     "value": 22931,
+     "display": "22931"
+    },
+    {
+     "addr": "B22932",
+     "type": "date",
+     "value": "2024-04-03",
+     "display": "2024/04/03",
+     "serial": 45385,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C22932",
+     "type": "text",
+     "value": "PV-031",
+     "display": "PV-031"
+    },
+    {
+     "addr": "D22932",
+     "type": "text",
+     "value": "みどり第4発電所",
+     "display": "みどり第4発電所"
+    },
+    {
+     "addr": "E22932",
+     "type": "text",
+     "value": "北海道",
+     "display": "北海道"
+    },
+    {
+     "addr": "F22932",
+     "type": "number",
+     "value": 1703.2,
+     "display": "1703.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G22932",
+     "type": "number",
+     "value": 5243.1,
+     "display": "5243.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H22932",
+     "type": "number",
+     "value": 4.16,
+     "display": "4.16",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I22932",
+     "type": "number",
+     "value": 36,
+     "display": "36"
+    },
+    {
+     "addr": "J22932",
+     "type": "number",
+     "value": 188751,
+     "display": "188,751",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K22932",
+     "type": "number",
+     "value": 0.98,
+     "display": "98.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L22932",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A23929",
+     "type": "number",
+     "value": 23928,
+     "display": "23928"
+    },
+    {
+     "addr": "B23929",
+     "type": "date",
+     "value": "2024-04-23",
+     "display": "2024/04/23",
+     "serial": 45405,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C23929",
+     "type": "text",
+     "value": "PV-028",
+     "display": "PV-028"
+    },
+    {
+     "addr": "D23929",
+     "type": "text",
+     "value": "こはる第3発電所",
+     "display": "こはる第3発電所"
+    },
+    {
+     "addr": "E23929",
+     "type": "text",
+     "value": "鹿児島県",
+     "display": "鹿児島県"
+    },
+    {
+     "addr": "F23929",
+     "type": "number",
+     "value": 1024.8,
+     "display": "1024.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G23929",
+     "type": "number",
+     "value": 3402,
+     "display": "3402.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H23929",
+     "type": "number",
+     "value": 3.73,
+     "display": "3.73",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I23929",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J23929",
+     "type": "number",
+     "value": 61236,
+     "display": "61,236",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K23929",
+     "type": "number",
+     "value": 0.965,
+     "display": "96.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L23929",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A24926",
+     "type": "number",
+     "value": 24925,
+     "display": "24925"
+    },
+    {
+     "addr": "B24926",
+     "type": "date",
+     "value": "2024-05-13",
+     "display": "2024/05/13",
+     "serial": 45425,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C24926",
+     "type": "text",
+     "value": "PV-025",
+     "display": "PV-025"
+    },
+    {
+     "addr": "D24926",
+     "type": "text",
+     "value": "はなの第3発電所",
+     "display": "はなの第3発電所"
+    },
+    {
+     "addr": "E24926",
+     "type": "text",
+     "value": "宮崎県",
+     "display": "宮崎県"
+    },
+    {
+     "addr": "F24926",
+     "type": "number",
+     "value": 762.6,
+     "display": "762.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G24926",
+     "type": "number",
+     "value": 841.8,
+     "display": "841.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H24926",
+     "type": "number",
+     "value": 1.33,
+     "display": "1.33",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I24926",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J24926",
+     "type": "number",
+     "value": 13468,
+     "display": "13,468",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K24926",
+     "type": "number",
+     "value": 0.998,
+     "display": "99.8%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L24926",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A25923",
+     "type": "number",
+     "value": 25922,
+     "display": "25922"
+    },
+    {
+     "addr": "B25923",
+     "type": "date",
+     "value": "2024-06-02",
+     "display": "2024/06/02",
+     "serial": 45445,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C25923",
+     "type": "text",
+     "value": "PV-022",
+     "display": "PV-022"
+    },
+    {
+     "addr": "D25923",
+     "type": "text",
+     "value": "あおば第3発電所",
+     "display": "あおば第3発電所"
+    },
+    {
+     "addr": "E25923",
+     "type": "text",
+     "value": "熊本県",
+     "display": "熊本県"
+    },
+    {
+     "addr": "F25923",
+     "type": "number",
+     "value": 990.2,
+     "display": "990.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G25923",
+     "type": "number",
+     "value": 2094.9,
+     "display": "2094.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H25923",
+     "type": "number",
+     "value": 2.58,
+     "display": "2.58",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I25923",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J25923",
+     "type": "number",
+     "value": 33518,
+     "display": "33,518",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K25923",
+     "type": "number",
+     "value": 0.99,
+     "display": "99.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L25923",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A26920",
+     "type": "number",
+     "value": 26919,
+     "display": "26919"
+    },
+    {
+     "addr": "B26920",
+     "type": "date",
+     "value": "2024-06-22",
+     "display": "2024/06/22",
+     "serial": 45465,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C26920",
+     "type": "text",
+     "value": "PV-019",
+     "display": "PV-019"
+    },
+    {
+     "addr": "D26920",
+     "type": "text",
+     "value": "いずみ第2発電所",
+     "display": "いずみ第2発電所"
+    },
+    {
+     "addr": "E26920",
+     "type": "text",
+     "value": "高知県",
+     "display": "高知県"
+    },
+    {
+     "addr": "F26920",
+     "type": "number",
+     "value": 1583.1,
+     "display": "1583.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G26920",
+     "type": "number",
+     "value": 3789.5,
+     "display": "3789.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H26920",
+     "type": "number",
+     "value": 3.03,
+     "display": "3.03",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I26920",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "J26920",
+     "type": "number",
+     "value": 53053,
+     "display": "53,053",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K26920",
+     "type": "number",
+     "value": 0.965,
+     "display": "96.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L26920",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A27917",
+     "type": "number",
+     "value": 27916,
+     "display": "27916"
+    },
+    {
+     "addr": "B27917",
+     "type": "date",
+     "value": "2024-07-12",
+     "display": "2024/07/12",
+     "serial": 45485,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C27917",
+     "type": "text",
+     "value": "PV-016",
+     "display": "PV-016"
+    },
+    {
+     "addr": "D27917",
+     "type": "text",
+     "value": "やまぶき第2発電所",
+     "display": "やまぶき第2発電所"
+    },
+    {
+     "addr": "E27917",
+     "type": "text",
+     "value": "岡山県",
+     "display": "岡山県"
+    },
+    {
+     "addr": "F27917",
+     "type": "number",
+     "value": 618.3,
+     "display": "618.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G27917",
+     "type": "number",
+     "value": 3874,
+     "display": "3874.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H27917",
+     "type": "number",
+     "value": 7.12,
+     "display": "7.12",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I27917",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J27917",
+     "type": "number",
+     "value": 69732,
+     "display": "69,732",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K27917",
+     "type": "number",
+     "value": 0.991,
+     "display": "99.1%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L27917",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A28914",
+     "type": "number",
+     "value": 28913,
+     "display": "28913"
+    },
+    {
+     "addr": "B28914",
+     "type": "date",
+     "value": "2024-08-01",
+     "display": "2024/08/01",
+     "serial": 45505,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C28914",
+     "type": "text",
+     "value": "PV-013",
+     "display": "PV-013"
+    },
+    {
+     "addr": "D28914",
+     "type": "text",
+     "value": "ひかり第2発電所",
+     "display": "ひかり第2発電所"
+    },
+    {
+     "addr": "E28914",
+     "type": "text",
+     "value": "岐阜県",
+     "display": "岐阜県"
+    },
+    {
+     "addr": "F28914",
+     "type": "number",
+     "value": 1958.8,
+     "display": "1958.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G28914",
+     "type": "number",
+     "value": 8056.5,
+     "display": "8056.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H28914",
+     "type": "number",
+     "value": 4.57,
+     "display": "4.57",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I28914",
+     "type": "number",
+     "value": 24,
+     "display": "24"
+    },
+    {
+     "addr": "J28914",
+     "type": "number",
+     "value": 193356,
+     "display": "193,356",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K28914",
+     "type": "number",
+     "value": 0.983,
+     "display": "98.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L28914",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A29911",
+     "type": "number",
+     "value": 29910,
+     "display": "29910"
+    },
+    {
+     "addr": "B29911",
+     "type": "date",
+     "value": "2024-08-21",
+     "display": "2024/08/21",
+     "serial": 45525,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C29911",
+     "type": "text",
+     "value": "PV-010",
+     "display": "PV-010"
+    },
+    {
+     "addr": "D29911",
+     "type": "text",
+     "value": "あさひ第1発電所",
+     "display": "あさひ第1発電所"
+    },
+    {
+     "addr": "E29911",
+     "type": "text",
+     "value": "長野県",
+     "display": "長野県"
+    },
+    {
+     "addr": "F29911",
+     "type": "number",
+     "value": 1336.4,
+     "display": "1336.4",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G29911",
+     "type": "number",
+     "value": 6677.5,
+     "display": "6677.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H29911",
+     "type": "number",
+     "value": 5.81,
+     "display": "5.81",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I29911",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J29911",
+     "type": "number",
+     "value": 140227,
+     "display": "140,227",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K29911",
+     "type": "number",
+     "value": 0.971,
+     "display": "97.1%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L29911",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A30908",
+     "type": "number",
+     "value": 30907,
+     "display": "30907"
+    },
+    {
+     "addr": "B30908",
+     "type": "date",
+     "value": "2024-09-10",
+     "display": "2024/09/10",
+     "serial": 45545,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C30908",
+     "type": "text",
+     "value": "PV-007",
+     "display": "PV-007"
+    },
+    {
+     "addr": "D30908",
+     "type": "text",
+     "value": "ほしぞら第1発電所",
+     "display": "ほしぞら第1発電所"
+    },
+    {
+     "addr": "E30908",
+     "type": "text",
+     "value": "茨城県",
+     "display": "茨城県"
+    },
+    {
+     "addr": "F30908",
+     "type": "number",
+     "value": 1711.5,
+     "display": "1711.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G30908",
+     "type": "number",
+     "value": 1849.1,
+     "display": "1849.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H30908",
+     "type": "number",
+     "value": 1.48,
+     "display": "1.48",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I30908",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J30908",
+     "type": "number",
+     "value": 49925,
+     "display": "49,925",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K30908",
+     "type": "number",
+     "value": 0.974,
+     "display": "97.4%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L30908",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A31905",
+     "type": "number",
+     "value": 31904,
+     "display": "31904"
+    },
+    {
+     "addr": "B31905",
+     "type": "date",
+     "value": "2024-09-30",
+     "display": "2024/09/30",
+     "serial": 45565,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C31905",
+     "type": "text",
+     "value": "PV-004",
+     "display": "PV-004"
+    },
+    {
+     "addr": "D31905",
+     "type": "text",
+     "value": "そよかぜ第1発電所",
+     "display": "そよかぜ第1発電所"
+    },
+    {
+     "addr": "E31905",
+     "type": "text",
+     "value": "岩手県",
+     "display": "岩手県"
+    },
+    {
+     "addr": "F31905",
+     "type": "number",
+     "value": 1443.2,
+     "display": "1443.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G31905",
+     "type": "number",
+     "value": 1675.6,
+     "display": "1675.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H31905",
+     "type": "number",
+     "value": 1.35,
+     "display": "1.35",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I31905",
+     "type": "number",
+     "value": 36,
+     "display": "36"
+    },
+    {
+     "addr": "J31905",
+     "type": "number",
+     "value": 60321,
+     "display": "60,321",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K31905",
+     "type": "number",
+     "value": 0.953,
+     "display": "95.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L31905",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A32902",
+     "type": "number",
+     "value": 32901,
+     "display": "32901"
+    },
+    {
+     "addr": "B32902",
+     "type": "date",
+     "value": "2024-10-20",
+     "display": "2024/10/20",
+     "serial": 45585,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C32902",
+     "type": "text",
+     "value": "PV-001",
+     "display": "PV-001"
+    },
+    {
+     "addr": "D32902",
+     "type": "text",
+     "value": "みどり第1発電所",
+     "display": "みどり第1発電所"
+    },
+    {
+     "addr": "E32902",
+     "type": "text",
+     "value": "北海道",
+     "display": "北海道"
+    },
+    {
+     "addr": "F32902",
+     "type": "number",
+     "value": 1809.6,
+     "display": "1809.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G32902",
+     "type": "number",
+     "value": 6855.5,
+     "display": "6855.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H32902",
+     "type": "number",
+     "value": 4.62,
+     "display": "4.62",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I32902",
+     "type": "number",
+     "value": 32,
+     "display": "32"
+    },
+    {
+     "addr": "J32902",
+     "type": "number",
+     "value": 219376,
+     "display": "219,376",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K32902",
+     "type": "number",
+     "value": 0.957,
+     "display": "95.7%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L32902",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A33899",
+     "type": "number",
+     "value": 33898,
+     "display": "33898"
+    },
+    {
+     "addr": "B33899",
+     "type": "date",
+     "value": "2024-11-08",
+     "display": "2024/11/08",
+     "serial": 45604,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C33899",
+     "type": "text",
+     "value": "PV-048",
+     "display": "PV-048"
+    },
+    {
+     "addr": "D33899",
+     "type": "text",
+     "value": "こはる第5発電所",
+     "display": "こはる第5発電所"
+    },
+    {
+     "addr": "E33899",
+     "type": "text",
+     "value": "鹿児島県",
+     "display": "鹿児島県"
+    },
+    {
+     "addr": "F33899",
+     "type": "number",
+     "value": 623.9,
+     "display": "623.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G33899",
+     "type": "number",
+     "value": 1799.1,
+     "display": "1799.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H33899",
+     "type": "number",
+     "value": 3.56,
+     "display": "3.56",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I33899",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "J33899",
+     "type": "number",
+     "value": 25187,
+     "display": "25,187",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K33899",
+     "type": "number",
+     "value": 0.995,
+     "display": "99.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L33899",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A34896",
+     "type": "number",
+     "value": 34895,
+     "display": "34895"
+    },
+    {
+     "addr": "B34896",
+     "type": "date",
+     "value": "2024-11-28",
+     "display": "2024/11/28",
+     "serial": 45624,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C34896",
+     "type": "text",
+     "value": "PV-045",
+     "display": "PV-045"
+    },
+    {
+     "addr": "D34896",
+     "type": "text",
+     "value": "はなの第5発電所",
+     "display": "はなの第5発電所"
+    },
+    {
+     "addr": "E34896",
+     "type": "text",
+     "value": "宮崎県",
+     "display": "宮崎県"
+    },
+    {
+     "addr": "F34896",
+     "type": "number",
+     "value": 823.7,
+     "display": "823.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G34896",
+     "type": "number",
+     "value": 3210.7,
+     "display": "3210.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H34896",
+     "type": "number",
+     "value": 5.49,
+     "display": "5.49",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I34896",
+     "type": "number",
+     "value": 24,
+     "display": "24"
+    },
+    {
+     "addr": "J34896",
+     "type": "number",
+     "value": 77056,
+     "display": "77,056",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K34896",
+     "type": "number",
+     "value": 0.956,
+     "display": "95.6%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L34896",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A35893",
+     "type": "number",
+     "value": 35892,
+     "display": "35892"
+    },
+    {
+     "addr": "B35893",
+     "type": "date",
+     "value": "2024-12-18",
+     "display": "2024/12/18",
+     "serial": 45644,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C35893",
+     "type": "text",
+     "value": "PV-042",
+     "display": "PV-042"
+    },
+    {
+     "addr": "D35893",
+     "type": "text",
+     "value": "あおば第5発電所",
+     "display": "あおば第5発電所"
+    },
+    {
+     "addr": "E35893",
+     "type": "text",
+     "value": "熊本県",
+     "display": "熊本県"
+    },
+    {
+     "addr": "F35893",
+     "type": "number",
+     "value": 1486.3,
+     "display": "1486.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G35893",
+     "type": "number",
+     "value": 3682.5,
+     "display": "3682.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H35893",
+     "type": "number",
+     "value": 3.26,
+     "display": "3.26",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I35893",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J35893",
+     "type": "number",
+     "value": 99427,
+     "display": "99,427",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K35893",
+     "type": "number",
+     "value": 0.979,
+     "display": "97.9%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L35893",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A36890",
+     "type": "number",
+     "value": 36889,
+     "display": "36889"
+    },
+    {
+     "addr": "B36890",
+     "type": "date",
+     "value": "2025-01-07",
+     "display": "2025/01/07",
+     "serial": 45664,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C36890",
+     "type": "text",
+     "value": "PV-039",
+     "display": "PV-039"
+    },
+    {
+     "addr": "D36890",
+     "type": "text",
+     "value": "いずみ第4発電所",
+     "display": "いずみ第4発電所"
+    },
+    {
+     "addr": "E36890",
+     "type": "text",
+     "value": "高知県",
+     "display": "高知県"
+    },
+    {
+     "addr": "F36890",
+     "type": "number",
+     "value": 950.2,
+     "display": "950.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G36890",
+     "type": "number",
+     "value": 2617.6,
+     "display": "2617.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H36890",
+     "type": "number",
+     "value": 3.88,
+     "display": "3.88",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I36890",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J36890",
+     "type": "number",
+     "value": 70675,
+     "display": "70,675",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K36890",
+     "type": "number",
+     "value": 0.976,
+     "display": "97.6%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L36890",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A37887",
+     "type": "number",
+     "value": 37886,
+     "display": "37886"
+    },
+    {
+     "addr": "B37887",
+     "type": "date",
+     "value": "2025-01-27",
+     "display": "2025/01/27",
+     "serial": 45684,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C37887",
+     "type": "text",
+     "value": "PV-036",
+     "display": "PV-036"
+    },
+    {
+     "addr": "D37887",
+     "type": "text",
+     "value": "やまぶき第4発電所",
+     "display": "やまぶき第4発電所"
+    },
+    {
+     "addr": "E37887",
+     "type": "text",
+     "value": "岡山県",
+     "display": "岡山県"
+    },
+    {
+     "addr": "F37887",
+     "type": "number",
+     "value": 473.6,
+     "display": "473.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G37887",
+     "type": "number",
+     "value": 285.8,
+     "display": "285.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H37887",
+     "type": "number",
+     "value": 0.71,
+     "display": "0.71",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I37887",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J37887",
+     "type": "number",
+     "value": 4572,
+     "display": "4,572",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K37887",
+     "type": "number",
+     "value": 0.97,
+     "display": "97.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L37887",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A38884",
+     "type": "number",
+     "value": 38883,
+     "display": "38883"
+    },
+    {
+     "addr": "B38884",
+     "type": "date",
+     "value": "2025-02-16",
+     "display": "2025/02/16",
+     "serial": 45704,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C38884",
+     "type": "text",
+     "value": "PV-033",
+     "display": "PV-033"
+    },
+    {
+     "addr": "D38884",
+     "type": "text",
+     "value": "ひかり第4発電所",
+     "display": "ひかり第4発電所"
+    },
+    {
+     "addr": "E38884",
+     "type": "text",
+     "value": "岐阜県",
+     "display": "岐阜県"
+    },
+    {
+     "addr": "F38884",
+     "type": "number",
+     "value": 1872.5,
+     "display": "1872.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G38884",
+     "type": "number",
+     "value": 11682.9,
+     "display": "11682.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H38884",
+     "type": "number",
+     "value": 7.09,
+     "display": "7.09",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I38884",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J38884",
+     "type": "number",
+     "value": 245340,
+     "display": "245,340",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K38884",
+     "type": "number",
+     "value": 0.999,
+     "display": "99.9%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L38884",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A39881",
+     "type": "number",
+     "value": 39880,
+     "display": "39880"
+    },
+    {
+     "addr": "B39881",
+     "type": "date",
+     "value": "2025-03-08",
+     "display": "2025/03/08",
+     "serial": 45724,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C39881",
+     "type": "text",
+     "value": "PV-030",
+     "display": "PV-030"
+    },
+    {
+     "addr": "D39881",
+     "type": "text",
+     "value": "あさひ第3発電所",
+     "display": "あさひ第3発電所"
+    },
+    {
+     "addr": "E39881",
+     "type": "text",
+     "value": "長野県",
+     "display": "長野県"
+    },
+    {
+     "addr": "F39881",
+     "type": "number",
+     "value": 1475.5,
+     "display": "1475.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G39881",
+     "type": "number",
+     "value": 5737.5,
+     "display": "5737.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H39881",
+     "type": "number",
+     "value": 5.05,
+     "display": "5.05",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I39881",
+     "type": "number",
+     "value": 32,
+     "display": "32"
+    },
+    {
+     "addr": "J39881",
+     "type": "number",
+     "value": 183600,
+     "display": "183,600",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K39881",
+     "type": "number",
+     "value": 0.95,
+     "display": "95.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L39881",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A40878",
+     "type": "number",
+     "value": 40877,
+     "display": "40877"
+    },
+    {
+     "addr": "B40878",
+     "type": "date",
+     "value": "2025-03-28",
+     "display": "2025/03/28",
+     "serial": 45744,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C40878",
+     "type": "text",
+     "value": "PV-027",
+     "display": "PV-027"
+    },
+    {
+     "addr": "D40878",
+     "type": "text",
+     "value": "ほしぞら第3発電所",
+     "display": "ほしぞら第3発電所"
+    },
+    {
+     "addr": "E40878",
+     "type": "text",
+     "value": "茨城県",
+     "display": "茨城県"
+    },
+    {
+     "addr": "F40878",
+     "type": "number",
+     "value": 529.1,
+     "display": "529.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G40878",
+     "type": "number",
+     "value": 2407.9,
+     "display": "2407.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H40878",
+     "type": "number",
+     "value": 6.15,
+     "display": "6.15",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I40878",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J40878",
+     "type": "number",
+     "value": 65013,
+     "display": "65,013",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K40878",
+     "type": "number",
+     "value": 0.982,
+     "display": "98.2%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L40878",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A41875",
+     "type": "number",
+     "value": 41874,
+     "display": "41874"
+    },
+    {
+     "addr": "B41875",
+     "type": "date",
+     "value": "2025-04-17",
+     "display": "2025/04/17",
+     "serial": 45764,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C41875",
+     "type": "text",
+     "value": "PV-024",
+     "display": "PV-024"
+    },
+    {
+     "addr": "D41875",
+     "type": "text",
+     "value": "そよかぜ第3発電所",
+     "display": "そよかぜ第3発電所"
+    },
+    {
+     "addr": "E41875",
+     "type": "text",
+     "value": "岩手県",
+     "display": "岩手県"
+    },
+    {
+     "addr": "F41875",
+     "type": "number",
+     "value": 1710.1,
+     "display": "1710.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G41875",
+     "type": "number",
+     "value": 5656.2,
+     "display": "5656.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H41875",
+     "type": "number",
+     "value": 4.41,
+     "display": "4.41",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I41875",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "J41875",
+     "type": "number",
+     "value": 79186,
+     "display": "79,186",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K41875",
+     "type": "number",
+     "value": 1,
+     "display": "100.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L41875",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A42872",
+     "type": "number",
+     "value": 42871,
+     "display": "42871"
+    },
+    {
+     "addr": "B42872",
+     "type": "date",
+     "value": "2025-05-07",
+     "display": "2025/05/07",
+     "serial": 45784,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C42872",
+     "type": "text",
+     "value": "PV-021",
+     "display": "PV-021"
+    },
+    {
+     "addr": "D42872",
+     "type": "text",
+     "value": "みどり第3発電所",
+     "display": "みどり第3発電所"
+    },
+    {
+     "addr": "E42872",
+     "type": "text",
+     "value": "北海道",
+     "display": "北海道"
+    },
+    {
+     "addr": "F42872",
+     "type": "number",
+     "value": 813.6,
+     "display": "813.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G42872",
+     "type": "number",
+     "value": 520,
+     "display": "520.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H42872",
+     "type": "number",
+     "value": 0.83,
+     "display": "0.83",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I42872",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J42872",
+     "type": "number",
+     "value": 9360,
+     "display": "9,360",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K42872",
+     "type": "number",
+     "value": 0.976,
+     "display": "97.6%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L42872",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A43869",
+     "type": "number",
+     "value": 43868,
+     "display": "43868"
+    },
+    {
+     "addr": "B43869",
+     "type": "date",
+     "value": "2025-05-27",
+     "display": "2025/05/27",
+     "serial": 45804,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C43869",
+     "type": "text",
+     "value": "PV-018",
+     "display": "PV-018"
+    },
+    {
+     "addr": "D43869",
+     "type": "text",
+     "value": "こはる第2発電所",
+     "display": "こはる第2発電所"
+    },
+    {
+     "addr": "E43869",
+     "type": "text",
+     "value": "鹿児島県",
+     "display": "鹿児島県"
+    },
+    {
+     "addr": "F43869",
+     "type": "number",
+     "value": 874.3,
+     "display": "874.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G43869",
+     "type": "number",
+     "value": 4137.3,
+     "display": "4137.3",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H43869",
+     "type": "number",
+     "value": 5.99,
+     "display": "5.99",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I43869",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J43869",
+     "type": "number",
+     "value": 111707,
+     "display": "111,707",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K43869",
+     "type": "number",
+     "value": 0.989,
+     "display": "98.9%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L43869",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A44866",
+     "type": "number",
+     "value": 44865,
+     "display": "44865"
+    },
+    {
+     "addr": "B44866",
+     "type": "date",
+     "value": "2025-06-16",
+     "display": "2025/06/16",
+     "serial": 45824,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C44866",
+     "type": "text",
+     "value": "PV-015",
+     "display": "PV-015"
+    },
+    {
+     "addr": "D44866",
+     "type": "text",
+     "value": "はなの第2発電所",
+     "display": "はなの第2発電所"
+    },
+    {
+     "addr": "E44866",
+     "type": "text",
+     "value": "宮崎県",
+     "display": "宮崎県"
+    },
+    {
+     "addr": "F44866",
+     "type": "number",
+     "value": 693.2,
+     "display": "693.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G44866",
+     "type": "number",
+     "value": 667.4,
+     "display": "667.4",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H44866",
+     "type": "number",
+     "value": 1.16,
+     "display": "1.16",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I44866",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J44866",
+     "type": "number",
+     "value": 12013,
+     "display": "12,013",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K44866",
+     "type": "number",
+     "value": 0.983,
+     "display": "98.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L44866",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A45863",
+     "type": "number",
+     "value": 45862,
+     "display": "45862"
+    },
+    {
+     "addr": "B45863",
+     "type": "date",
+     "value": "2025-07-06",
+     "display": "2025/07/06",
+     "serial": 45844,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C45863",
+     "type": "text",
+     "value": "PV-012",
+     "display": "PV-012"
+    },
+    {
+     "addr": "D45863",
+     "type": "text",
+     "value": "あおば第2発電所",
+     "display": "あおば第2発電所"
+    },
+    {
+     "addr": "E45863",
+     "type": "text",
+     "value": "熊本県",
+     "display": "熊本県"
+    },
+    {
+     "addr": "F45863",
+     "type": "number",
+     "value": 1426.2,
+     "display": "1426.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G45863",
+     "type": "number",
+     "value": 2121,
+     "display": "2121.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H45863",
+     "type": "number",
+     "value": 1.69,
+     "display": "1.69",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I45863",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J45863",
+     "type": "number",
+     "value": 57267,
+     "display": "57,267",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K45863",
+     "type": "number",
+     "value": 0.994,
+     "display": "99.4%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L45863",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A46860",
+     "type": "number",
+     "value": 46859,
+     "display": "46859"
+    },
+    {
+     "addr": "B46860",
+     "type": "date",
+     "value": "2025-07-26",
+     "display": "2025/07/26",
+     "serial": 45864,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C46860",
+     "type": "text",
+     "value": "PV-009",
+     "display": "PV-009"
+    },
+    {
+     "addr": "D46860",
+     "type": "text",
+     "value": "いずみ第1発電所",
+     "display": "いずみ第1発電所"
+    },
+    {
+     "addr": "E46860",
+     "type": "text",
+     "value": "高知県",
+     "display": "高知県"
+    },
+    {
+     "addr": "F46860",
+     "type": "number",
+     "value": 1018.2,
+     "display": "1018.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G46860",
+     "type": "number",
+     "value": 1033.5,
+     "display": "1033.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H46860",
+     "type": "number",
+     "value": 1.45,
+     "display": "1.45",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I46860",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J46860",
+     "type": "number",
+     "value": 27904,
+     "display": "27,904",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K46860",
+     "type": "number",
+     "value": 0.981,
+     "display": "98.1%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L46860",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A47857",
+     "type": "number",
+     "value": 47856,
+     "display": "47856"
+    },
+    {
+     "addr": "B47857",
+     "type": "date",
+     "value": "2025-08-15",
+     "display": "2025/08/15",
+     "serial": 45884,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C47857",
+     "type": "text",
+     "value": "PV-006",
+     "display": "PV-006"
+    },
+    {
+     "addr": "D47857",
+     "type": "text",
+     "value": "やまぶき第1発電所",
+     "display": "やまぶき第1発電所"
+    },
+    {
+     "addr": "E47857",
+     "type": "text",
+     "value": "岡山県",
+     "display": "岡山県"
+    },
+    {
+     "addr": "F47857",
+     "type": "number",
+     "value": 678,
+     "display": "678.0",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G47857",
+     "type": "number",
+     "value": 3363.7,
+     "display": "3363.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H47857",
+     "type": "number",
+     "value": 6.28,
+     "display": "6.28",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I47857",
+     "type": "number",
+     "value": 27,
+     "display": "27"
+    },
+    {
+     "addr": "J47857",
+     "type": "number",
+     "value": 90819,
+     "display": "90,819",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K47857",
+     "type": "number",
+     "value": 0.995,
+     "display": "99.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L47857",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A48854",
+     "type": "number",
+     "value": 48853,
+     "display": "48853"
+    },
+    {
+     "addr": "B48854",
+     "type": "date",
+     "value": "2025-09-04",
+     "display": "2025/09/04",
+     "serial": 45904,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C48854",
+     "type": "text",
+     "value": "PV-003",
+     "display": "PV-003"
+    },
+    {
+     "addr": "D48854",
+     "type": "text",
+     "value": "ひかり第1発電所",
+     "display": "ひかり第1発電所"
+    },
+    {
+     "addr": "E48854",
+     "type": "text",
+     "value": "岐阜県",
+     "display": "岐阜県"
+    },
+    {
+     "addr": "F48854",
+     "type": "number",
+     "value": 847.6,
+     "display": "847.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G48854",
+     "type": "number",
+     "value": 1357.5,
+     "display": "1357.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H48854",
+     "type": "number",
+     "value": 2.08,
+     "display": "2.08",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I48854",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J48854",
+     "type": "number",
+     "value": 21720,
+     "display": "21,720",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K48854",
+     "type": "number",
+     "value": 0.95,
+     "display": "95.0%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L48854",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A49851",
+     "type": "number",
+     "value": 49850,
+     "display": "49850"
+    },
+    {
+     "addr": "B49851",
+     "type": "date",
+     "value": "2025-09-23",
+     "display": "2025/09/23",
+     "serial": 45923,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C49851",
+     "type": "text",
+     "value": "PV-050",
+     "display": "PV-050"
+    },
+    {
+     "addr": "D49851",
+     "type": "text",
+     "value": "あさひ第5発電所",
+     "display": "あさひ第5発電所"
+    },
+    {
+     "addr": "E49851",
+     "type": "text",
+     "value": "長野県",
+     "display": "長野県"
+    },
+    {
+     "addr": "F49851",
+     "type": "number",
+     "value": 1743.1,
+     "display": "1743.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G49851",
+     "type": "number",
+     "value": 9123.6,
+     "display": "9123.6",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H49851",
+     "type": "number",
+     "value": 7.17,
+     "display": "7.17",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I49851",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J49851",
+     "type": "number",
+     "value": 164224,
+     "display": "164,224",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K49851",
+     "type": "number",
+     "value": 0.976,
+     "display": "97.6%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L49851",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A49997",
+     "type": "number",
+     "value": 49996,
+     "display": "49996"
+    },
+    {
+     "addr": "B49997",
+     "type": "date",
+     "value": "2025-09-26",
+     "display": "2025/09/26",
+     "serial": 45926,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C49997",
+     "type": "text",
+     "value": "PV-046",
+     "display": "PV-046"
+    },
+    {
+     "addr": "D49997",
+     "type": "text",
+     "value": "やまぶき第5発電所",
+     "display": "やまぶき第5発電所"
+    },
+    {
+     "addr": "E49997",
+     "type": "text",
+     "value": "岡山県",
+     "display": "岡山県"
+    },
+    {
+     "addr": "F49997",
+     "type": "number",
+     "value": 1211.9,
+     "display": "1211.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G49997",
+     "type": "number",
+     "value": 5704.2,
+     "display": "5704.2",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H49997",
+     "type": "number",
+     "value": 5.74,
+     "display": "5.74",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I49997",
+     "type": "number",
+     "value": 16,
+     "display": "16"
+    },
+    {
+     "addr": "J49997",
+     "type": "number",
+     "value": 91267,
+     "display": "91,267",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K49997",
+     "type": "number",
+     "value": 0.963,
+     "display": "96.3%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L49997",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A49998",
+     "type": "number",
+     "value": 49997,
+     "display": "49997"
+    },
+    {
+     "addr": "B49998",
+     "type": "date",
+     "value": "2025-09-26",
+     "display": "2025/09/26",
+     "serial": 45926,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C49998",
+     "type": "text",
+     "value": "PV-047",
+     "display": "PV-047"
+    },
+    {
+     "addr": "D49998",
+     "type": "text",
+     "value": "ほしぞら第5発電所",
+     "display": "ほしぞら第5発電所"
+    },
+    {
+     "addr": "E49998",
+     "type": "text",
+     "value": "茨城県",
+     "display": "茨城県"
+    },
+    {
+     "addr": "F49998",
+     "type": "number",
+     "value": 1523.8,
+     "display": "1523.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G49998",
+     "type": "number",
+     "value": 5862.8,
+     "display": "5862.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H49998",
+     "type": "number",
+     "value": 5.13,
+     "display": "5.13",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I49998",
+     "type": "number",
+     "value": 21,
+     "display": "21"
+    },
+    {
+     "addr": "J49998",
+     "type": "number",
+     "value": 123118,
+     "display": "123,118",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K49998",
+     "type": "number",
+     "value": 0.989,
+     "display": "98.9%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L49998",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A49999",
+     "type": "number",
+     "value": 49998,
+     "display": "49998"
+    },
+    {
+     "addr": "B49999",
+     "type": "date",
+     "value": "2025-09-26",
+     "display": "2025/09/26",
+     "serial": 45926,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C49999",
+     "type": "text",
+     "value": "PV-048",
+     "display": "PV-048"
+    },
+    {
+     "addr": "D49999",
+     "type": "text",
+     "value": "こはる第5発電所",
+     "display": "こはる第5発電所"
+    },
+    {
+     "addr": "E49999",
+     "type": "text",
+     "value": "鹿児島県",
+     "display": "鹿児島県"
+    },
+    {
+     "addr": "F49999",
+     "type": "number",
+     "value": 623.9,
+     "display": "623.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G49999",
+     "type": "number",
+     "value": 540.7,
+     "display": "540.7",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H49999",
+     "type": "number",
+     "value": 1.07,
+     "display": "1.07",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I49999",
+     "type": "number",
+     "value": 14,
+     "display": "14"
+    },
+    {
+     "addr": "J49999",
+     "type": "number",
+     "value": 7569,
+     "display": "7,569",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K49999",
+     "type": "number",
+     "value": 0.977,
+     "display": "97.7%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L49999",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A50000",
+     "type": "number",
+     "value": 49999,
+     "display": "49999"
+    },
+    {
+     "addr": "B50000",
+     "type": "date",
+     "value": "2025-09-26",
+     "display": "2025/09/26",
+     "serial": 45926,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C50000",
+     "type": "text",
+     "value": "PV-049",
+     "display": "PV-049"
+    },
+    {
+     "addr": "D50000",
+     "type": "text",
+     "value": "いずみ第5発電所",
+     "display": "いずみ第5発電所"
+    },
+    {
+     "addr": "E50000",
+     "type": "text",
+     "value": "高知県",
+     "display": "高知県"
+    },
+    {
+     "addr": "F50000",
+     "type": "number",
+     "value": 1011.5,
+     "display": "1011.5",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G50000",
+     "type": "number",
+     "value": 5439.9,
+     "display": "5439.9",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H50000",
+     "type": "number",
+     "value": 5.91,
+     "display": "5.91",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I50000",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J50000",
+     "type": "number",
+     "value": 97918,
+     "display": "97,918",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K50000",
+     "type": "number",
+     "value": 0.975,
+     "display": "97.5%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L50000",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    },
+    {
+     "addr": "A50001",
+     "type": "number",
+     "value": 50000,
+     "display": "50000"
+    },
+    {
+     "addr": "B50001",
+     "type": "date",
+     "value": "2025-09-26",
+     "display": "2025/09/26",
+     "serial": 45926,
+     "number_format": "yyyy/mm/dd"
+    },
+    {
+     "addr": "C50001",
+     "type": "text",
+     "value": "PV-050",
+     "display": "PV-050"
+    },
+    {
+     "addr": "D50001",
+     "type": "text",
+     "value": "あさひ第5発電所",
+     "display": "あさひ第5発電所"
+    },
+    {
+     "addr": "E50001",
+     "type": "text",
+     "value": "長野県",
+     "display": "長野県"
+    },
+    {
+     "addr": "F50001",
+     "type": "number",
+     "value": 1743.1,
+     "display": "1743.1",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "G50001",
+     "type": "number",
+     "value": 2712.8,
+     "display": "2712.8",
+     "number_format": "0.0"
+    },
+    {
+     "addr": "H50001",
+     "type": "number",
+     "value": 1.97,
+     "display": "1.97",
+     "number_format": "0.00"
+    },
+    {
+     "addr": "I50001",
+     "type": "number",
+     "value": 18,
+     "display": "18"
+    },
+    {
+     "addr": "J50001",
+     "type": "number",
+     "value": 48830,
+     "display": "48,830",
+     "number_format": "#,##0"
+    },
+    {
+     "addr": "K50001",
+     "type": "number",
+     "value": 0.959,
+     "display": "95.9%",
+     "number_format": "0.0%"
+    },
+    {
+     "addr": "L50001",
+     "type": "text",
+     "value": "正常",
+     "display": "正常"
+    }
+   ],
+   "protection": null,
+   "used_range": null
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "発電ログ",
+   "range": "A1:L50001",
+   "header_rows": 1,
+   "columns": [
+    "No",
+    "計測日",
+    "発電所コード",
+    "発電所名",
+    "都道府県",
+    "容量(kW)",
+    "発電量(kWh)",
+    "日射量(kWh/㎡)",
+    "売電単価(円/kWh)",
+    "売電額(円)",
+    "稼働率",
+    "状態"
+   ],
+   "data_rows": 50000,
+   "title": "発電ログ",
+   "route": "DB",
+   "note": "chỉ ghi ô của các dòng mẫu trong cells[]; xem large_table_check"
+  }
+ ],
+ "regions": [],
+ "relations": [],
+ "workbook_protection": null,
+ "large_table_check": {
+  "sheet": "発電ログ",
+  "range": "A1:L50001",
+  "header_row": 1,
+  "data_rows": 50000,
+  "columns": 12,
+  "cells_recorded": "chỉ các dòng mẫu: 5 dòng đầu, 5 dòng cuối và mỗi dòng có No chia hết cho 997 (60 dòng: [2, 3, 4, 5, 6, 998] …)",
+  "sampled_rows": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   998,
+   1995,
+   2992,
+   3989,
+   4986,
+   5983,
+   6980,
+   7977,
+   8974,
+   9971,
+   10968,
+   11965,
+   12962,
+   13959,
+   14956,
+   15953,
+   16950,
+   17947,
+   18944,
+   19941,
+   20938,
+   21935,
+   22932,
+   23929,
+   24926,
+   25923,
+   26920,
+   27917,
+   28914,
+   29911,
+   30908,
+   31905,
+   32902,
+   33899,
+   34896,
+   35893,
+   36890,
+   37887,
+   38884,
+   39881,
+   40878,
+   41875,
+   42872,
+   43869,
+   44866,
+   45863,
+   46860,
+   47857,
+   48854,
+   49851,
+   49997,
+   49998,
+   49999,
+   50000,
+   50001
+  ],
+  "column_formats": {
+   "No": "General",
+   "計測日": "yyyy/mm/dd",
+   "発電所コード": "General",
+   "発電所名": "General",
+   "都道府県": "General",
+   "容量(kW)": "0.0",
+   "発電量(kWh)": "0.0",
+   "日射量(kWh/㎡)": "0.00",
+   "売電単価(円/kWh)": "General",
+   "売電額(円)": "#,##0",
+   "稼働率": "0.0%",
+   "状態": "General"
+  },
+  "column_sums": {
+   "容量(kW)": "57549300.0",
+   "発電量(kWh)": "170183181.2",
+   "日射量(kWh/㎡)": "187277.31",
+   "売電単価(円/kWh)": "1141000",
+   "売電額(円)": "4033483384",
+   "稼働率": "47799.115"
+  },
+  "status_counts": {
+   "正常": 48511,
+   "点検": 1006,
+   "停止": 483
+  },
+  "sha256_display": "ded914086e2ade8695e9454ed555d39aa3d8b409d83cdc41fe0ce694bb80a35c",
+  "sha256_display_rule": "SHA-256 của UTF-8: mỗi dòng (kể cả header) = các ô theo chữ Excel hiển thị (như cột column_formats; ngày yyyy/mm/dd, 0.0, 0.00, #,##0, 0.0%) nối bằng TAB, kết thúc bằng LF; ô số không định dạng (No, 単価) viết số nguyên.",
+  "how_to_grade": "1) số dòng dữ liệu = data_rows; 2) mọi ô của sampled_rows khớp cells[] (value/display); 3) tổng từng cột số = column_sums (Decimal, cộng giá trị gốc chứ không cộng chữ hiển thị); 4) đếm 状態 = status_counts; 5) nếu bộ đọc trả chữ hiển thị thì tính sha256_display và so."
+ }
+}

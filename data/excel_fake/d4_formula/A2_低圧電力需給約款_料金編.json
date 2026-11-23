@@ -1,0 +1,459 @@
+{
+ "file": "A2_低圧電力需給約款_料金編.xlsx",
+ "group": "Knowledge/Text",
+ "level": 4,
+ "level_rule": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi",
+ "title": "低圧電力需給約款 料金編（抜粋）",
+ "description": "Điều khoản cung cấp điện (phần giá): mỗi điều là ô gộp, câu chữ là công thức ghép số lấy qua liên kết ngoài tới 「電力料金単価マスタ.xlsx」 (file nguồn KHÔNG có trong bộ); ô 確認日 = TODAY(), 最終更新 = NOW(), 適用料金 = IF(TODAY()>=改定日, …) đã lưu ngày 2026/03/15 nên giá trị lưu là bảng giá cũ.",
+ "route": "RAG (điều khoản) + Rules (ví dụ tính)",
+ "features": [
+  "liên kết ngoài thật (xl/externalLinks), file nguồn vắng mặt",
+  "công thức trả về chữ lấy số từ file khác",
+  "TODAY() / NOW() giá trị lưu từ ngày cố định",
+  "IF(TODAY()>=…) đổi kết quả khi tính lại",
+  "named range ở sheet ẩn",
+  "ô gộp chứa công thức",
+  "chuỗi phụ thuộc file ngoài → ví dụ tính → tổng"
+ ],
+ "tool_notes": [
+  "Liên kết ngoài thật: xl/externalLinks/externalLink1.xml + rels Target='電力料金単価マスタ.xlsx' (TargetMode External). openpyxl(data_only=False) trả công thức dạng ='[1]単価'!C2 trong chuỗi (chỉ số [1], không có tên file); tên file nằm ở wb._external_links[0].file_link.Target. pandas / calamine trả giá trị lưu, không biết có liên kết.",
+  "File nguồn vắng mặt: mọi công cụ đọc (openpyxl data_only, pandas, calamine) vẫn trả giá trị lưu. LibreOffice --convert-to (chế độ luôn tính lại) KHÔNG mở file nguồn, dùng bảng cache trong externalLink1.xml → ra cùng số; ở chế độ không tính lại dùng giá trị lưu trong ô. Excel thật: hỏi cập nhật liên kết; nếu cập nhật mà không thấy file thì báo lỗi và giữ giá trị cũ.",
+  "B2 = TODAY(), B4 = NOW(): giá trị lưu là 2026/03/15 (17:42). openpyxl data_only / pandas / calamine trả ngày lưu; LibreOffice tính lại ra ngày hôm nay.",
+  "B3 = IF(TODAY()>=改定日,…): giá trị lưu 「2025年度料金」 (lưu trước 2026/04/01); tính lại vào ngày kiểm (sau 2026/04/01) ra 「2026年4月改定料金」. Đây là trường hợp giá trị lưu ≠ tính lại mà không có gì sai trong file.",
+  "Câu điều khoản (A8, A10, A12) là công thức nằm ở ô trái-trên của vùng gộp A:H qua 2 dòng: data_only cho câu hoàn chỉnh; nếu file nguồn đổi giá thì câu trong RAG sẽ cũ cho tới khi cập nhật liên kết.",
+  "Sheet 「設定」 ẩn chứa 改定日 (named range): pandas không báo sheet ẩn."
+ ],
+ "plan_days": [
+  "D4",
+  "D5"
+ ],
+ "calc": {
+  "mode": "auto",
+  "iterate": false
+ },
+ "named_ranges": [
+  {
+   "name": "改定日",
+   "refers_to": "設定!$B$1"
+  }
+ ],
+ "names": [
+  {
+   "name": "改定日",
+   "scope": "workbook",
+   "refers_to": "設定!$B$1",
+   "kind": "range",
+   "depends_on": [
+    "設定!$B$1"
+   ],
+   "note": ""
+  }
+ ],
+ "external_links": [
+  {
+   "index": 1,
+   "target": "電力料金単価マスタ.xlsx",
+   "sheet": "単価",
+   "present_in_set": false,
+   "cached_values": {
+    "C2": 1210,
+    "C3": 28.45,
+    "C4": 26.1,
+    "C5": -1.52
+   },
+   "source_values_now": {},
+   "note": "File nguồn không có trong bộ. Giá trị trong externalLink1.xml (cache) = giá trị lưu trong ô."
+  }
+ ],
+ "shared_formulas": [],
+ "sheets": [
+  {
+   "name": "料金編",
+   "state": "visible",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [
+    "A1:H1",
+    "A6:H7",
+    "A8:H9",
+    "A10:H11",
+    "A12:H13",
+    "A14:H15"
+   ],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "低圧電力需給約款　料金編（抜粋）",
+     "display": "低圧電力需給約款　料金編（抜粋）",
+     "merged": "A1:H1"
+    },
+    {
+     "addr": "A2",
+     "type": "text",
+     "value": "確認日",
+     "display": "確認日"
+    },
+    {
+     "addr": "B2",
+     "type": "date",
+     "value": "2026-03-15",
+     "display": "2026/03/15",
+     "serial": 46096,
+     "number_format": "yyyy/mm/dd",
+     "formula": "=TODAY()",
+     "refs": [],
+     "volatile": true,
+     "recalc_rule": {
+      "kind": "today"
+     },
+     "value_if_recalculated": null
+    },
+    {
+     "addr": "A3",
+     "type": "text",
+     "value": "適用料金",
+     "display": "適用料金"
+    },
+    {
+     "addr": "B3",
+     "type": "text",
+     "value": "2025年度料金",
+     "display": "2025年度料金",
+     "formula": "=IF(TODAY()>=改定日,\"2026年4月改定料金\",\"2025年度料金\")",
+     "refs": [
+      "改定日"
+     ],
+     "volatile": true,
+     "recalc_rule": {
+      "kind": "if_today_ge",
+      "date": "2026-04-01",
+      "then": "2026年4月改定料金",
+      "else": "2025年度料金"
+     },
+     "value_if_recalculated": null
+    },
+    {
+     "addr": "A4",
+     "type": "text",
+     "value": "最終更新",
+     "display": "最終更新"
+    },
+    {
+     "addr": "B4",
+     "type": "date",
+     "value": "2026-03-15T17:42",
+     "display": "2026/03/15 17:42",
+     "serial": 46096.7375,
+     "number_format": "yyyy/mm/dd hh:mm",
+     "formula": "=NOW()",
+     "refs": [],
+     "volatile": true,
+     "recalc_rule": {
+      "kind": "now"
+     },
+     "value_if_recalculated": null
+    },
+    {
+     "addr": "A6",
+     "type": "text",
+     "value": "第1条（適用）　この料金編は、低圧で電気の供給を受けるお客さまの料金に適用します。料金の単価は別ファイル「電力料金単価マスタ」に定めます。",
+     "display": "第1条（適用）　この料金編は、低圧で電気の供給を受けるお客さまの料金に適用します。料金の単価は別ファイル「電力料金単価マスタ」に定めます。",
+     "merged": "A6:H7"
+    },
+    {
+     "addr": "A8",
+     "type": "text",
+     "value": "第2条（基本料金）　基本料金は、契約電力1キロワットにつき1,210円とします。",
+     "display": "第2条（基本料金）　基本料金は、契約電力1キロワットにつき1,210円とします。",
+     "formula": "=\"第2条（基本料金）　基本料金は、契約電力1キロワットにつき\"&TEXT('[1]単価'!C2,\"#,##0\")&\"円とします。\"",
+     "refs": [
+      "[1]単価!C2"
+     ],
+     "merged": "A8:H9"
+    },
+    {
+     "addr": "A10",
+     "type": "text",
+     "value": "第3条（電力量料金）　電力量料金単価は、1キロワット時につき夏季28.45円、その他季26.10円とします。",
+     "display": "第3条（電力量料金）　電力量料金単価は、1キロワット時につき夏季28.45円、その他季26.10円とします。",
+     "formula": "=\"第3条（電力量料金）　電力量料金単価は、1キロワット時につき夏季\"&TEXT('[1]単価'!C3,\"0.00\")&\"円、その他季\"&TEXT('[1]単価'!C4,\"0.00\")&\"円とします。\"",
+     "refs": [
+      "[1]単価!C3",
+      "[1]単価!C4"
+     ],
+     "merged": "A10:H11"
+    },
+    {
+     "addr": "A12",
+     "type": "text",
+     "value": "第4条（燃料費調整）　燃料費調整単価は-1.52円／kWhとし、毎月見直します。",
+     "display": "第4条（燃料費調整）　燃料費調整単価は-1.52円／kWhとし、毎月見直します。",
+     "formula": "=\"第4条（燃料費調整）　燃料費調整単価は\"&TEXT('[1]単価'!C5,\"0.00\")&\"円／kWhとし、毎月見直します。\"",
+     "refs": [
+      "[1]単価!C5"
+     ],
+     "merged": "A12:H13"
+    },
+    {
+     "addr": "A14",
+     "type": "text",
+     "value": "第5条（支払期日）　料金は、検針日の翌日から起算して30日以内にお支払いいただきます。",
+     "display": "第5条（支払期日）　料金は、検針日の翌日から起算して30日以内にお支払いいただきます。",
+     "merged": "A14:H15"
+    },
+    {
+     "addr": "A17",
+     "type": "text",
+     "value": "計算例（夏季・契約電力50kW・使用量12,000kWh）",
+     "display": "計算例（夏季・契約電力50kW・使用量12,000kWh）"
+    },
+    {
+     "addr": "A18",
+     "type": "text",
+     "value": "基本料金",
+     "display": "基本料金"
+    },
+    {
+     "addr": "D18",
+     "type": "number",
+     "value": 60500,
+     "display": "60,500",
+     "number_format": "#,##0",
+     "formula": "=50*'[1]単価'!C2",
+     "refs": [
+      "[1]単価!C2"
+     ]
+    },
+    {
+     "addr": "A19",
+     "type": "text",
+     "value": "電力量料金",
+     "display": "電力量料金"
+    },
+    {
+     "addr": "D19",
+     "type": "number",
+     "value": 341400,
+     "display": "341,400",
+     "number_format": "#,##0",
+     "formula": "=12000*'[1]単価'!C3",
+     "refs": [
+      "[1]単価!C3"
+     ]
+    },
+    {
+     "addr": "A20",
+     "type": "text",
+     "value": "燃料費調整額",
+     "display": "燃料費調整額"
+    },
+    {
+     "addr": "D20",
+     "type": "number",
+     "value": -18240,
+     "display": "-18,240",
+     "number_format": "#,##0",
+     "formula": "=12000*'[1]単価'!C5",
+     "refs": [
+      "[1]単価!C5"
+     ]
+    },
+    {
+     "addr": "A21",
+     "type": "text",
+     "value": "合計（税抜）",
+     "display": "合計（税抜）"
+    },
+    {
+     "addr": "D21",
+     "type": "number",
+     "value": 383660,
+     "display": "383,660",
+     "number_format": "#,##0",
+     "formula": "=SUM(D18:D20)",
+     "refs": [
+      "料金編!D18:D20"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "設定",
+   "state": "hidden",
+   "print_area": null,
+   "hidden_rows": [],
+   "hidden_cols": [],
+   "merged": [],
+   "images": [],
+   "textboxes": [],
+   "comments": [],
+   "validations": [],
+   "hyperlinks": [],
+   "excel_tables": [],
+   "cells": [
+    {
+     "addr": "A1",
+     "type": "text",
+     "value": "改定日",
+     "display": "改定日"
+    },
+    {
+     "addr": "B1",
+     "type": "date",
+     "value": "2026-04-01",
+     "display": "2026/04/01",
+     "serial": 46113,
+     "number_format": "yyyy/mm/dd"
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "id": "T1",
+   "sheet": "料金編",
+   "range": "A18:D21",
+   "header_rows": 0,
+   "columns": [
+    "項目",
+    "金額"
+   ],
+   "data_rows": 4,
+   "title": "計算例",
+   "route": "Rules",
+   "note": "không có dòng header; D21 là tổng"
+  }
+ ],
+ "regions": [
+  {
+   "sheet": "料金編",
+   "range": "A6:H15",
+   "kind": "rule_text",
+   "route": "RAG",
+   "note": "A8, A10, A12 là công thức ghép chữ với số từ file ngoài; A6, A14 là chữ thường"
+  },
+  {
+   "sheet": "料金編",
+   "range": "A2:B4",
+   "kind": "header_kv",
+   "route": "ignore",
+   "note": "B2, B4 volatile (ngày mở file); B3 đổi theo ngày"
+  }
+ ],
+ "relations": [
+  {
+   "target": "料金編!B2",
+   "meaning": "ngày mở file (volatile); giá trị lưu là ngày lưu 2026/03/15",
+   "formula": "=TODAY()",
+   "sources": [],
+   "dependency_depth": 1
+  },
+  {
+   "target": "料金編!B3",
+   "meaning": "bảng giá đang áp dụng theo ngày hôm nay so với 改定日 (設定!B1)",
+   "formula": "=IF(TODAY()>=改定日,\"2026年4月改定料金\",\"2025年度料金\")",
+   "sources": [
+    "改定日"
+   ],
+   "dependency_depth": 1
+  },
+  {
+   "target": "料金編!B4",
+   "meaning": "ngày giờ mở file (volatile)",
+   "formula": "=NOW()",
+   "sources": [],
+   "dependency_depth": 1
+  },
+  {
+   "target": "料金編!A8",
+   "meaning": "điều khoản: số lấy từ file ngoài 電力料金単価マスタ.xlsx 単価!C2",
+   "formula": "=\"第2条（基本料金）　基本料金は、契約電力1キロワットにつき\"&TEXT('[1]単価'!C2,\"#,##0\")&\"円とします。\"",
+   "sources": [
+    "[1]単価!C2"
+   ],
+   "dependency_depth": 1,
+   "external": [
+    "電力料金単価マスタ.xlsx"
+   ]
+  },
+  {
+   "target": "料金編!A10",
+   "meaning": "điều khoản: 2 đơn giá lấy từ file ngoài 単価!C3, C4",
+   "formula": "=\"第3条（電力量料金）　電力量料金単価は、1キロワット時につき夏季\"&TEXT('[1]単価'!C3,\"0.00\")&\"円、その他季\"&TEXT('[1]単価'!C4,\"0.00\")&\"円とします。\"",
+   "sources": [
+    "[1]単価!C3",
+    "[1]単価!C4"
+   ],
+   "dependency_depth": 1,
+   "external": [
+    "電力料金単価マスタ.xlsx"
+   ]
+  },
+  {
+   "target": "料金編!A12",
+   "meaning": "điều khoản: đơn giá điều chỉnh nhiên liệu từ file ngoài 単価!C5 (số âm)",
+   "formula": "=\"第4条（燃料費調整）　燃料費調整単価は\"&TEXT('[1]単価'!C5,\"0.00\")&\"円／kWhとし、毎月見直します。\"",
+   "sources": [
+    "[1]単価!C5"
+   ],
+   "dependency_depth": 1,
+   "external": [
+    "電力料金単価マスタ.xlsx"
+   ]
+  },
+  {
+   "target": "料金編!D18",
+   "meaning": "基本料金 = 50kW × 単価!C2 (file ngoài)",
+   "formula": "=50*'[1]単価'!C2",
+   "sources": [
+    "[1]単価!C2"
+   ],
+   "dependency_depth": 1,
+   "external": [
+    "電力料金単価マスタ.xlsx"
+   ]
+  },
+  {
+   "target": "料金編!D19",
+   "meaning": "電力量料金 = 12,000kWh × 単価!C3 (file ngoài)",
+   "formula": "=12000*'[1]単価'!C3",
+   "sources": [
+    "[1]単価!C3"
+   ],
+   "dependency_depth": 1,
+   "external": [
+    "電力料金単価マスタ.xlsx"
+   ]
+  },
+  {
+   "target": "料金編!D20",
+   "meaning": "燃料費調整額 = 12,000kWh × 単価!C5 (file ngoài, âm)",
+   "formula": "=12000*'[1]単価'!C5",
+   "sources": [
+    "[1]単価!C5"
+   ],
+   "dependency_depth": 1,
+   "external": [
+    "電力料金単価マスタ.xlsx"
+   ]
+  },
+  {
+   "target": "料金編!D21",
+   "meaning": "合計 = 基本料金 + 電力量料金 + 燃料費調整額",
+   "formula": "=SUM(D18:D20)",
+   "sources": [
+    "料金編!D18:D20"
+   ],
+   "dependency_depth": 2
+  }
+ ],
+ "table_relations": []
+}

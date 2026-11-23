@@ -1,0 +1,344 @@
+{
+ "levels": {
+  "1": "Dễ: 1 sheet, 1 bảng bắt đầu từ A1, header 1 dòng, không ô gộp, kiểu dữ liệu đơn giản",
+  "2": "Trung bình: nhiều sheet / sheet ẩn, header không ở dòng 1, kiểu dữ liệu dễ đọc sai (ngày 和暦, số 0 ở đầu, %, bool), dòng/cột ẩn, công thức đơn giản hoặc khác sheet",
+  "3": "Khó: ô gộp, header nhiều cấp, nhiều bảng trong một sheet, công thức khác sheet / named range, comment",
+  "4": "Rất khó: bố cục 方眼紙, bảng nằm cạnh nhau trên cùng dòng, nội dung chỉ có trong text box / ảnh, vùng ngoài vùng in, công thức mảng, structured reference, công thức không lưu kết quả, ô lỗi"
+ },
+ "routes": {
+  "DB": "Database (dữ liệu có cấu trúc)",
+  "RAG": "RAG (văn bản tra cứu)",
+  "Rules": "Rules (điều kiện / cách tính)",
+  "JSON": "Structured JSON (tài liệu: báo giá, hoá đơn)",
+  "ignore": "Không đưa vào (bản cũ, bảng phụ, dữ liệu nội bộ cần gắn cờ)"
+ },
+ "files": [
+  {
+   "file": "A1_社内FAQ.xlsx",
+   "group": "Knowledge/Text",
+   "level": 1,
+   "title": "社内FAQ（総務・IT）",
+   "route": "RAG",
+   "sheets": 1,
+   "cells": 65,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "1 sheet",
+    "1 bảng từ A1",
+    "chữ dài",
+    "xuống dòng trong ô",
+    "ngày yyyy/mm/dd"
+   ]
+  },
+  {
+   "file": "A2_倉庫業務マニュアル.xlsx",
+   "group": "Knowledge/Text",
+   "level": 2,
+   "title": "倉庫業務マニュアル",
+   "route": "RAG",
+   "sheets": 5,
+   "cells": 93,
+   "formulas": 0,
+   "tables": 5,
+   "features": [
+    "nhiều sheet",
+    "sheet ẩn (bản cũ)",
+    "dòng ẩn",
+    "hyperlink nội bộ",
+    "rich text",
+    "header ở dòng 3"
+   ]
+  },
+  {
+   "file": "A3_コーヒーマシンお手入れガイド.xlsx",
+   "group": "Knowledge/Text",
+   "level": 3,
+   "title": "業務用コーヒーマシン お手入れガイド",
+   "route": "RAG",
+   "sheets": 2,
+   "cells": 45,
+   "formulas": 0,
+   "tables": 2,
+   "features": [
+    "ô gộp ngang (đoạn văn)",
+    "tiêu đề mục",
+    "bảng nằm giữa văn bản",
+    "comment",
+    "header 2 cấp",
+    "nhiều sheet"
+   ]
+  },
+  {
+   "file": "A4_経費精算規程.xlsx",
+   "group": "Knowledge/Text",
+   "level": 4,
+   "title": "経費精算規程",
+   "route": "RAG (+ bảng mức phụ cấp → Rules)",
+   "sheets": 1,
+   "cells": 27,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "方眼紙",
+    "ô gộp nhiều dòng",
+    "text box",
+    "ảnh có chữ",
+    "ngoài vùng in",
+    "comment",
+    "bảng có ô gộp"
+   ]
+  },
+  {
+   "file": "B1_文具商品マスタ.xlsx",
+   "group": "Structured",
+   "level": 1,
+   "title": "文具 商品マスタ",
+   "route": "DB",
+   "sheets": 1,
+   "cells": 246,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "1 sheet",
+    "1 bảng từ A1",
+    "mã dạng chữ",
+    "số nguyên",
+    "ngày"
+   ]
+  },
+  {
+   "file": "B2_顧客リスト.xlsx",
+   "group": "Structured",
+   "level": 2,
+   "title": "顧客リスト（工具販売）",
+   "route": "DB",
+   "sheets": 2,
+   "cells": 130,
+   "formulas": 0,
+   "tables": 2,
+   "features": [
+    "header ở dòng 4",
+    "số hiển thị có số 0 ở đầu",
+    "chữ dạng số",
+    "ngày 和暦 (built-in 58)",
+    "ngày 和暦 (format tự khai báo)",
+    "%",
+    "bool",
+    "ô trống",
+    "cột ẩn",
+    "sheet ẩn",
+    "freeze pane",
+    "autofilter"
+   ]
+  },
+  {
+   "file": "B3_園芸資材卸価格表.xlsx",
+   "group": "Structured",
+   "level": 3,
+   "title": "園芸資材 卸価格表",
+   "route": "DB",
+   "sheets": 2,
+   "cells": 110,
+   "formulas": 45,
+   "tables": 2,
+   "features": [
+    "header 2 cấp",
+    "ô gộp dọc",
+    "công thức",
+    "named range",
+    "tham chiếu khác sheet",
+    "tiêu đề trên bảng"
+   ]
+  },
+  {
+   "file": "B4_アパレル在庫表.xlsx",
+   "group": "Structured",
+   "level": 4,
+   "title": "アパレル在庫表",
+   "route": "DB",
+   "sheets": 2,
+   "cells": 231,
+   "formulas": 36,
+   "tables": 3,
+   "features": [
+    "Excel Table (ListObject)",
+    "structured reference",
+    "dòng tổng (SUBTOTAL)",
+    "số lưu dạng chữ",
+    "2 bảng cạnh nhau trong 1 sheet",
+    "SUMIFS",
+    "ô lỗi #N/A",
+    "data validation",
+    "định dạng có điều kiện"
+   ]
+  },
+  {
+   "file": "C1_印刷簡易見積書.xlsx",
+   "group": "Semi-structured",
+   "level": 1,
+   "title": "印刷 簡易見積書",
+   "route": "JSON",
+   "sheets": 1,
+   "cells": 50,
+   "formulas": 8,
+   "tables": 1,
+   "features": [
+    "khối thông tin đầu (nhãn: giá trị)",
+    "1 bảng hạng mục",
+    "dòng tổng dưới bảng",
+    "công thức đơn giản",
+    "thuế 10%"
+   ]
+  },
+  {
+   "file": "C2_ケータリング請求書.xlsx",
+   "group": "Semi-structured",
+   "level": 2,
+   "title": "ケータリング 請求書",
+   "route": "JSON",
+   "sheets": 2,
+   "cells": 76,
+   "formulas": 15,
+   "tables": 2,
+   "features": [
+    "2 sheet",
+    "công thức khác sheet",
+    "SUMIF",
+    "2 thuế suất (8% / 10%)",
+    "dòng ẩn",
+    "ngày 和暦 (built-in 58)"
+   ]
+  },
+  {
+   "file": "C3_造園工事見積書.xlsx",
+   "group": "Semi-structured",
+   "level": 3,
+   "title": "造園工事 見積書",
+   "route": "JSON",
+   "sheets": 1,
+   "cells": 90,
+   "formulas": 13,
+   "tables": 2,
+   "features": [
+    "ô gộp",
+    "header 2 cấp",
+    "2 bảng xếp chồng trong 1 sheet",
+    "tiểu kế từng bảng",
+    "giảm giá (số âm)",
+    "khối ghi chú gộp",
+    "vùng in"
+   ]
+  },
+  {
+   "file": "C4_空調保守見積書_方眼紙.xlsx",
+   "group": "Semi-structured",
+   "level": 4,
+   "title": "業務用空調 保守見積書（方眼紙）",
+   "route": "JSON",
+   "sheets": 1,
+   "cells": 157,
+   "formulas": 66,
+   "tables": 2,
+   "features": [
+    "方眼紙",
+    "2 bảng cạnh nhau cùng dòng",
+    "header 2 cấp",
+    "mọi ô gộp",
+    "tham chiếu ngược lên ô tóm tắt",
+    "ngoài vùng in (giá vốn)",
+    "text box",
+    "ảnh logo",
+    "comment",
+    "ô lỗi #DIV/0!",
+    "công thức không lưu kết quả",
+    "dòng trống trong bảng",
+    "ngày 和暦 (built-in 58)"
+   ]
+  },
+  {
+   "file": "D1_写真スタジオ料金表.xlsx",
+   "group": "Mixed",
+   "level": 1,
+   "title": "写真スタジオ 料金表",
+   "route": "DB (bảng giá) + RAG (lưu ý)",
+   "sheets": 1,
+   "cells": 25,
+   "formulas": 0,
+   "tables": 1,
+   "features": [
+    "bảng + văn bản trong 1 sheet",
+    "văn bản tràn sang cột bên (chỉ nằm ở cột A)",
+    "giá đã gồm thuế"
+   ]
+  },
+  {
+   "file": "D2_配送料ルール.xlsx",
+   "group": "Mixed",
+   "level": 2,
+   "title": "配送料ルール",
+   "route": "DB (ma trận) + Rules (quy tắc, công thức)",
+   "sheets": 3,
+   "cells": 82,
+   "formulas": 4,
+   "tables": 3,
+   "features": [
+    "bảng ma trận (cross table)",
+    "header là khoảng giá trị (〜5kg)",
+    "dòng ẩn (cận trên)",
+    "named range",
+    "INDEX/MATCH/COUNTIF",
+    "IF lồng",
+    "bool",
+    "quy tắc dạng chữ",
+    "nhiều sheet"
+   ]
+  },
+  {
+   "file": "D3_学習塾料金と割引.xlsx",
+   "group": "Mixed",
+   "level": 3,
+   "title": "学習塾 料金・割引ルール",
+   "route": "DB (học phí) + Rules (giảm giá, cách tính) + RAG (giải thích)",
+   "sheets": 4,
+   "cells": 111,
+   "formulas": 12,
+   "tables": 3,
+   "features": [
+    "header 2 cấp",
+    "ô gộp dọc",
+    "comment chứa ngoại lệ",
+    "đoạn văn gộp",
+    "sheet trợ giúp ẩn",
+    "INDEX/MATCH",
+    "IF lồng / MIN",
+    "công thức khác sheet",
+    "%"
+   ]
+  },
+  {
+   "file": "D4_家具製作見積ルールブック.xlsx",
+   "group": "Mixed",
+   "level": 4,
+   "title": "家具製作 見積ルールブック",
+   "route": "DB (đơn giá) + Rules (hệ số, cách tính) + RAG (giới thiệu, ngoại lệ, quy trình)",
+   "sheets": 1,
+   "cells": 76,
+   "formulas": 9,
+   "tables": 2,
+   "features": [
+    "nhiều vùng khác loại trong 1 sheet",
+    "header 2 cấp",
+    "công thức mảng",
+    "SUMPRODUCT",
+    "INDEX/MATCH 2 chiều",
+    "data validation",
+    "dòng ẩn (giá cũ)",
+    "text box",
+    "ảnh có chữ",
+    "ngoài vùng in",
+    "đoạn văn gộp"
+   ]
+  }
+ ]
+}

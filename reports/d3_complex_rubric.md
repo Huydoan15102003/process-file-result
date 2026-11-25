@@ -171,3 +171,10 @@ Script: `bench/eval_d3_pandas.py`.
 
 - 9/29 trùng đúng mốc "coi cả sheet là một bảng": pandas không có khái niệm bảng, mỗi sheet là một DataFrame.
 - "Chữ trong ô gộp" đạt vì chữ của ô gộp vẫn nằm ở ô trên cùng; pandas không báo ô đó thuộc vùng gộp nào.
+
+## Phụ lục 10: header nhiều cấp và nghĩa nằm trong định dạng, bằng công cụ có sẵn (viết trước khi chạy, 2026-11-25)
+- **Câu hỏi:** bộ đề xuất có đáp ứng hai yêu cầu của đề D3 chưa đo: header nhiều cấp, và nghĩa nằm trong màu nền / gạch ngang / màu chữ. Chỉ dùng công cụ có sẵn, tham số mặc định, 1 lần, không viết luật.
+- **A. Header nhiều cấp, bằng pandas:** với 8 bảng có `header_rows` > 1 trong đáp án, `pd.read_excel(file, sheet_name, header=[các dòng tiêu đề], usecols=<cột của bảng>, nrows=<số dòng dữ liệu>, engine="openpyxl")`. Đạt khi đường dẫn tiêu đề của một cột (bộ các tầng, theo thứ tự, chuẩn hoá NFKC bỏ khoảng trắng) bằng đường dẫn trong đáp án (tên cột tách bằng "/"). Báo số cột đạt trên từng bảng. Không điền xuống các ô gộp, vì đó là luật của mình.
+- **B. Nghĩa trong định dạng, bằng openpyxl:** với mỗi mục `format_meanings` của đáp án (7 mục: màu nền, gạch ngang, màu chữ): (1) openpyxl có trả kiểu đó trên ít nhất một ô của file không (`cell.fill`, `cell.font.strike`, `cell.font.color`); (2) nếu mục có ô chú giải (`legend_cell`): chữ của ô đó có chứa nghĩa của đáp án, và ô đó có đúng kiểu. Báo từng mục.
+- **Báo:** số đạt kèm nguyên nhân từng chỗ không đạt. Đây chỉ đo công cụ có thấy dữ liệu hay không; việc hiểu nghĩa của màu là của người hoặc LLM đọc chú giải.
+- **Sửa bộ chạy ngay trong lần chạy đầu (không phải sửa tiêu chí):** pandas từ chối `usecols` khi có header nhiều cấp (lỗi `ValueError`, 8/8 bảng), nên đọc cả sheet rồi cắt các cột của bảng theo vị trí; `format_meanings` nằm ở mức file của đáp án chứ không ở mức sheet.

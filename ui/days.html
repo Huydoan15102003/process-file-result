@@ -107,6 +107,7 @@ table.tl th { font-size: 13px; text-align: center; color: var(--ink); padding: 4
 table.tl th:first-child { text-align: left; }
 table.tl td.q { padding: 6px 10px 6px 0; font-weight: 600; width: 24%; }
 table.tl td.q small { display: block; font-weight: 400; font-size: 12px; color: var(--soft-ink); }
+.rank .what { color: var(--soft-ink); font-size: 13.5px; margin: 0 0 4px; }
 table.tl td.p { text-align: center; border-radius: 8px; padding: 8px 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
 table.tl td.p small { display: block; font-weight: 400; font-size: 12px; }
 table.tl td.p.ok { background: var(--ok-tint); color: var(--ok); }
@@ -915,7 +916,7 @@ function ranking(d) {
     <div class="rank">${d.ranking.map((r, i) => `<div class="rk ${cls[r.level] || ""} ${r.best ? "top" : ""}"><div class="no">${i + 1}</div>
       <div class="nm"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></div>
       <div class="sc"><b>${r.score}%</b><span>${esc(r.level)}</span></div>
-      <div class="tx"><p>✓ ${esc(r.does)}</p><p class="no2">✗ ${esc(r.not)}</p></div></div>`).join("")}</div>`;
+      <div class="tx">${r.what ? `<p class="what">${esc(r.what)}</p>` : ""}<p>✓ ${esc(r.does)}</p><p class="no2">✗ ${esc(r.not)}</p></div></div>`).join("")}</div>${d.matrix ? trafficLight(d) : ""}${stories(d)}`;
 }
 const TK = [["use", "✅ Nên dùng"], ["care", "⚠️ Cẩn thận"], ["next", "➡️ Việc tiếp theo"]];
 function takeaways(d) {

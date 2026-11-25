@@ -226,7 +226,8 @@
      "level": "Tốt",
      "best": true,
      "does": "Đúng mọi ô (2.928/2.928); thêm công thức (1.377/1.377), dòng/cột ẩn (21/21), sheet ẩn (6/6); tự gắn cờ 12/12 ngày openpyxl sai, 0 cờ thừa.",
-     "not": "Không có tên định dạng ngày kiểu Nhật (14 ô); chạy hai thư viện."
+     "not": "Không có tên định dạng ngày kiểu Nhật (14 ô); chạy hai thư viện.",
+     "what": "Hai thư viện đọc .xlsx ghép theo địa chỉ ô. python-calamine (Rust, gọi từ Python) trả giá trị từng ô, rất nhanh; openpyxl (Python) thêm ô gộp, comment, công thức, định dạng, vùng in."
     },
     {
      "name": "python-calamine",
@@ -235,7 +236,8 @@
      "level": "Tốt",
      "best": false,
      "does": "Đọc đúng mọi ô (2.928/2.928), nhanh nhất.",
-     "not": "Không có công thức, định dạng, vùng in."
+     "not": "Không có công thức, định dạng, vùng in.",
+     "what": "Thư viện đọc Excel viết bằng Rust, gọi từ Python; chỉ trả giá trị từng ô, rất nhanh."
     },
     {
      "name": "pandas + calamine",
@@ -244,7 +246,8 @@
      "level": "Tốt",
      "does": "Đọc đúng mọi ô, nhanh.",
      "not": "Ô lỗi (#N/A) và sheet/dòng ẩn bị mất qua pandas.",
-     "best": false
+     "best": false,
+     "what": "pandas (thư viện bảng dữ liệu): read_excel đọc mỗi sheet thành một DataFrame, engine python-calamine; chỉ giữ giá trị."
     },
     {
      "name": "openpyxl",
@@ -253,7 +256,8 @@
      "level": "Khá",
      "does": "Đúng 2.916/2.928 ô; có công thức, ô gộp, định dạng, vùng in.",
      "not": "12 ngày kiểu Nhật (令和) ra số seri.",
-     "best": false
+     "best": false,
+     "what": "Thư viện Python đọc và ghi .xlsx; đọc được công thức, ô gộp, định dạng, comment, vùng in."
     },
     {
      "name": "pandas + openpyxl",
@@ -262,7 +266,8 @@
      "level": "Khá",
      "does": "Như openpyxl, ra bảng DataFrame tiện dùng.",
      "not": "Sai 12 ngày 令和, chậm nhất, mất thông tin ẩn.",
-     "best": false
+     "best": false,
+     "what": "pandas read_excel với engine openpyxl: mỗi sheet là một DataFrame, chỉ giữ giá trị."
     },
     {
      "name": "python-calamine",
@@ -271,7 +276,8 @@
      "level": "Kém",
      "does": "Giá trị đúng.",
      "not": "Bảng không bắt đầu ở A1 thì cả bảng lệch vị trí (82 ô sai chỗ).",
-     "best": false
+     "best": false,
+     "what": "Thư viện đọc Excel viết bằng Rust, gọi từ Python; chỉ trả giá trị từng ô, rất nhanh."
     }
    ],
    "best": "calamine + openpyxl (giá trị từ python-calamine với skip_empty_area=False, công thức và ô ẩn từ openpyxl)"
@@ -279,21 +285,23 @@
   {
    "id": "D3",
    "title": "Excel phức tạp: ô gộp, nhiều bảng, header nhiều cấp",
-   "goal": "Đo khả năng giữ cấu trúc ô gộp và tách nhiều bảng trong một sheet.",
+   "goal": "Đo khả năng lấy ô gộp, nhiều bảng trong một sheet, header nhiều cấp, hình vẽ, text box, ảnh và comment.",
    "status": "xong",
    "date": "2026-11-23",
-   "summary": "Excel phức tạp (13 file thử nghiệm, 935 vùng gộp, 29 bảng; mỗi cách chạy 1 lần): lấy nội dung đạt, chia bảng đạt một phần. Nội dung: calamine + openpyxl đọc đủ, ô 771/771, ô gộp 787/787, vùng gộp 935/935, comment 4/4. Chia bảng: ks-xlsx-parser tốt nhất, 21/29 bảng sạch (coi cả sheet là một bảng: 9/29); bảng đứng riêng hoặc xếp dọc tìm đúng vùng 17/19, hai bảng đặt cạnh nhau theo chiều ngang chỉ 2/10 (bị gộp): chỗ này cần người duyệt. Các công cụ đọc của ngày 2 (calamine, openpyxl, pandas) đọc đủ chữ nhưng không chia được bảng (9/29); pandas còn không trả ô gộp và comment.",
+   "summary": "Excel phức tạp (13 file, 29 bảng, 935 vùng ô gộp): công cụ Excel thuần không đáp ứng đủ. calamine + openpyxl đọc đủ ô (771/771), ô gộp, comment 4/4 nhưng không đọc được hình vẽ, text box và ảnh; ks-xlsx-parser chia bảng 21/29 (hai bảng đặt cạnh nhau theo chiều ngang chỉ 2/10). Phải ghép thêm đọc XML hình vẽ (6/6) và OCR cho ảnh (3/3).",
    "view": "d3",
    "items": [],
    "takeaways": {
     "use": [
-     "Lấy nội dung bằng calamine + openpyxl: ô 771/771, ô gộp 787/787, vùng gộp 935/935, comment 4/4.",
-     "Chia bảng bằng ks-xlsx-parser: 21/29 bảng sạch (mốc cả sheet một bảng: 9/29); bảng đứng riêng hoặc xếp dọc 17/19.",
-     "docling là phương án thay thế: 19/29 bảng sạch, không có địa chỉ ô."
+     "Lấy nội dung bằng calamine + openpyxl: ô 771/771, ô gộp 787/787, vùng gộp 935/935, comment 4/4; openpyxl trả đủ 7/7 kiểu ô (màu nền, gạch ngang, màu chữ).",
+     "Chữ trong hình và text box: đọc XML hình vẽ 6/6. Chữ trong ảnh nhúng: OCR 3/3.",
+     "Chia bảng bằng ks-xlsx-parser: 21/29 bảng sạch (mốc cả sheet một bảng: 9/29); bảng đứng riêng hoặc xếp dọc 17/19."
     ],
     "care": [
-     "Hai bảng đặt cạnh nhau theo chiều ngang (không cột trống giữa): chỉ 2/10 được tách, ks gộp thành một khối (ví dụ B8:F20 và G8:J20 thành A8:J20). Cần người duyệt.",
-     "Công cụ làm được ở ngày 2 nhưng ngày 3 không làm được: chia bảng (calamine, openpyxl, pandas đều 9/29, bằng mốc coi cả sheet là một bảng); pandas không trả vùng ô gộp và comment (0/4); python-calamine dùng riêng không đọc comment (0/4).",
+     "Công cụ Excel thuần (calamine, openpyxl, pandas, ks-xlsx-parser, docling) không đọc được hình vẽ, text box và ảnh: calamine + openpyxl và docling 0/2 hình, ảnh không đọc.",
+     "Hai bảng đặt cạnh nhau theo chiều ngang: chỉ 2/10 được tách, ks gộp thành một khối. Cần người duyệt.",
+     "Header nhiều cấp: pandas ra đúng 36/67 cột (ô gộp dọc thành Unnamed).",
+     "Công cụ làm được ở ngày 2 nhưng ngày 3 không làm được: chia bảng (calamine, openpyxl, pandas đều 9/29); pandas không trả vùng ô gộp, kiểu ô và comment; python-calamine dùng riêng không đọc comment.",
      "Mỗi cách chạy 1 lần; chênh 1-3 bảng không đủ để xếp hạng."
     ],
     "next": []
@@ -318,6 +326,18 @@
       [
        "ok",
        "771/771"
+      ],
+      [
+       "ok",
+       "771/771"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
       ]
      ]
     },
@@ -340,6 +360,18 @@
       [
        "ok",
        "787/787"
+      ],
+      [
+       "ok",
+       "787/787"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
       ]
      ]
     },
@@ -362,6 +394,18 @@
       [
        "bad",
        "không có"
+      ],
+      [
+       "ok",
+       "935/935"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
       ]
      ]
     },
@@ -384,6 +428,159 @@
       [
        "bad",
        "0/4"
+      ],
+      [
+       "bad",
+       "0/4"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
+      ]
+     ]
+    },
+    {
+     "label": "Kiểu ô mang nghĩa",
+     "hint": "7 kiểu: màu nền, gạch ngang, màu chữ",
+     "cells": [
+      [
+       "ok",
+       "7/7",
+       "openpyxl trả kiểu; chú giải khớp 2/4"
+      ],
+      [
+       "bad",
+       "không có"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
+      ]
+     ]
+    },
+    {
+     "label": "Chữ trong hình vẽ",
+     "hint": "2 hình có chữ không trùng ô (ExStruct và XML: 6 hình)",
+     "cells": [
+      [
+       "bad",
+       "0/2 hình"
+      ],
+      [
+       "bad",
+       "0/2 hình"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "bad",
+       "0/2 hình"
+      ],
+      [
+       "bad",
+       "4/6 hình",
+       "sót hình trong nhóm"
+      ],
+      [
+       "ok",
+       "6/6 hình",
+       "kể cả nhóm hình"
+      ],
+      [
+       "na",
+       ""
+      ]
+     ]
+    },
+    {
+     "label": "Chữ trong ảnh",
+     "hint": "3 ảnh trong một file; cần OCR",
+     "cells": [
+      [
+       "bad",
+       "không đọc"
+      ],
+      [
+       "bad",
+       "không đọc"
+      ],
+      [
+       "bad",
+       "không đọc"
+      ],
+      [
+       "bad",
+       "không đọc"
+      ],
+      [
+       "bad",
+       "không đọc"
+      ],
+      [
+       "na",
+       "chỉ trích ảnh"
+      ],
+      [
+       "ok",
+       "3/3",
+       "đọc đúng chữ cả 3 ảnh"
+      ]
+     ]
+    },
+    {
+     "label": "Header nhiều cấp",
+     "hint": "67 cột của 8 bảng",
+     "cells": [
+      [
+       "na",
+       ""
+      ],
+      [
+       "bad",
+       "36/67",
+       "ô gộp dọc thành Unnamed"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
       ]
      ]
     },
@@ -410,6 +607,19 @@
        "ok",
        "19/29",
        "tìm đủ 27"
+      ],
+      [
+       "bad",
+       "7/29",
+       "tìm đủ 11"
+      ],
+      [
+       "na",
+       ""
+      ],
+      [
+       "na",
+       ""
       ]
      ]
     },
@@ -432,6 +642,18 @@
       [
        "na",
        "2,2 s"
+      ],
+      [
+       "na",
+       "2,9 s"
+      ],
+      [
+       "na",
+       "0,0001 s"
+      ],
+      [
+       "na",
+       "vài giây/trang"
       ]
      ]
     }
@@ -440,9 +662,22 @@
     "calamine + openpyxl",
     "pandas",
     "ks-xlsx-parser",
-    "docling"
+    "docling",
+    "ExStruct",
+    "Đọc XML hình vẽ",
+    "OCR (OvisOCR3)"
    ],
    "stories": [
+    {
+     "title": "Công cụ Excel thuần không đọc hình vẽ, text box và ảnh",
+     "tools": "calamine + openpyxl, pandas, docling, ks-xlsx-parser",
+     "excel": "A4_ホテル客室清掃マニュアル: 2 hình nằm trong một nhóm hình, 3 ảnh có chữ (logo, ảnh bố trí khăn, ảnh mẫu giường). Estimate_05 và Estimate_07: khối ■初期費用 và ■インセンティブ liệt kê giá từng gói nằm trong text box",
+     "expected": "chữ trong hình, text box và ảnh",
+     "got": "calamine + openpyxl và docling: 0/2 hình, ảnh không đọc; ExStruct 4/6 hình (sót hình trong nhóm). Đọc XML hình vẽ 6/6; OCR đọc đúng chữ cả 3 ảnh. Trên 9 file Estimate: 36 khối chữ trong hình, 33 khối không có trong ô nào",
+     "why": "Chữ trong hình, text box nằm trong xl/drawings, không phải trong ô; chữ trong ảnh chỉ là điểm ảnh. Công cụ chỉ đọc ô không thấy các phần này.",
+     "fix": "Ghép thêm đọc XML hình vẽ và OCR (ảnh trích từ xl/media).",
+     "link": ""
+    },
     {
      "title": "Hai bảng đặt cạnh nhau theo chiều ngang bị gộp",
      "tools": "ks-xlsx-parser, docling",
@@ -462,20 +697,102 @@
      "why": "Các công cụ đọc ô chỉ trả ô; pandas coi mỗi sheet là một DataFrame, không có khái niệm bảng.",
      "fix": "Ghép calamine + openpyxl (nội dung) với ks-xlsx-parser (chia bảng).",
      "link": ""
-    },
-    {
-     "title": "Thang chấm lần đầu chấm sai",
-     "tools": "thang chấm bảng lần đầu",
-     "excel": "29 bảng: tên cột nhiều tầng, ô gộp, cột chung như 単価 / 小計 / 合計",
-     "expected": "đáp án hoàn hảo (đúng vùng từng bảng) đạt 29/29",
-     "got": "thang cũ chỉ 14/29 sạch (19/29 tìm đủ); sau khi sửa đạt 29/29 sạch và 29/29 tìm đủ",
-     "why": "Ba lỗi của thang: tên cột nhiều tầng ghép bằng '/' không có trong file; giá trị đáp án đã điền xuống ô gộp; tên cột chung bị tính là 'lẫn bảng khác'.",
-     "fix": "Viết lại thang (phụ lục 7 của rubric), kiểm bằng đáp án hoàn hảo (29/29), chấm lại mọi công cụ từ đầu ra đã lưu; kết luận cũ 'tốt nhất 10/29' bỏ.",
-     "link": ""
     }
    ],
-   "best": "Lấy nội dung bằng calamine + openpyxl; chia bảng bằng ks-xlsx-parser (21/29 sạch; bảng cạnh nhau ngang chỉ 2/10, cần người duyệt); docling là phương án thay thế.",
-   "note": "Mỗi cách chạy 1 lần; chênh vài bảng không đủ kết luận. Thang chấm bảng đã sửa sau lần đo đầu (đáp án hoàn hảo của thang cũ chỉ được 14/29); tiêu chí viết trước: reports/d3_complex_rubric.md phụ lục 7, 8, 9."
+   "best": "Công cụ Excel thuần không đủ. Ghép calamine + openpyxl (nội dung) + ks-xlsx-parser (chia bảng) + đọc XML hình vẽ (hình, text box) + OCR (ảnh)",
+   "note": "Mỗi cách chạy 1 lần; chênh 1-3 bảng không đủ xếp hạng. Hai bảng đặt cạnh nhau theo chiều ngang cần người duyệt; header nhiều cấp qua pandas ra đúng 36/67 cột. Thang chấm bảng lần đầu sai (đáp án hoàn hảo chỉ được 14/29) nên đã sửa và đo lại.",
+   "ranking": [
+    {
+     "name": "calamine + openpyxl",
+     "sub": "kết hợp, lấy nội dung: % ô đọc đúng",
+     "score": 100,
+     "level": "Tốt",
+     "best": true,
+     "does": "Đọc đúng mọi ô (771/771), ô gộp 787/787, vùng gộp 935/935, comment 4/4; trả kiểu ô (màu nền, gạch ngang, màu chữ) 7/7; 0,02 s/file.",
+     "not": "Không đọc hình vẽ, text box, ảnh (0/2 hình); không biết bảng nằm ở đâu: chia bảng 9/29, bằng mốc coi cả sheet là một bảng.",
+     "what": "Hai thư viện đọc .xlsx ghép theo địa chỉ ô. python-calamine (Rust, gọi từ Python) trả giá trị từng ô, rất nhanh; openpyxl (Python) thêm ô gộp, comment, công thức, định dạng, vùng in."
+    },
+    {
+     "name": "ks-xlsx-parser",
+     "sub": "chia bảng: % bảng sạch (21/29)",
+     "score": 72.4,
+     "level": "Khá",
+     "best": false,
+     "does": "Chia sheet thành khối có địa chỉ vùng; bảng đứng riêng hoặc xếp dọc tìm đúng vùng 17/19; 0,3 s/file.",
+     "not": "Hai bảng đặt cạnh nhau theo chiều ngang bị gộp (2/10); có khối rộng hơn bảng vài dòng.",
+     "what": "Thư viện đọc .xlsx chia sheet thành các khối (bảng, đoạn chữ); mỗi khối có địa chỉ vùng."
+    },
+    {
+     "name": "docling",
+     "sub": "chia bảng thay thế: % bảng sạch (19/29)",
+     "score": 65.5,
+     "level": "Khá",
+     "best": false,
+     "does": "Nhận diện bảng, xuất HTML; chữ trong ô 771/771.",
+     "not": "Không có địa chỉ ô, không trả vùng gộp, comment 0/4; 2,2 s/file.",
+     "what": "Bộ chuyển tài liệu của IBM sang HTML / Markdown, nhận diện bảng; với xlsx nó tìm vùng ô liền nhau làm bảng."
+    },
+    {
+     "name": "Đọc XML hình vẽ",
+     "sub": "lấy chữ trong hình và text box: % hình đọc đúng",
+     "score": 100,
+     "level": "Tốt",
+     "best": false,
+     "what": "Đọc trực tiếp các file xl/drawings trong .xlsx (tự viết, chỉ thư viện chuẩn Python); lấy chữ của mọi hình và text box, kể cả hình trong nhóm hình.",
+     "does": "Chữ trong hình và text box 6/6; 0,0001 s/file. Trên 9 file Estimate lấy thêm 36 khối chữ, 33 khối không có trong ô nào.",
+     "not": "Không đọc ảnh nhúng."
+    },
+    {
+     "name": "OCR (OvisOCR3)",
+     "sub": "đọc chữ trong ảnh nhúng: % ảnh đọc đúng",
+     "score": 100,
+     "level": "Tốt",
+     "best": false,
+     "what": "Model OCR tài liệu OvisOCR3 (0.8B, Apache-2.0); đọc chữ trong ảnh trích từ xl/media của file.",
+     "does": "Đọc đúng chữ cả 3 ảnh (logo, ảnh bố trí khăn, ảnh mẫu giường).",
+     "not": "Cần GPU; trên ảnh render cả sheet mất phần ngoài vùng in và tách bảng chỉ 15/29."
+    },
+    {
+     "name": "ExStruct",
+     "sub": "đọc hình vẽ có sẵn: % hình đọc đúng",
+     "score": 66.7,
+     "level": "Kém",
+     "best": false,
+     "what": "Thư viện đọc Excel thành JSON có cấu trúc, có danh sách hình vẽ và vùng bảng ứng viên.",
+     "does": "Ô gộp 935/935; chữ trong hình vẽ 4/6.",
+     "not": "Sót hình nằm trong nhóm hình; comment 0/4; chia bảng 7/29; 2,9 s/file."
+    },
+    {
+     "name": "python-calamine",
+     "sub": "dùng riêng, lấy nội dung: % ô đọc đúng",
+     "score": 100,
+     "level": "Khá",
+     "best": false,
+     "does": "Đọc đúng mọi ô (771/771), vùng gộp 935/935.",
+     "not": "Comment 0/4; chia bảng 9/29.",
+     "what": "Thư viện đọc Excel viết bằng Rust, gọi từ Python; chỉ trả giá trị từng ô, rất nhanh."
+    },
+    {
+     "name": "pandas + calamine",
+     "sub": "lấy nội dung: % ô đọc đúng",
+     "score": 100,
+     "level": "Khá",
+     "best": false,
+     "does": "Đọc đúng mọi ô (771/771), ra DataFrame.",
+     "not": "Không trả vùng gộp; comment 0/4; chia bảng 9/29.",
+     "what": "pandas (thư viện bảng dữ liệu): read_excel đọc mỗi sheet thành một DataFrame, engine python-calamine; chỉ giữ giá trị."
+    },
+    {
+     "name": "pandas + openpyxl",
+     "sub": "lấy nội dung: % ô đọc đúng",
+     "score": 100,
+     "level": "Khá",
+     "best": false,
+     "does": "Như pandas + calamine.",
+     "not": "Như pandas + calamine.",
+     "what": "pandas read_excel với engine openpyxl: mỗi sheet là một DataFrame, chỉ giữ giá trị."
+    }
+   ]
   },
   {
    "id": "D4",

@@ -21,7 +21,7 @@
    "ran": "2026-11-18T16:01:37"
   },
   "exstruct_light": {
-   "seconds": 0.9,
+   "seconds": 0.8,
    "counts": {
     "cells": 287,
     "table_candidates": [
@@ -32,7 +32,7 @@
     "formulas": 116
    },
    "version": "0.9.1",
-   "ran": "2026-11-18T16:20:35"
+   "ran": "2026-11-25T14:59:43"
   },
   "unstructured": {
    "seconds": 2.8,
@@ -206,7 +206,7 @@
     "formulas": 116
    },
    "version": "0.9.1",
-   "ran": "2026-11-18T16:20:39"
+   "ran": "2026-11-25T14:59:47"
   },
   "crosscheck": {
    "seconds": 1.6,

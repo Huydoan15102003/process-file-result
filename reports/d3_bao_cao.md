@@ -1,0 +1,100 @@
+# Báo cáo D3: Tách bảng trong sheet Excel chứa nhiều bảng
+
+> Chỗ có dòng **[KÉO ẢNH: tên_file]** là nơi dán ảnh cùng tên trong thư mục này.
+
+## 1. Phạm vi và phương pháp
+- Mục tiêu: đánh giá khả năng tách các bảng nằm chung một sheet của 8 công cụ đọc Excel. Khối do từng công cụ trả về được đối chiếu với vùng của từng bảng trong đáp án (đáp án được ghi cùng lúc với file).
+- Tiêu chí chấm được xác lập trước khi chạy (`reports/d3_complex_rubric.md`).
+- Phạm vi: 13 file `.xlsx` mức khó 3–4, gồm 29 bảng (có bảng xếp dọc và bảng đặt cạnh nhau theo chiều ngang) và 935 vùng ô gộp.
+- Mỗi công cụ chạy một lần với cấu hình mặc định. Các công cụ được thử:
+  - **python-calamine** (0.9.1, MIT): thư viện đọc Excel viết bằng Rust, gọi từ Python; chỉ trả giá trị từng ô, tốc độ rất cao.
+  - **openpyxl** (3.1.5, MIT): thư viện Python đọc và ghi `.xlsx`; đọc được công thức, ô gộp, định dạng và vùng in.
+  - **pandas** (3.1.1, BSD-3): thư viện xử lý dữ liệu dạng bảng; `read_excel` đọc mỗi sheet thành một DataFrame và chỉ giữ giá trị.
+  - **ks-xlsx-parser** (0.2.1, MIT): chia sheet thành các khối (bảng, đoạn chữ), mỗi khối có địa chỉ vùng ô.
+  - **docling** (2.150.1, MIT): bộ chuyển đổi tài liệu của IBM sang HTML / Markdown; với `.xlsx`, công cụ nhận diện vùng ô liền kề thành bảng và không cung cấp địa chỉ ô.
+  - **unstructured** (0.18.32, Apache-2.0): tách tài liệu thành các phần tử (tiêu đề, đoạn văn, bảng).
+  - **markitdown** (0.1.9, MIT): chuyển Excel sang Markdown, mỗi sheet thành một bảng.
+  - **ExStruct** (0.9.1, BSD-3): đọc Excel thành JSON có cấu trúc, kèm danh sách vùng bảng ứng viên.
+
+## 2. Kết luận
+**Phương án đề xuất: kết hợp ks-xlsx-parser (xác định ranh giới khối) với calamine và openpyxl (nội dung, công thức), ghép theo địa chỉ ô.** Cách đọc của Day 2 (calamine + openpyxl) trích xuất đủ nội dung nhưng không tách được bảng, nên cần bổ sung một công cụ tách bảng.
+
+**Lý do cần kết hợp.** ks-xlsx-parser tách được bảng nhưng không giữ công thức. Ô tổng `E6` của file C4 có công thức `=F20+J20`; ks chỉ trả `371140 [=]` (đánh dấu ô công thức, không kèm biểu thức), và cả 19 công thức của file đều như vậy. docling chỉ trả `371140`, không có công thức lẫn địa chỉ ô. Cả hai công cụ đều không cung cấp danh sách vùng ô gộp (C4 có 18 vùng). Ngược lại, calamine + openpyxl giữ đủ công thức, vùng gộp và địa chỉ từng ô nhưng không tách được bảng. Ghép ba công cụ giữ được đồng thời cấu trúc bảng và công thức.
+
+- Khả năng tách bảng: ks-xlsx-parser đáp ứng; docling và unstructured đáp ứng một phần và không có địa chỉ ô; ExStruct, calamine + openpyxl, pandas và markitdown không đáp ứng.
+- Phương án kết hợp giữ đủ chữ trong ô (771/771) và ô gộp (787/787); không có ô nào nằm ngoài mọi khối hoặc thuộc hai khối.
+- Tốc độ: ks-xlsx-parser 0,3 s mỗi file; calamine + openpyxl 0,02 s mỗi file.
+- Hạn chế: **bảng có đường nối chưa xử lý được.** Khi một ô gộp trải qua cả hai bảng hoặc nằm sát bảng, ks-xlsx-parser đưa ô đó vào khối và hai bảng bị gộp thành một (C5, C6, C7). Các trường hợp này cần người rà soát.
+
+**[KÉO ẢNH: 01_D3_xep_hang_chia_bang.png]** (từng công cụ xử lý được hay không)
+
+## 3. Xếp hạng công cụ
+| Hạng | Công cụ | Khả năng tách bảng | Ưu điểm | Hạn chế |
+|---|---|---|---|---|
+| 1 | ks-xlsx-parser | **Đáp ứng** | Khối có địa chỉ vùng ô; tách đúng bảng đứng riêng và bảng xếp dọc; 0,3 s mỗi file | Gộp bảng có đường nối; không trả vùng ô gộp; không kèm biểu thức công thức |
+| 2 | docling | Đáp ứng một phần | Nhận diện bảng, xuất HTML; chữ trong ô 771/771 | Không có địa chỉ ô; không trả vùng gộp; cắt thành nhiều bảng nhỏ; 2,2 s mỗi file |
+| 3 | unstructured | Đáp ứng một phần | Tách phần tử tiêu đề, đoạn văn, bảng | Không có địa chỉ ô; 2,7 s mỗi file |
+| 4 | ExStruct | Không đáp ứng | Danh sách vùng bảng ứng viên; 0,2 s mỗi file (2,9 s khi có LibreOffice) | Chỉ trả 0–2 vùng mỗi file |
+| 5 | calamine + openpyxl (cách của Day 2) | Không đáp ứng | Chữ trong ô 771/771; vùng gộp 935/935; 0,02 s mỗi file | Không tách bảng: toàn sheet là một khối |
+| 5 | pandas (calamine, openpyxl) | Không đáp ứng | Chữ trong ô 771/771 | Không tách bảng; không trả vùng gộp |
+| 5 | markitdown | Không đáp ứng | Chuyển toàn sheet sang Markdown; 0,6 s mỗi file | Không tách bảng |
+
+## 4. Lỗi ghi nhận: bảng có đường nối
+**Bảng có đường nối bị gộp thành một khối (ks-xlsx-parser).**
+- Ô gộp trải qua cả hai bảng:
+  - C5: hai bảng `A19:W63` và `Y19:AP63`, cách nhau cột X trống. Bốn ô gộp rộng trải qua cả hai bảng (`A20:AP20`, `A31:AP31`, `A42:AP42`, `A51:AP51`, ví dụ `A：本社 5F 執務室`). ks trả một khối `A18:AP63`.
+  - C6: hai bảng giá bán `A29:W64` và `Y29:AP64`, cách nhau cột X trống. Ba ô gộp trải qua cả hai bảng (`A30:AP30`, `A43:AP43`, `A52:AP52`). ks trả một khối `A28:AP64`.
+- Ô gộp nằm sát bảng bị đưa vào khối:
+  - C6: bảng phí tháng `H16:AP21` có nhãn gộp `A16:G21` sát bên trái. ks trả khối `A15:AP22`.
+  - C7: bảng `A29:AP35` có các ô gộp `A28:AP28` (sát phía trên) và `A36:AP37` (sát phía dưới). ks trả khối `A28:AP37`.
+- Nguyên nhân: Excel chỉ lưu từng ô, không lưu khái niệm "bảng". Công cụ xác định khối theo vùng ô liền kề, nên ô gộp rộng khiến vùng này liền mạch.
+- Hướng xử lý: rà soát thủ công các khối rộng bất thường, nhất là khối chứa ô gộp rộng hơn từng bảng bên trong. Không xây dựng quy tắc tách bảng riêng cho từng bố cục.
+
+**Ảnh minh họa** (mỗi trường hợp gồm hai ảnh: file Excel gốc và đầu ra sau khi kết hợp ks-xlsx-parser, calamine và openpyxl, có công thức):
+
+**[KÉO ẢNH: 02_D3_C5_file_goc.png]** (C5: file Excel gốc, dòng 17–34; các ô gộp `A20:AP20`, `A31:AP31` chạy ngang cả hai bảng)
+**[KÉO ẢNH: 03_D3_C5_dau_ra_ket_hop.png]** (C5: đầu ra sau khi kết hợp ks-xlsx-parser + calamine + openpyxl, có công thức và định dạng số; hai bảng thành một khối `A18:AP63`; đặt ngay sau ảnh 02)
+**[KÉO ẢNH: 04_D3_C6_file_goc.png]** (C6: file Excel gốc, dòng 27–46; các ô gộp `A30:AP30`, `A43:AP43` chạy ngang cả hai bảng giá bán)
+**[KÉO ẢNH: 05_D3_C6_dau_ra_ket_hop.png]** (C6: đầu ra sau khi kết hợp ba công cụ, có công thức; hai bảng thành một khối `A28:AP64`; đặt ngay sau ảnh 04)
+**[KÉO ẢNH: 06_D3_C6_nhan_gop_file_goc.png]** (C6: file Excel gốc, dòng 13–24; nhãn gộp `A16:G21` sát bảng `H16:AP21`)
+**[KÉO ẢNH: 07_D3_C6_nhan_gop_dau_ra_ket_hop.png]** (C6: đầu ra sau khi kết hợp ba công cụ; nhãn gộp bị kéo vào khối `A15:AP22`; đặt ngay sau ảnh 06)
+
+**Trường hợp tách đúng (không có đường nối):**
+- C6, hai bảng giá vốn `AR29:BB64` và `BD29:BN64`: cách nhau một cột trống và không có ô gộp trải qua; ks tách thành hai khối đúng.
+- B5, hai bảng xếp dọc (lịch làm việc `A4:Q15`, bảng giờ `A18:Q22`): ks tách đúng, dòng tiêu đề phía trên thành khối riêng.
+
+**[KÉO ẢNH: 08_D3_C6_gia_von_file_goc.png]** (C6: file Excel gốc, cột AO–BO; hai bảng giá vốn cách nhau một cột trống, không có ô gộp bắc qua)
+**[KÉO ẢNH: 09_D3_C6_gia_von_dau_ra_ket_hop.png]** (C6: đầu ra sau khi kết hợp ba công cụ; tách đúng thành hai khối `AR29:BB64` và `BD29:BN64`; đặt ngay sau ảnh 08)
+**[KÉO ẢNH: 10_D3_B5_file_goc.png]** (B5: file Excel gốc, hai bảng xếp dọc)
+**[KÉO ẢNH: 11_D3_B5_dau_ra_ket_hop.png]** (B5: đầu ra sau khi kết hợp ba công cụ, có công thức `=COUNTA(...)`; tách đúng ba khối: tiêu đề, lịch làm việc, bảng giờ; đặt ngay sau ảnh 10)
+
+## 5. Ghi chú về phương pháp đo
+- Dữ liệu gồm 13 file `.xlsx`; đáp án được ghi cùng lúc với file.
+- Mỗi công cụ chạy một lần với tham số mặc định, không xử lý bổ sung.
+- Tiêu chí "sạch": có một đơn vị bảng chứa đủ tên cột, từ 90% giá trị bản ghi trở lên, và không chứa tên cột của bảng khác cùng sheet.
+- **Hiệu chỉnh thang chấm.** Lần đo đầu cho kết luận "không công cụ nào tách được bảng". Khi kiểm tra bằng đáp án hoàn hảo (đúng chữ trong vùng từng bảng), thang chấm không cho điểm tối đa, tức là thang chấm sai. Ba nguyên nhân: tên cột nhiều tầng được ghép bằng "/" trong khi file lưu thành hai ô riêng; giá trị đáp án được điền xuống ô gộp trong khi file chỉ có chữ ở ô trên cùng; tên cột chung của nhiều bảng bị tính nhầm. Thang đã được sửa: đáp án hoàn hảo được chấm đúng toàn bộ, đáp án chỉ gồm chữ của bảng khác không được tính.
+- **Hai cặp bảng sát nhau hoàn toàn, không có cột trống ngăn (B4 T1 và T2, C4 T1 và T2).** ks-xlsx-parser và ExStruct gộp cả hai cặp thành một khối. Hai cặp này không thuộc nhóm "đường nối" nêu ở mục 4.
+
+## 5b. Phương án kết hợp
+- Phân vai: ks-xlsx-parser xác định ranh giới khối; python-calamine cung cấp giá trị từng ô; openpyxl cung cấp công thức, định dạng số, màu nền và vùng ô gộp. Dữ liệu được ghép theo địa chỉ ô.
+- Cách ghép: với mỗi khối do ks trả về, lấy toàn bộ ô trong vùng của khối, nối giá trị (calamine) với thuộc tính (openpyxl). Quy trình không chỉnh sửa giá trị và không thay đổi ranh giới khối. Phần ghép là mã tự viết, chỉ nối theo địa chỉ ô.
+- Kết quả trên 13 file: chữ trong ô 771/771; ô gộp 787/787; không có ô nào nằm ngoài mọi khối hay thuộc hai khối.
+- Hai bảng cạnh nhau theo chiều ngang mà ks tách đúng: C6 T4 và T5.
+- Đầu ra ghép có thể xem trên trang `/days` (tab "ks-xlsx-parser + openpyxl + calamine", nút "JSON thô").
+
+## 5c. Tài nguyên và cấu hình chạy
+**Không sử dụng GPU, LLM hay OCR.** Toàn bộ công cụ chỉ đọc cấu trúc file `.xlsx` bằng CPU.
+
+| Cách đọc | Thời gian trung vị mỗi file (13 file) |
+|---|---|
+| calamine + openpyxl | 0,02 s |
+| ExStruct (light) | 0,2 s |
+| ks-xlsx-parser | 0,3 s (gồm khởi động tiến trình) |
+| markitdown | 0,6 s |
+| docling | 2,2 s |
+| unstructured | 2,7 s |
+| ExStruct (có LibreOffice) | 2,9 s |
+
+**Máy chạy:** Intel Core i5-14400F (16 luồng), 30 GB RAM, Linux 7.0, Python 3.14.4.
+**Phiên bản:** python-calamine 0.9.1 (MIT), openpyxl 3.1.5 (MIT), pandas 3.1.1 (BSD-3), ks-xlsx-parser 0.2.1 (MIT), docling 2.150.1 (MIT), unstructured 0.18.32 (Apache-2.0), markitdown 0.1.9 (MIT), ExStruct 0.9.1 (BSD-3).
+**Cấu hình đọc dùng trong đo:** calamine `to_python(skip_empty_area=False)` (giữ đúng địa chỉ ô) và openpyxl `data_only=True`; pandas `read_excel(sheet_name=None, header=None)`; ks-xlsx-parser `parse_workbook(path)`; docling mặc định, đơn vị bảng là bảng HTML xuất ra; unstructured `partition_xlsx(find_subtable=True)`; ExStruct chế độ light và libreoffice; không thêm bước xử lý nào.

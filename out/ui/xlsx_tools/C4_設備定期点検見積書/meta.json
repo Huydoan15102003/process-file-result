@@ -1,1 +1,152 @@
-{"file": "C4_設備定期点検見積書.xlsx", "tools": {"openpyxl": {"seconds": 0.2, "counts": {"cells": 89, "formulas": 19, "merged": 18}, "version": "3.1.5", "ran": "2026-11-20T16:42:01"}, "pandas_calamine": {"seconds": 0.3, "counts": {"sheets": 1, "shape": [[23, 10]], "cells": 89, "numbers": 50, "dates": 1}, "version": "3.1.1", "ran": "2026-11-20T16:42:02"}, "calamine": {"seconds": 0.2, "counts": {"sheets": 1, "cells": 89, "merged": 18, "dates": 1}, "version": "0.9.1", "ran": "2026-11-20T16:42:02"}, "exstruct_light": {"seconds": 0.3, "counts": {"cells": 89, "table_candidates": ["A8:J16", "F18:G20"], "shapes": 0, "merged": 0, "formulas": 19}, "version": "0.9.1", "ran": "2026-11-20T16:42:02"}, "exstruct_lo": {"seconds": 2.7, "counts": {"cells": 89, "table_candidates": ["A8:J16", "F18:G20"], "shapes": 0, "merged": 18, "formulas": 19}, "version": "0.9.1", "ran": "2026-11-20T16:42:05"}, "docling": {"seconds": 2.0, "counts": {"tables": 6, "shapes": [[1, 10], [1, 5], [3, 4], [1, 5], [13, 10], [5, 9]], "texts": 0}, "version": "2.150.1", "ran": "2026-11-20T16:42:07"}, "unstructured": {"seconds": 2.7, "counts": {"Title": 2, "Table": 4}, "version": "0.18.32", "ran": "2026-11-20T16:42:10"}, "markitdown": {"seconds": 0.6, "counts": {"tables": 1}, "version": "0.1.9", "ran": "2026-11-20T16:42:10"}, "xml_shapes": {"seconds": 0.0001, "counts": {"shapes": 0, "pictures": 0}, "version": "tự viết", "ran": "2026-11-23"}, "ocr_render": {"seconds": null, "counts": {"pages": 2}, "version": "OvisOCR3 0.8B", "ran": "2026-11-23"}, "llm_tables": {"seconds": 22.4, "counts": {"clean": 0, "of": 2}, "version": "gpt-oss-20b", "ran": "2026-11-23"}}, "source": "data/excel_fake/d3_complex/C4_設備定期点検見積書.xlsx"}
+{
+ "file": "C4_設備定期点検見積書.xlsx",
+ "tools": {
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 89,
+    "formulas": 19,
+    "merged": 18
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T16:42:01"
+  },
+  "pandas_calamine": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      23,
+      10
+     ]
+    ],
+    "cells": 89,
+    "numbers": 50,
+    "dates": 1
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T16:42:02"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "cells": 89,
+    "merged": 18,
+    "dates": 1
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T16:42:02"
+  },
+  "exstruct_light": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 89,
+    "table_candidates": [
+     "A8:J16",
+     "F18:G20"
+    ],
+    "shapes": 0,
+    "merged": 0,
+    "formulas": 19
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T15:00:08"
+  },
+  "exstruct_lo": {
+   "seconds": 2.5,
+   "counts": {
+    "cells": 89,
+    "table_candidates": [
+     "A8:J16",
+     "F18:G20"
+    ],
+    "shapes": 0,
+    "merged": 18,
+    "formulas": 19
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T15:00:10"
+  },
+  "docling": {
+   "seconds": 2.0,
+   "counts": {
+    "tables": 6,
+    "shapes": [
+     [
+      1,
+      10
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      5,
+      9
+     ]
+    ],
+    "texts": 0
+   },
+   "version": "2.150.1",
+   "ran": "2026-11-20T16:42:07"
+  },
+  "unstructured": {
+   "seconds": 2.7,
+   "counts": {
+    "Title": 2,
+    "Table": 4
+   },
+   "version": "0.18.32",
+   "ran": "2026-11-20T16:42:10"
+  },
+  "markitdown": {
+   "seconds": 0.6,
+   "counts": {
+    "tables": 1
+   },
+   "version": "0.1.9",
+   "ran": "2026-11-20T16:42:10"
+  },
+  "xml_shapes": {
+   "seconds": 0.0001,
+   "counts": {
+    "shapes": 0,
+    "pictures": 0
+   },
+   "version": "tự viết",
+   "ran": "2026-11-23"
+  },
+  "ocr_render": {
+   "seconds": null,
+   "counts": {
+    "pages": 2
+   },
+   "version": "OvisOCR3 0.8B",
+   "ran": "2026-11-23"
+  },
+  "llm_tables": {
+   "seconds": 22.4,
+   "counts": {
+    "clean": 0,
+    "of": 2
+   },
+   "version": "gpt-oss-20b",
+   "ran": "2026-11-23"
+  }
+ },
+ "source": "data/excel_fake/d3_complex/C4_設備定期点検見積書.xlsx"
+}

@@ -1,0 +1,228 @@
+{
+ "d4_formula": {
+  "stale": {
+   "expected": 16,
+   "flagged": 16,
+   "hit": 16,
+   "miss": [],
+   "extra": []
+  },
+  "volatile": {
+   "expected": 5,
+   "flagged": 5,
+   "hit": 5,
+   "miss": [],
+   "extra": []
+  },
+  "external": {
+   "expected": 11,
+   "flagged": 11,
+   "hit": 11,
+   "miss": [],
+   "extra": []
+  },
+  "circular": {
+   "expected": 1,
+   "flagged": 1,
+   "hit": 1,
+   "miss": [],
+   "extra": []
+  },
+  "indirect": {
+   "expected": 8,
+   "flagged": 8,
+   "hit": 8,
+   "miss": [],
+   "extra": []
+  },
+  "recalc_failed": {
+   "expected": 1,
+   "flagged": 1,
+   "hit": 1,
+   "miss": [],
+   "extra": []
+  },
+  "error": {
+   "expected": 0,
+   "flagged": 1,
+   "hit": 0,
+   "miss": [],
+   "extra": [
+    "D4_製品原価計算ブック 原価計算!D15"
+   ]
+  },
+  "masked_error": {
+   "expected": 5,
+   "flagged": 5,
+   "hit": 5,
+   "miss": [],
+   "extra": []
+  },
+  "override": {
+   "expected": 1,
+   "flagged": 2,
+   "hit": 1,
+   "miss": [],
+   "extra": [
+    "C2_電気料金請求書_2026年4月分 請求書!B9"
+   ]
+  },
+  "uncached": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  }
+ },
+ "d2_traps": {
+  "stale": {
+   "expected": 0,
+   "flagged": 2,
+   "hit": 0,
+   "miss": [],
+   "extra": [
+    "B7_エラー値一覧 エラー!B4",
+    "B7_エラー値一覧 エラー!B6"
+   ]
+  },
+  "volatile": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "external": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "circular": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "indirect": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "recalc_failed": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "error": {
+   "expected": 8,
+   "flagged": 8,
+   "hit": 8,
+   "miss": [],
+   "extra": []
+  },
+  "masked_error": {
+   "expected": 7,
+   "flagged": 7,
+   "hit": 7,
+   "miss": [],
+   "extra": []
+  },
+  "override": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "uncached": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  }
+ },
+ "d3_complex": {
+  "stale": {
+   "expected": 0,
+   "flagged": 2,
+   "hit": 0,
+   "miss": [],
+   "extra": [
+    "D3_農産物出荷実績_ピボット ピボット!A8",
+    "D3_農産物出荷実績_ピボット ピボット!E4"
+   ]
+  },
+  "volatile": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "external": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "circular": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "indirect": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "recalc_failed": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "error": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "masked_error": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "override": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  },
+  "uncached": {
+   "expected": 0,
+   "flagged": 0,
+   "hit": 0,
+   "miss": [],
+   "extra": []
+  }
+ }
+}

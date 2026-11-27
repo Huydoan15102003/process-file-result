@@ -1,0 +1,311 @@
+{
+ "files": [
+  {
+   "stem": "A1_団体傷害保険_保険料のご案内",
+   "file": "A1_団体傷害保険_保険料のご案内.xlsx",
+   "formulas": 12,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {}
+  },
+  {
+   "stem": "A2_低圧電力需給約款_料金編",
+   "file": "A2_低圧電力需給約款_料金編.xlsx",
+   "formulas": 10,
+   "stale": 0,
+   "volatile": 3,
+   "errors": {}
+  },
+  {
+   "stem": "B1_送風機_部品構成表",
+   "file": "B1_送風機_部品構成表.xlsx",
+   "formulas": 40,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {}
+  },
+  {
+   "stem": "B2_給与計算一覧_2026年6月",
+   "file": "B2_給与計算一覧_2026年6月.xlsx",
+   "formulas": 66,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {}
+  },
+  {
+   "stem": "B3_電力使用量_上期集計",
+   "file": "B3_電力使用量_上期集計.xlsx",
+   "formulas": 41,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {
+    "formulas": "FormulaError: ('Not a valid formula:\\n%s', \"=SUM('4月:9月'!B3)\")"
+   }
+  },
+  {
+   "stem": "B4_保険契約台帳_集計",
+   "file": "B4_保険契約台帳_集計.xlsx",
+   "formulas": 10,
+   "stale": 3,
+   "volatile": 0,
+   "errors": {
+    "xlcalculator": "MemoryError: "
+   }
+  },
+  {
+   "stem": "C1_工事出来高請求書_第3回",
+   "file": "C1_工事出来高請求書_第3回.xlsx",
+   "formulas": 13,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {}
+  },
+  {
+   "stem": "C2_電気料金請求書_2026年4月分",
+   "file": "C2_電気料金請求書_2026年4月分.xlsx",
+   "formulas": 20,
+   "stale": 0,
+   "volatile": 2,
+   "errors": {}
+  },
+  {
+   "stem": "C2s_電力料金単価表",
+   "file": "C2s_電力料金単価表.xlsx",
+   "formulas": 0,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {}
+  },
+  {
+   "stem": "C3_団体所得補償保険_見積書",
+   "file": "C3_団体所得補償保険_見積書.xlsx",
+   "formulas": 7,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {}
+  },
+  {
+   "stem": "C4_工事原価管理表_東町公民館",
+   "file": "C4_工事原価管理表_東町公民館.xlsx",
+   "formulas": 32,
+   "stale": 12,
+   "volatile": 0,
+   "errors": {}
+  },
+  {
+   "stem": "D1_部門別予算実績_2026年度上期",
+   "file": "D1_部門別予算実績_2026年度上期.xlsx",
+   "formulas": 0,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {}
+  },
+  {
+   "stem": "D3_販管費_予算実績ダッシュボード_Q1",
+   "file": "D3_販管費_予算実績ダッシュボード_Q1.xlsx",
+   "formulas": 101,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {
+    "formulas": "FormulaError: ('Not a valid formula:\\n%s', \"=SUM('4月:6月'!C4)\")"
+   }
+  },
+  {
+   "stem": "D4_製品原価計算ブック",
+   "file": "D4_製品原価計算ブック.xlsx",
+   "formulas": 16,
+   "stale": 0,
+   "volatile": 0,
+   "errors": {}
+  }
+ ],
+ "tools": {
+  "lo_recalc": {
+   "ran": 14,
+   "files": 14,
+   "agree": 362,
+   "cells": 363,
+   "stale_found": 15,
+   "stale": 15
+  },
+  "xlcalculator": {
+   "ran": 13,
+   "files": 14,
+   "agree": 121,
+   "cells": 353,
+   "stale_found": 1,
+   "stale": 12
+  },
+  "formulas": {
+   "ran": 12,
+   "files": 14,
+   "agree": 188,
+   "cells": 221,
+   "stale_found": 5,
+   "stale": 15
+  }
+ },
+ "kinds": [
+  {
+   "id": "plain",
+   "label": "Công thức thường trong cùng sheet",
+   "lo_recalc": [
+    205,
+    205
+   ],
+   "xlcalculator": [
+    87,
+    205
+   ],
+   "formulas": [
+    130,
+    147
+   ],
+   "n": 205
+  },
+  {
+   "id": "cross",
+   "label": "Tham chiếu sheet khác",
+   "lo_recalc": [
+    102,
+    102
+   ],
+   "xlcalculator": [
+    19,
+    93
+   ],
+   "formulas": [
+    49,
+    52
+   ],
+   "n": 102
+  },
+  {
+   "id": "name",
+   "label": "Tên định nghĩa",
+   "lo_recalc": [
+    27,
+    27
+   ],
+   "xlcalculator": [
+    15,
+    26
+   ],
+   "formulas": [
+    8,
+    9
+   ],
+   "n": 27
+  },
+  {
+   "id": "indirect",
+   "label": "INDIRECT / OFFSET",
+   "lo_recalc": [
+    7,
+    7
+   ],
+   "xlcalculator": [
+    0,
+    7
+   ],
+   "formulas": [
+    0,
+    3
+   ],
+   "n": 7
+  },
+  {
+   "id": "three_d",
+   "label": "Tham chiếu 3-D",
+   "lo_recalc": [
+    14,
+    14
+   ],
+   "xlcalculator": [
+    0,
+    14
+   ],
+   "formulas": [
+    0,
+    0
+   ],
+   "n": 14
+  },
+  {
+   "id": "dynamic",
+   "label": "Mảng động, LET",
+   "lo_recalc": [
+    7,
+    7
+   ],
+   "xlcalculator": [
+    0,
+    3
+   ],
+   "formulas": [
+    4,
+    7
+   ],
+   "n": 7
+  },
+  {
+   "id": "lambda",
+   "label": "LAMBDA",
+   "lo_recalc": [
+    0,
+    1
+   ],
+   "xlcalculator": [
+    0,
+    1
+   ],
+   "formulas": [
+    0,
+    1
+   ],
+   "n": 1
+  },
+  {
+   "id": "external",
+   "label": "Liên kết ngoài",
+   "lo_recalc": [
+    11,
+    11
+   ],
+   "xlcalculator": [
+    0,
+    11
+   ],
+   "formulas": [
+    4,
+    11
+   ],
+   "n": 11
+  },
+  {
+   "id": "circular",
+   "label": "Tham chiếu vòng",
+   "lo_recalc": [
+    1,
+    1
+   ],
+   "xlcalculator": [
+    0,
+    1
+   ],
+   "formulas": [
+    0,
+    1
+   ],
+   "n": 1
+  }
+ ],
+ "seconds_median": {
+  "openpyxl": 0.008,
+  "calamine": 0.001,
+  "lo_recalc": 0.799,
+  "xlcalculator": 0.276,
+  "formulas": 0.395,
+  "exstruct": 0.087
+ }
+}

@@ -1,1 +1,152 @@
-{"file": "D3_農産物出荷実績_ピボット.xlsx", "tools": {"openpyxl": {"seconds": 0.2, "counts": {"cells": 164, "formulas": 26, "merged": 0}, "version": "3.1.5", "ran": "2026-11-20T16:42:40"}, "pandas_calamine": {"seconds": 0.2, "counts": {"sheets": 3, "shape": [[14, 6], [14, 4], [8, 5]], "cells": 164, "numbers": 68, "dates": 13}, "version": "3.1.1", "ran": "2026-11-20T16:42:41"}, "calamine": {"seconds": 0.2, "counts": {"sheets": 3, "cells": 164, "merged": 0, "dates": 13}, "version": "0.9.1", "ran": "2026-11-20T16:42:41"}, "exstruct_light": {"seconds": 0.4, "counts": {"cells": 164, "table_candidates": ["A1:F14", "A3:E8"], "shapes": 0, "merged": 0, "formulas": 26}, "version": "0.9.1", "ran": "2026-11-20T16:42:41"}, "exstruct_lo": {"seconds": 2.7, "counts": {"cells": 164, "table_candidates": ["A1:F14", "A3:E8"], "shapes": 0, "merged": 0, "formulas": 26}, "version": "0.9.1", "ran": "2026-11-20T16:42:44"}, "docling": {"seconds": 2.3, "counts": {"tables": 4, "shapes": [[14, 6], [14, 4], [1, 1], [6, 5]], "texts": 0}, "version": "2.150.1", "ran": "2026-11-20T16:42:46"}, "unstructured": {"seconds": 2.7, "counts": {"Table": 3, "Title": 1}, "version": "0.18.32", "ran": "2026-11-20T16:42:49"}, "markitdown": {"seconds": 0.7, "counts": {"tables": 3}, "version": "0.1.9", "ran": "2026-11-20T16:42:50"}, "xml_shapes": {"seconds": 0.0001, "counts": {"shapes": 0, "pictures": 0}, "version": "tự viết", "ran": "2026-11-23"}, "ocr_render": {"seconds": null, "counts": {"pages": 3}, "version": "OvisOCR3 0.8B", "ran": "2026-11-23"}, "llm_tables": {"seconds": 16.0, "counts": {"clean": 3, "of": 3}, "version": "gpt-oss-20b", "ran": "2026-11-23"}}, "source": "data/excel_fake/d3_complex/D3_農産物出荷実績_ピボット.xlsx"}
+{
+ "file": "D3_農産物出荷実績_ピボット.xlsx",
+ "tools": {
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 164,
+    "formulas": 26,
+    "merged": 0
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T16:42:40"
+  },
+  "pandas_calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 3,
+    "shape": [
+     [
+      14,
+      6
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      8,
+      5
+     ]
+    ],
+    "cells": 164,
+    "numbers": 68,
+    "dates": 13
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T16:42:41"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 3,
+    "cells": 164,
+    "merged": 0,
+    "dates": 13
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T16:42:41"
+  },
+  "exstruct_light": {
+   "seconds": 0.4,
+   "counts": {
+    "cells": 164,
+    "table_candidates": [
+     "A1:F14",
+     "A3:E8"
+    ],
+    "shapes": 0,
+    "merged": 0,
+    "formulas": 26
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T15:00:20"
+  },
+  "exstruct_lo": {
+   "seconds": 2.7,
+   "counts": {
+    "cells": 164,
+    "table_candidates": [
+     "A1:F14",
+     "A3:E8"
+    ],
+    "shapes": 0,
+    "merged": 0,
+    "formulas": 26
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T15:00:22"
+  },
+  "docling": {
+   "seconds": 2.3,
+   "counts": {
+    "tables": 4,
+    "shapes": [
+     [
+      14,
+      6
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      6,
+      5
+     ]
+    ],
+    "texts": 0
+   },
+   "version": "2.150.1",
+   "ran": "2026-11-20T16:42:46"
+  },
+  "unstructured": {
+   "seconds": 2.7,
+   "counts": {
+    "Table": 3,
+    "Title": 1
+   },
+   "version": "0.18.32",
+   "ran": "2026-11-20T16:42:49"
+  },
+  "markitdown": {
+   "seconds": 0.7,
+   "counts": {
+    "tables": 3
+   },
+   "version": "0.1.9",
+   "ran": "2026-11-20T16:42:50"
+  },
+  "xml_shapes": {
+   "seconds": 0.0001,
+   "counts": {
+    "shapes": 0,
+    "pictures": 0
+   },
+   "version": "tự viết",
+   "ran": "2026-11-23"
+  },
+  "ocr_render": {
+   "seconds": null,
+   "counts": {
+    "pages": 3
+   },
+   "version": "OvisOCR3 0.8B",
+   "ran": "2026-11-23"
+  },
+  "llm_tables": {
+   "seconds": 16.0,
+   "counts": {
+    "clean": 3,
+    "of": 3
+   },
+   "version": "gpt-oss-20b",
+   "ran": "2026-11-23"
+  }
+ },
+ "source": "data/excel_fake/d3_complex/D3_農産物出荷実績_ピボット.xlsx"
+}

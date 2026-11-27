@@ -1,1 +1,136 @@
-{"file": "A4_ホテル客室清掃マニュアル.xlsx", "tools": {"openpyxl": {"seconds": 0.2, "counts": {"cells": 37, "formulas": 1, "merged": 7}, "version": "3.1.5", "ran": "2026-11-20T16:41:16"}, "pandas_calamine": {"seconds": 0.3, "counts": {"sheets": 1, "shape": [[21, 7]], "cells": 37, "numbers": 6, "dates": 0}, "version": "3.1.1", "ran": "2026-11-20T16:41:17"}, "calamine": {"seconds": 0.2, "counts": {"sheets": 1, "cells": 37, "merged": 7, "dates": 0}, "version": "0.9.1", "ran": "2026-11-20T16:41:17"}, "exstruct_light": {"seconds": 0.3, "counts": {"cells": 36, "table_candidates": ["B8:D9", "B19:D21"], "shapes": 8, "merged": 0, "formulas": 1}, "version": "0.9.1", "ran": "2026-11-20T16:41:17"}, "exstruct_lo": {"seconds": 3.0, "counts": {"cells": 36, "table_candidates": ["B8:D9", "B19:D21"], "shapes": 11, "merged": 7, "formulas": 1}, "version": "0.9.1", "ran": "2026-11-20T16:41:20"}, "docling": {"seconds": 2.1, "counts": {"tables": 2, "shapes": [[2, 7], [14, 6]], "texts": 0}, "version": "2.150.1", "ran": "2026-11-20T16:41:22"}, "unstructured": {"seconds": 2.6, "counts": {"Title": 2, "Table": 1}, "version": "0.18.32", "ran": "2026-11-20T16:41:25"}, "markitdown": {"seconds": 0.5, "counts": {"tables": 1}, "version": "0.1.9", "ran": "2026-11-20T16:41:25"}, "xml_shapes": {"seconds": 0.0001, "counts": {"shapes": 6, "pictures": 2}, "version": "tự viết", "ran": "2026-11-23"}, "ocr_render": {"seconds": null, "counts": {"pages": 2}, "version": "OvisOCR3 0.8B", "ran": "2026-11-23"}, "llm_tables": {"seconds": 10.5, "counts": {"clean": 1, "of": 1}, "version": "gpt-oss-20b", "ran": "2026-11-23"}}, "source": "data/excel_fake/d3_complex/A4_ホテル客室清掃マニュアル.xlsx"}
+{
+ "file": "A4_ホテル客室清掃マニュアル.xlsx",
+ "tools": {
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 37,
+    "formulas": 1,
+    "merged": 7
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T16:41:16"
+  },
+  "pandas_calamine": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      21,
+      7
+     ]
+    ],
+    "cells": 37,
+    "numbers": 6,
+    "dates": 0
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T16:41:17"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "cells": 37,
+    "merged": 7,
+    "dates": 0
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T16:41:17"
+  },
+  "exstruct_light": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 36,
+    "table_candidates": [
+     "B8:D9",
+     "B19:D21"
+    ],
+    "shapes": 8,
+    "merged": 0,
+    "formulas": 1
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T14:59:54"
+  },
+  "exstruct_lo": {
+   "seconds": 2.7,
+   "counts": {
+    "cells": 36,
+    "table_candidates": [
+     "B8:D9",
+     "B19:D21"
+    ],
+    "shapes": 11,
+    "merged": 7,
+    "formulas": 1
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T14:59:56"
+  },
+  "docling": {
+   "seconds": 2.1,
+   "counts": {
+    "tables": 2,
+    "shapes": [
+     [
+      2,
+      7
+     ],
+     [
+      14,
+      6
+     ]
+    ],
+    "texts": 0
+   },
+   "version": "2.150.1",
+   "ran": "2026-11-20T16:41:22"
+  },
+  "unstructured": {
+   "seconds": 2.6,
+   "counts": {
+    "Title": 2,
+    "Table": 1
+   },
+   "version": "0.18.32",
+   "ran": "2026-11-20T16:41:25"
+  },
+  "markitdown": {
+   "seconds": 0.5,
+   "counts": {
+    "tables": 1
+   },
+   "version": "0.1.9",
+   "ran": "2026-11-20T16:41:25"
+  },
+  "xml_shapes": {
+   "seconds": 0.0001,
+   "counts": {
+    "shapes": 6,
+    "pictures": 2
+   },
+   "version": "tự viết",
+   "ran": "2026-11-23"
+  },
+  "ocr_render": {
+   "seconds": null,
+   "counts": {
+    "pages": 2
+   },
+   "version": "OvisOCR3 0.8B",
+   "ran": "2026-11-23"
+  },
+  "llm_tables": {
+   "seconds": 10.5,
+   "counts": {
+    "clean": 1,
+    "of": 1
+   },
+   "version": "gpt-oss-20b",
+   "ran": "2026-11-23"
+  }
+ },
+ "source": "data/excel_fake/d3_complex/A4_ホテル客室清掃マニュアル.xlsx"
+}

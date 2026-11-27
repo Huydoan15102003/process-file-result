@@ -178,3 +178,22 @@ Script: `bench/eval_d3_pandas.py`.
 - **B. Nghĩa trong định dạng, bằng openpyxl:** với mỗi mục `format_meanings` của đáp án (7 mục: màu nền, gạch ngang, màu chữ): (1) openpyxl có trả kiểu đó trên ít nhất một ô của file không (`cell.fill`, `cell.font.strike`, `cell.font.color`); (2) nếu mục có ô chú giải (`legend_cell`): chữ của ô đó có chứa nghĩa của đáp án, và ô đó có đúng kiểu. Báo từng mục.
 - **Báo:** số đạt kèm nguyên nhân từng chỗ không đạt. Đây chỉ đo công cụ có thấy dữ liệu hay không; việc hiểu nghĩa của màu là của người hoặc LLM đọc chú giải.
 - **Sửa bộ chạy ngay trong lần chạy đầu (không phải sửa tiêu chí):** pandas từ chối `usecols` khi có header nhiều cấp (lỗi `ValueError`, 8/8 bảng), nên đọc cả sheet rồi cắt các cột của bảng theo vị trí; `format_meanings` nằm ở mức file của đáp án chứ không ở mức sheet.
+
+## Phụ lục 11: công cụ Excel trên 9 file Estimate (viết trước khi chạy)
+
+Phạm vi: 9 file `Estimate_01..09.xlsx` (mỗi file một sheet báo giá). Chỉ công cụ Excel, không OCR, không LLM. Các file này không có đáp án bảng, nên không chấm "đúng/sai bảng"; chỉ dùng các phép kiểm tất định đọc từ chính file. Mỗi công cụ chạy 1 lần.
+
+- **A. Nội dung ô** (calamine + openpyxl, pandas): số ô có chữ mỗi công cụ trả; số ô hai công cụ khác giá trị tại cùng địa chỉ (sau chuẩn hoá chuỗi); số vùng gộp (chỉ openpyxl có); số comment.
+- **B. Hình vẽ / text box:** số khối chữ trong XML drawing (tham chiếu, đọc bằng `bench/xlsx_drawing_text.py`); số khối mà từng công cụ trả (ExStruct `shapes`; calamine, openpyxl, pandas: 0 vì không có chức năng); số khối chữ trong hình không trùng chữ của ô nào.
+- **C. Chia bảng theo địa chỉ** (ks-xlsx-parser, ExStruct `table_candidates`; calamine/openpyxl/pandas/markitdown coi cả sheet là 1 khối nên chỉ là mốc): số khối; số ô có chữ nằm ngoài mọi khối; số ô nằm trong ≥ 2 khối; **tỷ lệ công thức kín** = công thức nằm trong một khối mà mọi ô có chữ nó tham chiếu (cùng sheet) cũng nằm trong khối đó; tỷ lệ ô có chữ nằm trong khối lớn nhất (cao = công cụ gộp nhiều thứ vào một khối). Không đặt ngưỡng đạt; báo số và mô tả.
+- **D. Đầu ra dạng chữ** (docling, unstructured, markitdown): số bảng / phần tử; tỷ lệ ô có chữ của file có mặt trong đầu ra (chuẩn hoá `norm`, chứa chuỗi con).
+- **E. Thời gian** mỗi công cụ (giây, đo từ lần chạy).
+- **Báo:** mọi con số kể cả xấu; nêu rõ phép kiểm "công thức kín" chỉ bắt được việc cắt bảng quá nhỏ, không bắt được việc gộp bảng.
+
+## Phụ lục 12: ExStruct chạy lại (viết trước khi chạy)
+
+Chạy lại `bench.xlsx_tools --only exstruct_light,exstruct_lo` trên 13 file D3 và 9 file Estimate, mỗi file 1 lần. Báo trên 13 file D3 (đáp án có sẵn): (1) chữ của hình / text box trong đáp án có nằm trong chữ `shapes` của ExStruct không (chuẩn hoá `norm`, chứa chuỗi con); (2) vùng gộp: số vùng `merged_ranges` (chế độ libreoffice) so với openpyxl; (3) bảng: cùng phép so địa chỉ như phụ lục 8 (phủ ≥ 90%, thừa ≤ 25%, trùng bảng khác ≤ 10%) trên `table_candidates`; (4) comment: ExStruct có trả chữ comment không. Trên 9 file Estimate: chạy lại `bench.eval_d3_estimate` (phụ lục 11), báo số khối chữ trong hình đọc được. So với lần chạy trước (2026-11-18) và báo cả chỗ khác nhau.
+
+## Phụ lục 13: ks-xlsx-parser một mình và bản ghép (viết trước khi chạy)
+
+Cùng phép đo "đủ nội dung" của phụ lục 8, hai cách: (a) chỉ chữ ks-xlsx-parser trả (`render_text` của các khối); (b) bản ghép = chữ calamine + chữ comment (openpyxl) + chữ hình vẽ (đọc XML) + chữ ảnh (OCR đã chạy ở phụ lục 6). Trên 13 file D3 báo số mục tìm thấy theo loại: ô, ô gộp, comment, hình / text box, ảnh. Trên 9 file Estimate (không có đáp án): số ô có chữ có mặt trong chữ của ks, số khối chữ hình vẽ có mặt (so với XML). Chia bảng không đổi giữa (a) và (b) vì cả hai dùng khối của ks; báo lại số từ phụ lục 8. Mỗi cách chạy 1 lần; báo mọi số kể cả khi hai cách bằng nhau.

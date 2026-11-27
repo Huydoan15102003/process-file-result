@@ -1,0 +1,6 @@
+# Excel reading (ingest/formula_layers.py and the D2–D4 measurements): the versions the reports were measured with.
+# After changing any of them, run the regression check: .venv/bin/python -m bench.eval_d4_flags --check
+openpyxl==3.1.5
+python-calamine==0.9.1   # also unpacked under out/xlsx_tools_pkgs/calamine (pip --target)
+ks-xlsx-parser==0.2.1    # runs in a child process from out/xlsx_tools_pkgs/ks_xlsx_parser (pip --target)
+# LibreOffice 26.2 (MPL-2.0), a separate program: unpacked under out/xlsx_tools_pkgs/libreoffice, or set SOFFICE

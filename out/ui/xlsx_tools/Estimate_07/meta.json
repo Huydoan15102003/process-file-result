@@ -21,7 +21,7 @@
    "ran": "2026-11-18T16:01:31"
   },
   "exstruct_light": {
-   "seconds": 1.0,
+   "seconds": 0.9,
    "counts": {
     "cells": 325,
     "table_candidates": [
@@ -32,7 +32,7 @@
     "formulas": 141
    },
    "version": "0.9.1",
-   "ran": "2026-11-18T16:20:31"
+   "ran": "2026-11-25T14:59:39"
   },
   "unstructured": {
    "seconds": 2.8,
@@ -167,7 +167,7 @@
    "ran": "2026-11-18T16:02:28"
   },
   "exstruct_lo": {
-   "seconds": 3.5,
+   "seconds": 3.3,
    "counts": {
     "cells": 325,
     "table_candidates": [
@@ -178,7 +178,7 @@
     "formulas": 141
    },
    "version": "0.9.1",
-   "ran": "2026-11-18T16:20:35"
+   "ran": "2026-11-25T14:59:43"
   },
   "crosscheck": {
    "seconds": 1.7,

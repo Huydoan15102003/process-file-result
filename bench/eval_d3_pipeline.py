@@ -73,4 +73,5 @@ def main():
     (OUT / "result.json").write_text(json.dumps({"coverage": cov, "uncovered": un, "overlap": ov, "tables": tab, "fails": fails}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,1 +1,138 @@
-{"file": "D5_福祉用具レンタル_料金表と規約.xlsx", "tools": {"openpyxl": {"seconds": 0.4, "counts": {"cells": 114, "formulas": 30, "merged": 116}, "version": "3.1.5", "ran": "2026-11-20T16:43:00"}, "pandas_calamine": {"seconds": 0.3, "counts": {"sheets": 1, "shape": [[53, 39]], "cells": 114, "numbers": 40, "dates": 0}, "version": "3.1.1", "ran": "2026-11-20T16:43:00"}, "calamine": {"seconds": 0.2, "counts": {"sheets": 1, "cells": 114, "merged": 116, "dates": 0}, "version": "0.9.1", "ran": "2026-11-20T16:43:00"}, "exstruct_light": {"seconds": 0.3, "counts": {"cells": 114, "table_candidates": [], "shapes": 0, "merged": 0, "formulas": 30}, "version": "0.9.1", "ran": "2026-11-20T16:43:01"}, "exstruct_lo": {"seconds": 3.0, "counts": {"cells": 114, "table_candidates": [], "shapes": 0, "merged": 116, "formulas": 30}, "version": "0.9.1", "ran": "2026-11-20T16:43:04"}, "docling": {"seconds": 2.2, "counts": {"tables": 4, "shapes": [[3, 42], [23, 42], [13, 42], [12, 42]], "texts": 0}, "version": "2.150.1", "ran": "2026-11-20T16:43:06"}, "unstructured": {"seconds": 2.7, "counts": {"Title": 5, "Table": 19}, "version": "0.18.32", "ran": "2026-11-20T16:43:09"}, "markitdown": {"seconds": 0.6, "counts": {"tables": 1}, "version": "0.1.9", "ran": "2026-11-20T16:43:09"}, "xml_shapes": {"seconds": 0.0001, "counts": {"shapes": 0, "pictures": 0}, "version": "tự viết", "ran": "2026-11-23"}, "ocr_render": {"seconds": null, "counts": {"pages": 1}, "version": "OvisOCR3 0.8B", "ran": "2026-11-23"}, "llm_tables": {"seconds": 14.9, "counts": {"clean": 0, "of": 2}, "version": "gpt-oss-20b", "ran": "2026-11-23"}}, "source": "data/excel_fake/d3_complex/D5_福祉用具レンタル_料金表と規約.xlsx"}
+{
+ "file": "D5_福祉用具レンタル_料金表と規約.xlsx",
+ "tools": {
+  "openpyxl": {
+   "seconds": 0.4,
+   "counts": {
+    "cells": 114,
+    "formulas": 30,
+    "merged": 116
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T16:43:00"
+  },
+  "pandas_calamine": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      53,
+      39
+     ]
+    ],
+    "cells": 114,
+    "numbers": 40,
+    "dates": 0
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T16:43:00"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "cells": 114,
+    "merged": 116,
+    "dates": 0
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T16:43:00"
+  },
+  "exstruct_light": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 114,
+    "table_candidates": [],
+    "shapes": 0,
+    "merged": 0,
+    "formulas": 30
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T15:00:26"
+  },
+  "exstruct_lo": {
+   "seconds": 2.8,
+   "counts": {
+    "cells": 114,
+    "table_candidates": [],
+    "shapes": 0,
+    "merged": 116,
+    "formulas": 30
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T15:00:28"
+  },
+  "docling": {
+   "seconds": 2.2,
+   "counts": {
+    "tables": 4,
+    "shapes": [
+     [
+      3,
+      42
+     ],
+     [
+      23,
+      42
+     ],
+     [
+      13,
+      42
+     ],
+     [
+      12,
+      42
+     ]
+    ],
+    "texts": 0
+   },
+   "version": "2.150.1",
+   "ran": "2026-11-20T16:43:06"
+  },
+  "unstructured": {
+   "seconds": 2.7,
+   "counts": {
+    "Title": 5,
+    "Table": 19
+   },
+   "version": "0.18.32",
+   "ran": "2026-11-20T16:43:09"
+  },
+  "markitdown": {
+   "seconds": 0.6,
+   "counts": {
+    "tables": 1
+   },
+   "version": "0.1.9",
+   "ran": "2026-11-20T16:43:09"
+  },
+  "xml_shapes": {
+   "seconds": 0.0001,
+   "counts": {
+    "shapes": 0,
+    "pictures": 0
+   },
+   "version": "tự viết",
+   "ran": "2026-11-23"
+  },
+  "ocr_render": {
+   "seconds": null,
+   "counts": {
+    "pages": 1
+   },
+   "version": "OvisOCR3 0.8B",
+   "ran": "2026-11-23"
+  },
+  "llm_tables": {
+   "seconds": 14.9,
+   "counts": {
+    "clean": 0,
+    "of": 2
+   },
+   "version": "gpt-oss-20b",
+   "ran": "2026-11-23"
+  }
+ },
+ "source": "data/excel_fake/d3_complex/D5_福祉用具レンタル_料金表と規約.xlsx"
+}

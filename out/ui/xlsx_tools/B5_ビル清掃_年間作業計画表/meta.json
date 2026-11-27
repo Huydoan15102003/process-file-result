@@ -1,1 +1,140 @@
-{"file": "B5_ビル清掃_年間作業計画表.xlsx", "tools": {"openpyxl": {"seconds": 0.2, "counts": {"cells": 168, "formulas": 26, "merged": 21}, "version": "3.1.5", "ran": "2026-11-20T16:41:43"}, "pandas_calamine": {"seconds": 0.3, "counts": {"sheets": 1, "shape": [[22, 17]], "cells": 168, "numbers": 62, "dates": 0}, "version": "3.1.1", "ran": "2026-11-20T16:41:43"}, "calamine": {"seconds": 0.2, "counts": {"sheets": 1, "cells": 168, "merged": 21, "dates": 0}, "version": "0.9.1", "ran": "2026-11-20T16:41:43"}, "exstruct_light": {"seconds": 0.2, "counts": {"cells": 168, "table_candidates": ["A4:Q15", "D18:Q22"], "shapes": 0, "merged": 0, "formulas": 26}, "version": "0.9.1", "ran": "2026-11-20T16:41:44"}, "exstruct_lo": {"seconds": 2.9, "counts": {"cells": 168, "table_candidates": ["A4:Q15", "D18:Q22"], "shapes": 0, "merged": 21, "formulas": 26}, "version": "0.9.1", "ran": "2026-11-20T16:41:47"}, "docling": {"seconds": 2.2, "counts": {"tables": 3, "shapes": [[2, 17], [12, 17], [5, 17]], "texts": 1}, "version": "2.150.1", "ran": "2026-11-20T16:41:49"}, "unstructured": {"seconds": 2.7, "counts": {"Title": 3, "Table": 2}, "version": "0.18.32", "ran": "2026-11-20T16:41:52"}, "markitdown": {"seconds": 0.5, "counts": {"tables": 1}, "version": "0.1.9", "ran": "2026-11-20T16:41:52"}, "xml_shapes": {"seconds": 0.0001, "counts": {"shapes": 0, "pictures": 0}, "version": "tự viết", "ran": "2026-11-23"}, "ocr_render": {"seconds": null, "counts": {"pages": 1}, "version": "OvisOCR3 0.8B", "ran": "2026-11-23"}, "llm_tables": {"seconds": 5.4, "counts": {"clean": 0, "of": 2}, "version": "gpt-oss-20b", "ran": "2026-11-23"}}, "source": "data/excel_fake/d3_complex/B5_ビル清掃_年間作業計画表.xlsx"}
+{
+ "file": "B5_ビル清掃_年間作業計画表.xlsx",
+ "tools": {
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 168,
+    "formulas": 26,
+    "merged": 21
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T16:41:43"
+  },
+  "pandas_calamine": {
+   "seconds": 0.3,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      22,
+      17
+     ]
+    ],
+    "cells": 168,
+    "numbers": 62,
+    "dates": 0
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T16:41:43"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "cells": 168,
+    "merged": 21,
+    "dates": 0
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T16:41:43"
+  },
+  "exstruct_light": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 168,
+    "table_candidates": [
+     "A4:Q15",
+     "D18:Q22"
+    ],
+    "shapes": 0,
+    "merged": 0,
+    "formulas": 26
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T15:00:02"
+  },
+  "exstruct_lo": {
+   "seconds": 2.7,
+   "counts": {
+    "cells": 168,
+    "table_candidates": [
+     "A4:Q15",
+     "D18:Q22"
+    ],
+    "shapes": 0,
+    "merged": 21,
+    "formulas": 26
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T15:00:05"
+  },
+  "docling": {
+   "seconds": 2.2,
+   "counts": {
+    "tables": 3,
+    "shapes": [
+     [
+      2,
+      17
+     ],
+     [
+      12,
+      17
+     ],
+     [
+      5,
+      17
+     ]
+    ],
+    "texts": 1
+   },
+   "version": "2.150.1",
+   "ran": "2026-11-20T16:41:49"
+  },
+  "unstructured": {
+   "seconds": 2.7,
+   "counts": {
+    "Title": 3,
+    "Table": 2
+   },
+   "version": "0.18.32",
+   "ran": "2026-11-20T16:41:52"
+  },
+  "markitdown": {
+   "seconds": 0.5,
+   "counts": {
+    "tables": 1
+   },
+   "version": "0.1.9",
+   "ran": "2026-11-20T16:41:52"
+  },
+  "xml_shapes": {
+   "seconds": 0.0001,
+   "counts": {
+    "shapes": 0,
+    "pictures": 0
+   },
+   "version": "tự viết",
+   "ran": "2026-11-23"
+  },
+  "ocr_render": {
+   "seconds": null,
+   "counts": {
+    "pages": 1
+   },
+   "version": "OvisOCR3 0.8B",
+   "ran": "2026-11-23"
+  },
+  "llm_tables": {
+   "seconds": 5.4,
+   "counts": {
+    "clean": 0,
+    "of": 2
+   },
+   "version": "gpt-oss-20b",
+   "ran": "2026-11-23"
+  }
+ },
+ "source": "data/excel_fake/d3_complex/B5_ビル清掃_年間作業計画表.xlsx"
+}

@@ -32,7 +32,7 @@
     "formulas": 70
    },
    "version": "0.9.1",
-   "ran": "2026-11-18T16:20:07"
+   "ran": "2026-11-25T14:59:15"
   },
   "unstructured": {
    "seconds": 4.9,
@@ -162,7 +162,7 @@
    "ran": "2026-11-18T16:02:01"
   },
   "exstruct_lo": {
-   "seconds": 3.7,
+   "seconds": 4.1,
    "counts": {
     "cells": 158,
     "table_candidates": [
@@ -173,7 +173,7 @@
     "formulas": 70
    },
    "version": "0.9.1",
-   "ran": "2026-11-18T16:20:10"
+   "ran": "2026-11-25T14:59:19"
   },
   "crosscheck": {
    "seconds": 1.7,

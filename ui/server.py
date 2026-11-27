@@ -50,8 +50,10 @@ PDF_PAGE = Path(__file__).with_name("pdf.html")
 XLSX_TOOLS = ROOT / "out" / "ui" / "xlsx_tools"
 XLSX_EVAL = ROOT / "out" / "d3_excel_readers" / "result.json"  # bench.eval_xlsx_readers: openpyxl / pandas / calamine scored
 DAYS_PAGE = Path(__file__).with_name("days.html")
+D2_DOC_KS = ROOT / "out" / "d2_docling_ks" / "result.json"  # bench.eval_d2_docling_ks
 XLSX_VIEW = ROOT / "out" / "d3_view"  # bench.build_d3_view: each D3 workbook's cells and what the tools drew as tables
 DAYS_FILE = ROOT / "reports" / "days" / "days.json"  # the daily research log: edited on /days, kept in git
+D4_VIEW = ROOT / "out" / "d4_view"  # bench.build_d4_view: each D4 workbook's formula cells, three layers side by side
 XLSX_D2 = ROOT / "out" / "d2_excel_readers" / "ui.json"  # bench.eval_excel_basic: every scored cell, answer next to each reader
 XLSX_TOOL_FILE = re.compile(r"[a-z_]+\.(json|md|html|png)")
 KIND_OF = {"json": "application/json; charset=utf-8", "md": "text/plain; charset=utf-8", "html": "text/html; charset=utf-8", "png": "image/png"}
@@ -374,11 +376,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
         if path == "/pdf":
             return self.send(200, PDF_PAGE.read_bytes(), "text/html; charset=utf-8")
+        if path == "/api/d2-docling-ks" and D2_DOC_KS.exists():
+            return self.send(200, D2_DOC_KS.read_bytes(), "application/json; charset=utf-8")
         if path == "/api/xlsx-view":
             return self.json([p.stem for p in sorted(XLSX_VIEW.glob("*.json"))])
         m = re.fullmatch(r"/api/xlsx-view/([^/]+)", path)
         if m and (XLSX_VIEW / (urllib.parse.unquote(m[1]) + ".json")).parent == XLSX_VIEW and (XLSX_VIEW / (urllib.parse.unquote(m[1]) + ".json")).exists():
             return self.send(200, (XLSX_VIEW / (urllib.parse.unquote(m[1]) + ".json")).read_bytes(), "application/json; charset=utf-8")
+        if path == "/api/d4-view" and (D4_VIEW / "summary.json").exists():
+            return self.send(200, (D4_VIEW / "summary.json").read_bytes(), "application/json; charset=utf-8")
+        m = re.fullmatch(r"/api/d4-view/([^/]+)", path)
+        if m and (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).parent == D4_VIEW and (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).exists():
+            return self.send(200, (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).read_bytes(), "application/json; charset=utf-8")
         if path == "/days":
             return self.send(200, DAYS_PAGE.read_bytes(), "text/html; charset=utf-8")
         if path == "/api/days":

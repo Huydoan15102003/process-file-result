@@ -217,6 +217,12 @@ dialog textarea { height: 55vh; font-family: var(--mono); font-size: 13px; }
 #viewer .pair > section { border: 1px solid var(--rule); border-radius: 8px; min-width: 0; }
 #viewer .pair h3 { font-size: 14px; margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--rule); color: var(--soft-ink); font-weight: 600; }
 #viewer .pair .scroll { overflow: auto; max-height: 74vh; padding: 10px; }
+#viewer .d4tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 2px; margin: 0 0 10px; border-bottom: 2px solid var(--rule); }
+#viewer .d4tabs b { font-size: 13px; color: var(--soft-ink); margin-right: 10px; padding-bottom: 6px; }
+#viewer .d4tabs button { border: 1px solid var(--rule); border-bottom: none; background: var(--tint); border-radius: 6px 6px 0 0; padding: 5px 14px; font-size: 14px; cursor: pointer; color: var(--soft-ink); }
+#viewer .d4tabs button.on { background: #fff; color: var(--ink); font-weight: 600; box-shadow: inset 0 3px 0 #1d7a45; }
+#viewer .d4tabs button.hid { font-style: italic; }
+#viewer .d4tabs button.all { margin-left: 12px; }
 #viewer .pick { display: flex; gap: 6px 18px; flex-wrap: wrap; margin: 0 0 12px; align-items: center; }
 #viewer table.sh { border-collapse: collapse; table-layout: fixed; font-size: 13px; background: #fff; color: #1c2433; }
 #viewer table.sh td { border: 1px solid #d4d4d4; padding: 1px 5px; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; vertical-align: middle; height: 22px; }
@@ -233,7 +239,7 @@ dialog textarea { height: 55vh; font-family: var(--mono); font-size: 13px; }
 #viewer .paper { background: var(--paper); border-radius: 6px; box-shadow: var(--shadow); padding: 22px 26px; margin-bottom: 22px; min-width: 0; }
 #viewer .err { color: var(--bad); font-weight: 500; white-space: pre-wrap; font-family: var(--mono); font-size: 13px; }
 #viewer button { font: inherit; color: inherit; }
-#viewer .hid { background: var(--tint); color: var(--soft-ink); } #viewer .fx { color: var(--blue); font-family: var(--mono); font-size: 12px; } #viewer .nf { color: var(--soft-ink); font-size: 11px; }
+#viewer .hid { background: var(--tint); color: var(--soft-ink); } #viewer .fx { color: var(--blue); font-family: var(--mono); font-size: 12px; } #viewer .nf { color: var(--soft-ink); font-size: 11px; font-family: var(--font); }
 #viewer .rtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
 #viewer .rtab { border: 1.5px solid var(--rule); background: var(--paper); border-radius: 8px; padding: 6px 14px; cursor: pointer; text-align: left; font-weight: 600; font-size: 14px; }
 #viewer .rtab small { display: block; font-weight: 400; font-size: 12px; color: var(--soft-ink); }
@@ -244,6 +250,9 @@ dialog textarea { height: 55vh; font-family: var(--mono); font-size: 13px; }
 #viewer table.xlg td { border: 1px solid var(--rule); padding: 3px 8px; min-width: 70px; max-width: 220px; vertical-align: top; overflow-wrap: anywhere; background: var(--paper); }
 #viewer table.xlg td.x { background: var(--bad-tint); color: var(--bad); }
 #viewer table.xlg td.x { min-width: 120px; } #viewer table.xlg td.x b { display: block; font-size: 13px; } #viewer table.xlg td.x i { display: block; font-style: normal; font-size: 12px; color: var(--ok); font-weight: 600; } #viewer table.xlg td.x em { display: block; font-style: normal; font-size: 11px; }
+.rawj { margin: 0; padding: 10px 12px; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; }
+.fx { font: 11px/1.3 ui-monospace, Menlo, monospace; color: #2a4db0; font-weight: 400; word-break: break-all; }
+.nf { font: 11px/1.3 ui-monospace, Menlo, monospace; color: var(--soft-ink); font-weight: 400; }
 </style>
 </head>
 <body>
@@ -325,7 +334,7 @@ const url = (stem, name) => `/api/xlsx-tools/${encodeURIComponent(stem)}/${name}
 let files = [], cur = null, scope = "D2", tool = "crosscheck", mode = null, evalData = null, d2Data = null;
 const D3 = "__d3", D2 = "__d2";
 const isD2 = f => !!(d2Data && f && f !== D3 && f !== D2 && d2Data.files.some(x => x.file === f.file));
-const isD3 = f => !!(f && f !== D3 && f !== D2 && !isD2(f) && !/^Estimate/.test(f.stem));  // the 13 fake D3 files; the real Estimate files are left out here
+const isD3 = f => !!(f && f !== D3 && f !== D2 && !isD2(f));  // the 13 D3 workbooks and the 9 Estimate workbooks
 const D3_TABS = ["sheet", "exstruct_lo", "docling", "xml_shapes", "ocr_render", "llm_tables"];  // the methods the D3 report keeps
 const tabsFor = f => isD3(f) ? TOOLS.filter(x => D3_TABS.includes(x.id) && !!(f.tools || {})[x.id]) : TOOLS.filter(x => x.id === "d2" ? isD2(f) : x.id === "d3" ? isD3(f) : x.id === "combined" ? isD2(f) : !isD2(f) || !!(f.tools || {})[x.id]);  // a D2 file shows only the tools that ran on it
 const D2_READERS = () => d2Data.tools;
@@ -379,14 +388,30 @@ function chips(t, info) {
 // ---- D3: file on the left, what the tool drew on the right (data: bench.build_d3_view -> /api/xlsx-view) ----
 const PAIR_TOOLS = [
   { id: "ks", name: "ks-xlsx-parser", note: "Mỗi khối công cụ tìm được dựng thành một bảng riêng. Khung xanh = bảng, nét đứt = đoạn chữ." },
+  { id: "three", name: "ks-xlsx-parser + openpyxl + calamine", note: "Ba công cụ chạy riêng, mỗi công cụ một việc: ks-xlsx-parser cho ranh giới khối; python-calamine cho giá trị từng ô; openpyxl cho vùng gộp, màu, chữ đậm, gạch ngang và công thức. Giá trị trong khung là của calamine, đặt theo địa chỉ ô; chữ công thức (xanh) và định dạng số (xám) dưới giá trị là của openpyxl, ks không trả chữ công thức. Cách ra đầu ra: (1) ks-xlsx-parser chạy trên file và trả danh sách khối, mỗi khối có sheet, vùng ô và loại; (2) calamine đọc cả sheet thành các hàng giá trị; (3) openpyxl đọc công thức, định dạng số, màu nền, chữ đậm, gạch ngang và vùng gộp; (4) với mỗi khối của ks, lấy mọi ô trong vùng của khối, ghép giá trị (calamine) và các thuộc tính (openpyxl) theo địa chỉ ô. Không có bước nào sửa giá trị hay quyết định lại ranh giới khối. Bấm JSON thô để xem đầu ra ghép đúng như vậy." },
   { id: "docling", name: "docling", note: "Mỗi bảng docling tìm được. Docling không cho biết bảng thuộc sheet nào nên hiện hết, theo thứ tự." },
+  { id: "calamine", name: "calamine + openpyxl", note: "calamine trả giá trị từng ô theo hàng, không có màu, đậm hay gạch ngang; ô gộp chỉ có ở danh sách địa chỉ bên dưới (openpyxl). Không chia bảng: cả sheet là một khối." },
+  { id: "pandas", name: "pandas", note: "pandas (đọc bằng calamine) trả một DataFrame cho cả sheet. Hàng đầu tiên thành tên cột, ô gộp thành ô trống, không chia bảng." },
+  { id: "exstruct", name: "ExStruct", note: "ExStruct trả ba thứ: ứng viên bảng (khung xanh), chữ trong hình vẽ và vùng ô gộp (chế độ LibreOffice). Chia bảng 7/29, không đọc comment." },
+  { id: "unstructured", name: "unstructured", note: "Mỗi phần tử unstructured trả: tiêu đề, đoạn chữ hoặc bảng (HTML). Số bảng và ranh giới do công cụ quyết định." },
+  { id: "markitdown", name: "markitdown", note: "markitdown chuyển cả sheet thành một bảng Markdown, không chia bảng. Dưới đây là văn bản gốc nó trả." },
+  { id: "ocr", name: "OCR (OvisOCR3)", note: "Sheet được render thành ảnh rồi OCR đọc. Chữ trong hình vẽ có thể được đọc, nhưng bảng cạnh nhau có thể bị trộn." },
+  { id: "llm", name: "LLM (gpt-oss-20b)", note: "Mô hình ngôn ngữ nhận nội dung sheet và trả địa chỉ từng bảng (không đọc lại ô). Khung xanh = vùng mô hình chọn." },
+  { id: "extra", name: "Hình vẽ, ảnh, comment", note: "Những thứ nằm ngoài ô. Comment đọc bằng openpyxl; chữ trong hình vẽ đọc từ XML của file; chữ trong ảnh đọc bằng OCR (OvisOCR3). calamine, openpyxl, pandas không đọc được hình vẽ và ảnh." },
 ];
-let pairData = null, pairSheet = 0, pairTool = "ks";
+function extraBody(e) {
+  const none = "<p class=muted>File này không có.</p>";
+  const cm = e.comments.length ? e.comments.map(c => `<div class="blk txt"><div class="cap">Comment<span>${esc(c.sheet)}!${esc(c.addr)}</span></div><div class="frame">${esc(c.text)}</div></div>`).join("") : none;
+  const sp = e.shapes.length ? e.shapes.map((t, i) => `<div class="blk txt"><div class="cap">Hình / text box ${i + 1}</div><div class="frame" style="white-space:pre-wrap">${esc(t)}</div></div>`).join("") : none;
+  const im = e.images.length ? e.images.map(i => `<div class="blk txt"><div class="cap">Ảnh<span>${esc(i.name)}</span></div><div class="frame" style="white-space:pre-wrap">${i.ocr ? esc(i.ocr) : "Chưa có chữ OCR."}</div></div>`).join("") : none;
+  return `<h4>Comment (${e.comments.length})</h4>${cm}<h4>Chữ trong hình vẽ, text box (${e.shapes.length})</h4>${sp}<h4>Ảnh nhúng (${e.images.length})</h4>${im}`;
+}
+let pairData = null, pairSheet = 0, pairTool = "three", pairRaw = false;
 const colName = n => { let t = ""; for (; n > 0; n = Math.floor((n - 1) / 26)) t = String.fromCharCode(65 + (n - 1) % 26) + t; return t; };
 const rbox = r => { const m = /^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/.exec(r); return m ? { c1: colNum(m[1]), r1: +m[2], c2: colNum(m[3] || m[1]), r2: +(m[4] || m[2]) } : null; };
 function sheetGrid(sh, b, rulers) {  // cells b of a sheet; merged cells, fills, bold and strike-through kept
   const at = new Map(), skip = new Set(), span = new Map();
-  for (const [r, c, v, fill, bold, strike] of sh.cells) at.set(r + "," + c, { v, fill, bold, strike });
+  for (const [r, c, v, fill, bold, strike, f, nf] of sh.cells) at.set(r + "," + c, { v, fill, bold, strike, f, nf });
   for (const m of sh.merged) {
     const k = rbox(m); if (!k || k.c1 > b.c2 || k.c2 < b.c1 || k.r1 > b.r2 || k.r2 < b.r1) continue;
     const r1 = Math.max(k.r1, b.r1), c1 = Math.max(k.c1, b.c1), r2 = Math.min(k.r2, b.r2), c2 = Math.min(k.c2, b.c2);
@@ -404,7 +429,7 @@ function sheetGrid(sh, b, rulers) {  // cells b of a sheet; merged cells, fills,
     for (let c = b.c1; c <= b.c2; c++) {
       const k = r + "," + c; if (skip.has(k)) continue;
       const o = at.get(k) || {}, sp = span.get(k) || [1, 1];
-      h += `<td${sp[0] > 1 ? ` rowspan=${sp[0]}` : ""}${sp[1] > 1 ? ` colspan=${sp[1]}` : ""} class="${o.strike ? "st" : ""}" style="${o.fill ? `background:${o.fill};` : ""}${o.bold ? "font-weight:700;" : ""}">${esc(o.v)}</td>`;
+      h += `<td${sp[0] > 1 ? ` rowspan=${sp[0]}` : ""}${sp[1] > 1 ? ` colspan=${sp[1]}` : ""} class="${o.strike ? "st" : ""}" style="${o.fill ? `background:${o.fill};` : ""}${o.bold ? "font-weight:700;" : ""}">${esc(o.v)}${o.f ? `<div class="fx">${esc(o.f)}</div>` : ""}${o.nf ? `<div class="nf">${esc(o.nf)}</div>` : ""}</td>`;
     }
     h += "</tr>";
   }
@@ -423,19 +448,95 @@ function doclingTable(src) {  // docling's HTML table: rows, cells and spans onl
   }
   return t.outerHTML;
 }
+function threeBlocks(sh, list, cal) {
+  const rows = (cal.find(z => z.sheet === sh.name) || {}).rows || [];
+  const show = v => v == null || v === "" ? "" : typeof v === "number" ? String(Number.isInteger(v) ? v : +v.toFixed(6)) : String(v);
+  const cells = new Map(sh.cells.map(c => [c[0] + "," + c[1], c]));
+  const formula = new Map((sh.formulas || []).map(([r, c, f]) => [r + "," + c, f]));
+  const sh2 = { ...sh, cells: [] }, nfm = new Map(Object.entries(sh.formats || {}));
+  for (let r = 1; r <= rows.length; r++) for (let c = 1; c <= (rows[r - 1] || []).length; c++) {
+    const v = show(rows[r - 1][c - 1]), o = cells.get(r + "," + c), f = formula.get(r + "," + c);
+    if (v !== "" || f || (o && o[3])) sh2.cells.push([r, c, v, o ? o[3] : null, o ? o[4] : 0, o ? o[5] : 0, f, nfm.get(r + "," + c)]);
+  }
+  const fx = (sh.formulas || []).map(([r, c, f]) => ({ r, c, text: f, refs: [...f.replace(/'[^']*'![^,;)\s]*|[A-Za-z_0-9]+![^,;)\s]*/g, "").matchAll(/\$?([A-Z]{1,3})\$?(\d+)(?::\$?([A-Z]{1,3})\$?(\d+))?/g)].map(m => [colNum(m[1]), +m[2]]) }));
+  let n = 0, h = "";
+  for (const b of list) {
+    const k = b.sheet === sh.name && rbox(b.range); if (!k) continue; n++;
+    const inb = (r, c) => r >= k.r1 && r <= k.r2 && c >= k.c1 && c <= k.c2;
+    const mine = fx.filter(f => inb(f.r, f.c)), out = mine.filter(f => f.refs.some(([c, r]) => !inb(r, c) && cells.has(r + "," + c)));
+    h += `<div class="blk ${b.kind === "chữ" ? "txt" : ""}"><div class="cap">${b.kind === "chữ" ? "Chữ" : "Bảng " + n}<span>${esc(b.range)}</span></div>
+      <div class="frame">${sheetGrid(sh2, k, false)}</div>
+      <p class="muted" style="margin:4px 0 0;font-size:12px">Công thức trong khối (openpyxl): ${mine.length}${mine.length ? `, tham chiếu ra ngoài khối: ${out.length}` : ""}</p>
+</div>`;
+  }
+  return { n, h };
+}
+function rawBox() {
+  const r = (pairData.raw || {})[pairTool];
+  return r == null ? `<p class="muted">Công cụ này không có đầu ra thô.</p>` : `<pre class="rawj">${esc(r)}</pre>`;
+}
 function pairBody() {
   const sh = pairData.sheets[pairSheet], t = PAIR_TOOLS.find(x => x.id === pairTool), list = pairData.tools[pairTool] || [];
   let n = 0, h = "";
-  if (pairTool === "docling") list.forEach((b, i) => { n++; h += `<div class="blk"><div class="cap">Bảng ${i + 1}</div><div class="frame">${doclingTable(b.html)}</div></div>`; });
+  if (pairTool === "combo") {
+    const c = pairData.combo, e = pairData.extras;
+    for (const b of pairData.tools.ks || []) {
+      const k = b.sheet === sh.name && rbox(b.range); if (!k) continue; n++;
+      h += `<div class="blk ${b.kind === "chữ" ? "txt" : ""}"><div class="cap">${b.kind === "chữ" ? "Chữ" : "Bảng " + n}<span>${esc(b.range)}</span></div><div class="frame">${sheetGrid(sh, k, false)}</div></div>`;
+    }
+    const gap = [...c.cells_ks_missed.map(m => `<div class="blk txt"><div class="cap">Ô ks bỏ sót<span>${esc(m.sheet)}!${esc(m.addr)}</span></div><div class="frame">${esc(m.text)}</div></div>`),
+      ...c.shapes_ks_missed.map(t => `<div class="blk txt"><div class="cap">Hình / text box ks không đọc</div><div class="frame" style="white-space:pre-wrap">${esc(t)}</div></div>`),
+      ...c.comments_ks_missed.map(m => `<div class="blk txt"><div class="cap">Comment ks không đọc<span>${esc(m.sheet)}!${esc(m.addr)}</span></div><div class="frame">${esc(m.text)}</div></div>`)];
+    h += `<h4>ks một mình bỏ sót, bản ghép thêm vào (${gap.length})</h4>` + (gap.length ? gap.join("") : `<p class="muted">Không có gì bị bỏ sót ở file này.</p>`);
+    h += `<h4>Vùng ô gộp (openpyxl): ${sh.merged.length}</h4><p class="muted">ks không trả danh sách vùng gộp.</p>`;
+    if (e.comments.length + e.shapes.length + e.images.length) h += extraBody(e);
+    n = Math.max(n, 1);
+  }
+  else if (pairTool === "extra") { const e = pairData.extras; n = 1; h = extraBody(e); }
+  else if (pairTool === "three") {
+    const t3 = threeBlocks(sh, pairData.tools.ks || [], pairData.tools.calamine || []), c = pairData.combo; n = t3.n; h = t3.h;
+    if (c) {
+      const gap = [...c.cells_ks_missed.map(m => `<div class="blk txt"><div class="cap">Ô ks bỏ sót<span>${esc(m.sheet)}!${esc(m.addr)}</span></div><div class="frame">${esc(m.text)}</div></div>`),
+        ...c.comments_ks_missed.map(m => `<div class="blk txt"><div class="cap">Comment ks không đọc<span>${esc(m.sheet)}!${esc(m.addr)}</span></div><div class="frame">${esc(m.text)}</div></div>`)];
+      h += `<h4>ks một mình bỏ sót, calamine và openpyxl đọc được (${gap.length})</h4>` + (gap.length ? gap.join("") : `<p class="muted">Không có gì bị bỏ sót ở file này.</p>`);
+    }
+    h += `<h4>Vùng ô gộp (openpyxl): ${sh.merged.length}</h4><p class="muted">ks không trả danh sách vùng gộp.</p>`;
+    n = Math.max(n, 1);
+  }
+  else if (pairTool === "calamine" || pairTool === "pandas") {
+    const q = list.find(z => z.sheet === sh.name);
+    if (q) {
+      n = 1; h = `<div class="frame"><table class="sh">${q.rows.map(r => `<tr>${r.map(v => `<td>${v == null || v === "" ? "" : esc(String(v))}</td>`).join("")}</tr>`).join("")}</table></div>`;
+      if (pairTool === "calamine") h += `<p class="muted">Ô gộp (openpyxl): ${q.merged.length ? esc(q.merged.join(", ")) : "không có"}</p>`;
+    }
+  }
+  else if (pairTool === "exstruct") {
+    const q = list.find(z => z.sheet === sh.name);
+    if (q) q.tables.forEach(a => { const k = rbox(a); if (!k) return; n++; h += `<div class="blk"><div class="cap">Bảng ${n}<span>${esc(a)}</span></div><div class="frame">${sheetGrid(sh, k, false)}</div></div>`; });
+    const hs = list.flatMap(z => z.shapes || []);
+    if (hs.length) { n++; h += `<h4>Chữ trong hình vẽ ExStruct đọc được (${hs.length}; XML của file có ${pairData.extras.shapes.length})</h4>` + hs.map((t, i) => `<div class="blk txt"><div class="cap">Hình / text box ${i + 1}</div><div class="frame" style="white-space:pre-wrap">${esc(t)}</div></div>`).join(""); }
+  }
+  else if (pairTool === "unstructured") list.forEach((b, i) => {
+    n++;
+    h += b.html ? `<div class="blk"><div class="cap">Bảng<span>${esc(b.type)}</span></div><div class="frame">${doclingTable(b.html)}</div></div>`
+      : `<div class="blk txt"><div class="cap">Chữ<span>${esc(b.type)}</span></div><div class="frame">${esc(b.text)}</div></div>`;
+  });
+  else if (pairTool === "markitdown") { n = 1; h = `<div class="frame" style="white-space:pre-wrap;font-size:12px;overflow:auto">${esc(list)}</div>`; }
+  else if (pairTool === "ocr") {
+    n = 1; h = list.split(/(<table>[\s\S]*?<\/table>)/g).map(part => part.startsWith("<table>") ? `<div class="blk"><div class="cap">Bảng</div><div class="frame">${doclingTable(part)}</div></div>` : part.trim() ? `<div class="blk txt"><div class="frame" style="white-space:pre-wrap">${esc(part.trim())}</div></div>` : "").join("");
+  }
+  else if (pairTool === "docling") list.forEach((b, i) => { n++; h += `<div class="blk"><div class="cap">Bảng ${i + 1}</div><div class="frame">${doclingTable(b.html)}</div></div>`; });
   else for (const b of list) {
     const k = b.sheet === sh.name && rbox(b.range); if (!k) continue; n++;
     h += `<div class="blk ${b.kind === "chữ" ? "txt" : ""}"><div class="cap">${b.kind === "chữ" ? "Chữ" : "Bảng " + n}<span>${esc(b.range)}</span></div><div class="frame">${sheetGrid(sh, k, false)}</div></div>`;
   }
-  return `<div class="pick"><div class="modes">${PAIR_TOOLS.map(x => `<button data-vt="${x.id}" class="${x.id === pairTool ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div>
+  return `<div class="pick"><div class="modes">${PAIR_TOOLS.filter(x => x.id === "extra" ? !!(pairData.extras && (pairData.extras.comments.length + pairData.extras.shapes.length + pairData.extras.images.length)) : (x.id === "llm" || x.id === "ocr") ? pairData.tools[x.id] != null : true).map(x => `<button data-vt="${x.id}" class="${x.id === pairTool ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div>
     ${pairData.sheets.length > 1 ? `<div class="modes">${pairData.sheets.map((s, i) => `<button data-vs="${i}" class="${i === pairSheet ? "on" : ""}">${esc(s.name)}</button>`).join("")}</div>` : ""}</div>
     <p class="about">${esc(t.note)}</p>
     <div class="pair"><section><h3>File gốc</h3><div class="scroll">${sheetGrid(sh, { c1: 1, r1: 1, c2: Math.max(sh.cols, 1), r2: Math.max(sh.rows, 1) }, true)}</div></section>
-    <section><h3>Đầu ra dựng thành file · ${esc(t.name)}</h3><div class="scroll">${n ? h : `<p class="muted">Công cụ không trả vùng nào cho sheet này.</p>`}</div></section></div>`;
+    <section><h3>${pairRaw ? "JSON thô" : "Đầu ra dựng thành file"} · ${esc(t.name)}
+      <span class="modes" style="float:right"><button data-vr="0" class="${pairRaw ? "" : "on"}">Dựng lại</button><button data-vr="1" class="${pairRaw ? "on" : ""}">JSON thô</button></span></h3>
+      <div class="scroll">${pairRaw ? rawBox() : n ? h : `<p class="muted">Công cụ không trả vùng nào cho sheet này.</p>`}</div></section></div>`;
 }
 async function renderPair() {
   $v("#vmain").innerHTML = `<div class="head-row"><h2>${esc(cur.file || cur.stem)}</h2></div><p class="muted">Đang tải…</p>`;
@@ -558,7 +659,7 @@ function d2Cells(file, onlyBad, stem) {
   return box;
 }
 
-function renderD2() {
+async function renderD2() {
   const main = $v("#vmain"), d = d2Data, R = d.tools;
   const xl = d.files.filter(f => f.ext === ".xlsx"), xs = d.files.filter(f => f.ext === ".xls");
   const cellsOf = fs => fs.flatMap(f => Object.values(f.sheets).flat());
@@ -594,7 +695,20 @@ function renderD2() {
       return `<tr><td>${link ? `<button class="link" data-f="${esc(stem)}" data-tool="d2">${esc(f.file)}</button>` : esc(f.file)}</td><td>${esc(f.group)}</td><td>${cs.length}</td>
       ${R.map(r => { const bad = cs.length - count(cs, r)[0]; return `<td class="${bad ? "no" : "ok"}">${bad}</td>`; }).join("")}</tr>`; }).join("")}
     </tbody></table></div>
-    <p class="muted">Bấm tên file để xem từng ô: đáp án, chữ Excel hiện, và giá trị mỗi cách đọc trả về. Tab <b>Bản vẽ sheet</b> của file đó vẽ lại file gốc.</p>`;
+    <p class="muted">Bấm tên file để xem từng ô: đáp án, chữ Excel hiện, và giá trị mỗi cách đọc trả về. Tab <b>Bản vẽ sheet</b> của file đó vẽ lại file gốc.</p>${await docKsSection()}`;
+}
+async function docKsSection() {
+  let r; try { const q = await fetch("/api/d2-docling-ks"); if (!q.ok) return ""; r = await q.json(); } catch { return ""; }
+  const t = r.total, fs = Object.entries(r.files);
+  const pct = n => (100 * n / t.cells).toFixed(1).replace(".", ",") + "%";
+  return `<h3 style="margin:18px 0 6px">5. docling và ks-xlsx-parser trên cùng các file</h3>
+    <p class="about">Hai công cụ này trả văn bản hoặc bảng chữ, không có địa chỉ ô, nên chỉ kiểm được chữ Excel hiện của ô có mặt trong đầu ra hay không (không kiểm vị trí). Chia bảng: khối của ks so với bảng trong đáp án. Script: <code>bench/eval_d2_docling_ks.py</code>.</p>
+    <div class="box" style="max-height:none"><table class="grid"><thead><tr><th>File</th><th>Số ô</th><th>docling có mặt</th><th>ks có mặt</th><th>Khối ks</th><th>Bảng sạch (ks)</th><th>Ví dụ ô thiếu ở docling</th><th>Ví dụ ô thiếu ở ks</th></tr></thead><tbody>
+    ${fs.map(([f, v]) => `<tr><td>${esc(f)}</td><td>${v.cells}</td><td class="${v.docling === v.cells ? "ok" : "no"}">${v.docling}</td><td class="${v.ks === v.cells ? "ok" : "no"}">${v.ks}</td><td>${v.ks_blocks}</td><td class="${v.tables_clean === v.tables ? "ok" : "no"}">${v.tables_clean} / ${v.tables}</td>
+      <td class="addr">${esc(v.docling_missing.slice(0, 4).join(" · "))}</td><td class="addr">${esc(v.ks_missing.slice(0, 4).join(" · "))}</td></tr>`).join("")}
+    <tr><td><b>Tổng</b></td><td><b>${t.cells}</b></td><td><b>${t.docling} (${pct(t.docling)})</b></td><td><b>${t.ks} (${pct(t.ks)})</b></td><td></td><td><b>${r.tables[0]} / ${r.tables[1]}</b></td><td></td><td></td></tr>
+    </tbody></table></div>
+    <p class="muted">calamine + openpyxl: 2.928 / 2.928 ô đúng giá trị và đúng địa chỉ. Thời gian mỗi file: docling khoảng 2 giây, ks 0,2–0,3 giây.</p>`;
 }
 
 async function renderD3() {
@@ -796,6 +910,8 @@ function elementsView(els) {
 
 document.addEventListener("click", e => {
   if (!e.target.closest("#viewer")) return;
+  const vr = e.target.closest("[data-vr]");
+  if (vr) { pairRaw = vr.dataset.vr === "1"; $v("#pairbody").innerHTML = pairBody(); return; }
   const vt = e.target.closest("[data-vt]"), vs = e.target.closest("[data-vs]");
   if (vt || vs) { if (vt) pairTool = vt.dataset.vt; else pairSheet = +vs.dataset.vs; $v("#pairbody").innerHTML = pairBody(); return; }
   const pk = e.target.closest("[data-pick]"); if (pk) { d2pick = +pk.dataset.pick; renderMain(); return; }
@@ -825,7 +941,7 @@ async function mount(day, sub, preloadedD2) {
   if (scope === "D3" && cur !== D3 && !tabsFor(cur).some(x => x.id === tool)) tool = "sheet";
   renderFiles(); renderMain();
 }
-window.Viewer = { mount };
+window.Viewer = { mount, sheetGrid, colName, threeBlocks };
 })();
 </script>
 <script>
@@ -865,7 +981,7 @@ function toolCard(it, i) {
   const stem = f => f.file.replace(/\.[^.]+$/, "");
   const auto = s ? `<div class="score">${s.ok.toLocaleString("vi-VN")}<small> / ${s.n.toLocaleString("vi-VN")} ô đúng</small></div>
       <div class="meter"><i style="width:${100 * s.ok / s.n}%"></i></div>
-      <div class="facts"><span class="chip">trung vị ${s.ms} ms / file</span>
+      <div class="facts"><span class="chip">khoảng ${s.ms} ms / file</span>
       ${Object.entries(s.causes).map(([k, n]) => `<span class="chip">${n} ô: ${esc(CAUSE[k] || k)}</span>`).join("")}</div>
       ${s.bad.length ? `<div class="facts">${s.bad.slice(0, 4).map(({ f, c }) => `<a class="chip bad" href="#D2/${encodeURIComponent(stem(f))}~d2" title="mở so sánh">${esc(stem(f))} ${c.cell}: ${esc(String((c.readers[it.reader] || [])[0] ?? "").slice(0, 24))} ≠ ${esc(String(c.expected).slice(0, 24))}</a>`).join("")}</div>` : ""}` : "";
   return `<section class="tool ${vcls}" data-i="${i}">
@@ -913,6 +1029,7 @@ function ranking(d) {
   if (!d.ranking) return takeaways(d) + trafficLight(d) + stories(d);
   const cls = { "Tốt": "ok", "Khá": "mid", "Kém": "bad" };
   return `<div class="best">🏆 Tốt nhất: <b>${esc(d.best || "")}</b></div>${d.note ? `<p class="muted" style="margin:0 0 12px">⚠️ ${esc(d.note)}</p>` : ""}
+    ${d.pipeline ? tableBlock(d.pipeline) : ""}
     <div class="rank">${d.ranking.map((r, i) => `<div class="rk ${cls[r.level] || ""} ${r.best ? "top" : ""}"><div class="no">${i + 1}</div>
       <div class="nm"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></div>
       <div class="sc"><b>${r.score}%</b><span>${esc(r.level)}</span></div>
@@ -938,7 +1055,7 @@ function liveMatrix() {  // the D2 traffic light, computed from the cell-by-cell
     row("Ngày kiểu Nhật", "令和6年8月19日 (24 ô)", c => c.feature === "date_wareki", ([, jj]) => jj !== "ok"),
     row("Đúng vị trí ô", "giá trị nằm đúng toạ độ A1, B2…", c => true, ([, , cause]) => cause === "address_shift"),
     { label: "Thấy sheet ẩn", hint: "3 sheet ẩn", cells: R.map(r => { const v = d2.struct[`${r}|sheets`] || {}; return v.unsupported ? ["bad", "không có thông tin"] : ["ok", `${v.hidden_found}/${v.hidden_n}`]; }) },
-    { label: "Tốc độ", hint: "trung vị / file nhỏ", cells: (() => { const m = Math.min(...R.map(r => d2.timing_median_ms[r])); return R.map(r => { const t = d2.timing_median_ms[r]; return [t === m ? "ok" : "na", `${String(t).replace(".", ",")} ms`, t === m ? "nhanh nhất" : `chậm ${(t / m).toFixed(0)}×`]; }); })() }];
+    { label: "Tốc độ", hint: "khoảng / file nhỏ", cells: (() => { const m = Math.min(...R.map(r => d2.timing_median_ms[r])); return R.map(r => { const t = d2.timing_median_ms[r]; return [t === m ? "ok" : "na", `${String(t).replace(".", ",")} ms`, t === m ? "nhanh nhất" : `chậm ${(t / m).toFixed(0)}×`]; }); })() }];
   return { cols: R, rows };
 }
 function trafficLight(d) {
@@ -950,6 +1067,15 @@ function trafficLight(d) {
     </tbody></table></div>`;
 }
 
+function tableBlock(e) {
+  return `<h2 class="sec">${esc(e.title)}<small>${esc(e.sub)}</small></h2>
+    <div class="card" style="overflow-x:auto"><table class="tl"><thead><tr><th></th>${e.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>
+    ${e.rows.map(r => `<tr><td class="q">${esc(r.label)}<small>${esc(r.hint || "")}</small></td>${r.cells.map(([k, t, sub]) => `<td class="p ${k}">${esc(t)}${sub ? `<small>${esc(sub)}</small>` : ""}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <div class="card"><h3 style="margin:0 0 8px">Nhận xét</h3><ul>${e.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
+}
+function estimateBlock(d) { return (d.combo ? tableBlock(d.combo) : "") + (d.estimate ? tableBlock(d.estimate) : ""); }
+
 function stories(d) {
   if (!(d.stories || []).length) return "";
   return `<h2 class="sec">Các lỗi cụ thể<small>ví dụ cụ thể từ từng file</small></h2><div class="stories">${d.stories.map(x => `<div class="story"><h3>${esc(x.title)}</h3><div class="by">${esc(x.tools)}</div>
@@ -957,8 +1083,152 @@ function stories(d) {
     <p><b>Vì sao:</b> ${esc(x.why)}</p><p class="fix"><b>Cách xử lý:</b> ${esc(x.fix)}</p>${x.link ? `<p><a href="${esc(x.link)}">Xem từng ô</a></p>` : ""}</div>`).join("")}</div>`;
 }
 
+// ---- D4: the sheet as saved on the left, the same sheet as each tool returns it on the right (data: bench.build_d4_view -> /api/d4-view) ----
+let d4sum = null, d4cur = null, d4data = null, d4sheet = 0, d4tool = "lo_recalc", d4raw = false;
+const D4TOOLS = [
+  { id: "lo_recalc", name: "LibreOffice tính lại", raw: "lo_recalc", note: "LibreOffice mở file, tính lại mọi công thức, lưu ra xlsx; đọc lại bằng calamine. Liên kết ngoài được tính bằng bản sao lưu trong file, không mở file nguồn." },
+  { id: "xlcalculator", name: "xlcalculator", raw: "xlcalculator", note: "xlcalculator 0.5.0 tính từng ô công thức. Ô không có công thức để nguyên số của file (màu xám)." },
+  { id: "formulas", name: "formulas", raw: "formulas", note: "formulas 1.3.4 tính cả file. Ô không có công thức để nguyên số của file (màu xám)." },
+  { id: "d3method", name: "Cách D3 (ks + calamine + openpyxl)", raw: "d3method", note: "Phương án của D3: ks-xlsx-parser chia sheet thành khối; trong mỗi khối, giá trị từng ô lấy từ calamine (số đã lưu), chữ công thức (xanh) và định dạng số (xám) lấy từ openpyxl; ghép theo địa chỉ ô, không tính lại. Dưới các khối: mỗi bảng của đáp án có khối nào chứa gọn hay không (cùng quy tắc chấm của D3)." },
+  { id: "flags", name: "Cờ đối soát (đề xuất)", raw: "flags", note: "Phương án đề xuất (ingest/formula_layers.py): số đã lưu (calamine), công thức (openpyxl), tính lại (LibreOffice), rồi các phép kiểm tất định gắn cờ cho người kiểm. Không sửa số, không chọn bên đúng. Dòng nhỏ dưới ô: tên cờ; ô số cũ ghi thêm số tính lại; ô số gõ đè ghi công thức của cột." },
+  { id: "final", name: "Output cuối (4 công cụ)", raw: "flags", note: "Đầu ra của phương án đề xuất, đúng như lệnh .venv/bin/python -m ingest.formula_layers file.xlsx --blocks trả về: khối của ks-xlsx-parser (khung xanh); trong mỗi ô có số đã lưu (calamine), chữ công thức (openpyxl, màu xanh) và cờ (dòng nhỏ; ô số cũ ghi thêm số LibreOffice tính lại). Dưới mỗi khối: công thức đọc ô nằm ngoài khối." },
+  { id: "answer", name: "Đáp án", raw: null, note: "Kết quả đúng khi tính lại, ghi cùng lúc với file. Ô vàng: TODAY / NOW, kết quả theo ngày chạy nên không có đáp án cố định." },
+];
+const D4C = { ok: "#dff3e4", bad: "#fbdcdc", day: "#fff3c4", in: "#f4f5f7" };
+function d4fmt(v, nf) {  // a value as Excel shows it with the cell's number format: grouping, decimals, %; dates and text as they are
+  if (v === "True" || v === "False") v = v === "True";
+  if (typeof v === "boolean") return v ? "TRUE" : "FALSE";
+  if (typeof v === "string" && /^-?\d+(\.\d+)?(e-?\d+)?$/i.test(v) && !/^-?0\d/.test(v)) v = +v;
+  if (typeof v !== "number") return v == null ? "" : String(v);
+  const sec = String(nf || "").split(";")[0], dec = ((/\.([0#]+)/.exec(sec) || [])[1] || "").length, o = { minimumFractionDigits: dec, maximumFractionDigits: dec };
+  if (sec.includes("%")) return (v * 100).toLocaleString("ja-JP", o) + "%";
+  if (/[#0]/.test(sec) && !/[ymdhs]/i.test(sec.replace(/"[^"]*"/g, ""))) return (v < 0 ? "-" : "") + (sec.includes("¥") ? "¥" : sec.includes("$") ? "$" : "") + Math.abs(v).toLocaleString("ja-JP", { ...o, useGrouping: sec.includes(",") });
+  return Number.isInteger(v) ? String(v) : String(+v.toPrecision(10));
+}
+const d4nf = (sh, r, c) => (sh.formats || {})[r + "," + c];
+const d4addr = a => { const m = /^(.*)!([A-Z]+)(\d+)$/.exec(a); if (!m) return null; let c = 0; for (const ch of m[2]) c = c * 26 + ch.charCodeAt(0) - 64; return [m[1], +m[3], c]; };
+async function showD4(box, sub) {
+  box.innerHTML = `<details class="tech" ${sub ? "open" : ""}><summary>Chi tiết kỹ thuật <small>từng file: sheet gốc bên trái, cùng sheet theo từng công cụ bên phải</small></summary><h3 style="margin:18px 0 10px">Kết quả từng file</h3>
+    <div id="viewer"><div class="layout"><ul class="filelist paper" id="d4files"><li class="muted">Đang tải…</li></ul><section class="paper" id="d4main"><p class="muted">Chọn một file.</p></section></div>
+    <p class="muted">Kết quả do <code>.venv/bin/python -m bench.run_d4_tools</code> (chạy công cụ) và <code>.venv/bin/python -m bench.build_d4_view</code> (ghép, so với đáp án) tạo ra, lưu ở <code>out/d4_probe/</code> và <code>out/d4_view/</code>. Trang này chỉ đọc. Mỗi công cụ chạy 1 lần.</p></div></details>`;
+  try {
+    if (!d4sum) { const r = await fetch("/api/d4-view"); if (!r.ok) throw new Error("Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.build_d4_view"); d4sum = await r.json(); }
+    const want = decodeURIComponent(sub || "");
+    d4cur = d4sum.files.some(f => f.stem === want) ? want : d4cur || d4sum.files[0].stem;
+    d4files(); await d4load();
+  } catch (e) { $("#d4main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+function d4files() {
+  $("#d4files").innerHTML = `<li class="head">D4: ${d4sum.files.length} file</li>` + d4sum.files.map(f => `<li><button data-d4f="${esc(f.stem)}" class="${f.stem === d4cur ? "on" : ""}">${esc(f.file)}</button></li>`).join("");
+}
+async function d4load() {
+  $("#d4main").innerHTML = `<p class="muted">Đang tải…</p>`;
+  const stem = d4cur, r = await fetch("/api/d4-view/" + encodeURIComponent(stem));
+  if (!r.ok) { $("#d4main").innerHTML = `<p class="err">Không tải được ${esc(stem)}</p>`; return; }
+  const data = await r.json(); if (d4cur !== stem) return;
+  if (!d4data || d4data.stem !== stem) d4sheet = 0;
+  d4data = data; d4main();
+}
+function d4main() {
+  const f = d4data, m = f.meta || {}, cnt = k => { const cs = f.cells.filter(c => c[k + "_ok"] != null); return cs.length ? `${cs.filter(c => c[k + "_ok"]).length}/${cs.length}` : "không chạy được"; };
+  const chips = [`${f.cells.length} ô công thức`, `${f.stale} ô số cũ`, `${f.volatile} ô theo ngày`,
+    `LibreOffice ${cnt("lo_recalc")}`, `xlcalculator ${cnt("xlcalculator")}`, `formulas ${cnt("formulas")}`,
+    ...(f.d3m ? [`cách D3: ${f.d3m.ks.length} khối, công thức trỏ ra ngoài khối ${f.d3m.result.formulas_leaving}/${f.d3m.result.formulas_in_block}`] : []),
+    ...(m.calc && m.calc.calcMode ? [`calcMode: ${m.calc.calcMode}`] : []), ...(m.calc && m.calc.iterate ? ["tính lặp bật"] : []),
+    ...Object.entries(m.defined_names || {}).map(([k, v]) => `tên ${k} = ${v}`), ...(m.external_links || []).map(x => `liên kết ngoài: ${x}`),
+    ...Object.entries(m.sheet_state || {}).filter(([, v]) => v !== "visible").map(([k, v]) => `sheet ${k}: ${v === "hidden" ? "ẩn" : v}`)];
+  const warn = c => { const t = /^(?:LibreOffice|xlcalculator|formulas) (.*)$/.exec(c), q = t && /^(\d+)\/(\d+)$/.exec(t[1]); return !!t && (!q || q[1] !== q[2]); };
+  $("#d4main").innerHTML = `<div class="head-row"><h2>${esc(f.file)}</h2></div><p class="about">${esc(f.description)}</p>
+    <div class="chips">${chips.map(c => `<span class="chip ${warn(c) ? "warn" : ""}">${esc(c)}</span>`).join("")}</div><div id="d4body">${d4body()}</div>`;
+}
+function d4grid(sh, over, rulers, box) {  // sh drawn with Viewer.sheetGrid; `over` replaces value / fill / sub-line of some cells
+  const fm = (v, r, c) => d4fmt(v, d4nf(sh, r, c));
+  const cells = sh.cells.map(c => { const o = over.get(c[0] + "," + c[1]); return o ? [c[0], c[1], fm(o.v, c[0], c[1]), o.fill ?? c[3], c[4], c[5], o.f, o.sub] : [c[0], c[1], fm(c[2], c[0], c[1]), c[3], c[4], c[5]]; });
+  const have = new Set(sh.cells.map(c => c[0] + "," + c[1]));
+  for (const [k, o] of over) if (!have.has(k)) { const [r, c] = k.split(",").map(Number); cells.push([r, c, fm(o.v, r, c), o.fill, 0, 0, o.f, o.sub]); }
+  const widths = { ...sh.widths };  // widen a column to fit the numbers in it, so they are not wrapped (text keeps the file's width)
+  for (const c of cells) if (/^[-¥$]?[\d,.]+%?$|^(TRUE|FALSE)$/.test(c[2])) widths[c[1]] = Math.max(widths[c[1]] || 8.43, c[2].length * 1.45 + 1.5);
+  return Viewer.sheetGrid({ ...sh, cells, widths }, box || { c1: 1, r1: 1, c2: Math.max(sh.cols, 1), r2: Math.max(sh.rows, 1) }, rulers);
+}
+function d4over(sh) {
+  const f = d4data, mine = f.cells.filter(c => c.sheet === sh.name), over = new Map(), t = d4tool;
+  const mark = (c, v, ok, sub) => ({ v, fill: c.volatile ? D4C.day : ok === true ? D4C.ok : ok === false ? D4C.bad : null, sub });
+  if (t === "formula") for (const c of mine) over.set(c.r + "," + c.c, { v: "", f: c.formula });
+  else if (t === "exstruct") {
+    const ex = JSON.parse(f.raw.exstruct || "{}"), s = ((ex.sheets || {})[sh.name] || {}).formulas_map || {};
+    for (const c of sh.cells) if (c[2] !== "") over.set(c[0] + "," + c[1], { v: c[2], fill: D4C.in });
+    for (const [fx, at] of Object.entries(s)) for (const [r, c0] of at) over.set(r + "," + (c0 + 1), { v: "", f: fx });
+  }
+  else if (t === "flags" || t === "final") {
+    const F = d4data.flags; if (!F) return over;
+    const NAME = { stale: "số cũ", volatile: "theo ngày", external: "liên kết ngoài", circular: "tham chiếu vòng", indirect: "INDIRECT / OFFSET",
+      recalc_failed: "LibreOffice không tính được", error: "ô lỗi", masked_error: "lỗi bị IFERROR che", uncached: "không có số lưu", override: "số gõ đè" };
+    const COL = fl => fl.some(x => ["stale", "override", "error", "recalc_failed", "masked_error"].includes(x)) ? D4C.bad : fl.includes("volatile") ? D4C.day : fl.length ? "#e6e9ff" : D4C.ok;
+    for (const c of F.cells.filter(c => c.sheet === sh.name)) {
+      const p = d4addr(c.sheet + "!" + c.cell), fl = c.flags;
+      const sub = fl.map(x => NAME[x] || x).join(" · ") + (fl.includes("stale") ? ` · tính lại: ${d4fmt(c.recalculated, d4nf(sh, p[1], p[2]))}` : "");
+      over.set(p[1] + "," + p[2], { v: c.saved, fill: COL(fl), sub: sub || undefined, f: t === "final" ? c.formula : undefined });
+    }
+    for (const c of (F.spilled || []).filter(c => c.sheet === sh.name)) { const p = d4addr(c.sheet + "!" + c.cell); over.set(p[1] + "," + p[2], { v: c.saved, fill: D4C.bad, sub: "số cũ (ô vùng tràn của mảng động) · tính lại: " + d4fmt(c.recalculated, d4nf(sh, p[1], p[2])) }); }
+    for (const o of F.overrides.filter(o => o.sheet === sh.name)) { const p = d4addr(o.sheet + "!" + o.cell); over.set(p[1] + "," + p[2], { v: o.value, fill: D4C.bad, sub: "số gõ đè · công thức cột: " + o.column_formula }); }
+  }
+  else if (t === "answer") for (const c of mine) over.set(c.r + "," + c.c, c.volatile ? { v: "theo ngày", fill: D4C.day } : { v: c.answer, fill: D4C.ok });
+  else if (t === "saved") {
+    const cal = JSON.parse(f.raw.calamine || "{}");
+    for (const c of sh.cells) { const v = cal[sh.name + "!" + Viewer.colName(c[1]) + c[0]]; if (v != null) over.set(c[0] + "," + c[1], { v }); }
+    for (const c of mine) { const v = cal[c.cell], ok = c.volatile ? null : !c.stale; over.set(c.r + "," + c.c, mark(c, v, ok, ok === false ? "tính lại: " + d4fmt(c.answer, d4nf(sh, c.r, c.c)) : c.volatile ? "theo ngày" : undefined)); }
+  }
+  else {
+    if (t === "lo_recalc") for (const [a, v] of Object.entries(f.lo_all || {})) { const p = d4addr(a); if (p && p[0] === sh.name) over.set(p[1] + "," + p[2], { v }); }
+    else for (const c of sh.cells) if (c[2] !== "") over.set(c[0] + "," + c[1], { v: c[2], fill: D4C.in });
+    for (const c of mine) {
+      const ok = c[t + "_ok"], v = c[t];
+      over.set(c.r + "," + c.c, mark(c, v == null ? "(trống)" : v, ok, ok === false ? "đáp án: " + d4fmt(c.answer, d4nf(sh, c.r, c.c)) : c.volatile ? "theo ngày" : undefined));
+    }
+  }
+  return over;
+}
+function d4final(sh) {  // the full output: ks blocks, each cell with saved value, formula and flags; reads outside the block
+  const F = d4data.flags; if (!F || !F.blocks) return `<p class="muted">Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.eval_d4_flags</p>`;
+  const over = d4over(sh), box = r => { const m = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(r); const n = a => [...a].reduce((x, ch) => x * 26 + ch.charCodeAt(0) - 64, 0); return m && { c1: n(m[1]), r1: +m[2], c2: n(m[3]), r2: +m[4] }; };
+  let n = 0;
+  return F.blocks.filter(b => b.sheet === sh.name).map(b => {
+    const k = box(b.range); if (!k) return ""; n++;
+    const name = b.sheet + "!" + b.range, mine = F.cells.filter(c => c.block === name), out = mine.filter(c => (c.reads_outside_block || []).length);
+    return `<div class="blk ${b.kind === "chữ" ? "txt" : ""}"><div class="cap">${b.kind === "chữ" ? "Chữ" : "Bảng " + n}<span>${esc(b.range)}</span></div><div class="frame">${d4grid(sh, over, false, k)}</div>
+      <p class="muted" style="margin:4px 0 0;font-size:12px">Công thức trong khối: ${mine.length}${out.length ? `; đọc ô ngoài khối: ${out.length} — ${out.slice(0, 6).map(c => esc(c.cell + " ← " + c.reads_outside_block.slice(0, 3).join(", "))).join(" · ")}${out.length > 6 ? " …" : ""}` : ""}</p></div>`;
+  }).join("") || `<p class="muted">ks không trả khối nào cho sheet này.</p>`;
+}
+function d4d3m(sh) {  // the D3 method's blocks for one sheet, and whether each answer table is held cleanly by a block
+  const m = d4data.d3m; if (!m) return `<p class="muted">Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.eval_d4_d3method</p>`;
+  const t3 = Viewer.threeBlocks(sh, m.ks, m.cal_rows), ts = m.result.tables.filter(t => t.sheet === sh.name);
+  const chk = ts.length ? `<h4>Bảng trong đáp án (${ts.length})</h4><ul>${ts.map(t => `<li>${t.clean ? "✓" : "✗"} <code>${esc(t.range)}</code> ${esc(t.title)}: ${t.clean ? "có một khối chứa gọn" : "không có khối chứa gọn"}; khối ks chạm bảng: <code>${esc(t.ks_blocks.join(", ") || "không có")}</code></li>`).join("")}</ul>` : "";
+  return (t3.n ? t3.h : `<p class="muted">ks không trả khối nào cho sheet này.</p>`) + chk;
+}
+function d4body() {
+  const f = d4data, shs = d4sheet < 0 ? f.sheets : [f.sheets[d4sheet]], t = D4TOOLS.find(x => x.id === d4tool), err = f.errors[d4tool];
+  const many = (draw) => shs.map(sh => d4sheet < 0 ? `<div class="blk"><div class="cap">Sheet ${esc(sh.name)}${sh.state !== "visible" ? " (ẩn)" : ""}</div>${draw(sh)}</div>` : draw(sh)).join("");
+  const legend = d4tool === "flags" || d4tool === "final" ? `<p class="muted" style="margin:0 0 10px"><span class="chip" style="background:${D4C.bad}">cờ cần người kiểm: số cũ, số gõ đè, ô lỗi, lỗi bị che, LibreOffice không tính được</span> <span class="chip" style="background:${D4C.day}">theo ngày</span> <span class="chip" style="background:#e6e9ff">liên kết ngoài, INDIRECT, tham chiếu vòng</span> <span class="chip" style="background:${D4C.ok}">công thức không có cờ</span></p>`
+    : ["formula", "exstruct", "d3method"].includes(d4tool) ? "" : `<p class="muted" style="margin:0 0 10px"><span class="chip" style="background:${D4C.ok}">khớp đáp án</span> <span class="chip" style="background:${D4C.bad}">khác đáp án (dòng nhỏ: số đúng)</span> <span class="chip" style="background:${D4C.day}">TODAY / NOW: theo ngày chạy</span>${d4tool === "xlcalculator" || d4tool === "formulas" ? ` <span class="chip" style="background:${D4C.in}">ô không có công thức (số của file)</span>` : ""}</p>`;
+  const raw = t.raw ? (d4data.raw || {})[t.raw] : null;
+  const right = d4raw ? (raw == null ? `<p class="muted">Không có đầu ra thô.</p>` : `<pre class="rawj">${esc(raw)}</pre>`)
+    : err ? `<p class="err">Công cụ không chạy được file này: ${esc(err)}</p>` : d4tool === "d3method" ? many(d4d3m) : d4tool === "final" ? many(d4final) : many(sh => d4grid(sh, d4over(sh), true));
+  return `<div class="pick"><div class="modes">${D4TOOLS.map(x => `<button data-d4t="${x.id}" class="${x.id === d4tool ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div></div>
+    <p class="about">${esc(t.note)}</p>${legend}
+    <div class="d4tabs"><b>File có ${f.sheets.length} sheet${f.sheets.some(s => s.state !== "visible") ? ` (${f.sheets.filter(s => s.state !== "visible").length} ẩn)` : ""}</b>${f.sheets.map((s, i) => `<button data-d4s="${i}" class="${i === d4sheet ? "on" : ""} ${s.state !== "visible" ? "hid" : ""}">${esc(s.name)}${s.state !== "visible" ? " (ẩn)" : ""}</button>`).join("")}${f.sheets.length > 1 ? `<button data-d4s="-1" class="all ${d4sheet < 0 ? "on" : ""}">Tất cả sheet</button>` : ""}</div>
+    <div class="pair"><section><h3>File gốc · số lưu trong file${d4sheet >= 0 ? " · sheet " + esc(shs[0].name) : ""}</h3><div class="scroll">${many(sh => d4grid(sh, new Map(), true))}</div></section>
+    <section><h3>${d4raw ? "JSON thô" : "Đầu ra dựng thành file"} · ${esc(t.name)}
+      ${t.raw ? `<span class="modes" style="float:right"><button data-d4r="0" class="${d4raw ? "" : "on"}">Dựng lại</button><button data-d4r="1" class="${d4raw ? "on" : ""}">JSON thô</button></span>` : ""}</h3>
+      <div class="scroll">${right}</div></section></div>`;
+}
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-d4f]"), t = e.target.closest("[data-d4t]"), s = e.target.closest("[data-d4s]"), r = e.target.closest("[data-d4r]");
+  if (f) { d4cur = f.dataset.d4f; history.replaceState(null, "", "#D4/" + d4cur); d4files(); d4load(); }
+  else if (t || s || r) { if (t) d4tool = t.dataset.d4t; if (s) d4sheet = +s.dataset.d4s; if (r) d4raw = r.dataset.d4r === "1"; if (t && !D4TOOLS.find(x => x.id === d4tool).raw) d4raw = false; $("#d4body").innerHTML = d4body(); }
+});
 function showViewer(sub) {
   const d = day(), box = $("#vsection"), scope = d.view === "d2" ? "D2" : d.view === "d3" ? "D3" : "";
+  if (d.view === "d4") return showD4(box, sub);
   if (!scope) { box.innerHTML = ""; return; }
   box.innerHTML = `<details class="tech" ${sub ? "open" : ""}><summary>Chi tiết kỹ thuật <small>từng ô, từng file, đầu ra thô của công cụ (dành cho ai muốn soi kỹ)</small></summary>${d.view === "d2" ? matrix() : ""}<h3 style="margin:18px 0 10px">Kết quả từng file</h3>` + VIEWER_HTML + `</details>`;
   Viewer.mount(scope, sub, scope === "D2" ? d2 : null);
@@ -971,7 +1241,7 @@ function report() {
   for (const it of d.items) {
     const s = score(it.reader);
     L.push(`## ${it.name}${it.version ? " " + it.version : ""} — ${it.verdict}`);
-    if (s) L.push(`- ${s.ok}/${s.n} ô đúng; trung vị ${s.ms} ms/file` + (Object.keys(s.causes).length ? "; sai: " + Object.entries(s.causes).map(([k, n]) => `${n} ${CAUSE[k] || k}`).join(", ") : ""));
+    if (s) L.push(`- ${s.ok}/${s.n} ô đúng; khoảng ${s.ms} ms/file` + (Object.keys(s.causes).length ? "; sai: " + Object.entries(s.causes).map(([k, n]) => `${n} ${CAUSE[k] || k}`).join(", ") : ""));
     if (it.comment) L.push("", it.comment);
     if ((it.marks || []).length) L.push("", ...it.marks.map(m => `- [${FLAG_TEXT[m.flag]}] ${m.text}`));
     L.push("");

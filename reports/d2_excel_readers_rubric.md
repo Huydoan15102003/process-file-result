@@ -155,3 +155,7 @@ Vì giá trị lấy nguyên từ calamine nên độ đúng giá trị của b�
 1. **Ghép địa chỉ:** với mỗi file `.xlsx` ở phạm vi chính, tập địa chỉ ô có giá trị của openpyxl phải bằng của calamine. Báo số ô lệch.
 2. **Cờ lệch giá trị:** ô được gắn cờ khi hai bên có giá trị khác nhau (so số trong sai số 1e-9; ngày lúc 0 giờ bằng ngày; True/False bằng 1/0 không tính là khác). Không sửa số. So với bộ ô openpyxl bị chấm sai ở D2: báo số bắt được, số cờ thừa. Quy tắc cờ đặt trước, không chỉnh theo kết quả.
 3. **Phần thêm của openpyxl** trên mọi file `.xlsx` dev có đáp án: công thức tìm thấy / có trong đáp án (so chuỗi công thức), dòng / cột ẩn tìm thấy / có trong đáp án, sheet ẩn. Calamine một mình đạt bao nhiêu thì ghi làm mốc.
+
+## Phụ lục: openpyxl + ks-xlsx-parser không có calamine (viết trước khi chạy)
+
+12 file `.xlsx` chính của Day 2, mỗi công cụ chạy 1 lần. (1) Giá trị: lấy từ openpyxl (đã đo ở mục 1, không chạy lại): đúng/sai trên 2.928 ô. (2) Khối của ks: với mỗi bảng trong đáp án có `range`, bảng "sạch" khi có một khối ks phủ ≥ 90% bảng, thừa ≤ 25% diện tích khối, và trùng ≤ 10% với bảng khác (cùng phép như phụ lục 8 của `reports/d3_complex_rubric.md`). (3) Công cụ ks không được dùng để thay giá trị ô, vì đã đo ở bước trước. Báo số khối ks trên từng file.

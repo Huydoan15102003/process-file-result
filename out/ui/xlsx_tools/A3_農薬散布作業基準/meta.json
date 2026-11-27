@@ -1,1 +1,136 @@
-{"file": "A3_農薬散布作業基準.xlsx", "tools": {"openpyxl": {"seconds": 0.2, "counts": {"cells": 38, "formulas": 0, "merged": 21}, "version": "3.1.5", "ran": "2026-11-20T16:41:06"}, "pandas_calamine": {"seconds": 0.2, "counts": {"sheets": 1, "shape": [[17, 6]], "cells": 38, "numbers": 0, "dates": 0}, "version": "3.1.1", "ran": "2026-11-20T16:41:06"}, "calamine": {"seconds": 0.2, "counts": {"sheets": 1, "cells": 38, "merged": 21, "dates": 0}, "version": "0.9.1", "ran": "2026-11-20T16:41:06"}, "exstruct_light": {"seconds": 0.3, "counts": {"cells": 38, "table_candidates": ["A4:C8", "A10:C17"], "shapes": 0, "merged": 0, "formulas": 0}, "version": "0.9.1", "ran": "2026-11-20T16:41:07"}, "exstruct_lo": {"seconds": 2.7, "counts": {"cells": 38, "table_candidates": ["A4:C8", "A10:C17"], "shapes": 0, "merged": 21, "formulas": 0}, "version": "0.9.1", "ran": "2026-11-20T16:41:09"}, "docling": {"seconds": 2.5, "counts": {"tables": 2, "shapes": [[1, 6], [14, 6]], "texts": 2}, "version": "2.150.1", "ran": "2026-11-20T16:41:12"}, "unstructured": {"seconds": 3.4, "counts": {"Title": 1, "Table": 3}, "version": "0.18.32", "ran": "2026-11-20T16:41:15"}, "markitdown": {"seconds": 0.8, "counts": {"tables": 1}, "version": "0.1.9", "ran": "2026-11-20T16:41:16"}, "xml_shapes": {"seconds": 0.0001, "counts": {"shapes": 0, "pictures": 0}, "version": "tự viết", "ran": "2026-11-23"}, "ocr_render": {"seconds": null, "counts": {"pages": 2}, "version": "OvisOCR3 0.8B", "ran": "2026-11-23"}, "llm_tables": {"seconds": 28.6, "counts": {"clean": 1, "of": 1}, "version": "gpt-oss-20b", "ran": "2026-11-23"}}, "source": "data/excel_fake/d3_complex/A3_農薬散布作業基準.xlsx"}
+{
+ "file": "A3_農薬散布作業基準.xlsx",
+ "tools": {
+  "openpyxl": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 38,
+    "formulas": 0,
+    "merged": 21
+   },
+   "version": "3.1.5",
+   "ran": "2026-11-20T16:41:06"
+  },
+  "pandas_calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "shape": [
+     [
+      17,
+      6
+     ]
+    ],
+    "cells": 38,
+    "numbers": 0,
+    "dates": 0
+   },
+   "version": "3.1.1",
+   "ran": "2026-11-20T16:41:06"
+  },
+  "calamine": {
+   "seconds": 0.2,
+   "counts": {
+    "sheets": 1,
+    "cells": 38,
+    "merged": 21,
+    "dates": 0
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-20T16:41:06"
+  },
+  "exstruct_light": {
+   "seconds": 0.2,
+   "counts": {
+    "cells": 38,
+    "table_candidates": [
+     "A4:C8",
+     "A10:C17"
+    ],
+    "shapes": 0,
+    "merged": 0,
+    "formulas": 0
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T14:59:51"
+  },
+  "exstruct_lo": {
+   "seconds": 2.5,
+   "counts": {
+    "cells": 38,
+    "table_candidates": [
+     "A4:C8",
+     "A10:C17"
+    ],
+    "shapes": 0,
+    "merged": 21,
+    "formulas": 0
+   },
+   "version": "0.9.1",
+   "ran": "2026-11-25T14:59:54"
+  },
+  "docling": {
+   "seconds": 2.5,
+   "counts": {
+    "tables": 2,
+    "shapes": [
+     [
+      1,
+      6
+     ],
+     [
+      14,
+      6
+     ]
+    ],
+    "texts": 2
+   },
+   "version": "2.150.1",
+   "ran": "2026-11-20T16:41:12"
+  },
+  "unstructured": {
+   "seconds": 3.4,
+   "counts": {
+    "Title": 1,
+    "Table": 3
+   },
+   "version": "0.18.32",
+   "ran": "2026-11-20T16:41:15"
+  },
+  "markitdown": {
+   "seconds": 0.8,
+   "counts": {
+    "tables": 1
+   },
+   "version": "0.1.9",
+   "ran": "2026-11-20T16:41:16"
+  },
+  "xml_shapes": {
+   "seconds": 0.0001,
+   "counts": {
+    "shapes": 0,
+    "pictures": 0
+   },
+   "version": "tự viết",
+   "ran": "2026-11-23"
+  },
+  "ocr_render": {
+   "seconds": null,
+   "counts": {
+    "pages": 2
+   },
+   "version": "OvisOCR3 0.8B",
+   "ran": "2026-11-23"
+  },
+  "llm_tables": {
+   "seconds": 28.6,
+   "counts": {
+    "clean": 1,
+    "of": 1
+   },
+   "version": "gpt-oss-20b",
+   "ran": "2026-11-23"
+  }
+ },
+ "source": "data/excel_fake/d3_complex/A3_農薬散布作業基準.xlsx"
+}

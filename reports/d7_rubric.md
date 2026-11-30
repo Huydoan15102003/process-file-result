@@ -3,10 +3,10 @@
 ## Model và cách chạy
 - Hai model: HunyuanOCR (cấu hình LocalAI đang dùng) và OvisOCR3 (0.8B, vLLM, prompt `document_markdown` của model card, temperature 0, 16384 token). Không thêm model khác.
 - Luồng LocalAI, không sửa code LocalAI: mỗi trang scan là một PDF 1 trang, đưa vào container `localai-embedding`; LocalAI tự chuyển PDF thành ảnh (`ai.vision_toc._render_pdf_pages_to_images`, 200 dpi), gọi OCR từng trang (`ai.utils_HunyanOCR.ocr_with_hunyanOCR_vllm`), giữ bước thử lại và làm sạch chữ của LocalAI. Ovis được đặt vào đúng chỗ gọi HunyuanOCR (`out/localai_hy/in_container.py`, `HY_SWAP=ovis`). Kết quả chấm là `final.txt`, chữ LocalAI giữ lại cho trang.
-- Mỗi model chạy 1 lần trên mọi trang (không chọn trang).
+- Mỗi model chạy 1 lần trên cùng một danh sách trang (`bench/d7_holdout_pages.txt`): chọn chỉ theo tên file và số trang, trước khi xem bất kỳ đầu ra nào; đủ 5 file nhóm C (hoá đơn, báo giá, đơn đặt hàng, nơi phép kiểm tính tiền áp dụng), 2–3 file mỗi nhóm A, B, D (có một file tiếng Anh ở A và ở D), tối đa 3 trang đầu mỗi file: 26 trang. Lần chạy toàn bộ 96 trang bị dừng sau vài phút theo yêu cầu người dùng, trước khi có đầu ra nào. Code chấm và script luồng LocalAI là bản commit 2badea3; danh sách trang thêm sau commit đó.
 
 ## Bộ đo
-- Bộ chính: `data/holdout_excel/scan/` (20 file, 96 trang, do agent khác tạo, chưa mở; mở cho D7 theo quyết định của người dùng 2026-11-30). Đáp án ở `data/_answer_key/excel_holdout/`, chỉ agent chấm được đọc.
+- Bộ chính: `data/holdout_excel/scan/` (20 file, 96 trang, đo 26 trang, do agent khác tạo, chưa mở; mở cho D7 theo quyết định của người dùng 2026-11-30). Đáp án ở `data/_answer_key/excel_holdout/`, chỉ agent chấm được đọc.
 - Bộ dùng để viết bộ chấm: 45 trang scan giả lập của `data/excel_fake/pdf` (`out/d7/picks.json`), số chỉ để tham khảo.
 - Trang của file có sheet rộng hơn khổ giấy bị bỏ khỏi bảng số chính, như D6 (một dòng Excel bị in sang nhiều trang nên đáp án không gán được ô cho đúng trang; `bench.eval_d6_tools.cut_by_columns`). Số trang bị bỏ được ghi ra.
 

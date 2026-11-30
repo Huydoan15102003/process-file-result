@@ -1,0 +1,15 @@
+# D7 on the unopened scan set: the pages read (picked 2026-11-30 from file names and page counts only, before any
+# output was seen). Every invoice / quote / order file (group C: the arithmetic checks apply there), two or three
+# files of each other group (A text, B lists, D mixed; one English file each in A and D), at most the first 3 pages.
+A1_歯科医院_受付FAQ_scan 1 2
+A5_Inn_Housekeeping_SOP_scan 1
+B1_自動車部品_品番マスタ_scan 1 2
+B3_建材卸_価格表_scan 1 2
+C1_ビル清掃_請求明細_scan 1 2
+C2_精密板金_注文書_scan 1 2 3
+C3_食品卸_請求書_scan 1
+C4_リフォーム_見積書_scan 1 2 3
+C5_イベント機材_レンタル見積_scan 1 2 3
+D3_産廃処理_料金と見積計算_scan 1 2 3
+D4_電気工事_積算書_scan 1 2 3
+D5_Bakery_Wholesale_Terms_scan 1

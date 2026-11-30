@@ -190,9 +190,87 @@ def build_d6() -> None:
         "store": load(st).get("groups", {})}, ensure_ascii=False), encoding="utf-8")
 
 
+D7H = ROOT / "out" / "d7h"
+D7_RUNS = {"hy": ROOT / "out" / "localai_hy" / "d7h_hy" / "rag", "ovis": ROOT / "out" / "localai_hy" / "d7h_ovis" / "rag"}
+GROUPS = {"A": "văn bản", "B": "danh sách", "C": "hoá đơn / báo giá / đơn hàng", "D": "trộn bảng và văn bản"}
+
+
+def ocr_blocks(text: str) -> list[dict]:
+    """final.txt as text blocks and tables (markdown or HTML), in order; nothing else of it is rendered as HTML."""
+    from ingest.pdf_pages import html_rows
+    out, buf, md = [], [], []
+
+    def flush_text():
+        t = "\n".join(buf).strip()
+        if t:
+            out.append({"type": "text", "text": t})
+        buf.clear()
+
+    def flush_md():
+        if md:
+            out.append({"type": "table", "rows": [r for r in md if not all(re.fullmatch(r":?-{3,}:?", c) for c in r if c)]})
+        md.clear()
+
+    for part in re.split(r"(<table.*?</table>)", text, flags=re.S):
+        if part.startswith("<table"):
+            flush_md(); flush_text()
+            out.append({"type": "table", "rows": html_rows(part)})
+            continue
+        for line in part.splitlines():
+            st = line.strip()
+            if st.startswith("|") and st.endswith("|"):
+                flush_text()
+                md.append([c.strip() for c in st[1:-1].split("|")])
+            else:
+                flush_md()
+                if not re.fullmatch(r"<!--.*-->", st):
+                    buf.append(line)
+    flush_md(); flush_text()
+    return out
+
+
+def build_d7() -> None:
+    """D7 on the unopened scan set: each page read by HunyuanOCR and OvisOCR3 through LocalAI (out/localai_hy/d7h_*),
+    with the counts and missed cells the separate scorer wrote (out/d7h/scores.json). The answer is not read here."""
+    out = OUT / "d7"
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "pages").mkdir(parents=True)
+    sc = json.loads((D7H / "scores.json").read_text(encoding="utf-8"))
+    left = set(sc.get("left_out_files") or [])
+    files = []
+    for f in sorted((D7H / "in").glob("*.pdf"), key=lambda x: (x.stem.split("__p")[0], int(x.stem.split("__p")[1]))):
+        key, stem, pg = f.stem, f.stem.split("__p")[0], int(f.stem.split("__p")[1])
+        name = stem.removesuffix("_scan")
+        main = name not in left
+        models = {}
+        for m, run in D7_RUNS.items():
+            d = run / key
+            text = (d / "final.txt").read_text(encoding="utf-8") if (d / "final.txt").exists() else ""
+            calls = json.loads((d / "calls.json").read_text(encoding="utf-8")) if (d / "calls.json").exists() else {}
+            r = (sc[m]["pages"] if main else sc[m].get("left_out_pages", {}).get("pages", {})).get(key, {})
+            c = r.get("counts", {})
+            miss = lambda kind: sum(c.get(f"{kind}_{k}", 0) for k in ("format", "digit_swap", "digit_count", "not_read", "chinese", "kanji_swap", "char_swap", "part_read"))
+            models[m] = {"text": text, "blocks": ocr_blocks(text), "counts": c, "examples": r.get("examples", {}),
+                         "sec": calls.get("sec"), "cut": sum(x.get("finish") not in (None, "stop") for x in calls.get("calls", []) if "finish" in x),
+                         "wrong": miss("num") + miss("text")}
+        render(f, 1, out / "pages" / f"{key}.png")
+        page = {"key": key, "file": name, "page": pg, "group": name[0], "group_name": GROUPS.get(name[0], ""), "main": main,
+                "img": f"d7/pages/{key}.png", "models": models}
+        (out / f"{key}.json").write_text(json.dumps(page, ensure_ascii=False), encoding="utf-8")
+        files.append({"key": key, "file": name, "page": pg, "group": name[0], "main": main,
+                      "wrong": {m: v["wrong"] for m, v in models.items()}})
+        print(key, flush=True)
+    tot = {m: {"main": sc[m]["total"], "main_eval": sc[m].get("eval_total", {}),
+               "left": sc[m].get("left_out_pages", {}).get("total", {}),
+               "left_eval": sc[m].get("left_out_pages", {}).get("eval_total", {})} for m in D7_RUNS}
+    (out / "summary.json").write_text(json.dumps({"files": files, "totals": tot, "left_out_files": sorted(left)},
+                                                 ensure_ascii=False), encoding="utf-8")
+
+
 def main() -> None:
     for v in sys.argv[1:] or ["d6"]:
-        {"d6": build_d6}[v]()
+        {"d6": build_d6, "d7": build_d7}[v]()
 
 
 if __name__ == "__main__":

@@ -569,7 +569,7 @@ function points(r) {
     const cells = pg.diffs.filter(x => x.kind === "diff");
     for (const bi of [...new Set(cells.map(x => x.block))]) {
       const c = cells.filter(x => x.block === bi);
-      out.push({goto: rowId(pg.page, c[0]), text: `${bySource ? "Lớp chữ và ảnh đọc ra" : "Hai lần đọc ra"} khác nhau ở ${c.length} chỗ: ${c.slice(0, 3).map(x => x.b ? `“${snip(x.a, x.b)}” / “${snip(x.b, x.a)}”` : `“${snip(x.a, "")}” (${OTHER()} không có)`).join(", ")}${c.length > 3 ? "…" : ""}`,
+      out.push({goto: rowId(pg.page, c[0]), text: `${c[0].by ? `${esc(c[0].by)} đọc ra` : bySource ? "Lớp chữ và ảnh đọc ra" : "Hai lần đọc ra"} khác nhau ở ${c.length} chỗ: ${c.slice(0, 3).map(x => x.b ? `“${snip(x.a, x.b)}” / “${snip(x.b, x.a)}”` : `“${snip(x.a, "")}” (${OTHER()} không có)`).join(", ")}${c.length > 3 ? "…" : ""}`,
         where: `${at}${bName(B[bi], bi)}`});
     }
     for (const x of pg.diffs) {

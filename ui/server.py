@@ -54,6 +54,8 @@ D2_DOC_KS = ROOT / "out" / "d2_docling_ks" / "result.json"  # bench.eval_d2_docl
 XLSX_VIEW = ROOT / "out" / "d3_view"  # bench.build_d3_view: each D3 workbook's cells and what the tools drew as tables
 DAYS_FILE = ROOT / "reports" / "days" / "days.json"  # the daily research log: edited on /days, kept in git
 D4_VIEW = ROOT / "out" / "d4_view"  # bench.build_d4_view: each D4 workbook's formula cells, three layers side by side
+D5_VIEW = ROOT / "out" / "d5_view"  # bench.build_d5_view: each dev workbook with its relationship graph
+D67_VIEW = ROOT / "out" / "d67_view"  # bench.build_d67_view: D6 / D7 pages, image beside each reader's output
 XLSX_D2 = ROOT / "out" / "d2_excel_readers" / "ui.json"  # bench.eval_excel_basic: every scored cell, answer next to each reader
 XLSX_TOOL_FILE = re.compile(r"[a-z_]+\.(json|md|html|png)")
 KIND_OF = {"json": "application/json; charset=utf-8", "md": "text/plain; charset=utf-8", "html": "text/html; charset=utf-8", "png": "image/png"}
@@ -388,6 +390,16 @@ class Handler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/d4-view/([^/]+)", path)
         if m and (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).parent == D4_VIEW and (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).exists():
             return self.send(200, (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).read_bytes(), "application/json; charset=utf-8")
+        if path == "/api/d5-view" and (D5_VIEW / "summary.json").exists():
+            return self.send(200, (D5_VIEW / "summary.json").read_bytes(), "application/json; charset=utf-8")
+        m = re.fullmatch(r"/api/d5-view/([^/]+)", path)
+        if m and (D5_VIEW / (urllib.parse.unquote(m[1]) + ".json")).parent == D5_VIEW and (D5_VIEW / (urllib.parse.unquote(m[1]) + ".json")).exists():
+            return self.send(200, (D5_VIEW / (urllib.parse.unquote(m[1]) + ".json")).read_bytes(), "application/json; charset=utf-8")
+        m = re.fullmatch(r"/api/d67/(d6|d7)/(.+)", path)
+        if m:
+            f = (D67_VIEW / m[1] / urllib.parse.unquote(m[2])).resolve()
+            if f.is_relative_to(D67_VIEW.resolve() / m[1]) and f.is_file() and f.suffix in (".json", ".png"):
+                return self.send(200, f.read_bytes(), "image/png" if f.suffix == ".png" else "application/json; charset=utf-8")
         if path == "/days":
             return self.send(200, DAYS_PAGE.read_bytes(), "text/html; charset=utf-8")
         if path == "/api/days":

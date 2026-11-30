@@ -26,6 +26,7 @@ from ingest.quote_checks import TOLERANCE, _label_words, amount, numbers
 
 # A number written in a cell with a short unit after it: 3 台, 42 ㎡, 1式 → 3, 42, 1.
 NUMBER_CELL = re.compile(r"^[¥￥]?\s*-?[0-9][0-9,]*(\.[0-9]+)?\s*\S{0,3}$")
+TIME = re.compile(r"[0-9]:[0-5][0-9]")  # 9:30, 123:15: a time or a duration (hours:minutes), not a number of that many units
 ROW_MATH_MIN_ROWS = 2  # rows that must hold A × B = C before the table counts as having that pattern
 SIMILAR = 0.6  # a value of the other read this alike is taken as its reading of the same cell (half the letters plus some)
 # An amount as written in a cell: with a currency sign, or with thousands commas (a bare 3 or 10ch is not one).
@@ -47,7 +48,7 @@ def cell_number(v) -> Decimal | None:
     if a is not None:
         return a
     s = unicodedata.normalize("NFKC", str(v or "")).strip()
-    if NUMBER_CELL.match(s):
+    if NUMBER_CELL.match(s) and not TIME.search(s):
         try:
             return Decimal(re.match(r"^[¥]?\s*(-?[0-9][0-9,]*(?:\.[0-9]+)?)", s).group(1).replace(",", ""))
         except (InvalidOperation, AttributeError):

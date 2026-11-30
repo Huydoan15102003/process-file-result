@@ -25,8 +25,9 @@ Flags of a cell without formula
                    (the spill range of a dynamic array) and the saved value is old
     override       a number typed in a column where the cell above and the cell below (or the two cells on one side,
                    at the end of the column) hold the same copied-down formula
-Each formula cell also lists the cells it reads (`reads`: defined names and 3-D references resolved, INDIRECT not),
-so a block of cells can be read together with the cells its formulas take values from.
+Each formula cell also lists the cells it reads (`reads`, the cell edges of ingest.relations: the formula split by
+openpyxl's Tokenizer; defined names, sheet-scoped names first, and 3-D references resolved; another workbook named
+'[file]Sheet!A1'; INDIRECT not), so a block of cells can be read together with the cells its formulas take values from.
 Workbook flags: calc_manual (the file is set to manual calculation), iterate (iterative calculation on),
 external_links (target file names).
 
@@ -141,7 +142,8 @@ def _strip(formula: str) -> str:
 
 
 def _ranges(formula: str, sheet: str, sheets: list[str], names: dict[str, str]) -> list[tuple[str, int, int, int, int]]:
-    """Cell ranges a formula reads: (sheet, c1, r1, c2, r2). A defined name is replaced by what it refers to;
+    """The first method of D4, kept to be measured against (bench.run_d5_tools d4_ranges); `analyse` uses
+    ingest.relations. Cell ranges a formula reads: (sheet, c1, r1, c2, r2). A defined name is replaced by what it refers to;
     a 3-D reference gives one range per sheet; INDIRECT targets are not known and not returned."""
     f = _strip(formula)
     for n, target in names.items():
@@ -307,7 +309,12 @@ def analyse(path: str | Path, recalc: dict | None = None, blocks: bool = False) 
     by_sheet: dict[str, list] = {}
     for k, (_, r, c) in formulas.items():
         by_sheet.setdefault(k[0], []).append((r, c, k))
-    reads = {k: _ranges(f, k[0], sheets, names) for k, (f, _, _) in formulas.items()}
+    from ingest.relations import Workbook as Refs, operands, rect  # imported here: ingest.relations imports this module
+    refs = Refs(path, wb=wf, values=False)
+    read_keys = {k: list(dict.fromkeys(x for o in operands(f) for x in refs.refs(o, k[0]) if not x.startswith("#")))
+                 for k, (f, _, _) in formulas.items()}
+    reads = {k: [(x.rsplit("!", 1)[0], r[1], r[0], r[3], r[2]) for x in ks if not x.startswith("[")
+                 for r in [rect(x.rsplit("!", 1)[1])]] for k, ks in read_keys.items()}
     edges = {k: {o for (s, c1, r1, c2, r2) in rs for (r, c, o) in by_sheet.get(s, ()) if c1 <= c <= c2 and r1 <= r <= r2}
              for k, rs in reads.items()}
     cyc = _cycles(list(formulas), edges)
@@ -343,9 +350,7 @@ def analyse(path: str | Path, recalc: dict | None = None, blocks: bool = False) 
         shown = a if a is not None else s
         if shown is not None and any(same(shown, fb) for fb in _fallback(f)):
             flags.append("masked_error")
-        rd = [f"{sh}!{get_column_letter(c1)}:{get_column_letter(c2)}" if r2 == BIG else
-              f"{sh}!{get_column_letter(c1)}{r1}" + (f":{get_column_letter(c2)}{r2}" if (c1, r1) != (c2, r2) else "") for sh, c1, r1, c2, r2 in reads[k]]
-        cells.append({"sheet": k[0], "cell": k[1], "formula": f, "saved": s, "recalculated": a, "flags": flags, "reads": list(dict.fromkeys(rd))})
+        cells.append({"sheet": k[0], "cell": k[1], "formula": f, "saved": s, "recalculated": a, "flags": flags, "reads": read_keys[k]})
     # a cell without formula whose value changes on recalculation is the output of a formula elsewhere (a spill)
     spilled = []
     if not error:

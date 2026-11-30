@@ -66,7 +66,10 @@ def libreoffice(xlsx: Path, tmp: Path) -> tuple[dict[str, dict[tuple[int, int], 
     so = soffice()
     if not so:
         return {}, None
-    env = {**os.environ, "LANG": "ja_JP.UTF-8", "LC_ALL": "ja_JP.UTF-8"}
+    # C.UTF-8, as bench/make_excel_fake.py: where ja_JP is not installed, LANG=ja_JP.UTF-8 leaves LibreOffice unable
+    # to load a path with Japanese characters or to write a CSV named after a Japanese sheet, without an error. The
+    # CSV filter itself is set to Japanese (JA)
+    env = {**os.environ, "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
     common = [so, "--headless", f"-env:UserInstallation=file://{tmp}/profile"]
     out = ["--outdir", str(tmp), str(xlsx)]  # --outdir must follow --convert-to directly
     # CSV filter: comma, quote, UTF-8, from row 1, language Japanese, ..., save as shown, ..., every sheet (-1)

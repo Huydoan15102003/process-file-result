@@ -111,4 +111,20 @@ Model đọc file (OCR, VLM, LLM) có thể sai, không ổn định giữa các
 
 1. **Không dùng thuật ngữ nội bộ** như "số dev", "holdout". Không bao giờ nhắc rằng đây là dữ liệu giả, cần thử trên file thật, hay "số là mức tối đa kỳ vọng". Bộ test nằm trên chính dữ liệu này, nên báo số thẳng, nói rõ đo trên bao nhiêu file và bao nhiêu mục.
 2. **Chỉ nêu việc đã làm.** Không viết việc chưa làm, chưa đo, chưa chấm, chưa có, "việc tiếp theo". Công cụ chưa chạy được hoặc chưa chấm lại thì bỏ khỏi báo cáo, không ghi "chưa".
-3. Vẫn báo trung thực những gì đã đo: số xấu cũng báo, lỗi của công cụ cũng báo, và nếu thang chấm từng sai thì ghi đã sửa thế nào.
+3. Vẫn báo trung thực những gì đã đo: số xấu cũng báo, lỗi của công cụ cũng báo. Thang chấm từng sai và đã sửa thế nào thì ghi trong rubric, không ghi trong báo cáo.
+4. **Chỉ viết kết quả cuối cùng.** Người đọc cần biết: đã thử gì, kết quả ra sao (số đo), chọn phương án nào, còn yếu ở đâu (kèm ví dụ thật). Không viết:
+   - mục "Ghi chú về phương pháp đo", chi tiết cách chấm, điều kiện đo, các lần sửa bộ chấm;
+   - tên file code, đường dẫn, tên hàm, tuỳ chọn trong code, lệnh chạy, venv, script kiểm tra;
+   - lỗi cài đặt hay môi trường trên máy (locale, thư viện không cài được) và các lỗi đã sửa trong lúc làm;
+   - đoạn code hoặc JSON mẫu.
+   Phiên bản công cụ và cấu hình máy chỉ ghi một dòng ở mục tài nguyên.
+5. **Không viết cách cấu hình hay tinh chỉnh công cụ.** Không nêu tuỳ chọn, các cấu hình đã thử rồi bỏ, hay so sánh giữa các cấu hình. Gọi công cụ bằng tên của nó ("Camelot"). Chi tiết cấu hình ghi trong rubric.
+6. **Chỉ giữ phần còn tác dụng.** Một bước kiểm hay cơ chế không còn đổi kết quả (ví dụ một loại cờ gần như không bật) thì bỏ khỏi báo cáo. Không giải thích những gì phương án không làm.
+7. **Viết để đọc lướt.** Người đọc nhìn một đoạn mà thấy dày đặc thì sẽ bỏ qua, nên:
+   - mở đầu đúng 3 dòng: làm gì, **Kết quả** (phương án và 2–3 con số chính), **Còn yếu**;
+   - bảng tối đa khoảng 6 hàng và 5 cột; bỏ cột mà mọi công cụ đều đạt như nhau; ô bảng ngắn, không viết câu dài trong ô;
+   - công cụ bị loại gom vào một dòng dưới bảng, không mỗi công cụ một hàng;
+   - liệt kê từ 3 ý trở lên thì dùng gạch đầu dòng, không viết thành một câu dài nối bằng dấu chấm phẩy;
+   - mỗi gạch đầu dòng, mỗi ý "nguyên nhân", "hướng xử lý" chỉ 1–2 câu;
+   - ảnh minh hoạ là cặp: trang PDF/file gốc và **đầu ra thật** (bảng dữ liệu), không dùng bản vẽ lại trang.
+8. **Báo cáo giao bằng doc Claude Docs** (xuất được .docx), không tạo trang HTML. Giữ `reports/dN_bao_cao.md` cùng nội dung với doc.

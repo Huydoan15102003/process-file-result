@@ -1,0 +1,86 @@
+{
+ "proposed_resolve": {
+  "a1": {
+   "found": 196
+  },
+  "a2": {
+   "found": 1
+  },
+  "b1": {
+   "found": 28,
+   "missing": 0,
+   "extra": 0
+  },
+  "b2": {
+   "found": 11,
+   "missing": 17,
+   "extra": 5
+  },
+  "c": {
+   "found": 9,
+   "missing": 0,
+   "extra": 0
+  },
+  "d1": {
+   "found": 101,
+   "missing": 0,
+   "extra": 0
+  },
+  "d2": {
+   "found": 108,
+   "missing": 0
+  }
+ },
+ "proposed": {
+  "a1": {
+   "found": 196
+  },
+  "a2": {
+   "missing": 1
+  },
+  "b1": {
+   "found": 27,
+   "missing": 1,
+   "extra": 0
+  },
+  "b2": {
+   "found": 11,
+   "missing": 17,
+   "extra": 4
+  },
+  "c": {
+   "found": 9,
+   "missing": 0,
+   "extra": 0
+  },
+  "d1": {
+   "found": 101,
+   "missing": 0,
+   "extra": 0
+  },
+  "d2": {
+   "found": 108,
+   "missing": 0
+  }
+ },
+ "d4_ranges": {
+  "a1": {
+   "found": 191,
+   "missing": 5,
+   "extra": 1
+  },
+  "a2": {
+   "missing": 1
+  },
+  "b1": {
+   "found": 26,
+   "missing": 2,
+   "extra": 0
+  },
+  "c": {
+   "found": 8,
+   "missing": 1,
+   "extra": 0
+  }
+ }
+}

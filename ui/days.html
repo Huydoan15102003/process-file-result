@@ -41,6 +41,7 @@ a { color: var(--blue); }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--rule); }
 .dot.xong { background: var(--ok); } .dot.đang { background: #e0a100; }
 main { max-width: 1280px; margin: 0 auto; padding: 22px 16px 80px; }
+main:has(+ #vsection #viewer.d5) { padding-bottom: 4px; }
 .card { background: var(--paper); border-radius: 8px; box-shadow: var(--shadow); padding: 18px 22px; margin-bottom: 18px; }
 .dayhead h2 { font-size: 22px; margin: 0 0 2px; }
 .dayhead .goal { color: var(--soft-ink); margin: 0 0 12px; }
@@ -213,6 +214,54 @@ dialog textarea { height: 55vh; font-family: var(--mono); font-size: 13px; }
 #viewer button.link { border: none; background: none; padding: 0; color: var(--blue); font: inherit; font-weight: 600; cursor: pointer; }
 #viewer td.ok { color: var(--ok); } td.no { background: var(--bad-tint); color: var(--bad); font-weight: 600; } td.na { color: var(--soft-ink); }
 #viewer tr.differs td.addr { box-shadow: inset 3px 0 0 var(--bad); }
+#viewer.d67 .pimg { width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+#viewer.d67 .layout { grid-template-columns: 270px minmax(0, 1fr); }
+#viewer.d67 .filelist { max-height: calc(100vh - 32px); overflow: auto; }
+#viewer.d67 .filelist li button { font-size: 14px; }
+#viewer.d67 .filelist li button small { display: block; font-size: 12px; }
+#viewer.d67 #g67main { position: sticky; top: 8px; }
+#viewer.d67 .pair .scroll { height: 70vh; max-height: none; }
+#viewer.d67 svg.redraw { width: 100%; height: auto; display: block; box-shadow: 0 1px 4px rgba(0, 0, 0, .18); font-family: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif; }
+#viewer.d67 svg.redraw .paperbg { fill: #fff; }
+#viewer.d67 svg.redraw text { fill: #1b1b1b; }
+#viewer.d67 svg.redraw .grid line { stroke: #444; stroke-width: .5; stroke-linecap: square; }
+#viewer.d67 svg.redraw .grid .soft { fill: none; stroke: #c9c9c9; stroke-width: .35; }
+#viewer.d67 svg.redraw .hov { fill: transparent; }
+#viewer.d67 svg.redraw .hov:hover { fill: rgba(40, 110, 220, .12); }
+#viewer.d67 table.t67 small.xl { display: block; color: var(--soft-ink); font-size: 10.5px; font-family: var(--mono); }
+#viewer.d67 table.t67 small.xl.no { color: var(--bad); }
+#viewer.d67 svg.redraw .flag { fill: rgba(255, 176, 32, .38); }
+#viewer.d67 svg.redraw .para { line-height: 1.25; color: #1b1b1b; margin: 0; word-break: break-all; }
+#viewer.d67 svg.redraw .diag .tb { fill: none; stroke: #d33; stroke-width: .8; stroke-dasharray: 3 2; }
+#viewer.d67 svg.redraw .diag .tbn { fill: #d33; font-size: 5px; }
+#viewer.d67 svg.redraw .diag .cell { fill: rgba(40, 110, 220, .06); stroke: #2a6ed8; stroke-width: .35; }
+#viewer.d67 svg.redraw .diag .item { fill: none; stroke: #8a8a8a; stroke-width: .4; stroke-dasharray: 2 1.5; }
+#viewer.d67 .drawbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: center; margin: 0 0 8px; font-size: 13px; }
+#viewer.d67 .drawbar label { white-space: nowrap; cursor: pointer; }
+#viewer.d67 .flagkey { display: inline-block; width: 12px; height: 10px; background: rgba(255, 176, 32, .55); vertical-align: -1px; border-radius: 2px; }
+#viewer.d67 table.t67 { border-collapse: collapse; font-size: 12.5px; margin: 0 0 12px; }
+#viewer.d67 table.t67 td { border: 1px solid var(--rule); padding: 2px 6px; vertical-align: top; white-space: pre-wrap; max-width: 260px; }
+#viewer.d67 .pwrap { position: relative; }
+#viewer.d67 .pmark { position: absolute; border: 2px solid #2a6ed8; background: rgba(40, 110, 220, .15); pointer-events: none; border-radius: 2px; }
+#viewer.d67 table.out tr.hd td { font-weight: 600; background: var(--tint); }
+#viewer.d67 table.out tr.hd.unc td { background: rgba(255, 176, 32, .38); }
+#viewer.d67 table.out td small { display: block; font-size: 10.5px; color: var(--soft-ink); font-weight: 400; font-family: var(--mono); }
+#viewer.d67 table.out td.n { text-align: right; font-variant-numeric: tabular-nums; }
+#viewer.d67 table.out td.uncertain { background: rgba(255, 176, 32, .38); }
+#viewer.d67 table.out td.inferred { background: rgba(255, 176, 32, .12); }
+#viewer.d67 table.out td.kind { font-size: 11px; color: var(--soft-ink); white-space: nowrap; }
+#viewer.d67 table.out tr.k-total td, #viewer.d67 table.out tr.k-summary td { font-weight: 600; }
+#viewer.d67 table.out tr.k-total td { border-top: 2px solid var(--soft-ink); }
+#viewer.d67 table.out tr.k-section td { background: var(--tint); }
+#viewer.d67 [data-bb]:hover { outline: 2px solid #2a6ed8; outline-offset: -2px; }
+#viewer.d67 ul.outtext { margin: 0 0 12px; padding-left: 18px; font-size: 12.5px; }
+#viewer.d67 ul.outtext small.xl { display: inline; }
+#viewer.d67 table.t67 tr.bad td { background: var(--bad-tint); }
+#viewer.d67 table.miss td:first-child { font-family: var(--mono); white-space: nowrap; }
+#viewer.d67 pre.raw { white-space: pre-wrap; font-size: 12.5px; margin: 0; }
+#viewer.d67 .filelist li button { font-size: 13px; padding: 5px 10px; }
+#viewer.d67 .filelist li button small { color: var(--soft-ink); }
+#viewer.d67 .ok { color: var(--ok, #1a7f37); } #viewer.d67 .no { color: var(--bad); }
 #viewer .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 #viewer .pair > section { border: 1px solid var(--rule); border-radius: 8px; min-width: 0; }
 #viewer .pair h3 { font-size: 14px; margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--rule); color: var(--soft-ink); font-weight: 600; }
@@ -233,6 +282,186 @@ dialog textarea { height: 55vh; font-family: var(--mono); font-size: 13px; }
 #viewer .blk .cap span { font-weight: 400; color: var(--soft-ink); font-family: var(--mono); margin-left: 8px; }
 #viewer .blk .frame { display: inline-block; max-width: 100%; overflow: auto; border: 2px solid var(--blue); border-radius: 4px; }
 #viewer .blk.txt .frame { border: 2px dashed var(--rule); }
+#viewer.d5 .d5h { font-size: 17px; margin: 22px 0 10px; }
+#viewer.d5 .d5plan { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 12px; font-size: 14px; }
+#viewer.d5 .d5plan p { margin: 0; }
+#viewer.d5 .d5plan ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#viewer.d5 .d5plan li { border: 1px solid var(--rule); border-radius: 6px; padding: 3px 9px; background: var(--paper); }
+#viewer.d5 .d5plan li span { color: var(--soft-ink); margin-left: 6px; }
+#viewer.d5 .d5scroll { overflow-x: auto; }
+#viewer.d5 table.d5score { border-collapse: separate; border-spacing: 3px; font-size: 14px; font-variant-numeric: tabular-nums; min-width: 760px; }
+#viewer.d5 table.d5score thead th { font-size: 13px; font-weight: 600; color: var(--soft-ink); text-align: center; padding: 4px 6px; vertical-align: bottom; }
+#viewer.d5 table.d5score thead small { font-weight: 400; }
+#viewer.d5 table.d5score tbody th { text-align: left; font-weight: 600; padding: 6px 10px 6px 0; white-space: nowrap; }
+#viewer.d5 table.d5score tr.lead th { color: var(--ok); }
+#viewer.d5 table.d5score tr.lead th::before { content: "★ "; }
+#viewer.d5 .err-n { display: block; font-size: 12px; font-weight: 500; color: var(--bad); }
+#viewer.d5 td.sc { text-align: center; padding: 6px 8px; border-radius: 5px; min-width: 92px; }
+#viewer.d5 td.sc b { font-size: 16px; }
+#viewer.d5 td.sc .x { display: block; font-size: 11.5px; }
+#viewer.d5 .sc.full, #viewer.d5 .sw.full { background: #d5efdd; color: #1b5e37; }
+#viewer.d5 .sc.part, #viewer.d5 .sw.part { background: #fdefc4; color: #6e4f00; }
+#viewer.d5 .sc.low, #viewer.d5 .sw.low { background: #f8d3d0; color: #8f2318; }
+#viewer.d5 .sc.na, #viewer.d5 .sw.na { background: var(--tint); color: var(--soft-ink); }
+#viewer.d5 td.sec { text-align: right; color: var(--soft-ink); font-size: 13px; padding-left: 10px; }
+#viewer.d5 .d5note { font-size: 13px; color: var(--soft-ink); margin: 6px 0 0; }
+#viewer.d5 .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 2px 0 10px; }
+#viewer.d5 .d5file { margin: 0; font-size: 19px; }
+#viewer.d5 .d5about { margin: 2px 0 14px; color: var(--soft-ink); }
+#viewer.d5 .d5bar { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+#viewer.d5 .d5pick { font-size: 14px; color: var(--soft-ink); display: flex; gap: 8px; align-items: center; }
+#viewer.d5 .d5pick select { font: inherit; color: var(--ink); font-weight: 600; padding: 4px 8px; border: 1.5px solid var(--blue); border-radius: 8px; background: var(--paper); }
+#viewer.d5 .d5hint { margin: 10px 0 12px; font-size: 14.5px; }
+#viewer.d5 .d5res { display: block; color: var(--soft-ink); font-size: 13.5px; margin-top: 2px; }
+#viewer.d5 .d5res .bad, #viewer.d5 .d5main .bad { color: var(--bad); }
+#viewer.d5 .d5key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--soft-ink); margin: 0 0 10px; }
+#viewer.d5 .d5key .k { display: inline-flex; align-items: center; gap: 5px; }
+#viewer.d5 .d5key i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.12); }
+#viewer.d5 .d5key .ln { width: 22px; border-top: 2px solid #5d6878; }
+#viewer.d5 .d5key .ln.miss { border-top: 2px dashed #c0392b; }
+#viewer.d5 .d5key .ln.extra { border-top-color: #7b4bb7; }
+#viewer.d5 .d5where { color: var(--ink); }
+#viewer.d5 .d5flow { display: flex; align-items: stretch; gap: 10px; overflow-x: auto; padding: 4px 2px 10px; }
+#viewer.d5 .d5col { flex: 0 0 212px; display: flex; flex-direction: column; gap: 10px; }
+#viewer.d5 .d5col h5 { margin: 0; font-size: 14px; color: var(--soft-ink); font-weight: 600; }
+#viewer.d5 .d5next { align-self: center; font-size: 28px; color: #8a93a3; padding: 0 2px; }
+#viewer.d5 .d5card { border: 1.5px solid var(--rule); border-radius: 10px; background: var(--paper); padding: 10px 12px; }
+#viewer.d5 .d5card .nm { font-size: 16px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#viewer.d5 .d5card .lbl { margin: 8px 0 4px; font-size: 13px; color: var(--soft-ink); }
+#viewer.d5 .d5card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
+#viewer.d5 .d5card li.miss { color: var(--bad); }
+#viewer.d5 .d5card li.extra { color: #6b3fa0; }
+#viewer.d5 .chipS { display: inline-block; background: var(--blue-tint); color: var(--ink); border-radius: 6px; padding: 0 7px; font-weight: 600; }
+#viewer.d5 .tag { font-size: 12px; font-weight: 600; }
+#viewer.d5 .tag.miss { color: var(--bad); }
+#viewer.d5 .tag.extra { color: #6b3fa0; }
+#viewer.d5 .d5alone { font-size: 13.5px; color: var(--soft-ink); margin: 6px 0 0; }
+@media (max-width: 700px) { #viewer.d5 .d5flow { flex-direction: column; } #viewer.d5 .d5col { flex-basis: auto; } #viewer.d5 .d5next { transform: rotate(90deg); } }
+#viewer.d5 ul.d5story { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 900px; }
+#viewer.d5 li.d5move { border-left: 4px solid #8fb3e8; padding: 4px 0 4px 12px; }
+#viewer.d5 li.d5move.miss { border-left-color: #c0392b; }
+#viewer.d5 li.d5move.extra { border-left-color: #7b4bb7; }
+#viewer.d5 li.d5move p { margin: 0 0 4px; font-size: 14.5px; }
+#viewer.d5 li.d5move ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: grid; gap: 3px; }
+#viewer.d5 li.d5move details summary { cursor: pointer; font-size: 13px; color: var(--blue); margin: 3px 0 0 18px; }
+#viewer.d5 .d5lab { display: block; font-size: 12px; color: var(--soft-ink); margin: 1px 0 0 0; }
+#viewer.d5 button.d5go { border: 1px solid var(--blue); color: var(--blue); background: var(--paper); border-radius: 6px; padding: 0 7px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; margin-left: 4px; }
+#viewer.d5 button.d5go:hover { background: var(--blue-tint); }
+#viewer.d5 button.d5go:focus-visible, #viewer.d5 g.d5node:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#viewer.d5 g.d5node { cursor: pointer; }
+#viewer.d5 g.d5node:hover rect { stroke: var(--blue); stroke-width: 2.4; }
+#viewer.d5 .d5list li { padding: 3px 0; }
+#viewer table.sh td.d5focus { outline: 3px solid #e8590c; outline-offset: -3px; animation: d5pulse 0.6s ease-in-out 3; }
+@keyframes d5pulse { 50% { outline-color: rgba(232, 89, 12, .25); } }
+@media (prefers-reduced-motion: reduce) { #viewer table.sh td.d5focus { animation: none; } }
+#viewer.d5 .d5side h4 { margin: 14px 0 6px; font-size: 14px; }
+#viewer.d5 .d5side h4.first { margin-top: 0; }
+#viewer.d5 .d5fx { font-family: var(--mono); margin: 8px 0 0; }
+#viewer.d5 .d5sub { margin: 20px 0 8px; font-size: 14.5px; }
+#viewer.d5 .d5grid { max-height: 70vh; overflow: auto; }
+#viewer.d5 details.d5more { margin-top: 16px; border-top: 1px solid var(--rule); padding-top: 8px; }
+#viewer.d5 details.d5more > summary { cursor: pointer; font-size: 14px; color: var(--soft-ink); font-weight: 600; }
+#viewer.d5 details.d5more[open] > summary { margin-bottom: 8px; }
+#viewer.d5 .modes button:focus-visible, #viewer.d5 select:focus-visible, #viewer.d5 summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* D5: "Số này lấy từ đâu" and "Bản đồ file" */
+#viewer.d5 .sc { display: inline-block; min-width: 26px; padding: 1px 6px; border-radius: 5px; font-size: 12.5px; font-weight: 700; color: #1c2433; text-align: center; background: #eef0f3; }
+#viewer.d5 .jp { color: #6b7483; font-size: 12.5px; font-weight: 400; }
+#viewer.d5 .vi { color: #2b3a55; font-size: 12.5px; font-weight: 600; }
+#viewer.d5 .what { color: #1c2433; font-size: 13px; }
+#viewer.d5 code.fxs { font-family: var(--mono); font-size: 11.5px; color: #5d6878; background: #f3f5f8; border-radius: 4px; padding: 0 5px; white-space: normal; word-break: break-all; }
+#viewer.d5 ul.d5rel p.rel { margin: 0 0 4px; font-size: 14.5px; }
+#viewer.d5 ul.d5rel ul.cells { list-style: none; margin: 0 0 4px 0; padding-left: 14px; border-left: 2px solid #e4e9f2; }
+#viewer.d5 ul.d5rel ul.cells > li { padding: 4px 0; font-size: 13.5px; }
+#viewer.d5 ul.d5rel .from { color: #4a5566; font-size: 13px; margin-top: 2px; }
+#viewer.d5 .d5tabs button { display: inline-flex; align-items: center; gap: 6px; }
+#viewer.d5 .d5tb { margin: 0 0 12px; padding: 10px 12px; border: 1px solid #d9dde5; border-radius: 8px; background: #fafbfc; font-size: 14px; }
+#viewer.d5 .d5tb .bad { color: #c0392b; font-weight: 700; }
+#viewer.d5 .d5tb .xtra { color: #7b4bb7; font-weight: 700; }
+#viewer.d5 .d5errs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#viewer.d5 .d5err { border: 1px solid #e3b4ae; background: #fff; color: #9b2c20; border-radius: 6px; padding: 3px 8px; font-size: 12.5px; cursor: pointer; }
+#viewer.d5 .d5err.extra { border-color: #cdb8e8; color: #6b3fa0; }
+#viewer.d5 .d5key i.cur { background: #fff; outline: 2.5px solid #e67e22; outline-offset: -3px; }
+#viewer.d5 .d5key i.tri { background: #fff; position: relative; }
+#viewer.d5 .d5key i.tri::before, #viewer.d5 td.tri-miss::before, #viewer.d5 td.tri-extra::before { content: ""; position: absolute; top: 0; left: 0; border-top: 9px solid #c0392b; border-right: 9px solid transparent; }
+#viewer.d5 .d5key i.tri.extra::before, #viewer.d5 td.tri-extra::before { border-top-color: #7b4bb7; }
+#viewer.d5 td.tri-miss, #viewer.d5 td.tri-extra { position: relative; }
+#viewer.d5 td.d5cur { outline: 3px solid #e67e22; outline-offset: -3px; }
+#viewer.d5 td.hasfx { cursor: pointer; }
+#viewer.d5 .d5trbar { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 8px; }
+#viewer.d5 .d5trbar h4 { margin: 0; font-size: 14px; }
+#viewer.d5 .d5trbar .mini { font-size: 12px; padding: 2px 8px; }
+#viewer.d5 ul.d5tr, #viewer.d5 ul.d5tr ul { list-style: none; margin: 0; padding: 0; }
+#viewer.d5 ul.d5tr ul { margin-left: 10px; padding-left: 12px; border-left: 1px solid #d9dde5; }
+#viewer.d5 ul.d5tr li { margin: 3px 0; }
+#viewer.d5 ul.d5tr summary { list-style: none; cursor: pointer; }
+#viewer.d5 ul.d5tr summary::-webkit-details-marker { display: none; }
+#viewer.d5 ul.d5tr summary .row::before { content: "▸"; color: #8a93a3; margin-right: 4px; display: inline-block; transition: transform .12s; }
+#viewer.d5 ul.d5tr details[open] > summary .row::before { transform: rotate(90deg); }
+#viewer.d5 ul.d5tr .row { line-height: 1.6; font-size: 13.5px; }
+#viewer.d5 ul.d5tr .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+#viewer.d5 button.addr, #viewer.d5 button.link { border: 0; background: none; padding: 0; color: var(--blue); font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline dotted; }
+#viewer.d5 button.link { font-size: 14px; text-decoration: none; color: inherit; text-align: left; }
+#viewer.d5 button.link:hover b { text-decoration: underline; }
+#viewer.d5 .tag { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 12px; background: #eef1f6; color: #3c4656; white-space: nowrap; }
+#viewer.d5 .tag.role { background: #e4e9f2; color: #2b3a55; font-weight: 600; }
+#viewer.d5 .tag.input { background: #f3f4f6; }
+#viewer.d5 .tag.far { background: #e6f4ea; color: #1e6b3a; }
+#viewer.d5 .tag.warn { background: #fff3d6; color: #8a5a00; }
+#viewer.d5 .tag.miss { background: #fbe9e7; color: #b03a2e; font-weight: 700; }
+#viewer.d5 .tag.extra { background: #f1eafb; color: #6b3fa0; font-weight: 700; }
+#viewer.d5 .how { color: #6b7483; font-size: 12.5px; border-bottom: 1px dotted #aab1bd; cursor: help; }
+#viewer.d5 ul.d5tr li.miss > .row, #viewer.d5 ul.d5tr li.miss > details > summary .row { text-decoration: underline wavy #c0392b 1px; text-underline-offset: 4px; }
+#viewer.d5 ul.d5tr li.check { font-size: 13px; margin-top: 4px; color: #1e6b3a; }
+#viewer.d5 ul.d5tr li.check.no { color: #b03a2e; font-weight: 700; }
+#viewer.d5 .d5story1 { font-size: 15px; margin: 4px 0 12px; }
+#viewer.d5 svg.d5map g.d5node[role=button] { cursor: pointer; }
+#viewer.d5 svg.d5map g.d5node[role=button]:hover rect:first-of-type, #viewer.d5 svg.d5map g.d5node:focus rect:first-of-type { stroke: var(--blue); stroke-width: 2; }
+#viewer.d5 .d5one { border: 1px solid #c4c9d2; border-radius: 8px; padding: 10px 12px; display: inline-block; min-width: 260px; }
+#viewer.d5 .d5one ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; }
+#viewer.d5 ul.d5rel { list-style: none; padding: 0; margin: 0 0 10px; }
+#viewer.d5 ul.d5rel li { padding: 5px 0; border-bottom: 1px solid #eef0f3; }
+#viewer.d5 .d5tech { margin-top: 22px; }
+#viewer.d5 .d5top { margin: 22px 0 14px; }
+#viewer.d5 .d5top button { font-size: 15px; padding: 8px 16px; }
+#viewer.d5 h3.d5case-g { font-size: 16px; margin: 22px 0 10px; }
+#viewer.d5 article.d5case { background: var(--paper, #fff); border: 1px solid #d9dde5; border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; }
+#viewer.d5 article.d5case .hd { display: flex; gap: 12px; align-items: flex-start; }
+#viewer.d5 article.d5case .hd > div { flex: 1; }
+#viewer.d5 article.d5case .no { flex: 0 0 28px; height: 28px; border-radius: 50%; background: #1c2433; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13.5px; }
+#viewer.d5 article.d5case h4 { margin: 2px 0 2px; font-size: 15.5px; }
+#viewer.d5 article.d5case .src { margin: 0; color: #6b7483; font-size: 13px; }
+#viewer.d5 article.d5case .what { margin: 10px 0 8px; font-size: 14px; }
+#viewer.d5 article.d5case .body { border-top: 1px dashed #d9dde5; padding-top: 10px; overflow: auto; }
+#viewer.d5 article.d5case .say { margin: 10px 0 0; padding: 8px 10px; background: #f3f6fb; border-radius: 6px; font-size: 14px; }
+#viewer.d5 table.d5res { border-collapse: collapse; font-size: 15px; margin: 0 0 6px; min-width: 520px; }
+#viewer.d5 table.d5res th, #viewer.d5 table.d5res td { padding: 8px 14px; border-bottom: 1px solid #e6e9ee; text-align: right; }
+#viewer.d5 table.d5res th[scope=row] { text-align: left; font-weight: 600; }
+#viewer.d5 table.d5res th[scope=row] small { display: block; font-weight: 400; color: #6b7483; font-size: 12.5px; }
+#viewer.d5 table.d5res thead th { font-size: 13px; color: #4a5566; }
+#viewer.d5 table.d5res td { font-weight: 700; font-variant-numeric: tabular-nums; }
+#viewer.d5 table.d5res td.ok { color: #1e6b3a; }
+#viewer.d5 table.d5res td.bad { color: #b03a2e; }
+#viewer.d5 table.d5cross { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 4px 0 14px; }
+#viewer.d5 table.d5cross th, #viewer.d5 table.d5cross td { border-bottom: 1px solid #e6e9ee; padding: 6px 8px; text-align: left; vertical-align: top; }
+#viewer.d5 table.d5cross thead th { font-size: 12.5px; color: #4a5566; background: #f6f7f9; }
+#viewer.d5 table.d5cross tr.grp th { background: #fbfbfc; padding-top: 10px; font-size: 13.5px; }
+#viewer.d5 table.d5cross td.num { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#viewer.d5 table.d5cross .fxs { font-family: var(--mono); font-size: 11.5px; color: #6b7483; word-break: break-all; margin-top: 2px; }
+#viewer.d5 table.d5cross ul.srcs { margin: 0; padding-left: 16px; }
+#viewer .d5split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 14px; align-items: start; }
+#viewer .d5split.wide { grid-template-columns: minmax(0, 1fr) minmax(430px, 1fr); }
+#viewer.d5 .d5split .scroll table.sh { width: max-content; }
+#viewer .d5split > .scroll { overflow: auto; max-height: 74vh; }
+#viewer .d5side { border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; max-height: 74vh; overflow: auto; font-size: 13.5px; background: var(--paper); }
+#viewer .d5list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#viewer .d5list li, #viewer .d5tree li { overflow-wrap: anywhere; }
+#viewer .d5tree, #viewer .d5tree ul { list-style: none; margin: 0; padding-left: 16px; border-left: 1px dashed var(--rule); }
+#viewer .d5tree { padding-left: 0; border-left: none; }
+#viewer .d5tree li { margin: 4px 0; }
+#viewer .d5svg { overflow: auto; max-height: 60vh; border: 1px solid var(--rule); border-radius: 8px; background: #fff; padding: 6px; }
+#viewer td[data-rc] { cursor: default; }
+#d5body td[data-rc] { cursor: pointer; }
+@media (max-width: 1100px) { #viewer .d5split { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { #viewer .pair { grid-template-columns: minmax(0, 1fr); } }
 #viewer .tb { font-size: 13px; white-space: pre-wrap; background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 10px; }
 @media (max-width: 860px) { #viewer .layout { grid-template-columns: 1fr; } #viewer .filelist { position: static; display: flex; flex-wrap: wrap; } #viewer .filelist .head { width: 100%; } }
@@ -387,7 +616,7 @@ function chips(t, info) {
 
 // ---- D3: file on the left, what the tool drew on the right (data: bench.build_d3_view -> /api/xlsx-view) ----
 const PAIR_TOOLS = [
-  { id: "ks", name: "ks-xlsx-parser", note: "Mỗi khối công cụ tìm được dựng thành một bảng riêng. Khung xanh = bảng, nét đứt = đoạn chữ." },
+  { id: "ks", name: "ks-xlsx-parser", note: "Mỗi hộp là một sheet. Mũi tên đi từ nơi có số tới nơi lấy số." },
   { id: "three", name: "ks-xlsx-parser + openpyxl + calamine", note: "Ba công cụ chạy riêng, mỗi công cụ một việc: ks-xlsx-parser cho ranh giới khối; python-calamine cho giá trị từng ô; openpyxl cho vùng gộp, màu, chữ đậm, gạch ngang và công thức. Giá trị trong khung là của calamine, đặt theo địa chỉ ô; chữ công thức (xanh) và định dạng số (xám) dưới giá trị là của openpyxl, ks không trả chữ công thức. Cách ra đầu ra: (1) ks-xlsx-parser chạy trên file và trả danh sách khối, mỗi khối có sheet, vùng ô và loại; (2) calamine đọc cả sheet thành các hàng giá trị; (3) openpyxl đọc công thức, định dạng số, màu nền, chữ đậm, gạch ngang và vùng gộp; (4) với mỗi khối của ks, lấy mọi ô trong vùng của khối, ghép giá trị (calamine) và các thuộc tính (openpyxl) theo địa chỉ ô. Không có bước nào sửa giá trị hay quyết định lại ranh giới khối. Bấm JSON thô để xem đầu ra ghép đúng như vậy." },
   { id: "docling", name: "docling", note: "Mỗi bảng docling tìm được. Docling không cho biết bảng thuộc sheet nào nên hiện hết, theo thứ tự." },
   { id: "calamine", name: "calamine + openpyxl", note: "calamine trả giá trị từng ô theo hàng, không có màu, đậm hay gạch ngang; ô gộp chỉ có ở danh sách địa chỉ bên dưới (openpyxl). Không chia bảng: cả sheet là một khối." },
@@ -429,7 +658,7 @@ function sheetGrid(sh, b, rulers) {  // cells b of a sheet; merged cells, fills,
     for (let c = b.c1; c <= b.c2; c++) {
       const k = r + "," + c; if (skip.has(k)) continue;
       const o = at.get(k) || {}, sp = span.get(k) || [1, 1];
-      h += `<td${sp[0] > 1 ? ` rowspan=${sp[0]}` : ""}${sp[1] > 1 ? ` colspan=${sp[1]}` : ""} class="${o.strike ? "st" : ""}" style="${o.fill ? `background:${o.fill};` : ""}${o.bold ? "font-weight:700;" : ""}">${esc(o.v)}${o.f ? `<div class="fx">${esc(o.f)}</div>` : ""}${o.nf ? `<div class="nf">${esc(o.nf)}</div>` : ""}</td>`;
+      h += `<td data-rc="${k}"${sp[0] > 1 ? ` rowspan=${sp[0]}` : ""}${sp[1] > 1 ? ` colspan=${sp[1]}` : ""} class="${o.strike ? "st" : ""}" style="${o.fill ? `background:${o.fill};` : ""}${o.bold ? "font-weight:700;" : ""}">${esc(o.v)}${o.f ? `<div class="fx">${esc(o.f)}</div>` : ""}${o.nf ? `<div class="nf">${esc(o.nf)}</div>` : ""}</td>`;
     }
     h += "</tr>";
   }
@@ -1019,20 +1248,20 @@ function render() {
         <button class="btn" data-act="report">Xuất báo cáo ngày</button></div></div>
     <div class="card hero"><label class="lab" style="margin-top:0">Kết luận của ngày</label>
       <textarea rows="3" data-d="summary" placeholder="Viết 1–2 câu: kết quả chính và công cụ nên dùng">${esc(d.summary)}</textarea></div>
-    ${ranking(d)}
-    ${d.ranking ? "" : `<h2 class="sec">Nhận xét từng công cụ<small>viết nhận xét, bấm ô vuông để đánh dấu tốt / lưu ý / lỗi / quan trọng</small></h2>
+    ${d.view === "d5" ? "" : ranking(d)}
+    ${d.ranking || d.view === "d5" ? "" : `<h2 class="sec">Nhận xét từng công cụ<small>viết nhận xét, bấm ô vuông để đánh dấu tốt / lưu ý / lỗi / quan trọng</small></h2>
     ${d.items.length ? `<div class="tools">${d.items.map(toolCard).join("")}</div>` : `<div class="card muted">Chưa có công cụ nào cho ngày này. Bấm “+ công cụ” để thêm thẻ kết quả.</div>`}
     <div class="row" style="margin:14px 0"><button class="btn" data-act="add-item">+ công cụ / mục</button></div>`}`;
 }
 
 function ranking(d) {
   if (!d.ranking) return takeaways(d) + trafficLight(d) + stories(d);
-  const cls = { "Tốt": "ok", "Khá": "mid", "Kém": "bad" };
+  const cls = { "Tốt": "ok", "Khá": "mid", "Kém": "bad", "Đáp ứng": "ok", "Đáp ứng một phần": "mid", "Không đáp ứng": "bad" };
   return `<div class="best">🏆 Tốt nhất: <b>${esc(d.best || "")}</b></div>${d.note ? `<p class="muted" style="margin:0 0 12px">⚠️ ${esc(d.note)}</p>` : ""}
     ${d.pipeline ? tableBlock(d.pipeline) : ""}
     <div class="rank">${d.ranking.map((r, i) => `<div class="rk ${cls[r.level] || ""} ${r.best ? "top" : ""}"><div class="no">${i + 1}</div>
       <div class="nm"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></div>
-      <div class="sc"><b>${r.score}%</b><span>${esc(r.level)}</span></div>
+      <div class="sc"><b>${r.score != null ? r.score + "%" : esc(r.level)}</b><span>${r.score != null ? esc(r.level) : ""}</span></div>
       <div class="tx">${r.what ? `<p class="what">${esc(r.what)}</p>` : ""}<p>✓ ${esc(r.does)}</p><p class="no2">✗ ${esc(r.not)}</p></div></div>`).join("")}</div>${d.matrix ? trafficLight(d) : ""}${stories(d)}`;
 }
 const TK = [["use", "✅ Nên dùng"], ["care", "⚠️ Cẩn thận"], ["next", "➡️ Việc tiếp theo"]];
@@ -1226,9 +1455,732 @@ document.addEventListener("click", e => {
   if (f) { d4cur = f.dataset.d4f; history.replaceState(null, "", "#D4/" + d4cur); d4files(); d4load(); }
   else if (t || s || r) { if (t) d4tool = t.dataset.d4t; if (s) d4sheet = +s.dataset.d4s; if (r) d4raw = r.dataset.d4r === "1"; if (t && !D4TOOLS.find(x => x.id === d4tool).raw) d4raw = false; $("#d4body").innerHTML = d4body(); }
 });
+// ---- D5: the relationship graph of each workbook (data: bench.d5_expected -> bench.build_d5_view -> /api/d5-view) ----
+let d5top = "cases", d5sum = null, d5cur = null, d5data = null, d5sheet = 0, d5mode = "cell", d5sel = null, d5ix = null, d5tool = "answer", d5focus = null;
+const D5TOOLS = [
+  { id: "answer", name: "Đáp án", note: "Quan hệ đúng, ghi cùng lúc với file." },
+  { id: "proposed_resolve", name: "openpyxl + calamine + LibreOffice + ks-xlsx-parser", note: "Dòng ★: cùng 4 công cụ của D3 và D4, chạy chung một lần với D3, D4." },
+  { id: "proposed", name: "Như ★ nhưng bỏ bước LibreOffice", note: "Không biết INDIRECT / OFFSET trỏ tới ô nào; ô đó chỉ được gắn cờ." },
+  { id: "d4_ranges", name: "Như ★ nhưng dùng cách dò ô cũ của D4", note: "Bỏ qua ô ở file khác và tên chứa hằng số; lấy nhầm tên riêng của sheet." },
+];
+const D5Q = { ok: "#bfe8cf", miss: "#f6b9b9", extra: "#dcc8f5", cellok: "#e3f4e8", cellbad: "#fbdede" };
+const D5MODES = [
+  { id: "cell", name: "Ô → Ô", note: "Bấm một ô có số. Bên phải: ô đó lấy số từ những ô nào." },
+  { id: "table", name: "Bảng → Bảng", note: "Mỗi dòng: bảng nào lấy số của bảng nào. Bấm một dòng để xem ô." },
+  { id: "sheet", name: "Sheet → Sheet", note: "Mỗi hộp là một sheet. Mũi tên đi từ sheet có số tới sheet lấy số đó; chữ trên mũi tên là cách lấy và số ô lấy. Bấm một hộp để xem sheet đó." },
+  { id: "tree", name: "Cây Tổng → Tiểu kế → Dòng", note: "Ô tổng cộng từ những phần nào, mỗi phần lại cộng từ đâu. Dòng ✓ cho biết cộng lại có khớp." },
+];
+const D5OLD = { trace: "tree", map: "sheet" };  // links written while the views were merged
+const D5SC = ["#cfe0ff", "#cdeedb", "#fff0a8", "#cbeef4", "#fcd9c2", "#e2efc2", "#dfe3ea", "#d6ecf5"];  // one colour per sheet; red and purple are kept for missing / extra
+const D5SRC = "#dbeafe";
+const D5ROLE = { total: "Tổng", subtotal: "Tiểu kế", line: "Dòng" };
+const d5parse = k => {  // Sheet!A1(:B5) -> {s, r1, c1, r2, c2}; another workbook [file]Sheet!A1 -> {ext}
+  const m = /^(\[[^\]]*\])?(.*)!([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/.exec(k); if (!m) return null;
+  const n = a => [...a].reduce((x, ch) => x * 26 + ch.charCodeAt(0) - 64, 0);
+  return { ext: m[1] ? m[1].slice(1, -1) : null, s: m[2], c1: n(m[3]), r1: +m[4], c2: n(m[5] || m[3]), r2: +(m[6] || m[4]) };
+};
+const d5a = (s, r, c) => `${s}!${Viewer.colName(c)}${r}`;
+async function showD5(box, sub) {
+  box.innerHTML = `<div id="viewer" class="d5"><h3 class="d5h" id="d5n">Kết quả</h3><div id="d5score"></div>
+    <div class="modes d5top" role="tablist"><button role="tab" data-d5top="cases" class="${d5top === "cases" ? "on" : ""}">Trường hợp tiêu biểu</button><button role="tab" data-d5top="files" class="${d5top === "files" ? "on" : ""}">Xem từng file</button></div>
+    <div id="d5cases" ${d5top === "cases" ? "" : "hidden"}></div>
+    <div id="d5filebox" ${d5top === "files" ? "" : "hidden"}><div class="layout"><ul class="filelist paper" id="d5files"><li class="muted">Đang tải…</li></ul><section class="paper" id="d5main"><p class="muted">Chọn một file.</p></section></div></div></div>`;
+  try {
+    if (!d5sum) { const r = await fetch("/api/d5-view"); if (!r.ok) throw new Error("Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.build_d5_view"); d5sum = await r.json(); }
+    const [want, mode, tool, focus] = decodeURIComponent(sub || "").split("|");
+    const md = D5OLD[mode] || mode; if (D5MODES.some(x => x.id === md)) d5mode = md;
+    if (D5TOOLS.some(x => x.id === tool)) d5tool = tool;
+    if (want) { d5top = "files"; $("#d5cases").hidden = true; $("#d5filebox").hidden = false; document.querySelectorAll("[data-d5top]").forEach(x => x.classList.toggle("on", x.dataset.d5top === "files")); }
+    d5cur = d5sum.files.some(f => f.stem === want) ? want : d5sum.files.some(f => f.stem === d5cur) ? d5cur : d5sum.files[0].stem;
+    d5files(); $("#d5score").innerHTML = d5score(); $("#d5n").textContent = `Kết quả trên ${d5sum.files.filter(f => f.formulas).length} file có công thức (${d5sum.files.length} file trong bộ)`; await d5load(); d5cases();
+    if (focus && d5parse(focus)) { d5look(focus); d5render(); }
+  } catch (e) { $("#d5main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+function d5files() {
+  const SET = { day5: "Bộ D5", d4_formula: "File công thức (Ngày 4)", d5_tables: "Nhiều bảng trên 1 sheet" };
+  let h = "", last = "";
+  for (const f of d5sum.files) {
+    if (f.set !== last) { last = f.set; h += `<li class="head"${h ? ' style="margin-top:14px"' : ""}>${esc(SET[f.set] || f.set)}</li>`; }
+    h += `<li><button data-d5f="${esc(f.stem)}" class="${f.stem === d5cur ? "on" : ""}" title="${esc(f.title)}">${esc(f.file.split("_")[0])} · ${esc(f.title_vi || f.title)}<small style="display:block;color:var(--soft-ink)">${esc(f.file.replace(/\.xlsx$/, ""))}</small></button></li>`;
+  }
+  $("#d5files").innerHTML = h;
+}
+async function d5load() {
+  $("#d5main").innerHTML = `<p class="muted">Đang tải…</p>`;
+  const stem = d5cur, r = await fetch("/api/d5-view/" + encodeURIComponent(stem));
+  if (!r.ok) { $("#d5main").innerHTML = `<p class="err">Không tải được ${esc(stem)}</p>`; return; }
+  const data = await r.json(); if (d5cur !== stem) return;
+  d5data = data; d5sheet = 0; d5focus = null; d5index();
+  d5sel = d5root(null);
+  if (d5sel) { const i = data.sheets.findIndex(s => s.name === d5sel.split("!")[0]); if (i >= 0) d5sheet = i; }
+  d5main();
+}
+function d5index() {  // values (shown and raw), who reads a cell, sheet codes and colours
+  const f = d5data, val = new Map(), raw = new Map(), dep = new Map();
+  for (const sh of f.sheets) for (const c of sh.cells) if (c[2] !== "" && c[2] != null) { const a = d5a(sh.name, c[0], c[1]); raw.set(a, typeof c[2] === "string" && /^-?\d+(\.\d+)?(e[-+]?\d+)?$/i.test(c[2]) ? +c[2] : c[2]); val.set(a, d4fmt(c[2], d4nf(sh, c[0], c[1]))); }
+  for (const [t, items] of Object.entries(f.cell_edges)) for (const k of items.flat().concat(f.resolved[t] || [])) for (const a of d5expand(k, 2000) || []) { if (!dep.has(a)) dep.set(a, new Set()); dep.get(a).add(t); }
+  const code = new Map(f.sheets.map((s, i) => [s.name, "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"[i] || String(i + 1)])), scol = new Map(f.sheets.map((s, i) => [s.name, D5SC[i % D5SC.length]]));
+  d5ix = { val, raw, dep, code, scol };
+}
+const d5lab = k => d5data.labels[k] || "";
+const d5what = k => (d5data.meaning || {})[k] || "";
+const d5fx = k => d5data.formulas[k] ? ` <code class="fxs">${esc(d5data.formulas[k].replace(/_xlfn\.|_xlws\./g, ""))}</code>` : "";  // the formula as written  // what a formula cell is for, in Vietnamese (recorded with the file)
+function d5sumif(t) {  // SUMIF(range, criteria, sum_range): the cells of sum_range on the rows whose criteria matches
+  const fx = (d5data.formulas[t] || "").replace(/[$\s]/g, "");
+  const m = /^=SUMIF\(([^,]+),([^,]+),([^,)]+)\)$/i.exec(fx); if (!m) return null;
+  const here = t.split("!")[0], q = r => r.includes("!") ? r.replace(/'/g, "") : `${here}!${r}`;
+  const cr = d5expand(q(m[1]), 400), sr = d5expand(q(m[3]), 400); if (!cr || !sr || cr.length !== sr.length) return null;
+  let want = m[2], crit = null;
+  if (/^".*"$/.test(want)) want = want.slice(1, -1); else { crit = q(want); want = String(d5ix.raw.get(crit) ?? ""); }
+  return { crit, want, range: q(m[1]), picks: sr.filter((c, i) => String(d5ix.raw.get(cr[i]) ?? "") === want) };
+}
+function d5takes(t, keep) {  // the sources of a formula cell in words; `keep` filters the references shown
+  const f = d5data, w = d5sumif(t);
+  if (w) return `chọn các dòng có «${esc(w.want)}» ở ${`<button class="addr" data-d5go="${esc(w.range)}">${d5addr(w.range)}</button>`} → cộng ${w.picks.map(d5src).join(" + ")}`;
+  return [...new Set((f.cell_edges[t] || []).flat().concat(f.resolved[t] || []))].filter(keep || (() => true)).map(d5src).join("; ");
+}
+function d5vals(k, n) {  // the values of a range, the first n
+  const cells = d5expand(k, 400) || []; const v = cells.map(d5val).filter(x => x !== "");
+  return v.slice(0, n).join(", ") + (v.length > n ? ", …" : "");
+}
+const d5val = k => d5ix.val.get(k) ?? "";
+const d5num = v => typeof v === "number" && isFinite(v);
+const d5code = s => d5ix.code.get(s) || s;
+const d5chip = s => s.startsWith("[") ? `<b class="sc">file</b> <span class="jp">${esc(s.slice(1, -1))}</span>` : `<b class="sc" style="background:${d5ix.scol.get(s) || "#eee"}">${esc(d5code(s))}</b> <span class="jp">${esc(s)}</span>${(d5data.sheet_vi || {})[s] ? ` <span class="vi">${esc(d5data.sheet_vi[s])}</span>` : ""}`;
+const d5addr = k => { const p = d5parse(k); if (!p) return esc(k); const a = k.split("!").pop(); return p.ext ? `file ${esc(p.ext)} · ${esc(p.s)}!${esc(a)}` : `${esc(p.s)}!${esc(a)}`; };
+function d5expand(k, cap) {  // the cells of a reference on one sheet, or null (another workbook, a name, or more than `cap` cells)
+  const p = d5parse(k); if (!p || p.ext || (p.r2 - p.r1 + 1) * (p.c2 - p.c1 + 1) > cap) return null;
+  const out = []; for (let r = p.r1; r <= p.r2; r++) for (let c = p.c1; c <= p.c2; c++) out.push(d5a(p.s, r, c)); return out;
+}
+function d5cells(k, sheet) {  // the cells of a reference on one sheet, as "r,c"
+  const p = d5parse(k); if (!p || p.ext || p.s !== sheet || (p.r2 - p.r1 + 1) * (p.c2 - p.c1 + 1) > 100000) return [];
+  const out = []; for (let r = p.r1; r <= p.r2; r++) for (let c = p.c1; c <= p.c2; c++) out.push(r + "," + c); return out;
+}
+function d5kind(t) {  // how a formula takes its numbers, in words
+  const f = d5data, u = (f.formulas[t] || "").toUpperCase().replace(/_XLFN\.|_XLWS\./g, "");
+  if (f.roles[t] === "total" || f.roles[t] === "subtotal") return "cộng";
+  if ((f.resolved[t] || []).length || /\b(INDIRECT|OFFSET)\(/.test(u)) return "lấy gián tiếp";
+  if (/\b(VLOOKUP|HLOOKUP|XLOOKUP|LOOKUP|INDEX|MATCH)\(/.test(u)) return "tra bảng";
+  if (/\b(SUMIFS?|COUNTIFS?|AVERAGEIFS?|SUMPRODUCT|FILTER|UNIQUE|SORT)\(/.test(u)) return "cộng theo điều kiện";
+  if (/^=\s*(SUM|SUBTOTAL|AGGREGATE)\(/.test(u)) return "cộng";
+  const it = f.cell_edges[t] || [];
+  if (it.length === 1 && it[0].length === 1 && /^=\s*('?[^'!=]+'?!)?\$?[A-Z]{1,3}\$?\d+\s*$/.test(u)) return "chép";
+  return "tính";
+}
+function d5srcs(t) { return (d5data.cell_edges[t] || []).flat().concat(d5data.resolved[t] || []).flatMap(k => d5expand(k, 400) || []); }
+function d5root(sheet) {  // the cell to start from: the sum (or, without sums, the unused formula) that reaches most cells
+  const f = d5data, reach = k => { const seen = new Set(), st = [k]; while (st.length && seen.size < 500) { const x = st.pop(); if (seen.has(x)) continue; seen.add(x); if (f.formulas[x]) st.push(...d5srcs(x)); } return seen.size; };
+  const all = Object.keys(f.formulas).filter(t => !sheet || t.split("!")[0] === sheet);
+  const kids = new Map(); for (const [a, b] of f.tree_edges) { if (!kids.has(a)) kids.set(a, []); kids.get(a).push(b); }
+  const tsize = k => { const seen = new Set(), st = [k]; while (st.length) { const x = st.pop(); if (seen.has(x)) continue; seen.add(x); st.push(...(kids.get(x) || [])); } return seen.size; };
+  const tot = all.filter(t => f.roles[t] === "total"), top = all.filter(t => !d5ix.dep.has(t));
+  let best = null, bs = -1;
+  for (const t of tot.length ? tot : top.length ? top : all) { const s = (tot.length ? tsize(t) * 1000 : 0) + reach(t); if (s > bs) { bs = s; best = t; } }
+  return best;
+}
+function d5fromTotal(t, sib) {  // a part of a sum computed from another part of the same sum (a tax or a rate on the subtotal next to it)
+  const f = d5data; if (!f.formulas[t] || f.roles[t] === "total" || f.roles[t] === "subtotal") return false;
+  return d5srcs(t).some(c => c !== t && (sib || []).includes(c));
+}
+function d5score() {  // right / missing / extra of the proposed method, one row per level
+  const x = (d5sum.tools || {}).proposed_resolve; if (!x) return "";
+  const row = (name, v, note) => v ? `<tr><th scope="row">${name}${note ? `<small>${note}</small>` : ""}</th><td class="ok">${v.found || 0}</td><td class="${v.missing ? "bad" : ""}">${v.missing || 0}</td><td class="${v.extra ? "bad" : ""}">${v.extra || 0}</td></tr>` : "";
+  const a = x.a1;
+  return `<table class="d5res"><thead><tr><th></th><th>Đúng</th><th>Thiếu</th><th>Thừa</th></tr></thead><tbody>
+    ${row("Ô → Ô", a, "mỗi ô lấy số từ ô nào")}${row("Bảng → Bảng", x.b1, "khi biết đúng ranh giới bảng")}${row("Bảng → Bảng", x.b2, "khi máy tự chia bảng (chỗ còn yếu)")}${row("Sheet → Sheet", x.c, "sheet nào lấy số của sheet nào")}${row("Cây Tổng → Tiểu kế → Dòng", x.d1, "ô tổng cộng từ ô nào")}</tbody></table>`;
+}
+const d5T = () => d5tool === "answer" ? null : (d5data.tools || {})[d5tool] || { error: "chưa chạy" };
+function d5main() {
+  const f = d5data, m = D5MODES.find(x => x.id === d5mode), T = d5T();
+  const opt = x => `<option value="${x.id}"${x.id === d5tool ? " selected" : ""}>${esc(x.name)}</option>`;
+  $("#d5main").innerHTML = `<h2 class="d5file">${esc(f.file)}</h2><p class="d5about">${esc(f.title)}</p>
+    ${f.error ? `<p class="err">Không vẽ được file: ${esc(f.error)}</p>` : ""}
+    <div class="d5bar"><div class="modes" role="tablist">${D5MODES.map(x => `<button role="tab" aria-selected="${x.id === d5mode}" data-d5m="${x.id}" class="${x.id === d5mode ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div>
+</div>
+    <p class="d5hint">${esc(m.note)}</p>
+    <div id="d5body"></div>`;
+  d5render();
+}
+function d5toolbar(T) {  // one line: right / missing / extra of the chosen method on this file, each mistake a button that opens it
+  if (T.error) return `<div class="d5tb"><span class="bad">Phương án không chạy được file này: ${esc(T.error)}</span></div>`;
+  const a = T.a1 || {}, a2 = T.a2 || {}, ER = d5errs(T), miss = ER.miss.length, ex = ER.extra.length;
+  const ok = (a.found || 0) + (a2.found || 0), all = ok + (a.missing || 0) + (a2.missing || 0);
+  const chips = [...ER.miss.map(x => [x, "miss"]), ...ER.extra.map(x => [x, "extra"])].slice(0, 12)
+    .map(([x, st]) => `<button class="d5err ${st}" data-d5sel="${esc(x.cell)}">${st === "miss" ? "✗ thiếu" : "+ thừa"}: ${d5addr(x.cell)} ← ${esc(d5parse(x.ref) ? d5addr(x.ref) : x.ref)}</button>`).join("");
+  return `<div class="d5tb"><b>${esc((D5TOOLS.find(t => t.id === d5tool) || {}).name || "")}</b> trên file này: đúng <b>${ok}/${all}</b> chỗ lấy số${miss ? ` · <span class="bad">thiếu ${miss}</span>` : ""}${ex ? ` · <span class="xtra">thừa ${ex}</span>` : ""}${miss || ex ? `<div class="d5errs">${chips}${miss + ex > 12 ? `<span class="muted">… và ${miss + ex - 12} chỗ nữa</span>` : ""}</div>` : ` · không sai chỗ nào`}</div>`;
+}
+function d5render() { const b = $("#d5body"); if (!b) return; b.innerHTML = d5body(); d5decorate(); d5showFocus(); }
+function d5tabs() {
+  const f = d5data;
+  return `<div class="d4tabs d5tabs"><b>File có ${f.sheets.length} sheet</b>${f.sheets.map((s, i) => `<button data-d5s="${i}" class="${i === d5sheet ? "on" : ""} ${s.state !== "visible" ? "hid" : ""}">${d5chip(s.name)}${s.state !== "visible" ? " (ẩn)" : ""}</button>`).join("")}</div>`;
+}
+function d5grid(sh, over) {  // the sheet in its drawn segments, values only (formulas show on hover); `over` = Map("r,c" -> {fill})
+  const own = new Map(sh.cells.map(c => [c[0] + "," + c[1], c[2]])), o2 = new Map();
+  for (const [k, o] of over) o2.set(k, { v: own.get(k) ?? "", ...o });
+  const segs = sh.segments || [[1, Math.max(sh.rows, 1)]];
+  return segs.map((s, i) => (i ? `<p class="muted" style="margin:6px 0;font-size:12px">… bỏ qua dòng ${segs[i - 1][1] + 1}–${s[0] - 1} …</p>` : "") + d4grid(sh, o2, true, { c1: 1, r1: s[0], c2: Math.max(sh.cols, 1), r2: s[1] })).join("");
+}
+function d5decorate() {  // formulas as tooltips, the cell being traced, and the method's mistakes as corner marks
+  const f = d5data, sh = f.sheets[d5sheet], T = d5T(); if (!sh || (d5mode !== "cell" && d5mode !== "tree")) return;
+  const td = (r, c) => document.querySelector(`#d5body td[data-rc="${r},${c}"]`);
+  for (const [r, c, fx] of sh.formulas || []) { const x = td(r, c); if (x) { x.title = fx; x.classList.add("hasfx"); } }
+  if (d5sel) { const p = d5parse(d5sel); if (p && p.s === sh.name) { const x = td(p.r1, p.c1); if (x) x.classList.add("d5cur"); } }
+  const ER = d5errs(T);
+  if (T && !T.error) for (const [list, cls] of [[ER.miss, "tri-miss"], [ER.extra, "tri-extra"]]) for (const m of list) { const p = d5parse(m.cell); if (p && p.s === sh.name) { const x = td(p.r1, p.c1); if (x) x.classList.add(cls); } }
+}
+function d5showFocus() {  // outline the cells of d5focus on the drawn sheet and scroll to the first one
+  if (!d5focus) return;
+  const p = d5parse(d5focus); if (!p || (p.r2 - p.r1 + 1) * (p.c2 - p.c1 + 1) > 2000) return;
+  const tds = [];
+  for (let r = p.r1; r <= p.r2; r++) for (let c = p.c1; c <= p.c2; c++) { const td = document.querySelector(`#d5body td[data-rc="${r},${c}"]`); if (td) tds.push(td); }
+  tds.forEach(td => td.classList.add("d5focus"));
+  if (tds[0]) tds[0].scrollIntoView({ block: "center", inline: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+function d5look(k) {  // show a cell: its sheet, and trace it when it holds a formula
+  const p = d5parse(k); if (!p || p.ext) return;
+  const i = d5data.sheets.findIndex(x => x.name === p.s); if (i >= 0) d5sheet = i;
+  if (d5data.formulas[k]) { d5sel = k; d5focus = null; } else d5focus = k;
+  if (d5mode !== "cell" && d5mode !== "tree") d5mode = "cell";
+}
+// ---- "Số này lấy từ đâu": the cell, and the cells it is made of, back to typed numbers ----
+function d5kids(t) {  // what a formula cell is made of: [{ref, type: cell | range | addr | ext | name | extra, mark: "" | miss | extra}]
+  const f = d5data, T = d5T(), items = f.cell_edges[t] || [], res = f.resolved[t] || [];
+  const w = !T && d5sumif(t);
+  if (w) return [...(w.crit ? [{ ref: w.crit, type: "cell", mark: "" }] : []), { ref: w.range, type: "pick", mark: "", want: w.want }, ...w.picks.map(c => ({ ref: c, type: "cell", mark: "" }))];
+  const sum = f.roles[t] === "total" || f.roles[t] === "subtotal";
+  const fd = T && !T.error ? (T.keys && T.keys[t] ? (T.found || {})[t] || [] : items.map(() => false)) : null;
+  const fr = T && !T.error ? (T.found_resolved || {})[t] || res.map(() => false) : null;
+  const out = [];
+  items.forEach((alt, i) => { const mark = fd && !fd[i] ? "miss" : ""; for (const ref of alt) {
+    const p = d5parse(ref);
+    if (!p) { out.push({ ref, type: "name", mark }); continue; }
+    if (p.ext) { out.push({ ref, type: "ext", mark }); continue; }
+    const cells = d5expand(ref, sum ? 400 : 1);
+    if (!cells) { out.push({ ref, type: "range", mark }); continue; }
+    for (const c of cells) {
+      const rv = d5ix.raw.get(c);
+      if (sum && !d5num(rv) && !f.formulas[c]) continue;  // blanks and words inside a summed range are not parts of the sum
+      out.push({ ref: c, type: res.length && !d5num(rv) && !f.formulas[c] ? "addr" : "cell", mark });
+    } } });
+  res.forEach((ref, i) => { const cells = d5expand(ref, 1); out.push({ ref: cells ? cells[0] : ref, type: cells ? "cell" : "range", mark: fr && !fr[i] ? "miss" : "", dyn: true }); });
+  if (T && !T.error) for (const x of (T.extra || []).filter(x => x.cell === t)) out.push({ ref: x.ref, type: "extra", mark: "extra" });
+  const seen = new Set(); return out.filter(o => { const key = o.type + o.ref; if (seen.has(key)) return false; seen.add(key); return true; });
+}
+const d5mk = m => m === "miss" ? ` <span class="tag miss">✗ phương án thiếu</span>` : m === "extra" ? ` <span class="tag extra">+ phương án thừa</span>` : "";
+function d5leaf(o) {  // a part that is not traced further
+  const k = o.ref, cls = o.mark ? ` class="${o.mark}"` : "";
+  if (o.type === "pick") return `<li><div class="row"><span class="tag">chọn dòng</span> các dòng có «${esc(o.want)}» ở <button class="addr" data-d5go="${esc(k)}">${d5addr(k)}</button>; cộng các ô dưới đây</div></li>`;
+  if (o.type === "extra") return `<li${cls}><div class="row"><span class="what">${esc(d5parse(k) ? d5addr(k) : k)}</span>${d5mk("extra")}</div></li>`;
+  if (o.type === "name") return `<li${cls}><div class="row"><span class="what">tên ${esc(k)}</span> <span class="muted">(một hằng số đặt tên)</span>${d5mk(o.mark)}</div></li>`;
+  if (o.type === "ext") return `<li${cls}><div class="row"><span class="tag">↪ lấy từ file khác</span> <span class="what">${d5addr(k)}</span>${d5mk(o.mark)}</div></li>`;
+  if (o.type === "range") { const p = d5parse(k); const n = p ? (p.r2 - p.r1 + 1) * (p.c2 - p.c1 + 1) : 0;
+    return `<li${cls}><div class="row"><span class="tag">tra trong vùng</span> <button class="addr" data-d5go="${esc(k)}">${d5addr(k)}</button> <span class="muted">${n} ô: ${esc(d5vals(k, 4))}</span>${d5mk(o.mark)}</div></li>`; }
+  return `<li${cls}><div class="row"><button class="addr" data-d5go="${esc(k)}">${d5addr(k)}</button> <span class="muted">chỉ ghi chữ «${esc(d5val(k))}» để chỉ đường tới sheet đó</span>${d5mk(o.mark)}</div></li>`;
+}
+function d5tnode(k, depth, path, o, parent, sib, up) {
+  const f = d5data, fx = f.formulas[k], rv = d5ix.raw.get(k), lab = d5lab(k), p = d5parse(k), role = f.roles[k];
+  const again = (up || []).includes(k);  // already a part one level up: here it is only used to compute (the base of a tax or a fee)
+  const loop = path.has(k), kids = fx && !loop && !again && depth < (d5mode === "cell" ? 1 : 14) ? d5kids(k) : [];
+  const tags = [];
+  if (role === "total" || role === "subtotal") tags.push(`<span class="tag role">${D5ROLE[role]}</span>`);
+  else if (d5fromTotal(k, sib)) tags.push(`<span class="tag role">tính từ số tổng</span>`);
+  if (!fx && d5num(rv)) tags.push(`<span class="tag input">■ số nhập tay</span>`);
+  if (again) tags.push(`<span class="tag">số đã có ở trên, chỉ dùng để tính, không cộng thêm</span>`);
+  if (fx && d5kind(k) !== "tính") tags.push(`<span class="how" title="${esc(fx)}">= ${esc(d5kind(k))}</span>`);
+  if (parent && d5parse(parent).s !== p.s) tags.push(`<span class="tag far">↪ lấy từ sheet ${esc(p.s)}${(d5data.sheet_vi || {})[p.s] ? ` (${esc(d5data.sheet_vi[p.s])})` : ""}</span>`);
+  if (loop || (fx && d5srcs(k).includes(k))) tags.push(`<span class="tag warn">⚠ ô tự dùng lại chính nó</span>`);
+  const row = `<div class="row"><span class="amt"${fx ? ` title="${esc(fx)}"` : ""}>${esc(d5val(k) !== "" ? d5val(k) : "(trống)")}</span>${d5what(k) ? ` <span class="what"${lab ? ` title="${esc(lab)}"` : ""}>${esc(d5what(k))}</span>` : lab ? ` <span class="jp">${esc(lab)}</span>` : ""}${d5fx(k)} <button class="addr" data-d5go="${esc(k)}" title="Mở sheet và tô ô này">${d5addr(k)}</button> ${tags.join(" ")}${d5mk(o && o.mark)}</div>`;
+  if (!kids.length) return `<li${o && o.mark ? ` class="${o.mark}"` : ""}>${row}</li>`;
+  const path2 = new Set(path).add(k), shown = kids.slice(0, 12), sibs = kids.filter(c => c.type === "cell").map(c => c.ref);
+  const next = depth + (d5kind(k) === "chép" ? 0 : 1);  // a cell that only copies another is not a level of its own
+  const sumHere = role === "total" || role === "subtotal";
+  const body = shown.map(c => c.type === "cell" ? d5tnode(c.ref, next, path2, c, k, sibs, sumHere ? [] : sib) : d5leaf(c)).join("") + (kids.length > 12 ? `<li class="muted">… và ${kids.length - 12} phần nữa</li>` : "");
+  let check = "";
+  if ((role === "total" || role === "subtotal") && d5num(rv)) {
+    const parts = kids.filter(c => c.type === "cell" && d5num(d5ix.raw.get(c.ref))), s = parts.reduce((a, c) => a + d5ix.raw.get(c.ref), 0);
+    const good = Math.abs(s - rv) <= 1e-6 * Math.max(1, Math.abs(rv)), sh = f.sheets.find(x => x.name === p.s), fmt = v => d4fmt(v, d4nf(sh, p.r1, p.c1));
+    if (parts.length) check = `<li class="check ${good ? "ok" : "no"}">Kiểm: ${parts.length <= 5 ? parts.map(c => esc(d5val(c.ref))).join(" + ") : `cộng ${parts.length} phần`} = ${esc(fmt(s))} ${good ? "✓ khớp" : `✗ ô ghi ${esc(d5val(k))}`}</li>`;
+  }
+  return `<li${o && o.mark ? ` class="${o.mark}"` : ""}><details${depth < 2 ? " open" : ""}><summary>${row}</summary><ul>${body}${check}</ul></details></li>`;
+}
+function d5traceMode() {
+  const f = d5data, sh = f.sheets[d5sheet], T = d5T(); if (!sh) return "";
+  const over = new Map();
+  if (d5sel) for (const o of d5kids(d5sel)) if (o.type !== "extra") for (const rc of d5cells(o.ref, sh.name)) over.set(rc, { fill: D5SRC });
+  const legend = `<div class="d5key"><span class="k"><i class="cur"></i>ô đang xem</span><span class="k"><i style="background:${D5SRC}"></i>ô mà nó lấy số</span>${T ? `<span class="k"><i class="tri miss"></i>phương án thiếu ở ô này</span><span class="k"><i class="tri extra"></i>phương án thừa ở ô này</span>` : ""}</div>`;
+  const tree = d5sel ? `<ul class="d5tr">${d5tnode(d5sel, 0, new Set(), null, null)}</ul>` : `<p class="muted">Bấm một ô có số trên sheet.</p>`;
+  return d5tabs() + legend + `<div class="d5split wide"><div class="scroll">${d5grid(sh, over)}</div><aside class="d5side"><div class="d5trbar"><h4>${d5mode === "cell" ? "Ô đang xem lấy số từ những ô nào" : "Ô đang xem được cộng từ những phần nào"}</h4>${d5mode === "tree" ? `<span><button class="mini" data-d5all="1">Mở hết</button> <button class="mini" data-d5all="0">Thu gọn</button></span>` : ""}</div>${tree}</aside></div>`;
+}
+// ---- "Bản đồ file": sheets as boxes, arrows between them, tables inside ----
+function d5styled(want, miss, extra) {  // the answer's edges with what the chosen method did: [a, b, "" | "miss" | "extra"]
+  const T = d5T(), key = e => e[0] + "→" + e[1], m = new Set((T && !T.error ? miss(T) || [] : []).map(key));
+  return want.map(e => [e[0], e[1], m.has(key(e)) ? "miss" : ""]).concat(T && !T.error ? (extra(T) || []).map(e => [e[0], e[1], "extra"]) : []);
+}
+function d5uid(k) {  // the answer's table / region holding a cell, or "Sheet!*"
+  const p = d5parse(k); if (!p) return k; if (p.ext) return `[${p.ext}]`;
+  const u = d5data.units.find(u => { const q = d5parse(u.id); return q && q.s === p.s && q.r1 <= p.r1 && p.r1 <= q.r2 && q.c1 <= p.c1 && p.c1 <= q.c2; });
+  return u ? u.id : `${p.s}!*`;
+}
+function d5unitName(id) {
+  if (id.startsWith("[")) return `file ${esc(id.slice(1, -1))}`;
+  const s = id.split("!")[0], mine = d5data.units.filter(u => u.sheet === s), u = mine.find(x => x.id === id);
+  if (!u) return `${esc(s)} · ô ngoài bảng`;
+  const n = mine.filter(x => x.kind === u.kind).indexOf(u) + 1;
+  const REGION = { totals: "dòng tổng", summary_box: "ô tóm tắt đầu trang", settings: "ô cài đặt", selector: "ô chọn tháng" };
+  if (u.kind !== "table") return `${esc(s)} · ${esc(REGION[u.what] || "vùng " + n)}`;
+  return `${esc(s)} · bảng ${n}${u.what ? ` <span class="jp">${esc(u.what)}</span>` : ""}`;
+}
+function d5flows(key) {  // between two sheets (key = sheet) or two tables (key = d5uid): {"a→b": {cells, kinds, dyn, first}}
+  const f = d5data, out = new Map();
+  for (const [t, items] of Object.entries(f.cell_edges)) {
+    const res = f.resolved[t] || [], to = key(t);
+    for (const k of items.flat().concat(res)) {
+      const cells = d5expand(k, 400) || [k];
+      for (const c of new Set(cells.map(x => key(x)))) {
+        if (c === to) continue;
+        const id = c + "→" + to; if (!out.has(id)) out.set(id, { cells: new Set(), kinds: new Map(), dyn: false, first: t });
+        const m = out.get(id), kd = res.includes(k) ? "lấy gián tiếp" : d5kind(t);
+        if (!m.cells.has(t)) { m.cells.add(t); m.kinds.set(kd, (m.kinds.get(kd) || 0) + 1); }
+        if (kd === "lấy gián tiếp") m.dyn = true;
+      }
+    }
+  }
+  return out;
+}
+const d5flowText = m => m ? `${[...m.kinds].sort((a, b) => b[1] - a[1]).map(x => x[0])[0]} ${m.cells.size} ô` : "";
+function d5errs(T) {  // the method's mistakes on this file: static references and the cells INDIRECT / OFFSET really read
+  if (!T || T.error) return { miss: [], extra: [] };
+  const miss = (T.missing || []).slice();
+  for (const [t, ok] of Object.entries(T.found_resolved || {})) ok.forEach((x, i) => { if (!x) miss.push({ cell: t, ref: (d5data.resolved[t] || [])[i] || "", cause: "INDIRECT / OFFSET" }); });
+  return { miss, extra: T.extra || [] };
+}
+function d5src(k) {  // one source of a formula, in words: where it is and what it holds
+  const p = d5parse(k);
+  if (!p) return `tên <b>${esc(k)}</b>`;
+  if (p.ext) return `file khác <b>${esc(p.ext)}</b> · ${esc(p.s)} · ${esc(k.split("!").pop())}`;
+  const n = (p.r2 - p.r1 + 1) * (p.c2 - p.c1 + 1), lab = n === 1 ? d5lab(k) : "";
+  return `<button class="addr" data-d5go="${esc(k)}">${d5addr(k)}</button>${n === 1 ? ` = <b>${esc(d5val(k) !== "" ? d5val(k) : "(trống)")}</b>` : ` <span class="muted">(${n} ô: ${esc(d5vals(k, 4))})</span>`}${n === 1 && d5what(k) ? ` <span class="what">${esc(d5what(k))}</span>` : lab ? ` <span class="jp">${esc(lab)}</span>` : ""}`;
+}
+function d5cross(sheetOf, flows, order) {  // every cell that takes a number from another sheet: the cell, its result, how, and from what
+  const f = d5data, groups = new Map();
+  for (const [t, items] of Object.entries(f.cell_edges)) {
+    const to = sheetOf(t);
+    for (const k of items.flat().concat(f.resolved[t] || [])) { const from = sheetOf(k); if (from === to) continue; const g = from + "→" + to; if (!groups.has(g)) groups.set(g, new Set()); groups.get(g).add(t); }
+  }
+  if (!groups.size) return "";
+  const keys = [...groups.keys()].sort((x, y) => { const [a, b] = x.split("→"), [c, d] = y.split("→"); return order(b) - order(d) || order(a) - order(c); });
+  const rowOf = t => { const srcs = [...new Set((f.cell_edges[t] || []).flat().concat(f.resolved[t] || []))], dyn = new Set(f.resolved[t] || []);
+    return `<tr><td><button class="addr" data-d5sel="${esc(t)}">${d5addr(t)}</button>${d5what(t) ? `<div class="what">${esc(d5what(t))}</div>` : d5lab(t) ? `<div class="jp">${esc(d5lab(t))}</div>` : ""}</td><td class="num">${esc(d5val(t))}</td>
+      <td>${esc(d5kind(t))}${d5fx(t)}</td><td>${d5sumif(t) ? d5takes(t) : `<ul class="srcs">${srcs.map(k => `<li>${d5src(k)}${dyn.has(k) ? ` <span class="tag far">lấy gián tiếp</span>` : ""}</li>`).join("")}</ul>`}</td></tr>`; };
+  const body = keys.map(g => { const [a, b] = g.split("→"), cells = [...groups.get(g)].sort((x, y) => { const p = d5parse(x), q = d5parse(y); return p.r1 - q.r1 || p.c1 - q.c1; });
+    return `<tr class="grp"><th colspan="4">${d5chip(b)} lấy số của ${d5chip(a)} <span class="muted">· ${esc(d5flowText(flows.get(g)))}</span></th></tr>${cells.slice(0, 40).map(rowOf).join("")}${cells.length > 40 ? `<tr><td colspan="4" class="muted">… và ${cells.length - 40} ô nữa</td></tr>` : ""}`; }).join("");
+  return `<h4 class="d5sub">Từng ô lấy số từ sheet khác</h4><div class="d5scroll"><table class="d5cross"><thead><tr><th>Ô lấy số</th><th>Kết quả</th><th>Cách tính</th><th>Lấy những số nào để tính</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function d5mapMode(part) {
+  const f = d5data, T = d5T(), E = d5styled(f.sheet_edges, T => T.c_missing, T => T.c_extra);
+  const sheetOf = k => { const p = d5parse(k); return p ? (p.ext ? `[${p.ext}]` : p.s) : k; };
+  const flows = d5flows(sheetOf);
+  const linked = [...new Set(E.flatMap(e => [e[0], e[1]]))], depth = new Map(linked.map(s => [s, 0]));
+  for (let n = 0; n < linked.length; n++) for (const [a, b] of E) if (depth.get(b) < depth.get(a) + 1 && depth.get(a) + 1 < linked.length) depth.set(b, depth.get(a) + 1);
+  const ins = s => E.filter(e => e[1] === s && e[2] !== "extra").length, outs = s => E.filter(e => e[0] === s && e[2] !== "extra").length;
+  const role = s => ins(s) && outs(s) ? "nhận số rồi gửi tiếp" : outs(s) ? "chỉ gửi số" : ins(s) ? "chỉ nhận số" : "";
+  const alone = f.sheets.map(s => s.name).filter(s => !depth.has(s));
+  const cnt = r => linked.filter(s => !s.startsWith("[") && role(s) === r).length;
+  const parts = [[cnt("chỉ gửi số"), "chỉ gửi số"], [cnt("nhận số rồi gửi tiếp"), "nhận số rồi gửi tiếp"], [cnt("chỉ nhận số"), "chỉ nhận số"], [alone.length, "không trao đổi số với sheet khác"]].filter(x => x[0]);
+  const files = linked.filter(s => s.startsWith("[")).length;
+  const story = f.sheets.length === 1 ? "File có 1 sheet. Quan hệ giữa các bảng trong sheet ở bên dưới."
+    : `File có ${f.sheets.length} sheet: ${parts.map(([n, t]) => `${n} sheet ${t}`).join(", ")}${files ? `; lấy số từ ${files} file khác` : ""}.`;
+  const order = s => s.startsWith("[") ? -1 : f.sheets.findIndex(x => x.name === s);
+  const nTables = s => f.units.filter(u => u.sheet === s && u.kind === "table").length;
+  let svg = "";
+  if (linked.length) {
+    const ncol = Math.max(...depth.values()) + 1, GX = ncol > 3 ? 96 : 130, W = Math.max(136, Math.min(220, Math.floor((1110 - (ncol - 1) * GX) / ncol))), H = 58, GY = 26;
+    const pos = new Map(), colH = [];
+    for (const s of linked.slice().sort((a, b) => order(a) - order(b))) { const d = depth.get(s), y = colH[d] || 16; pos.set(s, { x: 16 + d * (W + GX), y }); colH[d] = y + H + GY; }
+    const width = 32 + ncol * (W + GX) - GX, placed = [];
+    let paths = "", labels = "", maxY = Math.max(...colH);
+    const bez = (P, t) => { const u = 1 - t; return [0, 1].map(i => u * u * u * P[0][i] + 3 * u * u * t * P[1][i] + 3 * u * t * t * P[2][i] + t * t * t * P[3][i]); };
+    const free = (x, y, w) => !placed.some(b => Math.abs(b.x - x) < (b.w + w) / 2 + 4 && Math.abs(b.y - y) < (b.h || 15));
+    for (const s of linked) { const p = pos.get(s); placed.push({ x: p.x + W / 2, y: p.y + H / 2, w: W, h: H / 2 + 9 }); }
+    for (const [a, b, st] of E.slice().sort((x, y) => order(x[1]) - order(y[1]) || order(x[0]) - order(y[0]))) {
+      const p = pos.get(a), q = pos.get(b); if (!p || !q) continue;
+      const m = flows.get(a + "→" + b), col = st === "miss" ? "#c0392b" : st === "extra" ? "#7b4bb7" : "#4a5566";
+      const back = q.x <= p.x;
+      const P = back ? [[p.x + W / 2, p.y + H], [p.x + W / 2, p.y + H + 70], [q.x + W / 2, q.y + H + 70], [q.x + W / 2, q.y + H]]
+        : [[p.x + W, p.y + H / 2], [p.x + W + GX * 0.6, p.y + H / 2], [q.x - GX * 0.6, q.y + H / 2], [q.x - 3, q.y + H / 2]];
+      if (back) maxY = Math.max(maxY, p.y + H + 80, q.y + H + 80);
+      const dash = st === "miss" || (m && m.dyn) ? ' stroke-dasharray="6 4"' : "";
+      paths += `<path d="M${P[0]} C${P[1]} ${P[2]} ${P[3]}" fill="none" stroke="${col}" stroke-width="${st ? 2.4 : 1.7}" stroke-opacity="${st ? 1 : 0.75}"${dash} marker-end="url(#d5m-${st || "n"})"/>`;
+      const lab = st === "miss" ? `✗ thiếu: ${d5flowText(m)}` : st === "extra" ? "+ thừa" : d5flowText(m);
+      if (!lab) continue;
+      const w = lab.length * 6.6 + 8;
+      let at = null;
+      for (const t of [0.5, 0.6, 0.4, 0.68, 0.32, 0.76, 0.24]) { const [x, y] = bez(P, t); if (free(x, y, w)) { at = [x, y]; break; } }
+      if (!at) { const [x, y] = bez(P, 0.5); let yy = y; while (!free(x, yy, w)) yy += 15; at = [x, yy]; }
+      placed.push({ x: at[0], y: at[1], w });
+      labels += `<text x="${at[0]}" y="${at[1] + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${col}" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(lab)}</text>`;
+    }
+    let boxes = "";
+    for (const s of linked) {
+      const p = pos.get(s), ext = s.startsWith("["), c = ext ? "#eef0f3" : d5ix.scol.get(s), nm = ext ? s.slice(1, -1) : s, room = Math.floor((W - 46) / 12.5);
+      boxes += `<g class="d5node"${ext ? "" : ` data-d5sheet="${esc(s)}" role="button" tabindex="0"`}><title>${esc(ext ? `File khác: ${nm}` : `${d5code(s)} ${s}: bấm để xem các số của sheet này`)}</title>
+        <rect x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="8" fill="#fff" stroke="#8a93a3"/><path d="M${p.x} ${p.y + 8}a8 8 0 0 1 8 -8h${W - 16}a8 8 0 0 1 8 8v18h-${W}z" fill="${c}"/>
+        <text x="${p.x + 9}" y="${p.y + 18}" font-size="13.5" font-weight="700" fill="#1c2433">${esc(ext ? "File" : d5code(s))}<tspan font-weight="400" font-size="12.5" fill="#4a5566" dx="7">${esc(nm.length > room ? nm.slice(0, room - 1) + "…" : nm)}</tspan></text>
+        <text x="${p.x + 9}" y="${p.y + 44}" font-size="11.5" fill="#4a5566">${esc(ext ? "file liên kết" : `${(f.sheet_vi || {})[s] ? f.sheet_vi[s] + " · " : ""}${role(s)}${nTables(s) > 1 ? ` · ${nTables(s)} bảng` : ""}`)}</text></g>`;
+    }
+    const height = Math.max(maxY, ...placed.map(b => b.y + 12)) + 14;
+    svg = `<div class="d5svg"><svg class="d5map" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg"><defs>${["n", "miss", "extra"].map(c => `<marker id="d5m-${c}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${c === "miss" ? "#c0392b" : c === "extra" ? "#7b4bb7" : "#4a5566"}"/></marker>`).join("")}</defs>${paths}${boxes}${labels}</svg></div>`;
+  }
+  const rest = alone.length && f.sheets.length > 1 ? `<p class="d5alone">Không trao đổi số với sheet khác: ${alone.map(d5chip).join(" · ")}</p>` : "";
+  // tables: relations between two real tables first; those through a totals row, loose cells or a region are folded
+  const TE = d5styled(f.table_edges, T => T.b1_missing, T => T.b1_extra), tflows = d5flows(d5uid);
+  const isTable = id => id.startsWith("[") || (f.units.find(u => u.id === id) || {}).kind === "table";
+  const uorder = id => { const p = id.startsWith("[") ? null : id.split("!")[0]; return (p ? order(p) : -1) * 1000 + f.units.findIndex(u => u.id === id); };
+  const sorted = TE.slice().sort((x, y) => uorder(x[1]) - uorder(y[1]) || uorder(x[0]) - uorder(y[0]));
+  const main = sorted.filter(e => isTable(e[0]) && isTable(e[1])), other = sorted.filter(e => !(isTable(e[0]) && isTable(e[1])));
+  const srcIn = (t, a) => [...new Set((f.cell_edges[t] || []).flat().concat(f.resolved[t] || []))].filter(k => (d5expand(k, 400) || [k]).some(c => d5uid(c) === a));
+  const cellLine = (t, a) => `<li><button class="addr" data-d5sel="${esc(t)}">Ô ${d5addr(t)}</button> = <b>${esc(d5val(t))}</b>${d5what(t) ? ` <span class="what">${esc(d5what(t))}</span>` : ""}${d5fx(t)}
+      <div class="from">← ${d5sumif(t) ? d5takes(t) : "lấy " + srcIn(t, a).map(d5src).join("; ")}</div></li>`;
+  const trow = ([a, b, st]) => { const m = tflows.get(a + "→" + b), cells = m ? [...m.cells] : [];
+    return `<li class="${st}"><p class="rel"><b>${d5unitName(b)}</b> lấy số của <b>${d5unitName(a)}</b> <span class="muted">· ${esc(d5flowText(m))}</span>${st ? d5mk(st) : ""}</p>
+      <ul class="cells">${cells.slice(0, 6).map(t => cellLine(t, a)).join("")}${cells.length > 6 ? `<li class="muted">… và ${cells.length - 6} ô nữa cùng cách tính</li>` : ""}</ul></li>`; };
+  const tables = `<p class="d5story1">${TE.length ? `File có ${TE.length} quan hệ giữa các bảng / vùng${other.length ? `, trong đó ${other.length} quan hệ có một đầu là dòng tổng, vùng tổng hoặc ô nằm ngoài bảng` : ""}.` : "Không bảng nào lấy số của bảng khác."}</p>${TE.length ? `<ul class="d5rel">${main.concat(other).map(trow).join("")}</ul>` : ""}`;
+  const ks = T && T.blocks ? `<details class="d5more"><summary>Khi ks-xlsx-parser tự chia bảng (cách chạy thật)</summary>${d5blocks()}</details>` : "";
+  if (part === "map") return `<p class="d5story1">${esc(story)}</p>${svg}`;
+  return part === "table" ? tables + ks : `<p class="d5story1">${esc(story)}</p>${svg || `<p class="muted">Không sheet nào lấy số của sheet khác.</p>`}${rest}${d5cross(sheetOf, flows, order)}`;
+}
+function d5blocks() {  // the method's own blocks (ks-xlsx-parser) and how they match the answer's tables (rubric B2)
+  const T = d5T(); if (!T || !T.blocks) return "";
+  const un = id => id ? id.split("!")[1] === "*" ? "phần còn lại của sheet" : id.split("!")[1] : "không khớp bảng nào";
+  const pair = e => `${d5unitName(e[0])} → ${d5unitName(e[1])}`;
+  return `<table class="d2t"><tr><th>Sheet</th><th>Bảng ks-xlsx-parser chia ra</th><th>Khớp bảng / vùng của đáp án</th></tr>${T.blocks.map(b => `<tr><td>${d5chip(b.sheet)}</td><td><code>${esc(b.range)}</code></td><td>${esc(un(b.unit))}</td></tr>`).join("")}</table>
+    <p class="muted" style="margin:8px 0 4px">Quan hệ bảng → bảng tính trên các bảng này: ${T.b2 ? `${T.b2.found || 0} đúng / ${T.b2.missing || 0} thiếu / ${T.b2.extra || 0} thừa` : "–"}</p>
+    ${(T.b2_missing || []).length ? `<p style="margin:4px 0"><span class="noc">✗ thiếu:</span> ${T.b2_missing.map(pair).join("; ")}</p>` : ""}
+    ${(T.b2_extra || []).length ? `<p style="margin:4px 0"><span class="noc" style="color:#6b3fa0">+ thừa:</span> ${T.b2_extra.map(pair).join("; ")}</p>` : ""}`;
+}
+// ---- "Trường hợp tiêu biểu": the cases to show in a report, each drawn from its own file ----
+const D5CASES = [
+  { group: "Cây Tổng → Tiểu kế → Dòng", items: [
+    { stem: "day5__S1_看板製作_御見積書", mode: "tree", cell: "見積書!E17", title: "Báo giá: tổng tiền được cộng từ đâu",
+      what: "Tổng 381,150 = tiền chưa thuế 346,500 + thuế 34,650. Tiền chưa thuế = 2 tiểu kế (làm biển 212,000, lắp đặt 103,000) + phí 10%. Mỗi tiểu kế = các dòng hàng.",
+      say: "Bấm vào số tổng là thấy nó gồm những khoản nào, tới tận từng dòng hàng, và mỗi tầng cộng lại đều khớp ✓. Thuế và phí được nhận ra là tính từ số tổng." } ] },
+  { group: "Tra bảng giá: cùng sheet → sheet khác → file khác", items: [
+    { stem: "day5__S2_ビル清掃_作業見積", mode: "cell", cell: "見積!D8", title: "Bảng giá nằm ngay trong sheet",
+      what: "Đơn giá 3,000 của dòng 日常清掃 (vệ sinh hằng ngày) được tra từ bảng đơn giá ngay phía trên.",
+      say: "Hệ thống chỉ ra ô dùng để tra (loại việc) và bảng giá được tra." },
+    { stem: "day5__S3_印刷_請求書", mode: "cell", cell: "請求書!D7", title: "Bảng giá nằm ở sheet khác",
+      what: "Đơn giá 1,800 trên hoá đơn được tra từ sheet 商品マスタ (danh mục hàng) theo mã P-01.",
+      say: "Cách lấy vẫn vậy, chỉ là bảng giá ở sheet khác, và hệ thống vẫn tìm ra." },
+    { stem: "day5__S4_事務用品_御見積書", mode: "cell", cell: "見積書!C6", title: "Bảng giá nằm ở file khác",
+      what: "Đơn giá 980 của giấy in lấy từ file bảng giá chung 「S4s_共通単価表.xlsx」.",
+      say: "Hệ thống ghi đúng tên file nguồn; file đó đổi giá thì biết báo giá nào bị ảnh hưởng. Cách cũ của Ngày 4 bỏ qua kiểu này." } ] },
+  { group: "Tổng hợp từ nhiều sheet", items: [
+    { stem: "day5__S5_カフェ_第1四半期売上", mode: "tree", cell: "四半期集計!B4", title: "Một công thức cộng 3 sheet tháng",
+      what: "Doanh thu quý của 本店 = 5,530,000 = tháng 4 + tháng 5 + tháng 6, viết gọn trong một công thức.",
+      say: "Nhìn công thức chỉ thấy một chỗ, thật ra số đến từ 3 sheet. Hệ thống tách đủ 3 và cộng lại khớp ✓." },
+    { stem: "day5__S8_賃貸管理_オーナー報告_10月", mode: "map", title: "Số đi qua 3 sheet",
+      what: "Tiền thuê từng phòng → cộng theo toà nhà, trừ phí quản lý và sửa chữa → báo cáo cho chủ nhà: chuyển khoản 521,300.",
+      say: "Với số trên trang báo cáo, hệ thống lần ngược được qua từng sheet về tới từng phòng." },
+    { stem: "day5__S7_イベント運営_実施予算", mode: "table", title: "Bảng → Bảng trên cùng một sheet",
+      what: "Bảng tổng theo nhóm (bên phải) cộng các dòng cùng nhóm của bảng chi tiết (bên trái): nhóm 会場 = 630,000.",
+      say: "Biết bảng nào lấy số của bảng nào thì đọc được cả sheet." } ] },
+  { group: "Những chỗ dễ sai, hệ thống vẫn làm đúng", items: [
+    { stem: "day5__S5_カフェ_第1四半期売上", mode: "cell", cell: "四半期集計!B10", title: "Ô chọn tháng (lấy gián tiếp)",
+      what: "Gõ 「5月」 vào ô B9 thì ô B10 lấy tổng của sheet 5月 = 5,540,000.",
+      say: "Đọc công thức không thấy số lấy từ sheet nào; hệ thống cho máy tính ra và vẫn lần được tới sheet 5月." },
+    { stem: "day5__S6_文具卸_注文書", mode: "cell", cell: "特約店!D8", title: "Cùng công thức, khác kết quả",
+      what: "Sheet khách thường và sheet đại lý có cùng công thức chiết khấu, nhưng khách thường được 5% (−5,000) còn đại lý được 12% (−12,000), vì sheet đại lý có ô tỉ lệ riêng.",
+      say: "Hệ thống lấy đúng ô tỉ lệ của từng sheet. Cách cũ của Ngày 4 lấy nhầm 5% cho cả hai." },
+    { stem: "day5__S7_イベント運営_実施予算", mode: "tree", cell: "予算!F10", title: "Ô tự dùng lại chính nó",
+      what: "Dự phòng = 5% của tổng ngân sách, mà tổng ngân sách lại có chứa dự phòng.",
+      say: "Hệ thống vẫn dựng được cây và đánh dấu ⚠ để người kiểm xem lại." } ] },
+  { group: "Chỗ còn yếu: máy tự chia bảng", items: [
+    { stem: "day5__S7_イベント運営_実施予算", mode: "weak", title: "Dòng tổng bị gộp vào bảng ngay trên nó (nguyên nhân chính)",
+      what: "Bảng tổng theo nhóm (E3:F7) và các dòng tổng ngay dưới (小計 tổng chi phí, 予備費 dự phòng, 総予算 tổng ngân sách, E8:F10) nằm liền nhau. Máy tự chia bảng gộp thành một bảng E3:F10, nên mất quan hệ \"dòng tổng cộng từ bảng theo nhóm\".",
+      say: "Đây là nguyên nhân của phần lớn chỗ sai khi máy tự chia bảng (gặp ở S1, S5, S6, S7, S8). Người dùng vẫn biết số đi từ đâu tới đâu, chỉ không thấy bước qua dòng tổng." },
+    { stem: "day5__S2_ビル清掃_作業見積", mode: "weak", title: "Hai bảng sát nhau bị gộp làm một",
+      what: "Bảng đơn giá, bảng chi tiết và dòng tổng nằm liền nhau, không có dòng trống. Máy tự chia bảng gộp cả ba thành một khối A1:E13, nên mất quan hệ \"bảng chi tiết tra bảng đơn giá\".",
+      say: "Khi máy tự chia bảng, chỉ 11/28 quan hệ giữa các bảng đúng; khi ranh giới bảng đúng thì 28/28. Ngoài chỗ này còn 3 hạn chế nhỏ hơn: ô INDIRECT đổi theo dữ liệu nên luôn được đánh dấu cho người kiểm; kiểu viết Table1[Cột] và A1# chưa được đổi về ô; ô tổng gõ tay hoặc tính bằng phép trừ, nhân không vào cây tổng." } ] },
+];
+const d5store = new Map();  // file data, loaded once
+async function d5get(stem) { if (!d5store.has(stem)) { const r = await fetch("/api/d5-view/" + encodeURIComponent(stem)); d5store.set(stem, r.ok ? await r.json() : null); } return d5store.get(stem); }
+async function d5cases() {
+  const box = $("#d5cases"); if (!box) return;
+  box.innerHTML = `<p class="muted">Đang tải…</p>`;
+  const keep = { d5data, d5ix, d5mode, d5tool, d5sheet, d5sel };
+  let n = 0, h = `<p class="d5hint">Mỗi trường hợp là một ví dụ thật lấy từ một file, đủ để trình bày D5 mà không phải mở từng file. Bấm "Mở trong file" để xem chi tiết.</p>`;
+  for (const g of D5CASES) {
+    h += `<h3 class="d5case-g">${esc(g.group)}</h3>`;
+    for (const c of g.items) {
+      n += 1;
+      const data = await d5get(c.stem); if (!data) continue;
+      d5data = data; d5index(); d5tool = c.mode === "weak" ? "proposed_resolve" : "answer";
+      d5mode = c.mode === "map" ? "sheet" : c.mode === "weak" ? "table" : c.mode;
+      let body = "";
+      if (c.mode === "cell" || c.mode === "tree") body = `<ul class="d5tr">${d5tnode(c.cell, 0, new Set(), null, null)}</ul>`;
+      else if (c.mode === "table") body = d5mapMode("table");
+      else if (c.mode === "map") body = d5mapMode("map");
+      else body = d5blocks();
+      const where = c.cell ? ` · ô <b>${d5addr(c.cell)}</b>` : "";
+      h += `<article class="d5case"><div class="hd"><span class="no">${n}</span><div><h4>${esc(c.title)}</h4><p class="src">File ${esc(data.file.replace(/\.xlsx$/, ""))}${where}</p></div>
+        <button class="btn mini" data-d5open="${esc([c.stem, c.mode === "map" ? "sheet" : c.mode === "weak" ? "table" : c.mode, c.cell || ""].join("|"))}">Mở trong file</button></div>
+        <p class="what">${esc(c.what)}</p><div class="body">${body}</div><p class="say"><b>Điều cần nói:</b> ${esc(c.say)}</p></article>`;
+    }
+  }
+  ({ d5data, d5ix, d5mode, d5tool, d5sheet, d5sel } = keep);
+  box.innerHTML = h;
+}
+function d5body() {
+  const f = d5data;
+  const body = d5mode === "sheet" || d5mode === "table" ? d5mapMode(d5mode) : d5traceMode();
+  const wf = f.without_formula.length ? `<details class="d5more"><summary>Quan hệ không nằm trong công thức (${f.without_formula.length}), chỉ gắn cờ cho người kiểm</summary><ul class="d5list">${f.without_formula.map(w => `<li><button class="addr" data-d5go="${esc(w.target)}">${d5addr(w.target)}</button> <span class="muted">${esc(w.holds === false || w.difference ? "số không khớp" : w.kind === "manual_adjustment" ? "số gõ tay" : "khớp")}</span></li>`).join("")}</ul></details>` : "";
+  const raw = `<details class="d5more"><summary>Dữ liệu thô (JSON)</summary><pre class="rawj">${esc(JSON.stringify(d5tool === "answer" || !d5T() ? { cell_edges: f.cell_edges, resolved: f.resolved, table_edges: f.table_edges, sheet_edges: f.sheet_edges, tree_edges: f.tree_edges, roles: f.roles } : d5T(), null, 1))}</pre></details>`;
+  return body;
+}
+const d5hash = () => history.replaceState(null, "", "#D5/" + d5cur + "|" + d5mode + "|" + d5tool + (d5sel ? "|" + d5sel : ""));
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-d5f]"), m = e.target.closest("[data-d5m]"), s = e.target.closest("[data-d5s]"), go = e.target.closest("[data-d5go]");
+  const pick = e.target.closest("[data-d5sel]"), sb = e.target.closest("[data-d5sheet]"), all = e.target.closest("[data-d5all]"), td = e.target.closest("#d5body td[data-rc]");
+  const top = e.target.closest("[data-d5top]"), open = e.target.closest("[data-d5open]");
+  if (top) { d5top = top.dataset.d5top; document.querySelectorAll("[data-d5top]").forEach(b => b.classList.toggle("on", b === top)); $("#d5cases").hidden = d5top !== "cases"; $("#d5filebox").hidden = d5top !== "files"; return; }
+  if (open) { const [stem, mode, cell] = open.dataset.d5open.split("|"); d5top = "files"; document.querySelectorAll("[data-d5top]").forEach(b => b.classList.toggle("on", b.dataset.d5top === "files")); $("#d5cases").hidden = true; $("#d5filebox").hidden = false;
+    d5cur = stem; d5mode = mode; d5tool = "answer"; d5files(); d5load().then(() => { if (cell) { d5look(cell); d5mode = mode; } d5hash(); d5main(); $("#d5filebox").scrollIntoView({ block: "start" }); }); return; }
+  if (f) { d5cur = f.dataset.d5f; d5files(); d5load().then(d5hash); return; }
+  if (m) { d5mode = m.dataset.d5m; d5hash(); d5main(); return; }
+  if (all) { document.querySelectorAll("#d5body .d5tr details").forEach(d => { d.open = all.dataset.d5all === "1"; }); return; }
+  if (s) { d5sheet = +s.dataset.d5s; d5focus = null; d5render(); return; }
+  if (pick && pick.dataset.d5sel) { d5look(pick.dataset.d5sel); d5hash(); d5main(); $("#d5body").scrollIntoView({ block: "start" }); return; }
+  if (sb) { const i = d5data.sheets.findIndex(x => x.name === sb.dataset.d5sheet); if (i >= 0) d5sheet = i; d5mode = "cell"; d5sel = d5root(sb.dataset.d5sheet) || d5sel; d5focus = null; d5hash(); d5main(); $("#d5body").scrollIntoView({ block: "start" }); return; }
+  if (go) { e.preventDefault(); const k = go.dataset.d5go, p = d5parse(k); if (!p || p.ext) return;
+    const i = d5data.sheets.findIndex(x => x.name === p.s); if (i >= 0) d5sheet = i; d5focus = k;
+    if (d5mode !== "cell" && d5mode !== "tree") { d5look(k); d5main(); } else d5render(); return; }
+  if (td && (d5mode === "cell" || d5mode === "tree")) { const [r, c] = td.dataset.rc.split(",").map(Number), k = d5a(d5data.sheets[d5sheet].name, r, c);
+    if (d5data.formulas[k] || d5num(d5ix.raw.get(k))) { d5sel = k; d5focus = null; d5hash(); d5render(); } }
+});
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g.d5node[role=button]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+});
+document.addEventListener("change", e => {
+  if (e.target.id !== "d5tool") return;
+  d5tool = e.target.value; d5hash(); d5main();
+});
+
+// ---- D6 / D7: each PDF page as an image on the left, what each reader returned on the right (data: bench.build_d67_view -> /api/d67/) ----
+const D67 = { d6: { sum: null, cur: null, data: null, tool: "pdf_pages", mode: "out" }, d7: { sum: null, cur: null, data: null, tool: "hy", mode: "cells" } };
+const D6T = { pypdfium2: "pypdfium2 (thay PyMuPDF)", pdfplumber: "pdfplumber", camelot: "Camelot", docling: "Docling", pdf_pages: "Kết hợp: Camelot + pdfplumber" };
+const D7M = { hy: "HunyuanOCR (LocalAI)", ovis: "OvisOCR3 (thay vào LocalAI)", cmp: "So hai model" };
+const ERRK = { missing: "không đọc được", digits: "sai chữ số", sign: "mất / thêm dấu, ký hiệu", char_sub: "sai ký tự", char_indel: "thiếu / thừa ký tự" };
+const LV = { light: "nhẹ", medium: "trung bình", heavy: "nặng" };
+const KIND = { quote: "báo giá / hoá đơn", wide: "bảng nhiều cột số", text: "văn bản", mixed: "trang trộn", edge: "trường hợp biên", other: "khác" };
+const pc = (a, b) => b ? `${a}/${b}` : "–";
+async function showD67(box, sub, v) {
+  const S = D67[v];
+  box.innerHTML = `<details class="tech" ${sub ? "open" : ""}><summary>Chi tiết kỹ thuật <small>từng trang: ảnh trang bên trái, đầu ra của từng ${v === "d6" ? "công cụ" : "model"} bên phải</small></summary><div id="g67tot"></div><h3 style="margin:18px 0 10px">Kết quả từng trang</h3>
+    <div id="viewer" class="d67"><div class="layout"><ul class="filelist paper" id="g67files"><li class="muted">Đang tải…</li></ul><section class="paper" id="g67main"><p class="muted">Chọn một trang.</p></section></div>
+    <p class="muted">${v === "d6" ? "Mỗi công cụ chạy 1 lần trên mọi PDF; trang này chỉ hiện các trang đại diện." : "Trang chọn bằng <code>bench.d7_pick</code> (theo đáp án, trước khi OCR, hạt giống cố định); OCR bằng <code>out/d7/run_ocr.sh</code> qua đúng code đọc RAG của LocalAI; chấm bằng <code>bench.eval_d7</code>. Mỗi model chạy 1 lần."} Trang này chỉ đọc.</p></div></details>`;
+  box.dataset.v = v;
+  try {
+    if (!S.sum) { const r = await fetch(`/api/d67/${v}/summary.json`); if (!r.ok) throw new Error("Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.build_d67_view"); S.sum = await r.json(); }
+    const want = decodeURIComponent(sub || "");
+    S.cur = S.sum.files.some(f => f.key === want) ? want : S.cur || S.sum.files[0].key;
+    g67tot(v); g67files(v); await g67load(v);
+  } catch (e) { $("#g67main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+function g67tot(v) {  // totals of bench.eval_d6_tools over every file measured (numbers of 3 digits or more, as there)
+  const T = D67[v].sum.totals; if (v !== "d6" || !T) return;
+  const REF = { pdftotext: "pdftotext (Poppler, GPL)", pypdf: "pypdf", camelot_lattice: "Camelot chỉ dựng từ đường kẻ", camelot_stream: "Camelot chỉ dựng theo chữ" };
+  const h = ["Công cụ", "Chữ", "Số (≥ 3 chữ số)", "Ô định vị được", "Cùng dòng Excel → cùng dòng", "Cùng cột Excel → đúng thứ tự", "Ô bảng khớp", "Bảng bị tách", "Bảng bị gộp", "Giây / file", "File lỗi"];
+  const row = (k, x) => [D6T[k] || REF[k] || k, pc(x.text_ok, x.text), pc(x.num_ok, x.num), pc(x.pos_placed, x.pos_cells), pc(x.pos_row_ok, x.pos_row_pairs), pc(x.pos_col_ok, x.pos_col_pairs), pc(x.tb_cells_ok, x.tb_cells), x.tb_tables ? x.tb_split : "–", x.tb_tables ? x.tb_merged : "–", (x.seconds / Math.max(x.files, 1)).toFixed(2), x.errors];
+  const kept = Object.keys(D6T).filter(k => T[k]), ref = Object.keys(REF).filter(k => T[k]), x0 = T[kept[0]] || {};
+  $("#g67tot").innerHTML = `<h3 style="margin:18px 0 10px">Tổng trên ${x0.files} PDF</h3><p class="muted">Bỏ ${x0.left_out || 0} file có sheet rộng hơn khổ giấy (một dòng Excel bị in sang hai trang). Mỗi công cụ chạy 1 lần.</p>
+    <div id="viewer" class="d67" style="overflow:auto">${t67([h, ...kept.map(k => row(k, T[k]))])}
+    <details><summary class="muted">Đã đo và loại (${ref.length})</summary>${t67([h, ...ref.map(k => row(k, T[k]))])}</details></div>`;
+  const M = D67[v].sum.excel_map || {}, C = D67[v].sum.checks || {};
+  if (M.cells) $("#g67tot").innerHTML += `<h3 style="margin:18px 0 10px">Đối soát với vị trí ô trong file Excel (phương án kết hợp)</h3>
+    <div id="viewer" class="d67" style="overflow:auto">${t67([["Sheet của trang đúng", "Ô bảng có chữ được gán ô Excel", "Trong đó gán đúng", "Gán vì chữ chỉ có ở 1 ô", "Gán nhờ hàng / cột của ô bên cạnh", "Cờ: không ô Excel nào hiện chữ này", "Cờ: nhiều ô Excel cùng chữ"],
+      [pc(M.sheet_ok, M.pages), pc(M.mapped, M.cells), pc(M.right, M.mapped), M.how_unique || 0, M.how_row_col || 0, M.flag_not_in_excel || 0, M.flag_ambiguous || 0]])}</div>`;
+  const G = (D67[v].sum.store || {})["37"];
+  if (G && G.value) $("#g67tot").innerHTML += `<h3 style="margin:18px 0 10px">Đầu ra có cấu trúc (phương án kết hợp), so với cùng bước chạy trên file Excel gốc</h3>
+    <div id="viewer" class="d67" style="overflow:auto">${t67([["Giá trị đúng cột", "Loại dòng đúng", "Số đúng", "Ô tiêu đề đúng", "Sai cột: bảng có dấu tên cột không chắc", "Sai cột: khung nhãn – giá trị", "Giây / file (toàn bộ)"],
+      [pc(G.column_ok, G.value_named), pc(G.kind_ok, G.value), pc(G.number_ok, G.numbers), pc(G.header_ok, G.header), pc(G.column_wrong_flagged, G.column_wrong), pc(G.column_wrong_label_value, G.column_wrong), (G.seconds / Math.max(G.files, 1)).toFixed(2)]])}</div>`;
+  if (C.tables) $("#g67tot").innerHTML += `<h3 style="margin:18px 0 10px">Phép kiểm tính tiền trên bảng của phương án kết hợp</h3>
+    <div id="viewer" class="d67" style="overflow:auto">${t67([["Bảng", "Bảng kiểm được SL × đơn giá", "Dòng đã kiểm SL × đơn giá", "Dòng tổng", "SL × đơn giá không khớp", "Dòng tổng ≠ cộng các dòng"],
+      [C.tables, C.row_math_tables, C.row_math_rows, C.total_rows, C.row_math || 0, C.total_sum || 0]])}</div>`;
+}
+function g67files(v) {
+  const S = D67[v];
+  if (v === "d6") {
+    $("#g67files").innerHTML = `<li class="head">${S.sum.files.length} trang đại diện</li>` + S.sum.files.map(f => `<li><button data-g67="${esc(f.key)}" class="${f.key === S.cur ? "on" : ""}">${esc(f.case || f.id.split("/").pop())} <small>${esc(f.id.split("/").pop())} · tr.${f.page} · sheet ${esc((f.sheets || []).join(", ") || "–")}</small></button></li>`).join("");
+  } else {
+    const grp = ["medium", "light", "heavy"].map(lv => { const fs = S.sum.files.filter(f => f.level === lv); return fs.length ? `<li class="head">Quét mức ${LV[lv]} (${fs.length})</li>` + fs.map(f => `<li><button data-g67="${esc(f.key)}" class="${f.key === S.cur ? "on" : ""}">${esc(f.id.split("/").pop())} <small>tr.${f.page} · ${KIND[f.kind] || f.kind} · sai ${f.wrong.hy} / ${f.wrong.ovis}</small></button></li>`).join("") : ""; }).join("");
+    $("#g67files").innerHTML = grp;
+  }
+}
+async function g67load(v) {
+  const S = D67[v], key = S.cur;
+  $("#g67main").innerHTML = `<p class="muted">Đang tải…</p>`;
+  const r = await fetch(`/api/d67/${v}/${encodeURIComponent(key)}.json`);
+  if (!r.ok) { $("#g67main").innerHTML = `<p class="err">Không tải được ${esc(key)}</p>`; return; }
+  const data = await r.json(); if (S.cur !== key) return; S.data = data; g67main(v);
+}
+function t67x(rows, ex) {  // a table with the Excel cell of each cell under its text (ingest/pdf_excel.py)
+  if (!ex) return t67(rows);
+  return `<table class="t67">${rows.map((r, i) => `<tr>${r.map((c, k) => { const x = (ex[i] || [])[k]; return `<td>${esc(c)}${x ? `<small class="xl ${x.excel ? "" : "no"}">${x.excel ? esc(x.excel.split("!")[1]) : x.how === "not_in_excel" ? "không có trong Excel" : "?"}</small>` : ""}</td>`; }).join("")}</tr>`).join("")}</table>`;
+}
+function t67(rows, bad) { return `<table class="t67">${rows.map((r, i) => `<tr class="${bad && bad.has(i) ? "bad" : ""}">${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`; }
+function g67main(v) {
+  const S = D67[v], f = S.data, cells = new Map(f.cells.map(c => [c.addr, c]));
+  let chips = [], modes = [], right = "", note = "";
+  if (v === "d6") {
+    const t = f.tools[S.tool], tc = f.cells.filter(c => c.type !== "number").length, nc = f.cells.length - tc;
+    chips = [`sheet ${(f.sheets || []).join(", ") || "–"} (file in ${(f.printed_sheets || []).length} sheet)`, `${f.cells.length} ô in ra`, `chữ ${pc(t.text_ok, tc)}`, `số ${pc(t.num_ok, nc)}`];
+    if (t.pos) chips.push(`ô có toạ độ ${pc(t.pos.placed, t.pos.cells)}`, `cùng dòng đúng thứ tự ${pc(t.pos.row_ok, t.pos.row_pairs)}`, `cùng cột đúng thứ tự ${pc(t.pos.col_ok, t.pos.col_pairs)}`);
+    if (t.struct) chips.push(...t.struct.map(s => `bảng ${s.table}: ô ${pc(s.cells_ok, s.cells)}, dòng ${pc(s.row_ok, s.row_pairs)}, cột ${pc(s.col_ok, s.col_pairs)}${s.split ? ", bị tách" : ""}${s.merged ? ", bị gộp" : ""}`));
+    if (t.flags) chips.push(`cờ: ${t.flags.length} ô Camelot và pdfplumber đọc khác nhau`);
+    if (t.excel) { const all = t.excel.flat(2).filter(Boolean); chips.push(`ô Excel (sheet ${t.excel_sheet || "không xác định"}): ${all.filter(x => x.excel).length}/${all.length} ô bảng có địa chỉ`); }
+    if (t.checks) chips.push(`phép kiểm tính tiền: ${t.checks.length} chỗ không khớp`);
+    if (t.store) { const vs = t.store.blocks.flatMap(b => b.records.flatMap(r => Object.values(r.values))); chips.push(`đầu ra: ${t.store.blocks.length} bảng, ${vs.length} giá trị, ${vs.filter(x => x.status === "uncertain").length} không chắc`); }
+    const out = !!t.store;
+    if (!out && (S.mode === "out" || S.mode === "outjson")) S.mode = "tables";
+    modes = [...(out ? [["out", "Đầu ra"]] : []), ["tables", out ? "Lưới ô Camelot" : "Bảng trả về"], ["text", "Chữ trả về"], ["missing", `Ô thiếu (${t.missing.length})`], ["draw", "Trang vẽ lại"], ["raw", "JSON thô"], ...(out ? [["outjson", "JSON đầu ra"]] : [])];
+    if (t.error) right = `<p class="err">Công cụ lỗi: ${esc(t.error)}</p>`;
+    else if (S.mode === "out") right = d6out(f, t);
+    else if (S.mode === "outjson") right = `<pre class="raw">${esc(JSON.stringify(t.store, null, 1))}</pre>`;
+    else if (S.mode === "draw") right = d6draw(f, t);
+    else if (S.mode === "raw") { right = `<pre class="raw" id="g67raw">Đang tải…</pre>`; d6raw(S.tool, f.key); }
+    else if (S.mode === "tables") right = t.tables.length ? t.tables.map((rows, i) => `<h4>Bảng ${i + 1}</h4>` + t67x(rows, (t.excel || [])[i])).join("") : `<p class="muted">Công cụ không trả bảng nào ở trang này.</p>`;
+    else if (S.mode === "text") right = `<pre class="raw">${esc(t.text)}</pre>`;
+    else right = t.missing.length ? `<table class="t67 miss">${t.missing.map(a => `<tr><td>${esc(a)}</td><td>${esc((cells.get(a) || {}).text)}</td></tr>`).join("")}</table>` : `<p class="muted">Không thiếu ô nào.</p>`;
+    if (t.flags && t.flags.length && !["raw", "out", "outjson"].includes(S.mode)) right += `<h4>Cờ cho người kiểm: ô Camelot và pdfplumber đọc khác nhau</h4><table class="t67 miss"><tr><td>Bảng · hàng · cột</td><td>Camelot</td><td>pdfplumber</td></tr>${t.flags.map(x => `<tr><td>${x.table} · ${x.row + 1} · ${x.col + 1}</td><td>${esc(x.camelot || "(trống)")}</td><td>${esc(x.pdfplumber)}</td></tr>`).join("")}</table>`;
+    if ((t.excel_flags || []).length && !["raw", "out", "outjson"].includes(S.mode)) right += `<h4>Đối soát với file Excel: ${t.excel_flags.length} ô cần xem</h4><table class="t67 miss"><tr><td>Bảng · hàng · cột</td><td>Chữ trên PDF</td><td>Vì sao</td></tr>${t.excel_flags.map(x => `<tr><td>${x.table} · ${x.row + 1} · ${x.col + 1}</td><td>${esc(x.text)}</td><td>${x.kind === "not_in_excel" ? "không ô nào của sheet hiện chữ này" : `${x.candidates} ô của sheet cùng chữ, không xác định được ô nào`}</td></tr>`).join("")}</table>`;
+    if ((t.checks || []).length && !["raw", "out", "outjson"].includes(S.mode)) right += `<h4>Phép kiểm tính tiền không khớp: ${t.checks.length}</h4><table class="t67 miss"><tr><td>Bảng · hàng</td><td>Phép kiểm</td><td>Chi tiết</td></tr>${t.checks.map(x => `<tr><td>${x.table} · ${x.row + 1}</td><td>${x.kind === "total_sum" ? "dòng tổng ≠ cộng các dòng" : x.kind === "row_math" ? "SL × đơn giá ≠ thành tiền" : "một ô có nhiều số tiền"}</td><td>${x.kind === "total_sum" ? `in ${esc(x.printed)}, cộng được ${esc(x.sum)}` : x.kind === "row_math" ? `${esc(x.a)} × ${esc(x.b)} ≠ ${esc(x.c)}` : esc((x.values || []).join(", "))}</td></tr>`).join("")}</table>`;
+    const tools = Object.keys(D6T).map(k => [k, D6T[k]]);
+    return g67render(v, f, `${f.id.split("/").pop()} · trang ${f.page}/${f.pages}`, chips, tools, S.tool, modes, S.mode, right, `/api/d67/d6/${f.img.slice(3)}`, "PDF gốc (có lớp chữ)");
+  }
+  const tools = Object.entries(D7M);
+  if (S.tool === "cmp") {
+    const a = f.models.hy.cells, b = f.models.ovis.cells;
+    const rows = a.map((x, i) => [x, b[i]]).filter(([x, y]) => !x.ok || !y.ok);
+    chips = [`${f.cells.length} ô in ra`, `HunyuanOCR sai ${a.filter(x => !x.ok).length}`, `OvisOCR3 sai ${b.filter(x => !x.ok).length}`, `cả hai sai giống nhau ${rows.filter(([x, y]) => !x.ok && !y.ok && x.got === y.got).length}`, `chỗ hai bản đọc khác nhau (phép so) ${f.compare_n}`];
+    right = rows.length ? `<table class="t67 miss"><tr><td>Ô</td><td>Đáp án</td><td>HunyuanOCR</td><td>OvisOCR3</td></tr>${rows.map(([x, y]) => `<tr><td>${esc(x.addr)}</td><td>${esc((cells.get(x.addr) || {}).text)}</td><td class="${x.ok ? "ok" : "no"}">${x.ok ? "✓" : esc(x.got || "(không có)")}</td><td class="${y.ok ? "ok" : "no"}">${y.ok ? "✓" : esc(y.got || "(không có)")}</td></tr>`).join("")}</table>` : `<p class="muted">Cả hai đọc đúng mọi ô.</p>`;
+    return g67render(v, f, `${f.id.split("/").pop()} · trang ${f.page} · quét mức ${LV[f.level]}`, chips, tools, S.tool, [], "", right, `/api/d67/d7/${f.img.slice(3)}`, "Ảnh quét gửi cho OCR");
+  }
+  const m = f.models[S.tool], bad = m.cells.filter(c => !c.ok), cnt = {};
+  for (const c of bad) cnt[c.kind] = (cnt[c.kind] || 0) + 1;
+  chips = [`${f.cells.length} ô in ra`, `đọc đúng ${f.cells.length - bad.length}/${f.cells.length}`, ...Object.entries(cnt).map(([k, n]) => `${ERRK[k] || k}: ${n}`),
+    ...m.tables.map(s => `bảng ${s.table}: ô ${pc(s.cells_ok, s.cells)}, dòng ${pc(s.row_ok, s.row_pairs)}, cột ${pc(s.col_ok, s.col_pairs)}${s.found ? "" : ", không tìm thấy"}${s.split ? ", bị tách" : ""}${s.merged ? ", bị gộp" : ""}`),
+    `dòng có số đọc sai: ${m.bad_rows.length}, phép kiểm bắt: ${m.bad_rows.filter(r => m.flagged_rows.some(q => q[0] === r[0] && q[1] === r[1])).length}`, `cờ: ${m.flags.length}`, ...(m.cut ? ["bị cắt (hết token)"] : []), `${m.sec} giây`];
+  modes = [["cells", `Ô đọc sai (${bad.length})`], ["text", "Chữ OCR trả về"]];
+  if (S.mode === "cells") right = bad.length ? `<table class="t67 miss"><tr><td>Ô</td><td>Đáp án</td><td>OCR đọc</td><td>Loại lỗi</td></tr>${bad.map(c => `<tr><td>${esc(c.addr)}</td><td>${esc(c.want)}</td><td>${esc(c.got || "(không có)")}</td><td>${esc(ERRK[c.kind] || c.kind)}</td></tr>`).join("")}</table>` : `<p class="muted">Đọc đúng mọi ô.</p>`;
+  else right = `<pre class="raw">${esc(m.text)}</pre>`;
+  if (m.flags.length) right += `<h4>Cờ của phép kiểm</h4><ul>${m.flags.map(x => `<li><code>${esc(JSON.stringify(x))}</code></li>`).join("")}</ul>`;
+  return g67render(v, f, `${f.id.split("/").pop()} · trang ${f.page} · quét mức ${LV[f.level]}`, chips, tools, S.tool, modes, S.mode, right, `/api/d67/d7/${f.img.slice(3)}`, "Ảnh quét gửi cho OCR");
+}
+const KIND67 = { data: "", total: "tổng", summary: "sau tổng", section: "mục", note: "ghi chú", blank: "" };
+const TYPE67 = { decimal: "số", percent: "%", date: "ngày", text: "chữ", bool: "đúng / sai" };
+const FLAG67 = { two_readers: d => `Camelot đọc “${d.camelot || "(trống)"}”, pdfplumber đọc “${d.pdfplumber}”`, not_in_excel: () => "không ô Excel nào hiện chữ này",
+  total_sum: d => `dòng tổng in ${d.printed}, cộng các dòng được ${d.sum}`, row_math: d => `${d.a} × ${d.b} ≠ ${d.c}`, two_amounts: () => "một ô có nhiều số tiền",
+  type_odd: () => "chữ nằm trong cột toàn số", number_as_text: () => "số ghi dạng chữ", percent_mixed: () => "cột trộn % và số thường", layout_ambiguous: () => "không tìm thấy dòng tiêu đề" };
+const why67 = (st, ids) => (ids || []).map(i => { const x = st.flags[i]; return !x ? "" : FLAG67[x.kind] ? FLAG67[x.kind](x.detail || {}) : x.kind; }).filter(Boolean).join("; ");
+function d6out(f, t) {  // the structured output (ingest/pdf_store.py): what later steps get from the page
+  const st = t.store, bb = src => src && src.bbox ? ` data-bb="${src.bbox.join(",")}"` : "";
+  let h = `<p class="muted">Đầu ra mà các bước sau nhận: bảng có tên cột, dòng có loại, mỗi giá trị có nguồn và mức chắc chắn. <span class="flagkey"></span> không chắc (rê chuột để xem lý do). Rê chuột lên một ô để thấy chỗ của nó trên PDF.</p>`;
+  st.blocks.forEach((b, i) => {
+    const cols = b.columns, unc = b.header_status === "uncertain";
+    h += `<h4>Bảng ${i + 1}${b.captions.length ? " · " + esc(b.captions.map(c => c.text).join(" / ")) : ""}${unc ? ` <span class="chip warn" title="${esc(why67(st, b.header_flags))}">tên cột không chắc</span>` : ""}</h4>
+      <table class="t67 out"><tr class="hd${unc ? " unc" : ""}"><td></td>${cols.map(c => `<td${bb((c.header_source || [])[0])}>${esc(c.header || "–")}${c.value_type ? `<small>${esc(TYPE67[c.value_type] || c.value_type)}</small>` : ""}</td>`).join("")}</tr>`;
+    for (const r of b.records) h += `<tr class="k-${r.kind}"><td class="kind">${esc(KIND67[r.kind] ?? r.kind)}</td>${cols.map(c => {
+      const x = r.values[c.letter]; if (!x) return "<td></td>";
+      const raw = x.raw ?? "", plain = String(raw).replace(/[,\s¥￥$円]/g, "");  // the value only when it is more than the print without commas
+      const norm = x.norm != null && x.norm_type !== "text" && String(x.norm) !== plain ? `<small>→ ${esc(x.norm)}</small>` : "";
+      const tip = [x.source && x.source.excel ? "ô Excel " + x.source.excel : "", { uncertain: "không chắc", inferred: "suy ra" }[x.status] || "", why67(st, x.flags)].filter(Boolean).join(" · ");
+      return `<td class="${x.status}${["decimal", "percent"].includes(x.norm_type) ? " n" : ""}"${bb(x.source)} title="${esc(tip)}">${esc(raw)}${norm}</td>`; }).join("")}</tr>`;
+    h += `</table>`;
+  });
+  if (st.texts.length) h += `<h4>Chữ ngoài bảng</h4><ul class="outtext">${st.texts.map(x => `<li${bb(x.source)}>${esc(x.text)}${x.source && x.source.excel ? ` <small class="xl">${esc(x.source.excel.split("!")[1])}</small>` : ""}</li>`).join("")}</ul>`;
+  return h;
+}
+function d6draw(f, t) {  // the page drawn again only from the JSON the tool returned (PDF points, origin top left)
+  if (!f.w) return `<p class="muted">Không có kích thước trang.</p>`;
+  if (!t.words.length && !t.tboxes.some(b => b.bbox)) return `<p class="muted">Công cụ này không trả toạ độ, nên không dựng lại được trang. Xem tab “Bảng trả về” và “JSON thô”.</p>`;
+  const diag = D67.d6.diag, n = x => (+x).toFixed(2), NUM = /^[¥￥$\-−△▲+]?[\d,]+(\.\d+)?[%円]?$/;
+  const cellText = !["word", "text run"].includes(t.unit);  // those units already hold the text inside tables
+  let lines = "", fills = "", text = "", dg = "";
+  const label = (x, y, w, h, v, align, fs, fit) => {  // one line of text in a box; fitRedraw squeezes it only if it overflows
+    const tx = align === "end" ? x + w - fs * .25 : x + fs * .25;
+    return `<text x="${n(tx)}" y="${n(y + h / 2)}" font-size="${n(fs)}" text-anchor="${align}" dominant-baseline="central"${fit ? ` data-w="${n(Math.max(w - fs * .5, 1))}"` : ""}>${esc(v)}</text>`;
+  };
+  t.tboxes.forEach((tb, i) => {
+    if (tb.bbox) dg += `<rect x="${tb.bbox[0]}" y="${tb.bbox[1]}" width="${n(tb.bbox[2] - tb.bbox[0])}" height="${n(tb.bbox[3] - tb.bbox[1])}" class="tb"/><text x="${tb.bbox[0]}" y="${n(tb.bbox[1] - 1.5)}" class="tbn">bảng ${i + 1}</text>`;
+    (tb.cells || []).forEach((row, r) => row.forEach((c, k) => {
+      if (!c) return;
+      const [x0, y0, x1, y1] = c, w = x1 - x0, h = y1 - y0;
+      const e = tb.edges ? (tb.edges[r] || [])[k] || [0, 0, 0, 0] : t.unit === "layout item" ? null : [1, 1, 1, 1];
+      if (e) [[x0, y0, x0, y1, e[0]], [x1, y0, x1, y1, e[1]], [x0, y0, x1, y0, e[2]], [x0, y1, x1, y1, e[3]]].forEach(([a, b, cc, d, on]) => { if (on) lines += `<line x1="${a}" y1="${b}" x2="${cc}" y2="${d}"/>`; });
+      else lines += `<rect x="${x0}" y="${y0}" width="${n(w)}" height="${n(h)}" class="soft"/>`;
+      dg += `<rect x="${x0}" y="${y0}" width="${n(Math.max(w, .5))}" height="${n(Math.max(h, .5))}" class="cell"/>`;
+      const xl = (((t.excel || [])[i] || [])[r] || [])[k];
+      if (xl) fills += `<rect x="${x0}" y="${y0}" width="${n(w)}" height="${n(h)}" class="hov"><title>${esc(xl.excel || (xl.how === "not_in_excel" ? "không có trong Excel" : "nhiều ô Excel cùng chữ"))}</title></rect>`;
+      const v = String(((t.tables[i] || [])[r] || [])[k] || "").replace(/\s*\n\s*/g, " ").trim();
+      if (cellText && v) text += label(x0, y0, w, h, v, NUM.test(v.replace(/\s/g, "")) ? "end" : "start", Math.max(3.5, Math.min(8.5, h * .62)), true);
+    }));
+  });
+  for (const d of t.flags || []) fills += `<rect x="${d.bbox[0]}" y="${d.bbox[1]}" width="${n(d.bbox[2] - d.bbox[0])}" height="${n(d.bbox[3] - d.bbox[1])}" class="flag"><title>Camelot: ${esc(d.camelot || "(trống)")} · pdfplumber: ${esc(d.pdfplumber)}</title></rect>`;
+  for (const [x0, y0, x1, y1, v] of t.words) {
+    const w = x1 - x0, h = y1 - y0;
+    if (t.unit === "layout item") {  // a paragraph box: the font is sized so its text fills the box
+      dg += `<rect x="${x0}" y="${y0}" width="${n(w)}" height="${n(h)}" class="item"/>`;
+      if (h < 16) { text += label(x0, y0, w, h, v, "start", Math.max(3.5, h * .78), true); continue; }
+      const fs = Math.max(4, Math.min(10, Math.sqrt(w * h / (Math.max(v.length, 1) * 1.25))));
+      text += `<foreignObject x="${x0}" y="${y0}" width="${n(w)}" height="${n(h + fs)}"><div xmlns="http://www.w3.org/1999/xhtml" class="para" style="font-size:${n(fs)}px">${esc(v)}</div></foreignObject>`;
+      continue;
+    }
+    text += `<text x="${x0}" y="${n(y1 - h * .2)}" font-size="${n(h * .86)}" data-w="${n(Math.max(w, .5))}">${esc(v)}</text>`;
+  }
+  return `<div class="drawbar"><span class="muted">Trang vẽ lại chỉ từ JSON của công cụ, đặt cạnh PDF gốc để so.${(t.flags || []).length ? ` <span class="flagkey"></span> ô hai nguồn đọc khác nhau (rê chuột để xem).` : ""}</span>
+    <label><input type="checkbox" data-g67diag ${diag ? "checked" : ""}> Hiện khung công cụ trả về</label></div>
+    <svg class="redraw" viewBox="0 0 ${f.w} ${f.h}" xmlns="http://www.w3.org/2000/svg"><rect width="${f.w}" height="${f.h}" class="paperbg"/>
+      <g class="fills">${fills}</g><g class="grid">${lines}</g><g class="words">${text}</g>${diag ? `<g class="diag">${dg}</g>` : ""}</svg>`;
+}
+function fitRedraw(svg) {  // a line wider than its box (another font than the PDF's) is squeezed to the box, never stretched
+  for (const el of svg.querySelectorAll("text[data-w]")) {
+    const w = +el.dataset.w;
+    if (el.getComputedTextLength() > w) { el.setAttribute("textLength", w); el.setAttribute("lengthAdjust", "spacingAndGlyphs"); }
+  }
+}
+async function d6raw(tool, key) {
+  const r = await fetch(`/api/d67/d6/raw/${tool}/${encodeURIComponent(key)}.json`), el = $("#g67raw");
+  if (el) el.textContent = r.ok ? await r.text() : "Không có JSON thô cho trang này.";
+}
+function g67render(v, f, title, chips, tools, tool, modes, mode, right, img, imgCap) {
+  $("#g67main").innerHTML = `<div class="head-row"><h2>${esc(f.case || title)}</h2></div><p class="about">${esc(title)}${f.title ? " · " + esc(f.title) : ""}</p>
+    <div class="pick"><div class="modes">${tools.map(([k, n]) => `<button data-g67t="${k}" class="${k === tool ? "on" : ""}">${esc(n)}</button>`).join("")}</div></div>
+    <div class="chips" style="margin:10px 0">${chips.map(c => `<span class="chip">${esc(c)}</span>`).join(" ")}</div>
+    <div class="pair"><section><h3>${esc(imgCap)}</h3><div class="scroll"><div class="pwrap"><img class="pimg" src="${img}" alt="${esc(title)}"><div class="pmark" hidden></div></div></div></section>
+    <section><h3>${modes.length ? `<span class="modes">${modes.map(([k, n]) => `<button data-g67m="${k}" class="${k === mode ? "on" : ""}">${esc(n)}</button>`).join("")}</span>` : "Ô có ít nhất một model đọc sai"}</h3><div class="scroll">${right}</div></section></div>`;
+  const sv = $("#g67main svg.redraw"); if (sv) fitRedraw(sv);
+}
+document.addEventListener("mouseover", e => {  // a value of the output: its place on the page image
+  const el = e.target.closest("#g67main [data-bb]"), mk = $("#g67main .pmark"), f = D67.d6.data;
+  if (!mk || !f || !f.w) return;
+  if (!el) { mk.hidden = true; return; }
+  const [x0, y0, x1, y1] = el.dataset.bb.split(",").map(Number), pc = (a, b) => `${(a / b * 100).toFixed(2)}%`;
+  Object.assign(mk.style, { left: pc(x0, f.w), top: pc(y0, f.h), width: pc(x1 - x0, f.w), height: pc(y1 - y0, f.h) }); mk.hidden = false;
+});
+document.addEventListener("click", e => {
+  const box = $("#vsection"), v = box && box.dataset.v; if (!v || !D67[v] || !D67[v].sum) return;
+  const S = D67[v], f = e.target.closest("[data-g67]"), t = e.target.closest("[data-g67t]"), m = e.target.closest("[data-g67m]");
+  if (e.target.closest("[data-g67diag]")) { S.diag = e.target.closest("[data-g67diag]").checked; return g67main(v); }
+  if (f) { S.cur = f.dataset.g67; history.replaceState(null, "", `#${v.toUpperCase()}/${S.cur}`); g67files(v); g67load(v); }
+  else if (t) { S.tool = t.dataset.g67t; g67main(v); }
+  else if (m) { S.mode = m.dataset.g67m; g67main(v); }
+});
 function showViewer(sub) {
   const d = day(), box = $("#vsection"), scope = d.view === "d2" ? "D2" : d.view === "d3" ? "D3" : "";
   if (d.view === "d4") return showD4(box, sub);
+  if (d.view === "d5") return showD5(box, sub);
+  if (d.view === "d6" || d.view === "d7") return showD67(box, sub, d.view);
+  delete box.dataset.v;
   if (!scope) { box.innerHTML = ""; return; }
   box.innerHTML = `<details class="tech" ${sub ? "open" : ""}><summary>Chi tiết kỹ thuật <small>từng ô, từng file, đầu ra thô của công cụ (dành cho ai muốn soi kỹ)</small></summary>${d.view === "d2" ? matrix() : ""}<h3 style="margin:18px 0 10px">Kết quả từng file</h3>` + VIEWER_HTML + `</details>`;
   Viewer.mount(scope, sub, scope === "D2" ? d2 : null);

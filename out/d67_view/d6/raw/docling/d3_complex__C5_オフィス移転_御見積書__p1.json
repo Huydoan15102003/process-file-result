@@ -1,0 +1,5032 @@
+{
+ "page": {
+  "size": {
+   "width": 612.0,
+   "height": 792.0
+  },
+  "page_no": 1
+ },
+ "texts": [
+  {
+   "self_ref": "#/texts/0",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "furniture",
+   "label": "page_header",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 438.255,
+      "t": 737.8368,
+      "r": 523.1835399999999,
+      "b": 727.2591600000001,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      18
+     ]
+    }
+   ],
+   "orig": "見積番号： OF-2026-0142",
+   "text": "見積番号： OF-2026-0142"
+  },
+  {
+   "self_ref": "#/texts/1",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "section_header",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 259.593,
+      "t": 725.64384,
+      "r": 351.28599999999994,
+      "b": 706.676488,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      7
+     ]
+    }
+   ],
+   "orig": "御 見 積 書",
+   "text": "御 見 積 書",
+   "level": 1
+  },
+  {
+   "self_ref": "#/texts/2",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "section_header",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 51.091,
+      "t": 690.15868,
+      "r": 146.07100000000003,
+      "b": 676.405576,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      10
+     ]
+    }
+   ],
+   "orig": "株式会社サンプル物産",
+   "text": "株式会社サンプル物産",
+   "level": 1
+  },
+  {
+   "self_ref": "#/texts/3",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "section_header",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 269.732,
+      "t": 690.15868,
+      "r": 288.728,
+      "b": 676.405576,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      2
+     ]
+    }
+   ],
+   "orig": "御中",
+   "text": "御中",
+   "level": 1
+  },
+  {
+   "self_ref": "#/texts/4",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 51.091,
+      "t": 672.1568,
+      "r": 321.3760000000002,
+      "b": 661.57916,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      37
+     ]
+    }
+   ],
+   "orig": "下記の通りお見積り申し上げます。何卒ご用命賜りますようお願い申し上げます。",
+   "text": "下記の通りお見積り申し上げます。何卒ご用命賜りますようお願い申し上げます。"
+  },
+  {
+   "self_ref": "#/texts/5",
+   "parent": {
+    "$ref": "#/groups/1"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 51.091,
+      "t": 650.2638,
+      "r": 65.701,
+      "b": 639.68616,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      2
+     ]
+    }
+   ],
+   "orig": "件名",
+   "text": "件名"
+  },
+  {
+   "self_ref": "#/texts/6",
+   "parent": {
+    "$ref": "#/groups/1"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 111.825,
+      "t": 650.2638,
+      "r": 240.8510000000001,
+      "b": 639.68616,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      18
+     ]
+    }
+   ],
+   "orig": "： 本社移転に伴う什器入替・移設作業",
+   "text": "： 本社移転に伴う什器入替・移設作業"
+  },
+  {
+   "self_ref": "#/texts/7",
+   "parent": {
+    "$ref": "#/groups/1"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 51.091,
+      "t": 639.3178,
+      "r": 119.13,
+      "b": 628.7401600000001,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      6
+     ]
+    }
+   ],
+   "orig": "作業場所 ：",
+   "text": "作業場所 ："
+  },
+  {
+   "self_ref": "#/texts/8",
+   "parent": {
+    "$ref": "#/groups/1"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 51.091,
+      "t": 628.3708,
+      "r": 119.13,
+      "b": 617.7931600000001,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      7
+     ]
+    }
+   ],
+   "orig": "作業予定日 ：",
+   "text": "作業予定日 ："
+  },
+  {
+   "self_ref": "#/texts/9",
+   "parent": {
+    "$ref": "#/groups/1"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 51.091,
+      "t": 617.4238,
+      "r": 119.13,
+      "b": 606.84616,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      6
+     ]
+    }
+   ],
+   "orig": "有効期限 ：",
+   "text": "有効期限 ："
+  },
+  {
+   "self_ref": "#/texts/10",
+   "parent": {
+    "$ref": "#/groups/1"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 123.93,
+      "t": 639.2758,
+      "r": 227.71978000000004,
+      "b": 628.69816,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      16
+     ]
+    }
+   ],
+   "orig": "貴社本社（5F・3F）および倉庫",
+   "text": "貴社本社（5F・3F）および倉庫"
+  },
+  {
+   "self_ref": "#/texts/11",
+   "parent": {
+    "$ref": "#/groups/1"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 123.93,
+      "t": 628.3918,
+      "r": 226.14039000000002,
+      "b": 617.81416,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      18
+     ]
+    }
+   ],
+   "orig": "2026年3月14日〜15日（土日）",
+   "text": "2026年3月14日〜15日（土日）"
+  },
+  {
+   "self_ref": "#/texts/12",
+   "parent": {
+    "$ref": "#/groups/1"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 123.93,
+      "t": 617.3828,
+      "r": 171.77839,
+      "b": 606.80516,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      7
+     ]
+    }
+   ],
+   "orig": "お見積後1ヶ月",
+   "text": "お見積後1ヶ月"
+  },
+  {
+   "self_ref": "#/texts/13",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "section_header",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 51.091,
+      "t": 595.5308,
+      "r": 94.92100000000002,
+      "b": 584.95316,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      6
+     ]
+    }
+   ],
+   "orig": "◎御見積金額",
+   "text": "◎御見積金額",
+   "level": 1
+  },
+  {
+   "self_ref": "#/texts/14",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 428.509,
+      "t": 704.9968,
+      "r": 502.24132000000014,
+      "b": 694.41916,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      17
+     ]
+    }
+   ],
+   "orig": "作 成 日 ：2026/02/09",
+   "text": "作 成 日 ：2026/02/09"
+  },
+  {
+   "self_ref": "#/texts/15",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 366.906,
+      "t": 639.3178,
+      "r": 439.87100000000004,
+      "b": 628.7401600000001,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      8
+     ]
+    }
+   ],
+   "orig": "所属 法人営業部",
+   "text": "所属 法人営業部"
+  },
+  {
+   "self_ref": "#/texts/16",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 366.906,
+      "t": 628.3708,
+      "r": 417.956,
+      "b": 617.7931600000001,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      5
+     ]
+    }
+   ],
+   "orig": "担当 佐藤",
+   "text": "担当 佐藤"
+  },
+  {
+   "self_ref": "#/texts/17",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "section_header",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 51.091,
+      "t": 551.7447999999999,
+      "r": 116.83600000000004,
+      "b": 541.16716,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      9
+     ]
+    }
+   ],
+   "orig": "◎什器・備品 内訳",
+   "text": "◎什器・備品 内訳",
+   "level": 1
+  },
+  {
+   "self_ref": "#/texts/18",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 342.613,
+      "t": 551.7447999999999,
+      "r": 408.35800000000006,
+      "b": 541.16716,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      9
+     ]
+    }
+   ],
+   "orig": "◎作業・運搬 内訳",
+   "text": "◎作業・運搬 内訳"
+  },
+  {
+   "self_ref": "#/texts/19",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 397.697,
+      "t": 64.6128,
+      "r": 456.13700000000006,
+      "b": 54.03516000000002,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      8
+     ]
+    }
+   ],
+   "orig": "作業・運搬 小計",
+   "text": "作業・運搬 小計"
+  },
+  {
+   "self_ref": "#/texts/20",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 130.469,
+      "t": 64.6128,
+      "r": 188.90900000000005,
+      "b": 54.03516000000002,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      8
+     ]
+    }
+   ],
+   "orig": "什器・備品 小計",
+   "text": "什器・備品 小計"
+  },
+  {
+   "self_ref": "#/texts/21",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 296.571,
+      "t": 64.6128,
+      "r": 329.0125050000002,
+      "b": 54.03516000000002,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      9
+     ]
+    }
+   ],
+   "orig": "1,444,000",
+   "text": "1,444,000"
+  },
+  {
+   "self_ref": "#/texts/22",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "text",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 533.443,
+      "t": 64.6128,
+      "r": 559.7994399999998,
+      "b": 54.03516000000002,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      7
+     ]
+    }
+   ],
+   "orig": "521,400",
+   "text": "521,400"
+  }
+ ],
+ "tables": [
+  {
+   "self_ref": "#/tables/0",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "table",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 49.51591491699219,
+      "t": 586.5987854003906,
+      "r": 561.0806274414062,
+      "b": 562.3847808837891,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      0
+     ]
+    }
+   ],
+   "captions": [],
+   "references": [],
+   "footnotes": [],
+   "data": {
+    "table_cells": [
+     {
+      "bbox": {
+       "l": 74.619,
+       "t": 212.89920000000006,
+       "r": 111.14400000000003,
+       "b": 223.47684000000004,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "御見積金額",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 187.25,
+       "t": 212.89920000000006,
+       "r": 219.69150499999992,
+       "b": 223.47684000000004,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "1,965,400",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 363.388,
+       "t": 212.89920000000006,
+       "r": 389.7444400000001,
+       "b": 223.47684000000004,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "196,540",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 418.369,
+       "t": 212.89920000000006,
+       "r": 447.58900000000006,
+       "b": 223.47684000000004,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "税込金額",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 520.592,
+       "t": 212.89920000000006,
+       "r": 559.8198499999997,
+       "b": 223.47684000000004,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "¥2,161,940",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 237.265,
+       "t": 212.89920000000006,
+       "r": 288.584,
+       "b": 223.47684000000004,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "消費税（10%）",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     }
+    ],
+    "num_rows": 1,
+    "num_cols": 6,
+    "orientation": "rot_0",
+    "grid": [
+     [
+      {
+       "bbox": {
+        "l": 74.619,
+        "t": 212.89920000000006,
+        "r": 111.14400000000003,
+        "b": 223.47684000000004,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "御見積金額",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 187.25,
+        "t": 212.89920000000006,
+        "r": 219.69150499999992,
+        "b": 223.47684000000004,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "1,965,400",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 237.265,
+        "t": 212.89920000000006,
+        "r": 288.584,
+        "b": 223.47684000000004,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "消費税（10%）",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 363.388,
+        "t": 212.89920000000006,
+        "r": 389.7444400000001,
+        "b": 223.47684000000004,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "196,540",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 418.369,
+        "t": 212.89920000000006,
+        "r": 447.58900000000006,
+        "b": 223.47684000000004,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "税込金額",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 520.592,
+        "t": 212.89920000000006,
+        "r": 559.8198499999997,
+        "b": 223.47684000000004,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "¥2,161,940",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ]
+    ]
+   },
+   "annotations": []
+  },
+  {
+   "self_ref": "#/tables/1",
+   "parent": {
+    "$ref": "#/body"
+   },
+   "children": [],
+   "content_layer": "body",
+   "label": "table",
+   "prov": [
+    {
+     "page_no": 1,
+     "bbox": {
+      "l": 49.28491973876953,
+      "t": 546.6901092529297,
+      "r": 561.1707153320312,
+      "b": 58.588623046875,
+      "coord_origin": "BOTTOMLEFT"
+     },
+     "charspan": [
+      0,
+      0
+     ]
+    }
+   ],
+   "captions": [],
+   "references": [],
+   "footnotes": [],
+   "data": {
+    "table_cells": [
+     {
+      "bbox": {
+       "l": 115.922,
+       "t": 251.20119999999997,
+       "r": 130.532,
+       "b": 261.77883999999995,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "品名",
+      "column_header": true,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 213.096,
+       "t": 251.20119999999997,
+       "r": 227.70600000000002,
+       "b": 261.77883999999995,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "単価",
+      "column_header": true,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 249.536,
+       "t": 251.20119999999997,
+       "r": 264.146,
+       "b": 261.77883999999995,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "数量",
+      "column_header": true,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 292.06,
+       "t": 251.20119999999997,
+       "r": 306.67,
+       "b": 261.77883999999995,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "金額",
+      "column_header": true,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 375.866,
+       "t": 251.20119999999997,
+       "r": 405.086,
+       "b": 261.77883999999995,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "作業内容",
+      "column_header": true,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 456.03,
+       "t": 251.20119999999997,
+       "r": 470.64,
+       "b": 261.77883999999995,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "単価",
+      "column_header": true,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 492.471,
+       "t": 251.20119999999997,
+       "r": 507.081,
+       "b": 261.77883999999995,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "数量",
+      "column_header": true,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 528.911,
+       "t": 251.20119999999997,
+       "r": 543.5209999999998,
+       "b": 261.77883999999995,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 0,
+      "end_row_offset_idx": 1,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "金額",
+      "column_header": true,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 221.683,
+       "t": 278.57820000000004,
+       "r": 243.98516499999994,
+       "b": 289.15584,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 2,
+      "end_row_offset_idx": 3,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "28,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 252.785,
+       "t": 278.57820000000004,
+       "r": 260.89355,
+       "b": 289.15584,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 2,
+      "end_row_offset_idx": 3,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "12",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 302.655,
+       "t": 278.57820000000004,
+       "r": 329.0114400000001,
+       "b": 289.15584,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 2,
+      "end_row_offset_idx": 3,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "336,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 273.65319999999997,
+       "r": 402.68932000000007,
+       "b": 284.23084,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 2,
+      "end_row_offset_idx": 3,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "旧什器 搬出・梱包",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 468.674,
+       "t": 278.57820000000004,
+       "r": 486.9218900000001,
+       "b": 289.15584,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 2,
+      "end_row_offset_idx": 3,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "3,500",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 495.719,
+       "t": 278.57820000000004,
+       "r": 503.82755000000003,
+       "b": 289.15584,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 2,
+      "end_row_offset_idx": 3,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "28",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 278.57820000000004,
+       "r": 559.8001649999999,
+       "b": 289.15584,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 2,
+      "end_row_offset_idx": 3,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "98,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 295.5462,
+       "r": 131.44600000000005,
+       "b": 306.12384,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 3,
+      "end_row_offset_idx": 4,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "オフィスチェア（肘付）",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 221.683,
+       "t": 300.4712,
+       "r": 243.98516499999994,
+       "b": 311.04884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 3,
+      "end_row_offset_idx": 4,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "19,800",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 252.785,
+       "t": 300.4712,
+       "r": 260.89355,
+       "b": 311.04884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 3,
+      "end_row_offset_idx": 4,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "12",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 302.655,
+       "t": 300.4712,
+       "r": 329.0114400000001,
+       "b": 311.04884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 3,
+      "end_row_offset_idx": 4,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "237,600",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 295.5462,
+       "r": 402.68932000000007,
+       "b": 306.12384,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 3,
+      "end_row_offset_idx": 4,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "新什器 組立・設置",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 468.674,
+       "t": 300.4712,
+       "r": 486.9218900000001,
+       "b": 311.04884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 3,
+      "end_row_offset_idx": 4,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "2,800",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 495.719,
+       "t": 300.4712,
+       "r": 503.82755000000003,
+       "b": 311.04884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 3,
+      "end_row_offset_idx": 4,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "28",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 300.4712,
+       "r": 559.8001649999999,
+       "b": 311.04884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 3,
+      "end_row_offset_idx": 4,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "78,400",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 221.683,
+       "t": 322.36420000000004,
+       "r": 243.98516499999994,
+       "b": 332.94184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 4,
+      "end_row_offset_idx": 5,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "36,500",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 254.813,
+       "t": 322.36420000000004,
+       "r": 258.867275,
+       "b": 332.94184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 4,
+      "end_row_offset_idx": 5,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "4",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 302.655,
+       "t": 322.36420000000004,
+       "r": 329.0114400000001,
+       "b": 332.94184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 4,
+      "end_row_offset_idx": 5,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "146,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 464.618,
+       "t": 322.36420000000004,
+       "r": 486.9201650000001,
+       "b": 332.94184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 4,
+      "end_row_offset_idx": 5,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "45,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 497.747,
+       "t": 322.36420000000004,
+       "r": 501.80127500000003,
+       "b": 332.94184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 4,
+      "end_row_offset_idx": 5,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "1",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 322.36420000000004,
+       "r": 559.8001649999999,
+       "b": 332.94184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 4,
+      "end_row_offset_idx": 5,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "45,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 221.683,
+       "t": 398.9902,
+       "r": 243.98516499999994,
+       "b": 409.56784,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 6,
+      "end_row_offset_idx": 7,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "98,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 254.813,
+       "t": 398.9902,
+       "r": 258.867275,
+       "b": 409.56784,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 6,
+      "end_row_offset_idx": 7,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "2",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 302.655,
+       "t": 398.9902,
+       "r": 329.0114400000001,
+       "b": 409.56784,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 6,
+      "end_row_offset_idx": 7,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "196,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 394.0652,
+       "r": 417.2993200000001,
+       "b": 404.64284,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 6,
+      "end_row_offset_idx": 7,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "会議室 レイアウト変更",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 464.618,
+       "t": 398.9902,
+       "r": 486.9201650000001,
+       "b": 409.56784,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 6,
+      "end_row_offset_idx": 7,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "30,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 497.747,
+       "t": 398.9902,
+       "r": 501.80127500000003,
+       "b": 409.56784,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 6,
+      "end_row_offset_idx": 7,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "1",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 398.9902,
+       "r": 559.8001649999999,
+       "b": 409.56784,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 6,
+      "end_row_offset_idx": 7,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "30,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 415.95820000000003,
+       "r": 116.83600000000004,
+       "b": 426.53584,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 7,
+      "end_row_offset_idx": 8,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "スタッキングチェア",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 225.739,
+       "t": 420.88320000000004,
+       "r": 243.98688999999996,
+       "b": 431.46084,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 7,
+      "end_row_offset_idx": 8,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "8,900",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 252.785,
+       "t": 420.88320000000004,
+       "r": 260.89355,
+       "b": 431.46084,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 7,
+      "end_row_offset_idx": 8,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "16",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 302.655,
+       "t": 420.88320000000004,
+       "r": 329.0114400000001,
+       "b": 431.46084,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 7,
+      "end_row_offset_idx": 8,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "142,400",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 415.95820000000003,
+       "r": 408.35800000000006,
+       "b": 426.53584,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 7,
+      "end_row_offset_idx": 8,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "プロジェクター移設",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 464.618,
+       "t": 420.88320000000004,
+       "r": 486.9201650000001,
+       "b": 431.46084,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 7,
+      "end_row_offset_idx": 8,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "15,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 497.747,
+       "t": 420.88320000000004,
+       "r": 501.80127500000003,
+       "b": 431.46084,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 7,
+      "end_row_offset_idx": 8,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "1",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 420.88320000000004,
+       "r": 559.8001649999999,
+       "b": 431.46084,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 7,
+      "end_row_offset_idx": 8,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "15,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 464.618,
+       "t": 442.7762,
+       "r": 486.9201650000001,
+       "b": 453.35384,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 8,
+      "end_row_offset_idx": 9,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "25,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 497.747,
+       "t": 442.7762,
+       "r": 501.80127500000003,
+       "b": 453.35384,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 8,
+      "end_row_offset_idx": 9,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "1",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 442.7762,
+       "r": 559.8001649999999,
+       "b": 453.35384,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 8,
+      "end_row_offset_idx": 9,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "25,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 221.683,
+       "t": 519.4022,
+       "r": 243.98516499999994,
+       "b": 529.97984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 10,
+      "end_row_offset_idx": 11,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "22,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 254.813,
+       "t": 519.4022,
+       "r": 258.867275,
+       "b": 529.97984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 10,
+      "end_row_offset_idx": 11,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "6",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 302.655,
+       "t": 519.4022,
+       "r": 329.0114400000001,
+       "b": 529.97984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 10,
+      "end_row_offset_idx": 11,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "132,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 464.618,
+       "t": 519.4022,
+       "r": 486.9201650000001,
+       "b": 529.97984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 10,
+      "end_row_offset_idx": 11,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "38,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 497.747,
+       "t": 519.4022,
+       "r": 501.80127500000003,
+       "b": 529.97984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 10,
+      "end_row_offset_idx": 11,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "2",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 519.4022,
+       "r": 559.8001649999999,
+       "b": 529.97984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 10,
+      "end_row_offset_idx": 11,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "76,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 536.3702,
+       "r": 395.38432000000006,
+       "b": 546.94784,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 11,
+      "end_row_offset_idx": 12,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "不用品 廃棄処分",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 464.618,
+       "t": 541.2952,
+       "r": 486.9201650000001,
+       "b": 551.87284,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 11,
+      "end_row_offset_idx": 12,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "52,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 497.747,
+       "t": 541.2952,
+       "r": 501.80127500000003,
+       "b": 551.87284,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 11,
+      "end_row_offset_idx": 12,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "1",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 541.2952,
+       "r": 559.8001649999999,
+       "b": 551.87284,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 11,
+      "end_row_offset_idx": 12,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "52,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 217.627,
+       "t": 617.9212,
+       "r": 243.98343999999994,
+       "b": 628.49884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 13,
+      "end_row_offset_idx": 14,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "128,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 254.813,
+       "t": 617.9212,
+       "r": 258.867275,
+       "b": 628.49884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 13,
+      "end_row_offset_idx": 14,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "1",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 302.655,
+       "t": 617.9212,
+       "r": 329.0114400000001,
+       "b": 628.49884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 13,
+      "end_row_offset_idx": 14,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "128,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 612.9962,
+       "r": 409.9943200000001,
+       "b": 623.57384,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 13,
+      "end_row_offset_idx": 14,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "応接家具 搬入・設置",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 464.618,
+       "t": 617.9212,
+       "r": 486.9201650000001,
+       "b": 628.49884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 13,
+      "end_row_offset_idx": 14,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "18,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 497.747,
+       "t": 617.9212,
+       "r": 501.80127500000003,
+       "b": 628.49884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 13,
+      "end_row_offset_idx": 14,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "3",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 617.9212,
+       "r": 559.8001649999999,
+       "b": 628.49884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 13,
+      "end_row_offset_idx": 14,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "54,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 634.8892,
+       "r": 94.92100000000002,
+       "b": 645.46684,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 14,
+      "end_row_offset_idx": 15,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "応接テーブル",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 221.683,
+       "t": 639.8142,
+       "r": 243.98516499999994,
+       "b": 650.39184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 14,
+      "end_row_offset_idx": 15,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "54,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 254.813,
+       "t": 639.8142,
+       "r": 258.867275,
+       "b": 650.39184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 14,
+      "end_row_offset_idx": 15,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "1",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 306.71,
+       "t": 639.8142,
+       "r": 329.0121650000001,
+       "b": 650.39184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 14,
+      "end_row_offset_idx": 15,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "54,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 634.8892,
+       "r": 402.68932000000007,
+       "b": 645.46684,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 14,
+      "end_row_offset_idx": 15,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "絵画・装飾品 移設",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 464.618,
+       "t": 639.8142,
+       "r": 486.9201650000001,
+       "b": 650.39184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 14,
+      "end_row_offset_idx": 15,
+      "start_col_offset_idx": 5,
+      "end_col_offset_idx": 6,
+      "text": "12,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 497.747,
+       "t": 639.8142,
+       "r": 501.80127500000003,
+       "b": 650.39184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 14,
+      "end_row_offset_idx": 15,
+      "start_col_offset_idx": 6,
+      "end_col_offset_idx": 7,
+      "text": "4",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 537.498,
+       "t": 639.8142,
+       "r": 559.8001649999999,
+       "b": 650.39184,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 14,
+      "end_row_offset_idx": 15,
+      "start_col_offset_idx": 7,
+      "end_col_offset_idx": 8,
+      "text": "48,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 656.7822,
+       "r": 94.92100000000002,
+       "b": 667.35984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 15,
+      "end_row_offset_idx": 16,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "サイドボード",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 221.683,
+       "t": 661.7072000000001,
+       "r": 243.98516499999994,
+       "b": 672.28484,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 15,
+      "end_row_offset_idx": 16,
+      "start_col_offset_idx": 1,
+      "end_col_offset_idx": 2,
+      "text": "72,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 254.813,
+       "t": 661.7072000000001,
+       "r": 258.867275,
+       "b": 672.28484,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 15,
+      "end_row_offset_idx": 16,
+      "start_col_offset_idx": 2,
+      "end_col_offset_idx": 3,
+      "text": "1",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 306.71,
+       "t": 661.7072000000001,
+       "r": 329.0121650000001,
+       "b": 672.28484,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 15,
+      "end_row_offset_idx": 16,
+      "start_col_offset_idx": 3,
+      "end_col_offset_idx": 4,
+      "text": "72,000",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.132,
+       "t": 262.2102,
+       "r": 111.50039000000001,
+       "b": 272.78783999999996,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 1,
+      "end_row_offset_idx": 2,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "A：本社 5F 執務室",
+      "column_header": false,
+      "row_header": false,
+      "row_section": true,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 273.65319999999997,
+       "r": 143.61639,
+       "b": 284.23084,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 2,
+      "end_row_offset_idx": 3,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "デスク W1200×D700（白）",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 317.4392,
+       "r": 107.90139000000002,
+       "b": 328.01684,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 4,
+      "end_row_offset_idx": 5,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "書庫 3段（鍵付）",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 317.4392,
+       "r": 418.17039,
+       "b": 328.01684,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 4,
+      "end_row_offset_idx": 5,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "配線整理（OAフロア）",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.132,
+       "t": 382.6222,
+       "r": 111.79039,
+       "b": 393.19984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 5,
+      "end_row_offset_idx": 6,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "B：本社 3F 会議室",
+      "column_header": false,
+      "row_header": false,
+      "row_section": true,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 394.0652,
+       "r": 119.14828000000001,
+       "b": 404.64284,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 6,
+      "end_row_offset_idx": 7,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "会議テーブル W2400",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 437.8512,
+       "r": 402.229,
+       "b": 448.42884,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 8,
+      "end_row_offset_idx": 9,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "養生（廊下・EV）",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.132,
+       "t": 503.01320000000004,
+       "r": 114.32278000000002,
+       "b": 513.5908400000001,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 9,
+      "end_row_offset_idx": 10,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "C：倉庫（江東区）",
+      "column_header": false,
+      "row_header": false,
+      "row_section": true,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 514.4772,
+       "r": 115.17699999999999,
+       "b": 525.05484,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 10,
+      "end_row_offset_idx": 11,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "スチールラック 5段",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 342.613,
+       "t": 514.4772,
+       "r": 431.37239000000005,
+       "b": 525.05484,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 10,
+      "end_row_offset_idx": 11,
+      "start_col_offset_idx": 4,
+      "end_col_offset_idx": 5,
+      "text": "書類箱 運搬（2tトラック）",
+      "column_header": false,
+      "row_header": false,
+      "row_section": false,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.132,
+       "t": 601.5122,
+       "r": 112.03839000000002,
+       "b": 612.08984,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 12,
+      "end_row_offset_idx": 13,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "D：本社 5F 応接室",
+      "column_header": false,
+      "row_header": false,
+      "row_section": true,
+      "fillable": false
+     },
+     {
+      "bbox": {
+       "l": 51.091,
+       "t": 612.9962,
+       "r": 107.87939,
+       "b": 623.57384,
+       "coord_origin": "TOPLEFT"
+      },
+      "row_span": 1,
+      "col_span": 1,
+      "start_row_offset_idx": 13,
+      "end_row_offset_idx": 14,
+      "start_col_offset_idx": 0,
+      "end_col_offset_idx": 1,
+      "text": "応接ソファ 3人掛",
+      "column_header": false,
+      "row_header": true,
+      "row_section": false,
+      "fillable": false
+     }
+    ],
+    "num_rows": 16,
+    "num_cols": 8,
+    "orientation": "rot_0",
+    "grid": [
+     [
+      {
+       "bbox": {
+        "l": 115.922,
+        "t": 251.20119999999997,
+        "r": 130.532,
+        "b": 261.77883999999995,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "品名",
+       "column_header": true,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 213.096,
+        "t": 251.20119999999997,
+        "r": 227.70600000000002,
+        "b": 261.77883999999995,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "単価",
+       "column_header": true,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 249.536,
+        "t": 251.20119999999997,
+        "r": 264.146,
+        "b": 261.77883999999995,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "数量",
+       "column_header": true,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 292.06,
+        "t": 251.20119999999997,
+        "r": 306.67,
+        "b": 261.77883999999995,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "金額",
+       "column_header": true,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 375.866,
+        "t": 251.20119999999997,
+        "r": 405.086,
+        "b": 261.77883999999995,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "作業内容",
+       "column_header": true,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 456.03,
+        "t": 251.20119999999997,
+        "r": 470.64,
+        "b": 261.77883999999995,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "単価",
+       "column_header": true,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 492.471,
+        "t": 251.20119999999997,
+        "r": 507.081,
+        "b": 261.77883999999995,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "数量",
+       "column_header": true,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 528.911,
+        "t": 251.20119999999997,
+        "r": 543.5209999999998,
+        "b": 261.77883999999995,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 0,
+       "end_row_offset_idx": 1,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "金額",
+       "column_header": true,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.132,
+        "t": 262.2102,
+        "r": 111.50039000000001,
+        "b": 272.78783999999996,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 1,
+       "end_row_offset_idx": 2,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "A：本社 5F 執務室",
+       "column_header": false,
+       "row_header": false,
+       "row_section": true,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 1,
+       "end_row_offset_idx": 2,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 1,
+       "end_row_offset_idx": 2,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 1,
+       "end_row_offset_idx": 2,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 1,
+       "end_row_offset_idx": 2,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 1,
+       "end_row_offset_idx": 2,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 1,
+       "end_row_offset_idx": 2,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 1,
+       "end_row_offset_idx": 2,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 273.65319999999997,
+        "r": 143.61639,
+        "b": 284.23084,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 2,
+       "end_row_offset_idx": 3,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "デスク W1200×D700（白）",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 221.683,
+        "t": 278.57820000000004,
+        "r": 243.98516499999994,
+        "b": 289.15584,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 2,
+       "end_row_offset_idx": 3,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "28,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 252.785,
+        "t": 278.57820000000004,
+        "r": 260.89355,
+        "b": 289.15584,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 2,
+       "end_row_offset_idx": 3,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "12",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 302.655,
+        "t": 278.57820000000004,
+        "r": 329.0114400000001,
+        "b": 289.15584,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 2,
+       "end_row_offset_idx": 3,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "336,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 273.65319999999997,
+        "r": 402.68932000000007,
+        "b": 284.23084,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 2,
+       "end_row_offset_idx": 3,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "旧什器 搬出・梱包",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 468.674,
+        "t": 278.57820000000004,
+        "r": 486.9218900000001,
+        "b": 289.15584,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 2,
+       "end_row_offset_idx": 3,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "3,500",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 495.719,
+        "t": 278.57820000000004,
+        "r": 503.82755000000003,
+        "b": 289.15584,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 2,
+       "end_row_offset_idx": 3,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "28",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 278.57820000000004,
+        "r": 559.8001649999999,
+        "b": 289.15584,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 2,
+       "end_row_offset_idx": 3,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "98,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 295.5462,
+        "r": 131.44600000000005,
+        "b": 306.12384,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 3,
+       "end_row_offset_idx": 4,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "オフィスチェア（肘付）",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 221.683,
+        "t": 300.4712,
+        "r": 243.98516499999994,
+        "b": 311.04884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 3,
+       "end_row_offset_idx": 4,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "19,800",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 252.785,
+        "t": 300.4712,
+        "r": 260.89355,
+        "b": 311.04884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 3,
+       "end_row_offset_idx": 4,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "12",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 302.655,
+        "t": 300.4712,
+        "r": 329.0114400000001,
+        "b": 311.04884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 3,
+       "end_row_offset_idx": 4,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "237,600",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 295.5462,
+        "r": 402.68932000000007,
+        "b": 306.12384,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 3,
+       "end_row_offset_idx": 4,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "新什器 組立・設置",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 468.674,
+        "t": 300.4712,
+        "r": 486.9218900000001,
+        "b": 311.04884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 3,
+       "end_row_offset_idx": 4,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "2,800",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 495.719,
+        "t": 300.4712,
+        "r": 503.82755000000003,
+        "b": 311.04884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 3,
+       "end_row_offset_idx": 4,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "28",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 300.4712,
+        "r": 559.8001649999999,
+        "b": 311.04884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 3,
+       "end_row_offset_idx": 4,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "78,400",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 317.4392,
+        "r": 107.90139000000002,
+        "b": 328.01684,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 4,
+       "end_row_offset_idx": 5,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "書庫 3段（鍵付）",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 221.683,
+        "t": 322.36420000000004,
+        "r": 243.98516499999994,
+        "b": 332.94184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 4,
+       "end_row_offset_idx": 5,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "36,500",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 254.813,
+        "t": 322.36420000000004,
+        "r": 258.867275,
+        "b": 332.94184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 4,
+       "end_row_offset_idx": 5,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "4",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 302.655,
+        "t": 322.36420000000004,
+        "r": 329.0114400000001,
+        "b": 332.94184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 4,
+       "end_row_offset_idx": 5,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "146,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 317.4392,
+        "r": 418.17039,
+        "b": 328.01684,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 4,
+       "end_row_offset_idx": 5,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "配線整理（OAフロア）",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 464.618,
+        "t": 322.36420000000004,
+        "r": 486.9201650000001,
+        "b": 332.94184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 4,
+       "end_row_offset_idx": 5,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "45,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 497.747,
+        "t": 322.36420000000004,
+        "r": 501.80127500000003,
+        "b": 332.94184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 4,
+       "end_row_offset_idx": 5,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "1",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 322.36420000000004,
+        "r": 559.8001649999999,
+        "b": 332.94184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 4,
+       "end_row_offset_idx": 5,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "45,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.132,
+        "t": 382.6222,
+        "r": 111.79039,
+        "b": 393.19984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 5,
+       "end_row_offset_idx": 6,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "B：本社 3F 会議室",
+       "column_header": false,
+       "row_header": false,
+       "row_section": true,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 5,
+       "end_row_offset_idx": 6,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 5,
+       "end_row_offset_idx": 6,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 5,
+       "end_row_offset_idx": 6,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 5,
+       "end_row_offset_idx": 6,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 5,
+       "end_row_offset_idx": 6,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 5,
+       "end_row_offset_idx": 6,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 5,
+       "end_row_offset_idx": 6,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 394.0652,
+        "r": 119.14828000000001,
+        "b": 404.64284,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 6,
+       "end_row_offset_idx": 7,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "会議テーブル W2400",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 221.683,
+        "t": 398.9902,
+        "r": 243.98516499999994,
+        "b": 409.56784,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 6,
+       "end_row_offset_idx": 7,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "98,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 254.813,
+        "t": 398.9902,
+        "r": 258.867275,
+        "b": 409.56784,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 6,
+       "end_row_offset_idx": 7,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "2",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 302.655,
+        "t": 398.9902,
+        "r": 329.0114400000001,
+        "b": 409.56784,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 6,
+       "end_row_offset_idx": 7,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "196,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 394.0652,
+        "r": 417.2993200000001,
+        "b": 404.64284,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 6,
+       "end_row_offset_idx": 7,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "会議室 レイアウト変更",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 464.618,
+        "t": 398.9902,
+        "r": 486.9201650000001,
+        "b": 409.56784,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 6,
+       "end_row_offset_idx": 7,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "30,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 497.747,
+        "t": 398.9902,
+        "r": 501.80127500000003,
+        "b": 409.56784,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 6,
+       "end_row_offset_idx": 7,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "1",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 398.9902,
+        "r": 559.8001649999999,
+        "b": 409.56784,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 6,
+       "end_row_offset_idx": 7,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "30,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 415.95820000000003,
+        "r": 116.83600000000004,
+        "b": 426.53584,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 7,
+       "end_row_offset_idx": 8,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "スタッキングチェア",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 225.739,
+        "t": 420.88320000000004,
+        "r": 243.98688999999996,
+        "b": 431.46084,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 7,
+       "end_row_offset_idx": 8,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "8,900",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 252.785,
+        "t": 420.88320000000004,
+        "r": 260.89355,
+        "b": 431.46084,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 7,
+       "end_row_offset_idx": 8,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "16",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 302.655,
+        "t": 420.88320000000004,
+        "r": 329.0114400000001,
+        "b": 431.46084,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 7,
+       "end_row_offset_idx": 8,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "142,400",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 415.95820000000003,
+        "r": 408.35800000000006,
+        "b": 426.53584,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 7,
+       "end_row_offset_idx": 8,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "プロジェクター移設",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 464.618,
+        "t": 420.88320000000004,
+        "r": 486.9201650000001,
+        "b": 431.46084,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 7,
+       "end_row_offset_idx": 8,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "15,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 497.747,
+        "t": 420.88320000000004,
+        "r": 501.80127500000003,
+        "b": 431.46084,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 7,
+       "end_row_offset_idx": 8,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "1",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 420.88320000000004,
+        "r": 559.8001649999999,
+        "b": 431.46084,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 7,
+       "end_row_offset_idx": 8,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "15,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 8,
+       "end_row_offset_idx": 9,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 8,
+       "end_row_offset_idx": 9,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 8,
+       "end_row_offset_idx": 9,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 8,
+       "end_row_offset_idx": 9,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 437.8512,
+        "r": 402.229,
+        "b": 448.42884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 8,
+       "end_row_offset_idx": 9,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "養生（廊下・EV）",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 464.618,
+        "t": 442.7762,
+        "r": 486.9201650000001,
+        "b": 453.35384,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 8,
+       "end_row_offset_idx": 9,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "25,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 497.747,
+        "t": 442.7762,
+        "r": 501.80127500000003,
+        "b": 453.35384,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 8,
+       "end_row_offset_idx": 9,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "1",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 442.7762,
+        "r": 559.8001649999999,
+        "b": 453.35384,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 8,
+       "end_row_offset_idx": 9,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "25,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.132,
+        "t": 503.01320000000004,
+        "r": 114.32278000000002,
+        "b": 513.5908400000001,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 9,
+       "end_row_offset_idx": 10,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "C：倉庫（江東区）",
+       "column_header": false,
+       "row_header": false,
+       "row_section": true,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 9,
+       "end_row_offset_idx": 10,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 9,
+       "end_row_offset_idx": 10,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 9,
+       "end_row_offset_idx": 10,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 9,
+       "end_row_offset_idx": 10,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 9,
+       "end_row_offset_idx": 10,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 9,
+       "end_row_offset_idx": 10,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 9,
+       "end_row_offset_idx": 10,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 514.4772,
+        "r": 115.17699999999999,
+        "b": 525.05484,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 10,
+       "end_row_offset_idx": 11,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "スチールラック 5段",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 221.683,
+        "t": 519.4022,
+        "r": 243.98516499999994,
+        "b": 529.97984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 10,
+       "end_row_offset_idx": 11,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "22,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 254.813,
+        "t": 519.4022,
+        "r": 258.867275,
+        "b": 529.97984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 10,
+       "end_row_offset_idx": 11,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "6",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 302.655,
+        "t": 519.4022,
+        "r": 329.0114400000001,
+        "b": 529.97984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 10,
+       "end_row_offset_idx": 11,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "132,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 514.4772,
+        "r": 431.37239000000005,
+        "b": 525.05484,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 10,
+       "end_row_offset_idx": 11,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "書類箱 運搬（2tトラック）",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 464.618,
+        "t": 519.4022,
+        "r": 486.9201650000001,
+        "b": 529.97984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 10,
+       "end_row_offset_idx": 11,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "38,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 497.747,
+        "t": 519.4022,
+        "r": 501.80127500000003,
+        "b": 529.97984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 10,
+       "end_row_offset_idx": 11,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "2",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 519.4022,
+        "r": 559.8001649999999,
+        "b": 529.97984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 10,
+       "end_row_offset_idx": 11,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "76,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 11,
+       "end_row_offset_idx": 12,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 11,
+       "end_row_offset_idx": 12,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 11,
+       "end_row_offset_idx": 12,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 11,
+       "end_row_offset_idx": 12,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 536.3702,
+        "r": 395.38432000000006,
+        "b": 546.94784,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 11,
+       "end_row_offset_idx": 12,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "不用品 廃棄処分",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 464.618,
+        "t": 541.2952,
+        "r": 486.9201650000001,
+        "b": 551.87284,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 11,
+       "end_row_offset_idx": 12,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "52,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 497.747,
+        "t": 541.2952,
+        "r": 501.80127500000003,
+        "b": 551.87284,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 11,
+       "end_row_offset_idx": 12,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "1",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 541.2952,
+        "r": 559.8001649999999,
+        "b": 551.87284,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 11,
+       "end_row_offset_idx": 12,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "52,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.132,
+        "t": 601.5122,
+        "r": 112.03839000000002,
+        "b": 612.08984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 12,
+       "end_row_offset_idx": 13,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "D：本社 5F 応接室",
+       "column_header": false,
+       "row_header": false,
+       "row_section": true,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 12,
+       "end_row_offset_idx": 13,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 12,
+       "end_row_offset_idx": 13,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 12,
+       "end_row_offset_idx": 13,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 12,
+       "end_row_offset_idx": 13,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 12,
+       "end_row_offset_idx": 13,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 12,
+       "end_row_offset_idx": 13,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 12,
+       "end_row_offset_idx": 13,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 612.9962,
+        "r": 107.87939,
+        "b": 623.57384,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 13,
+       "end_row_offset_idx": 14,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "応接ソファ 3人掛",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 217.627,
+        "t": 617.9212,
+        "r": 243.98343999999994,
+        "b": 628.49884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 13,
+       "end_row_offset_idx": 14,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "128,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 254.813,
+        "t": 617.9212,
+        "r": 258.867275,
+        "b": 628.49884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 13,
+       "end_row_offset_idx": 14,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "1",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 302.655,
+        "t": 617.9212,
+        "r": 329.0114400000001,
+        "b": 628.49884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 13,
+       "end_row_offset_idx": 14,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "128,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 612.9962,
+        "r": 409.9943200000001,
+        "b": 623.57384,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 13,
+       "end_row_offset_idx": 14,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "応接家具 搬入・設置",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 464.618,
+        "t": 617.9212,
+        "r": 486.9201650000001,
+        "b": 628.49884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 13,
+       "end_row_offset_idx": 14,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "18,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 497.747,
+        "t": 617.9212,
+        "r": 501.80127500000003,
+        "b": 628.49884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 13,
+       "end_row_offset_idx": 14,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "3",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 617.9212,
+        "r": 559.8001649999999,
+        "b": 628.49884,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 13,
+       "end_row_offset_idx": 14,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "54,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 634.8892,
+        "r": 94.92100000000002,
+        "b": 645.46684,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 14,
+       "end_row_offset_idx": 15,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "応接テーブル",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 221.683,
+        "t": 639.8142,
+        "r": 243.98516499999994,
+        "b": 650.39184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 14,
+       "end_row_offset_idx": 15,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "54,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 254.813,
+        "t": 639.8142,
+        "r": 258.867275,
+        "b": 650.39184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 14,
+       "end_row_offset_idx": 15,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "1",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 306.71,
+        "t": 639.8142,
+        "r": 329.0121650000001,
+        "b": 650.39184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 14,
+       "end_row_offset_idx": 15,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "54,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 342.613,
+        "t": 634.8892,
+        "r": 402.68932000000007,
+        "b": 645.46684,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 14,
+       "end_row_offset_idx": 15,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "絵画・装飾品 移設",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 464.618,
+        "t": 639.8142,
+        "r": 486.9201650000001,
+        "b": 650.39184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 14,
+       "end_row_offset_idx": 15,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "12,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 497.747,
+        "t": 639.8142,
+        "r": 501.80127500000003,
+        "b": 650.39184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 14,
+       "end_row_offset_idx": 15,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "4",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 537.498,
+        "t": 639.8142,
+        "r": 559.8001649999999,
+        "b": 650.39184,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 14,
+       "end_row_offset_idx": 15,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "48,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ],
+     [
+      {
+       "bbox": {
+        "l": 51.091,
+        "t": 656.7822,
+        "r": 94.92100000000002,
+        "b": 667.35984,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 15,
+       "end_row_offset_idx": 16,
+       "start_col_offset_idx": 0,
+       "end_col_offset_idx": 1,
+       "text": "サイドボード",
+       "column_header": false,
+       "row_header": true,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 221.683,
+        "t": 661.7072000000001,
+        "r": 243.98516499999994,
+        "b": 672.28484,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 15,
+       "end_row_offset_idx": 16,
+       "start_col_offset_idx": 1,
+       "end_col_offset_idx": 2,
+       "text": "72,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 254.813,
+        "t": 661.7072000000001,
+        "r": 258.867275,
+        "b": 672.28484,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 15,
+       "end_row_offset_idx": 16,
+       "start_col_offset_idx": 2,
+       "end_col_offset_idx": 3,
+       "text": "1",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "bbox": {
+        "l": 306.71,
+        "t": 661.7072000000001,
+        "r": 329.0121650000001,
+        "b": 672.28484,
+        "coord_origin": "TOPLEFT"
+       },
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 15,
+       "end_row_offset_idx": 16,
+       "start_col_offset_idx": 3,
+       "end_col_offset_idx": 4,
+       "text": "72,000",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 15,
+       "end_row_offset_idx": 16,
+       "start_col_offset_idx": 4,
+       "end_col_offset_idx": 5,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 15,
+       "end_row_offset_idx": 16,
+       "start_col_offset_idx": 5,
+       "end_col_offset_idx": 6,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 15,
+       "end_row_offset_idx": 16,
+       "start_col_offset_idx": 6,
+       "end_col_offset_idx": 7,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      },
+      {
+       "row_span": 1,
+       "col_span": 1,
+       "start_row_offset_idx": 15,
+       "end_row_offset_idx": 16,
+       "start_col_offset_idx": 7,
+       "end_col_offset_idx": 8,
+       "text": "",
+       "column_header": false,
+       "row_header": false,
+       "row_section": false,
+       "fillable": false
+      }
+     ]
+    ]
+   },
+   "annotations": []
+  }
+ ],
+ "pictures": [],
+ "key_value_items": [],
+ "form_items": []
+}

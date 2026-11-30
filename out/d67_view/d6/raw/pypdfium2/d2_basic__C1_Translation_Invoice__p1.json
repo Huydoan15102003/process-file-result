@@ -1,0 +1,347 @@
+{
+ "page": 1,
+ "size": [
+  595.3,
+  841.89
+ ],
+ "n_chars": 634,
+ "text": "INVOICE\r\nKitsune Lingua Works (fictitious) Invoice No. KLW-25-0417\r\nBill to: Kestrel Herbal GmbH (fictitious) Invoice date 2025-11-12\r\nDue date 2025-12-12\r\nDescription Unit Qty Rate (USD) Amount (USD)\r\nTranslation JA>EN, product leaflet word 12345 $0.12 $1,481.40\r\nProofreading by second linguist hour 6.5 $45.00 $292.50\r\nDTP layout page 8 $30.00 $240.00\r\nTerminology list update item 1 $0.00 $0.00\r\nSubtotal $2,013.90\r\n3.50% Discount ($70.49)\r\n0.00% Tax $0.00\r\nTotal (USD) $1,943.41\r\nFor reference only: EUR equivalent at 0.9250 EUR per USD 0.925 €1,797.65\r\nPayment: bank transfer within 30 days. Bank charges are borne by the payer.",
+ "rects": [
+  {
+   "left": 52.67,
+   "bottom": 772.91,
+   "right": 107.54,
+   "top": 783.65,
+   "text": "INVOICE"
+  },
+  {
+   "left": 52.4,
+   "bottom": 741.21,
+   "right": 200.9,
+   "top": 751.88,
+   "text": "Kitsune Lingua Works (fictitious) "
+  },
+  {
+   "left": 386.13,
+   "bottom": 743.58,
+   "right": 436.42,
+   "top": 751.45,
+   "text": "Invoice No. "
+  },
+  {
+   "left": 456.65,
+   "bottom": 743.58,
+   "right": 516.12,
+   "top": 751.03,
+   "text": "KLW-25-0417"
+  },
+  {
+   "left": 52.4,
+   "bottom": 726.75,
+   "right": 230.77,
+   "top": 736.89,
+   "text": "Bill to: Kestrel Herbal GmbH (fictitious) "
+  },
+  {
+   "left": 386.13,
+   "bottom": 728.58,
+   "right": 441.8,
+   "top": 736.67,
+   "text": "Invoice date "
+  },
+  {
+   "left": 484.33,
+   "bottom": 728.58,
+   "right": 534.8,
+   "top": 736.17,
+   "text": "2025-11-12"
+  },
+  {
+   "left": 386.13,
+   "bottom": 713.59,
+   "right": 426.59,
+   "top": 721.67,
+   "text": "Due date "
+  },
+  {
+   "left": 484.33,
+   "bottom": 713.59,
+   "right": 534.8,
+   "top": 721.17,
+   "text": "2025-12-12"
+  },
+  {
+   "left": 135.81,
+   "bottom": 666.58,
+   "right": 191.13,
+   "top": 676.83,
+   "text": "Description "
+  },
+  {
+   "left": 290.81,
+   "bottom": 668.59,
+   "right": 310.9,
+   "top": 676.83,
+   "text": "Unit "
+  },
+  {
+   "left": 346.08,
+   "bottom": 666.49,
+   "right": 363.07,
+   "top": 676.26,
+   "text": "Qty "
+  },
+  {
+   "left": 393.57,
+   "bottom": 666.71,
+   "right": 445.28,
+   "top": 677.05,
+   "text": "Rate (USD) "
+  },
+  {
+   "left": 460.43,
+   "bottom": 666.71,
+   "right": 529.64,
+   "top": 677.05,
+   "text": "Amount (USD)"
+  },
+  {
+   "left": 51.7,
+   "bottom": 651.44,
+   "right": 211.08,
+   "top": 661.82,
+   "text": "Translation JA>EN, product leaflet "
+  },
+  {
+   "left": 277.61,
+   "bottom": 653.6,
+   "right": 300.6,
+   "top": 661.69,
+   "text": "word "
+  },
+  {
+   "left": 356.23,
+   "bottom": 653.6,
+   "right": 382.59,
+   "top": 661.19,
+   "text": "12345 "
+  },
+  {
+   "left": 429.24,
+   "bottom": 652.5,
+   "right": 453.15,
+   "top": 662.09,
+   "text": "$0.12 "
+  },
+  {
+   "left": 491.43,
+   "bottom": 651.83,
+   "right": 534.79,
+   "top": 662.09,
+   "text": "$1,481.40"
+  },
+  {
+   "left": 52.4,
+   "bottom": 636.24,
+   "right": 199.05,
+   "top": 646.82,
+   "text": "Proofreading by second linguist "
+  },
+  {
+   "left": 278.26,
+   "bottom": 638.61,
+   "right": 299.46,
+   "top": 646.69,
+   "text": "hour "
+  },
+  {
+   "left": 369.77,
+   "bottom": 638.61,
+   "right": 382.57,
+   "top": 646.19,
+   "text": "6.5 "
+  },
+  {
+   "left": 423.68,
+   "bottom": 637.51,
+   "right": 453.16,
+   "top": 647.09,
+   "text": "$45.00 "
+  },
+  {
+   "left": 499.76,
+   "bottom": 637.51,
+   "right": 534.79,
+   "top": 647.09,
+   "text": "$292.50"
+  },
+  {
+   "left": 52.4,
+   "bottom": 621.4,
+   "right": 102.3,
+   "top": 631.7,
+   "text": "DTP layout "
+  },
+  {
+   "left": 278.26,
+   "bottom": 621.24,
+   "right": 299.95,
+   "top": 629.31,
+   "text": "page "
+  },
+  {
+   "left": 378.01,
+   "bottom": 623.61,
+   "right": 382.64,
+   "top": 631.18,
+   "text": "8 "
+  },
+  {
+   "left": 423.68,
+   "bottom": 622.51,
+   "right": 453.16,
+   "top": 632.1,
+   "text": "$30.00 "
+  },
+  {
+   "left": 499.76,
+   "bottom": 622.51,
+   "right": 534.79,
+   "top": 632.1,
+   "text": "$240.00"
+  },
+  {
+   "left": 51.7,
+   "bottom": 606.25,
+   "right": 162.3,
+   "top": 616.7,
+   "text": "Terminology list update "
+  },
+  {
+   "left": 278.12,
+   "bottom": 608.62,
+   "right": 297.82,
+   "top": 616.49,
+   "text": "item "
+  },
+  {
+   "left": 378.43,
+   "bottom": 608.74,
+   "right": 382.45,
+   "top": 616.07,
+   "text": "1 "
+  },
+  {
+   "left": 429.24,
+   "bottom": 607.52,
+   "right": 453.16,
+   "top": 617.1,
+   "text": "$0.00 "
+  },
+  {
+   "left": 510.87,
+   "bottom": 607.52,
+   "right": 534.8,
+   "top": 617.1,
+   "text": "$0.00"
+  },
+  {
+   "left": 385.6,
+   "bottom": 578.63,
+   "right": 424.99,
+   "top": 586.71,
+   "text": "Subtotal "
+  },
+  {
+   "left": 491.43,
+   "bottom": 576.86,
+   "right": 534.79,
+   "top": 587.11,
+   "text": "$2,013.90"
+  },
+  {
+   "left": 354.76,
+   "bottom": 563.63,
+   "right": 382.74,
+   "top": 571.22,
+   "text": "3.50% "
+  },
+  {
+   "left": 386.13,
+   "bottom": 563.63,
+   "right": 426.41,
+   "top": 571.51,
+   "text": "Discount "
+  },
+  {
+   "left": 498.88,
+   "bottom": 561.8,
+   "right": 534.35,
+   "top": 572.12,
+   "text": "($70.49)"
+  },
+  {
+   "left": 354.97,
+   "bottom": 548.64,
+   "right": 382.74,
+   "top": 556.22,
+   "text": "0.00% "
+  },
+  {
+   "left": 385.43,
+   "bottom": 548.64,
+   "right": 401.57,
+   "top": 556.09,
+   "text": "Tax "
+  },
+  {
+   "left": 510.87,
+   "bottom": 547.54,
+   "right": 534.8,
+   "top": 557.12,
+   "text": "$0.00"
+  },
+  {
+   "left": 385.42,
+   "bottom": 531.75,
+   "right": 440.77,
+   "top": 542.1,
+   "text": "Total (USD) "
+  },
+  {
+   "left": 487.95,
+   "bottom": 531.63,
+   "right": 534.67,
+   "top": 542.23,
+   "text": "$1,943.41"
+  },
+  {
+   "left": 52.4,
+   "bottom": 501.44,
+   "right": 318.09,
+   "top": 511.87,
+   "text": "For reference only: EUR equivalent at 0.9250 EUR per USD "
+  },
+  {
+   "left": 429.16,
+   "bottom": 503.65,
+   "right": 453.12,
+   "top": 511.24,
+   "text": "0.925 "
+  },
+  {
+   "left": 491.1,
+   "bottom": 501.88,
+   "right": 534.75,
+   "top": 511.24,
+   "text": "€1,797.65"
+  },
+  {
+   "left": 52.4,
+   "bottom": 471.29,
+   "right": 406.78,
+   "top": 481.88,
+   "text": "Payment: bank transfer within 30 days. Bank charges are borne by the payer."
+  }
+ ]
+}

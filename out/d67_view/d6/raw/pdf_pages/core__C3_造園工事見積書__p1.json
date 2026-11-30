@@ -1,0 +1,1999 @@
+{
+ "route": {
+  "page": 1,
+  "route": "text",
+  "why": "trang có lớp chữ"
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "title": null,
+   "text": "御 見 積 書",
+   "bbox": [
+    248.05,
+    59.27,
+    358.64,
+    75.07
+   ],
+   "lines": [
+    {
+     "text": "御 見 積 書",
+     "bbox": [
+      248.05,
+      59.27,
+      358.64,
+      75.07
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "グリーンヒルズ管理組合 御中 見積番号 L-2025-078\n発行日 2025/11/05",
+   "bbox": [
+    51.35,
+    92.93,
+    555.4,
+    117.69
+   ],
+   "lines": [
+    {
+     "text": "グリーンヒルズ管理組合 御中 見積番号 L-2025-078",
+     "bbox": [
+      51.35,
+      92.93,
+      468.43,
+      102.84
+     ]
+    },
+    {
+     "text": "発行日 2025/11/05",
+     "bbox": [
+      338.47,
+      107.78,
+      555.4,
+      117.69
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "工事名 エントランス植栽改修工事",
+   "bbox": [
+    51.35,
+    122.63,
+    254.95,
+    132.53
+   ],
+   "lines": [
+    {
+     "text": "工事名 エントランス植栽改修工事",
+     "bbox": [
+      51.35,
+      122.63,
+      254.95,
+      132.53
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "A. 植栽工事",
+   "bbox": [
+    51.38,
+    152.29,
+    102.8,
+    162.19
+   ],
+   "lines": [
+    {
+     "text": "A. 植栽工事",
+     "bbox": [
+      51.38,
+      152.29,
+      102.8,
+      162.19
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "No",
+     "品名",
+     "規格",
+     "数量",
+     "単位",
+     "金額（円）",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "単価",
+     "金額"
+    ],
+    [
+     "1",
+     "シマトネリコ",
+     "H2.5m",
+     "3",
+     "本",
+     "28,000",
+     "84,000"
+    ],
+    [
+     "2",
+     "ヤマボウシ",
+     "H2.0m",
+     "2",
+     "本",
+     "22,000",
+     "44,000"
+    ],
+    [
+     "3",
+     "タマリュウ",
+     "10ポット",
+     "30",
+     "束",
+     "1,200",
+     "36,000"
+    ],
+    [
+     "4",
+     "既存樹木撤去",
+     "根株含む",
+     "4",
+     "本",
+     "9,500",
+     "38,000"
+    ],
+    [
+     "A.小計",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "202,000"
+    ]
+   ],
+   "bbox": [
+    49.68,
+    161.71,
+    557.04,
+    267.04
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.16,
+       162.43,
+       81.6,
+       177.07
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       162.43,
+       241.68,
+       177.07
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       162.43,
+       337.44,
+       177.07
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       162.43,
+       379.68,
+       177.07
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       162.43,
+       416.64,
+       177.07
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       162.43,
+       480.96,
+       177.07
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       162.43,
+       556.68,
+       177.07
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       177.07,
+       81.6,
+       191.94
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       177.07,
+       241.68,
+       191.94
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       177.07,
+       337.44,
+       191.94
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       177.07,
+       379.68,
+       191.94
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       177.07,
+       416.64,
+       191.94
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       177.07,
+       480.96,
+       191.94
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       177.07,
+       556.68,
+       191.94
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       191.94,
+       81.6,
+       206.82
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       191.94,
+       241.68,
+       206.82
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       191.94,
+       337.44,
+       206.82
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       191.94,
+       379.68,
+       206.82
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       191.94,
+       416.64,
+       206.82
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       191.94,
+       480.96,
+       206.82
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       191.94,
+       556.68,
+       206.82
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       206.82,
+       81.6,
+       221.69
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       206.82,
+       241.68,
+       221.69
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       206.82,
+       337.44,
+       221.69
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       206.82,
+       379.68,
+       221.69
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       206.82,
+       416.64,
+       221.69
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       206.82,
+       480.96,
+       221.69
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       206.82,
+       556.68,
+       221.69
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       221.69,
+       81.6,
+       236.57
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       221.69,
+       241.68,
+       236.57
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       221.69,
+       337.44,
+       236.57
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       221.69,
+       379.68,
+       236.57
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       221.69,
+       416.64,
+       236.57
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       221.69,
+       480.96,
+       236.57
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       221.69,
+       556.68,
+       236.57
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       236.57,
+       81.6,
+       251.44
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       236.57,
+       241.68,
+       251.44
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       236.57,
+       337.44,
+       251.44
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       236.57,
+       379.68,
+       251.44
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       236.57,
+       416.64,
+       251.44
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       236.57,
+       480.96,
+       251.44
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       236.57,
+       556.68,
+       251.44
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       251.44,
+       81.6,
+       266.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       251.44,
+       241.68,
+       266.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       251.44,
+       337.44,
+       266.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       251.44,
+       379.68,
+       266.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       251.44,
+       416.64,
+       266.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       251.44,
+       480.96,
+       266.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       251.44,
+       556.68,
+       266.68
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "B. 資材・運搬費",
+   "bbox": [
+    51.38,
+    285.87,
+    122.99,
+    295.77
+   ],
+   "lines": [
+    {
+     "text": "B. 資材・運搬費",
+     "bbox": [
+      51.38,
+      285.87,
+      122.99,
+      295.77
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "No",
+     "品名",
+     "規格",
+     "数量",
+     "単位",
+     "金額（円）",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "単価",
+     "金額"
+    ],
+    [
+     "1",
+     "改良土",
+     "15L袋",
+     "40",
+     "袋",
+     "850",
+     "34,000"
+    ],
+    [
+     "2",
+     "バークチップ",
+     "40L",
+     "12",
+     "袋",
+     "1,600",
+     "19,200"
+    ],
+    [
+     "3",
+     "運搬費",
+     "2tダンプ",
+     "2",
+     "台",
+     "18,000",
+     "36,000"
+    ],
+    [
+     "B.小計",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "89,200"
+    ]
+   ],
+   "bbox": [
+    49.68,
+    295.35,
+    557.04,
+    385.8
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.15,
+       295.83,
+       81.6,
+       310.71
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       295.83,
+       241.68,
+       310.71
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       295.83,
+       337.44,
+       310.71
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       295.83,
+       379.68,
+       310.71
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       295.83,
+       416.64,
+       310.71
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       295.83,
+       480.96,
+       310.71
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       295.83,
+       556.68,
+       310.71
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       310.71,
+       81.6,
+       325.58
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       310.71,
+       241.68,
+       325.58
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       310.71,
+       337.44,
+       325.58
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       310.71,
+       379.68,
+       325.58
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       310.71,
+       416.64,
+       325.58
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       310.71,
+       480.96,
+       325.58
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       310.71,
+       556.68,
+       325.58
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       325.58,
+       81.6,
+       340.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       325.58,
+       241.68,
+       340.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       325.58,
+       337.44,
+       340.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       325.58,
+       379.68,
+       340.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       325.58,
+       416.64,
+       340.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       325.58,
+       480.96,
+       340.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       325.58,
+       556.68,
+       340.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       340.46,
+       81.6,
+       355.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       340.46,
+       241.68,
+       355.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       340.46,
+       337.44,
+       355.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       340.46,
+       379.68,
+       355.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       340.46,
+       416.64,
+       355.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       340.46,
+       480.96,
+       355.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       340.46,
+       556.68,
+       355.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       355.33,
+       81.6,
+       370.21
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       355.33,
+       241.68,
+       370.21
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       355.33,
+       337.44,
+       370.21
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       355.33,
+       379.68,
+       370.21
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       355.33,
+       416.64,
+       370.21
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       355.33,
+       480.96,
+       370.21
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       355.33,
+       556.68,
+       370.21
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       370.21,
+       81.6,
+       385.44
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       81.6,
+       370.21,
+       241.68,
+       385.44
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       241.68,
+       370.21,
+       337.44,
+       385.44
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       337.44,
+       370.21,
+       379.68,
+       385.44
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       379.68,
+       370.21,
+       416.64,
+       385.44
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       416.64,
+       370.21,
+       480.96,
+       385.44
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       370.21,
+       556.68,
+       385.44
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "工事費計（A+B）",
+     "291,200"
+    ],
+    [
+     "お値引き",
+     "-¥15,000"
+    ],
+    [
+     "税抜合計",
+     "276,200"
+    ],
+    [
+     "消費税（10%）",
+     "27,620"
+    ],
+    [
+     "税込合計",
+     "¥303,820"
+    ]
+   ],
+   "bbox": [
+    288.96,
+    399.24,
+    557.04,
+    474.82
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       289.43,
+       399.87,
+       480.96,
+       414.59
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       399.87,
+       556.68,
+       414.59
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       289.43,
+       414.59,
+       480.96,
+       429.47
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       414.59,
+       556.68,
+       429.47
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       289.43,
+       429.47,
+       480.96,
+       444.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       429.47,
+       556.68,
+       444.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       289.43,
+       444.35,
+       480.96,
+       459.22
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       444.35,
+       556.68,
+       459.22
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       289.43,
+       459.22,
+       480.96,
+       474.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       480.96,
+       459.22,
+       556.68,
+       474.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "備考：本見積の有効期限は発行日より30日間です。植栽後の枯れ保証は引渡し後6か月とし、台\n風等の自然災害による損傷は対象外とします。",
+   "bbox": [
+    51.35,
+    494.52,
+    473.75,
+    518.82
+   ],
+   "lines": [
+    {
+     "text": "備考：本見積の有効期限は発行日より30日間です。植栽後の枯れ保証は引渡し後6か月とし、台",
+     "bbox": [
+      51.35,
+      494.52,
+      473.75,
+      504.42
+     ]
+    },
+    {
+     "text": "風等の自然災害による損傷は対象外とします。",
+     "bbox": [
+      51.35,
+      508.91,
+      259.28,
+      518.82
+     ]
+    }
+   ]
+  }
+ ]
+}

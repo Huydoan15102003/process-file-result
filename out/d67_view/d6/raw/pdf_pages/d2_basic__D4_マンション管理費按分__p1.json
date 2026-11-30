@@ -1,0 +1,1387 @@
+{
+ "route": {
+  "page": 1,
+  "route": "text",
+  "why": "trang có lớp chữ"
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "title": null,
+   "text": "管理費按分計算（2025年度・架空）",
+   "bbox": [
+    51.35,
+    58.4,
+    206.78,
+    67.91
+   ],
+   "lines": [
+    {
+     "text": "管理費按分計算（2025年度・架空）",
+     "bbox": [
+      51.35,
+      58.4,
+      206.78,
+      67.91
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "費目",
+     "年額",
+     "按分方法"
+    ],
+    [
+     "管理委託費",
+     "2,400,000",
+     "面積比"
+    ],
+    [
+     "清掃費",
+     "2,184,000",
+     "面積比"
+    ],
+    [
+     "共用部電気代",
+     "960,000",
+     "面積比"
+    ],
+    [
+     "保険料",
+     "300,000",
+     "面積比"
+    ],
+    [
+     "合計",
+     "5,844,000",
+     ""
+    ]
+   ],
+   "bbox": [
+    49.68,
+    81.58,
+    267.84,
+    182.58
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.16,
+       82.25,
+       138.24,
+       110.61
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       82.25,
+       200.16,
+       110.61
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       200.16,
+       82.25,
+       267.48,
+       110.61
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       110.61,
+       138.24,
+       125.0
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       110.61,
+       200.16,
+       125.0
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       200.16,
+       110.61,
+       267.48,
+       125.0
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       125.0,
+       138.24,
+       139.16
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       125.0,
+       200.16,
+       139.16
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       200.16,
+       125.0,
+       267.48,
+       139.16
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       139.16,
+       138.24,
+       153.31
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       139.16,
+       200.16,
+       153.31
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       200.16,
+       139.16,
+       267.48,
+       153.31
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       153.31,
+       138.24,
+       167.71
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       153.31,
+       200.16,
+       167.71
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       200.16,
+       153.31,
+       267.48,
+       167.71
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       167.71,
+       138.24,
+       182.22
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       167.71,
+       200.16,
+       182.22
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       200.16,
+       167.71,
+       267.48,
+       182.22
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "住戸",
+     "面積(㎡)",
+     "持分割合",
+     "月額管理費",
+     "備考"
+    ],
+    [
+     "101",
+     "62.40",
+     "18.91%",
+     "92,087",
+     ""
+    ],
+    [
+     "102",
+     "71.85",
+     "21.77%",
+     "106,033",
+     ""
+    ],
+    [
+     "201",
+     "62.40",
+     "18.91%",
+     "92,087",
+     ""
+    ],
+    [
+     "202",
+     "88.10",
+     "26.70%",
+     "130,014",
+     ""
+    ],
+    [
+     "301",
+     "45.25",
+     "13.71%",
+     "66,778",
+     "小規模住戸"
+    ],
+    [
+     "合計",
+     "330.00",
+     "100.00%",
+     "",
+     ""
+    ]
+   ],
+   "bbox": [
+    280.8,
+    81.58,
+    559.2,
+    196.98
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       281.28,
+       82.28,
+       322.08,
+       110.61
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       322.08,
+       82.28,
+       378.48,
+       110.61
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       378.48,
+       82.28,
+       429.6,
+       110.61
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       429.6,
+       82.28,
+       491.52,
+       110.61
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       491.52,
+       82.28,
+       558.84,
+       110.61
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       281.28,
+       110.61,
+       322.08,
+       125.0
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       322.08,
+       110.61,
+       378.48,
+       125.0
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       378.48,
+       110.61,
+       429.6,
+       125.0
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       429.6,
+       110.61,
+       491.52,
+       125.0
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       491.52,
+       110.61,
+       558.84,
+       125.0
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       281.28,
+       125.0,
+       322.08,
+       139.16
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       322.08,
+       125.0,
+       378.48,
+       139.16
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       378.48,
+       125.0,
+       429.6,
+       139.16
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       429.6,
+       125.0,
+       491.52,
+       139.16
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       491.52,
+       125.0,
+       558.84,
+       139.16
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       281.28,
+       139.16,
+       322.08,
+       153.31
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       322.08,
+       139.16,
+       378.48,
+       153.31
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       378.48,
+       139.16,
+       429.6,
+       153.31
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       429.6,
+       139.16,
+       491.52,
+       153.31
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       491.52,
+       139.16,
+       558.84,
+       153.31
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       281.28,
+       153.31,
+       322.08,
+       167.71
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       322.08,
+       153.31,
+       378.48,
+       167.71
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       378.48,
+       153.31,
+       429.6,
+       167.71
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       429.6,
+       153.31,
+       491.52,
+       167.71
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       491.52,
+       153.31,
+       558.84,
+       167.71
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       281.28,
+       167.71,
+       322.08,
+       181.86
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       322.08,
+       167.71,
+       378.48,
+       181.86
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       378.48,
+       167.71,
+       429.6,
+       181.86
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       429.6,
+       167.71,
+       491.52,
+       181.86
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       491.52,
+       167.71,
+       558.84,
+       181.86
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       281.28,
+       181.86,
+       322.08,
+       196.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       322.08,
+       181.86,
+       378.48,
+       196.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       378.48,
+       181.86,
+       429.6,
+       196.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       429.6,
+       181.86,
+       491.52,
+       196.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       491.52,
+       181.86,
+       558.84,
+       196.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "費目 年額 按分方法 住戸 面積(㎡) 持分割合 月額管理費 備考",
+   "bbox": [
+    84.91,
+    93.97,
+    534.54,
+    103.48
+   ],
+   "lines": [
+    {
+     "text": "費目 年額 按分方法 住戸 面積(㎡) 持分割合 月額管理費 備考",
+     "bbox": [
+      84.91,
+      93.97,
+      534.54,
+      103.48
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "管理委託費 2,400,000面積比 101 62.40 18.91% 92,087\n清掃費 2,184,000面積比 102 71.85 21.77% 106,033\n共用部電気代 960,000面積比 201 62.40 18.91% 92,087\n保険料 300,000面積比 202 88.10 26.70% 130,014\n合計 5,844,000 301 45.25 13.71% 66,778小規模住戸",
+   "bbox": [
+    51.33,
+    115.27,
+    540.04,
+    181.76
+   ],
+   "lines": [
+    {
+     "text": "管理委託費 2,400,000面積比 101 62.40 18.91% 92,087",
+     "bbox": [
+      51.33,
+      115.27,
+      490.61,
+      124.78
+     ]
+    },
+    {
+     "text": "清掃費 2,184,000面積比 102 71.85 21.77% 106,033",
+     "bbox": [
+      51.33,
+      129.52,
+      490.61,
+      139.03
+     ]
+    },
+    {
+     "text": "共用部電気代 960,000面積比 201 62.40 18.91% 92,087",
+     "bbox": [
+      51.33,
+      143.77,
+      490.61,
+      153.27
+     ]
+    },
+    {
+     "text": "保険料 300,000面積比 202 88.10 26.70% 130,014",
+     "bbox": [
+      51.33,
+      158.01,
+      490.61,
+      167.52
+     ]
+    },
+    {
+     "text": "合計 5,844,000 301 45.25 13.71% 66,778小規模住戸",
+     "bbox": [
+      51.33,
+      172.26,
+      540.04,
+      181.76
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "共用灯（3棟按分）",
+   "bbox": [
+    51.35,
+    214.99,
+    132.96,
+    224.5
+   ],
+   "lines": [
+    {
+     "text": "共用灯（3棟按分）",
+     "bbox": [
+      51.35,
+      214.99,
+      132.96,
+      224.5
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "区分",
+     "金額"
+    ],
+    [
+     "年額",
+     "10,000"
+    ],
+    [
+     "A棟",
+     "3,333"
+    ],
+    [
+     "B棟",
+     "3,333"
+    ],
+    [
+     "C棟",
+     "3,333"
+    ],
+    [
+     "3棟合計",
+     "10,000"
+    ]
+   ],
+   "bbox": [
+    49.68,
+    224.33,
+    200.88,
+    310.95
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.16,
+       224.54,
+       138.24,
+       238.97
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       224.54,
+       200.52,
+       238.97
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       238.97,
+       138.24,
+       253.12
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       238.97,
+       200.52,
+       253.12
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       253.12,
+       138.24,
+       267.28
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       253.12,
+       200.52,
+       267.28
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       267.28,
+       138.24,
+       281.67
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       267.28,
+       200.52,
+       281.67
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       281.67,
+       138.24,
+       295.83
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       281.67,
+       200.52,
+       295.83
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       295.83,
+       138.24,
+       310.47
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       138.24,
+       295.83,
+       200.52,
+       310.47
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "管理会社手数料率 8.50%",
+   "bbox": [
+    51.33,
+    328.96,
+    199.3,
+    338.46
+   ],
+   "lines": [
+    {
+     "text": "管理会社手数料率 8.50%",
+     "bbox": [
+      51.33,
+      328.96,
+      199.3,
+      338.46
+     ]
+    }
+   ]
+  }
+ ]
+}

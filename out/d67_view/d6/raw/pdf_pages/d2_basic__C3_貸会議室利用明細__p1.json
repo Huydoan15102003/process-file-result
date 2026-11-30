@@ -1,0 +1,1011 @@
+{
+ "route": {
+  "page": 1,
+  "route": "text",
+  "why": "trang có lớp chữ"
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "title": null,
+   "text": "ご利用明細書",
+   "bbox": [
+    219.18,
+    58.83,
+    303.19,
+    72.83
+   ],
+   "lines": [
+    {
+     "text": "ご利用明細書",
+     "bbox": [
+      219.18,
+      58.83,
+      303.19,
+      72.83
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "合同会社ルミナ企画 御中 発行日時 ###\n明細No. MR-2511-034",
+   "bbox": [
+    51.39,
+    91.07,
+    470.97,
+    116.07
+   ],
+   "lines": [
+    {
+     "text": "合同会社ルミナ企画 御中 発行日時 ###",
+     "bbox": [
+      51.39,
+      91.07,
+      470.97,
+      101.07
+     ]
+    },
+    {
+     "text": "明細No. MR-2511-034",
+     "bbox": [
+      342.99,
+      106.04,
+      462.73,
+      116.07
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "利用日",
+     "部屋",
+     "開始",
+     "終了",
+     "利用時間",
+     "時間単価",
+     "金額"
+    ],
+    [
+     "2025/10/03",
+     "会議室A（12名）",
+     "9:30",
+     "13:00",
+     "3:30",
+     "4,400",
+     "15,400"
+    ],
+    [
+     "2025/10/09",
+     "会議室B（30名）",
+     "13:00",
+     "18:30",
+     "5:30",
+     "8,800",
+     "48,400"
+    ],
+    [
+     "2025/10/17",
+     "会議室A（12名）",
+     "10:00",
+     "17:30",
+     "7:30",
+     "4,400",
+     "33,000"
+    ],
+    [
+     "2025/10/24",
+     "ホール（80名）",
+     "8:30",
+     "20:00",
+     "11:30",
+     "16,000",
+     "184,000"
+    ],
+    [
+     "2025/10/30",
+     "会議室B（30名）",
+     "9:00",
+     "12:30",
+     "3:30",
+     "8,800",
+     "30,800"
+    ],
+    [
+     "2025/10/31",
+     "キャンセル返金（",
+     "10/31分）",
+     "",
+     "",
+     "",
+     "(5,000)"
+    ]
+   ],
+   "bbox": [
+    49.67,
+    130.56,
+    472.69,
+    237.11
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.15,
+       131.27,
+       120.69,
+       146.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       120.69,
+       131.27,
+       202.51,
+       146.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       202.51,
+       131.27,
+       245.22,
+       146.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       245.22,
+       131.27,
+       287.93,
+       146.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       287.93,
+       131.27,
+       341.92,
+       146.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.92,
+       131.27,
+       401.19,
+       146.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       401.19,
+       131.27,
+       472.33,
+       146.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       146.15,
+       120.69,
+       161.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       120.69,
+       146.15,
+       202.51,
+       161.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       202.51,
+       146.15,
+       245.22,
+       161.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       245.22,
+       146.15,
+       287.93,
+       161.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       287.93,
+       146.15,
+       341.92,
+       161.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.92,
+       146.15,
+       401.19,
+       161.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       401.19,
+       146.15,
+       472.33,
+       161.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       161.27,
+       120.69,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       120.69,
+       161.27,
+       202.51,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       202.51,
+       161.27,
+       245.22,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       245.22,
+       161.27,
+       287.93,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       287.93,
+       161.27,
+       341.92,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.92,
+       161.27,
+       401.19,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       401.19,
+       161.27,
+       472.33,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       176.15,
+       120.69,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       120.69,
+       176.15,
+       202.51,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       202.51,
+       176.15,
+       245.22,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       245.22,
+       176.15,
+       287.93,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       287.93,
+       176.15,
+       341.92,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.92,
+       176.15,
+       401.19,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       401.19,
+       176.15,
+       472.33,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       191.27,
+       120.69,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       120.69,
+       191.27,
+       202.51,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       202.51,
+       191.27,
+       245.22,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       245.22,
+       191.27,
+       287.93,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       287.93,
+       191.27,
+       341.92,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.92,
+       191.27,
+       401.19,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       401.19,
+       191.27,
+       472.33,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       206.15,
+       120.69,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       120.69,
+       206.15,
+       202.51,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       202.51,
+       206.15,
+       245.22,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       245.22,
+       206.15,
+       287.93,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       287.93,
+       206.15,
+       341.92,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.92,
+       206.15,
+       401.19,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       401.19,
+       206.15,
+       472.33,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.15,
+       221.27,
+       120.69,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       120.69,
+       221.27,
+       202.51,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       202.51,
+       221.27,
+       245.22,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       245.22,
+       221.27,
+       287.93,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       287.93,
+       221.27,
+       341.92,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.92,
+       221.27,
+       401.19,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       401.19,
+       221.27,
+       472.33,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "合計利用時 31:30小計 306,600\n消費税10% 30,660\nご請求額 337,260",
+   "bbox": [
+    246.33,
+    256.02,
+    470.99,
+    296.01
+   ],
+   "lines": [
+    {
+     "text": "合計利用時 31:30小計 306,600",
+     "bbox": [
+      246.33,
+      256.02,
+      470.96,
+      266.02
+     ]
+    },
+    {
+     "text": "消費税10% 30,660",
+     "bbox": [
+      342.99,
+      271.01,
+      470.97,
+      281.02
+     ]
+    },
+    {
+     "text": "ご請求額 337,260",
+     "bbox": [
+      342.99,
+      286.01,
+      470.99,
+      296.01
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "※利用時間は30分単位で計算しています。キャンセル料は利用日の前日50%、当日100%です\n。",
+   "bbox": [
+    51.39,
+    316.76,
+    468.63,
+    341.28
+   ],
+   "lines": [
+    {
+     "text": "※利用時間は30分単位で計算しています。キャンセル料は利用日の前日50%、当日100%です",
+     "bbox": [
+      51.39,
+      316.76,
+      468.63,
+      326.77
+     ]
+    },
+    {
+     "text": "。",
+     "bbox": [
+      51.39,
+      331.28,
+      61.4,
+      341.28
+     ]
+    }
+   ]
+  }
+ ]
+}

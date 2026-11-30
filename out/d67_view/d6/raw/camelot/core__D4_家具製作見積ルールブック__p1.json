@@ -1,0 +1,947 @@
+{
+ "origin": "bottom-left",
+ "tables": [
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    444.96,
+    588.78,
+    559.2,
+    661.0
+   ],
+   "shape": [
+    4,
+    2
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 1,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "数量",
+     "掛率"
+    ],
+    [
+     "1〜4台",
+     "100%"
+    ],
+    [
+     "5〜9台",
+     "95%"
+    ],
+    [
+     "10台以上",
+     "90%"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 445.42,
+      "y1": 646.36,
+      "x2": 501.84,
+      "y2": 660.79,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "数量\n"
+     },
+     {
+      "x1": 501.84,
+      "y1": 646.36,
+      "x2": 558.84,
+      "y2": 660.79,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "掛率\n"
+     }
+    ],
+    [
+     {
+      "x1": 445.42,
+      "y1": 632.21,
+      "x2": 501.84,
+      "y2": 646.36,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1〜4台\n"
+     },
+     {
+      "x1": 501.84,
+      "y1": 632.21,
+      "x2": 558.84,
+      "y2": 646.36,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "100%\n"
+     }
+    ],
+    [
+     {
+      "x1": 445.42,
+      "y1": 603.9,
+      "x2": 501.84,
+      "y2": 632.21,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "5〜9台\n"
+     },
+     {
+      "x1": 501.84,
+      "y1": 603.9,
+      "x2": 558.84,
+      "y2": 632.21,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "95%\n"
+     }
+    ],
+    [
+     {
+      "x1": 445.42,
+      "y1": 589.14,
+      "x2": 501.84,
+      "y2": 603.9,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "10台以上\n"
+     },
+     {
+      "x1": 501.84,
+      "y1": 589.14,
+      "x2": 558.84,
+      "y2": 603.9,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "90%\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    74.4,
+    560.23,
+    354.48,
+    661.0
+   ],
+   "shape": [
+    6,
+    4
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 12.5,
+    "order": 2,
+    "page": 1,
+    "confidence": 0.875
+   },
+   "rows": [
+    [
+     "部材",
+     "単価（円／㎡）",
+     "",
+     ""
+    ],
+    [
+     "",
+     "オーク",
+     "ウォールナット",
+     "パイン"
+    ],
+    [
+     "天板",
+     "18,000",
+     "26,000",
+     "9,000"
+    ],
+    [
+     "棚板",
+     "12,000",
+     "17,500",
+     "6,000"
+    ],
+    [
+     "扉",
+     "15,000",
+     "22,000",
+     "7,500"
+    ],
+    [
+     "側板",
+     "13,000",
+     "19,000",
+     "6,500"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 75.11,
+      "y1": 646.36,
+      "x2": 152.64,
+      "y2": 660.79,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "部材\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 646.36,
+      "x2": 219.6,
+      "y2": 660.79,
+      "left": true,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": "単価（円／㎡）\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 646.36,
+      "x2": 286.56,
+      "y2": 660.79,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 286.56,
+      "y1": 646.36,
+      "x2": 354.0,
+      "y2": 660.79,
+      "left": false,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 75.11,
+      "y1": 632.21,
+      "x2": 152.64,
+      "y2": 646.36,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 152.64,
+      "y1": 632.21,
+      "x2": 219.6,
+      "y2": 646.36,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "オーク\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 632.21,
+      "x2": 286.56,
+      "y2": 646.36,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "ウォールナット\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 632.21,
+      "x2": 354.0,
+      "y2": 646.36,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "パイン\n"
+     }
+    ],
+    [
+     {
+      "x1": 75.11,
+      "y1": 603.9,
+      "x2": 152.64,
+      "y2": 632.21,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "天板\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 603.9,
+      "x2": 219.6,
+      "y2": 632.21,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "18,000\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 603.9,
+      "x2": 286.56,
+      "y2": 632.21,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "26,000\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 603.9,
+      "x2": 354.0,
+      "y2": 632.21,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "9,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 75.11,
+      "y1": 589.5,
+      "x2": 152.64,
+      "y2": 603.9,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "棚板\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 589.5,
+      "x2": 219.6,
+      "y2": 603.9,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "12,000\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 589.5,
+      "x2": 286.56,
+      "y2": 603.9,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "17,500\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 589.5,
+      "x2": 354.0,
+      "y2": 603.9,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 75.11,
+      "y1": 575.35,
+      "x2": 152.64,
+      "y2": 589.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "扉\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 575.35,
+      "x2": 219.6,
+      "y2": 589.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "15,000\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 575.35,
+      "x2": 286.56,
+      "y2": 589.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "22,000\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 575.35,
+      "x2": 354.0,
+      "y2": 589.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "7,500\n"
+     }
+    ],
+    [
+     {
+      "x1": 75.11,
+      "y1": 560.71,
+      "x2": 152.64,
+      "y2": 575.35,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "側板\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 560.71,
+      "x2": 219.6,
+      "y2": 575.35,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "13,000\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 560.71,
+      "x2": 286.56,
+      "y2": 575.35,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "19,000\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 560.71,
+      "x2": 354.0,
+      "y2": 575.35,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6,500\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    74.4,
+    403.56,
+    354.48,
+    476.26
+   ],
+   "shape": [
+    5,
+    4
+   ],
+   "parsing_report": {
+    "accuracy": 99.95,
+    "whitespace": 10.0,
+    "order": 3,
+    "page": 1,
+    "confidence": 0.8995
+   },
+   "rows": [
+    [
+     "材質",
+     "ウォールナット",
+     "",
+     ""
+    ],
+    [
+     "部材",
+     "面積(㎡)",
+     "単価",
+     "金額"
+    ],
+    [
+     "天板",
+     "0.6",
+     "26,000",
+     "15,600"
+    ],
+    [
+     "棚板",
+     "1.8",
+     "17,500",
+     "31,500"
+    ],
+    [
+     "側板",
+     "1.2",
+     "19,000",
+     "22,800"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 75.1,
+      "y1": 461.38,
+      "x2": 152.64,
+      "y2": 475.72,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "材質\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 461.38,
+      "x2": 219.6,
+      "y2": 475.72,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "ウォールナット\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 461.38,
+      "x2": 286.56,
+      "y2": 475.72,
+      "left": true,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 286.56,
+      "y1": 461.38,
+      "x2": 354.0,
+      "y2": 475.72,
+      "left": false,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 75.1,
+      "y1": 447.22,
+      "x2": 152.64,
+      "y2": 461.38,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "部材\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 447.22,
+      "x2": 219.6,
+      "y2": 461.38,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "面積(㎡)\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 447.22,
+      "x2": 286.56,
+      "y2": 461.38,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "単価\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 447.22,
+      "x2": 354.0,
+      "y2": 461.38,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "金額\n"
+     }
+    ],
+    [
+     {
+      "x1": 75.1,
+      "y1": 432.83,
+      "x2": 152.64,
+      "y2": 447.22,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "天板\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 432.83,
+      "x2": 219.6,
+      "y2": 447.22,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "0.6\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 432.83,
+      "x2": 286.56,
+      "y2": 447.22,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "26,000\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 432.83,
+      "x2": 354.0,
+      "y2": 447.22,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "15,600\n"
+     }
+    ],
+    [
+     {
+      "x1": 75.1,
+      "y1": 418.67,
+      "x2": 152.64,
+      "y2": 432.83,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "棚板\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 418.67,
+      "x2": 219.6,
+      "y2": 432.83,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1.8\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 418.67,
+      "x2": 286.56,
+      "y2": 432.83,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "17,500\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 418.67,
+      "x2": 354.0,
+      "y2": 432.83,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "31,500\n"
+     }
+    ],
+    [
+     {
+      "x1": 75.1,
+      "y1": 404.04,
+      "x2": 152.64,
+      "y2": 418.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "側板\n"
+     },
+     {
+      "x1": 152.64,
+      "y1": 404.04,
+      "x2": 219.6,
+      "y2": 418.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1.2\n"
+     },
+     {
+      "x1": 219.6,
+      "y1": 404.04,
+      "x2": 286.56,
+      "y2": 418.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "19,000\n"
+     },
+     {
+      "x1": 286.56,
+      "y1": 404.04,
+      "x2": 354.0,
+      "y2": 418.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "22,800\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    286.32,
+    346.69,
+    354.48,
+    390.84
+   ],
+   "shape": [
+    3,
+    1
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 4,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "69,900"
+    ],
+    [
+     "95%"
+    ],
+    [
+     "¥398,430"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 286.54,
+      "y1": 375.97,
+      "x2": 354.0,
+      "y2": 390.3,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "69,900\n"
+     }
+    ],
+    [
+     {
+      "x1": 286.54,
+      "y1": 361.57,
+      "x2": 354.0,
+      "y2": 375.97,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "95%\n"
+     }
+    ],
+    [
+     {
+      "x1": 286.54,
+      "y1": 347.05,
+      "x2": 354.0,
+      "y2": 361.57,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥398,430\n"
+     }
+    ]
+   ]
+  }
+ ]
+}

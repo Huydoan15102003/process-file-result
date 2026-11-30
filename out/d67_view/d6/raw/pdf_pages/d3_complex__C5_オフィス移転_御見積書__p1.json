@@ -1,0 +1,4273 @@
+{
+ "route": {
+  "page": 1,
+  "route": "text",
+  "why": "trang có lớp chữ"
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "title": null,
+   "text": "見積番号：OF-2026-0142",
+   "bbox": [
+    438.25,
+    57.44,
+    523.18,
+    64.74
+   ],
+   "lines": [
+    {
+     "text": "見積番号：OF-2026-0142",
+     "bbox": [
+      438.25,
+      57.44,
+      523.18,
+      64.74
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "御 見 積 書\n作 成 日 ：2026/02/09",
+   "bbox": [
+    259.59,
+    72.22,
+    502.24,
+    97.58
+   ],
+   "lines": [
+    {
+     "text": "御 見 積 書",
+     "bbox": [
+      259.59,
+      72.22,
+      351.29,
+      85.32
+     ]
+    },
+    {
+     "text": "作 成 日 ：2026/02/09",
+     "bbox": [
+      428.51,
+      90.28,
+      502.24,
+      97.58
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "株式会社サンプル物産 御中\n下記の通りお見積り申し上げます。何卒ご用命賜りますようお願い申し上げます。",
+   "bbox": [
+    51.09,
+    106.1,
+    321.38,
+    130.42
+   ],
+   "lines": [
+    {
+     "text": "株式会社サンプル物産 御中",
+     "bbox": [
+      51.09,
+      106.1,
+      288.73,
+      115.59
+     ]
+    },
+    {
+     "text": "下記の通りお見積り申し上げます。何卒ご用命賜りますようお願い申し上げます。",
+     "bbox": [
+      51.09,
+      123.12,
+      321.38,
+      130.42
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "件名 ： 本社移転に伴う什器入替・移設作業\n作業場所 ： 貴社本社（5F・3F）および倉庫 所属 法人営業部\n作業予定日 ： 2026年3月14日〜15日（土日） 担当 佐藤\n有効期限 ： お見積後1ヶ月",
+   "bbox": [
+    51.09,
+    145.01,
+    439.87,
+    185.19
+   ],
+   "lines": [
+    {
+     "text": "件名 ： 本社移転に伴う什器入替・移設作業",
+     "bbox": [
+      51.09,
+      145.01,
+      240.85,
+      152.31
+     ]
+    },
+    {
+     "text": "作業場所 ： 貴社本社（5F・3F）および倉庫 所属 法人営業部",
+     "bbox": [
+      51.09,
+      155.95,
+      439.87,
+      163.3
+     ]
+    },
+    {
+     "text": "作業予定日 ： 2026年3月14日〜15日（土日） 担当 佐藤",
+     "bbox": [
+      51.09,
+      166.88,
+      417.96,
+      174.21
+     ]
+    },
+    {
+     "text": "有効期限 ： お見積後1ヶ月",
+     "bbox": [
+      51.09,
+      177.85,
+      171.78,
+      185.19
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "◎御見積金額",
+   "bbox": [
+    51.09,
+    199.74,
+    94.92,
+    207.05
+   ],
+   "lines": [
+    {
+     "text": "◎御見積金額",
+     "bbox": [
+      51.09,
+      199.74,
+      94.92,
+      207.05
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "御見積金額",
+     "1,965,400",
+     "消費税（10%）",
+     "196,540",
+     "税込金額",
+     "¥2,161,940"
+    ]
+   ],
+   "bbox": [
+    49.68,
+    206.58,
+    561.12,
+    229.61
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.04,
+       207.05,
+       135.36,
+       229.25
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       135.36,
+       207.05,
+       220.32,
+       229.25
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       220.32,
+       207.05,
+       305.28,
+       229.25
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       305.28,
+       207.05,
+       390.24,
+       229.25
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       390.24,
+       207.05,
+       475.44,
+       229.25
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       475.44,
+       207.05,
+       560.76,
+       229.25
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "◎什器・備品 内訳 ◎作業・運搬 内訳",
+   "bbox": [
+    51.09,
+    243.53,
+    408.36,
+    250.83
+   ],
+   "lines": [
+    {
+     "text": "◎什器・備品 内訳 ◎作業・運搬 内訳",
+     "bbox": [
+      51.09,
+      243.53,
+      408.36,
+      250.83
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "品名",
+     "単価",
+     "数量",
+     "金額",
+     "",
+     "作業内容",
+     "単価",
+     "数量",
+     "金額"
+    ],
+    [
+     "A：本社 5F 執務室",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "デスク W1200×D700（白）",
+     "28,000",
+     "12",
+     "336,000",
+     "",
+     "旧什器 搬出・梱包",
+     "3,500",
+     "28",
+     "98,000"
+    ],
+    [
+     "オフィスチェア（肘付）",
+     "19,800",
+     "12",
+     "237,600",
+     "",
+     "新什器 組立・設置",
+     "2,800",
+     "28",
+     "78,400"
+    ],
+    [
+     "書庫 3段（鍵付）",
+     "36,500",
+     "4",
+     "146,000",
+     "",
+     "配線整理（OAフロア）",
+     "45,000",
+     "1",
+     "45,000"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "B：本社 3F 会議室",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "会議テーブル W2400",
+     "98,000",
+     "2",
+     "196,000",
+     "",
+     "会議室 レイアウト変更",
+     "30,000",
+     "1",
+     "30,000"
+    ],
+    [
+     "スタッキングチェア",
+     "8,900",
+     "16",
+     "142,400",
+     "",
+     "プロジェクター移設",
+     "15,000",
+     "1",
+     "15,000"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "養生（廊下・EV）",
+     "25,000",
+     "1",
+     "25,000"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "C：倉庫（江東区）",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "スチールラック 5段",
+     "22,000",
+     "6",
+     "132,000",
+     "",
+     "書類箱 運搬（2tトラック）",
+     "38,000",
+     "2",
+     "76,000"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "不用品 廃棄処分",
+     "52,000",
+     "1",
+     "52,000"
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "D：本社 5F 応接室",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "応接ソファ 3人掛",
+     "128,000",
+     "1",
+     "128,000",
+     "",
+     "応接家具 搬入・設置",
+     "18,000",
+     "3",
+     "54,000"
+    ],
+    [
+     "応接テーブル",
+     "54,000",
+     "1",
+     "54,000",
+     "",
+     "絵画・装飾品 移設",
+     "12,000",
+     "4",
+     "48,000"
+    ],
+    [
+     "サイドボード",
+     "72,000",
+     "1",
+     "72,000",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "bbox": [
+    49.92,
+    250.24,
+    560.88,
+    732.98
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.16,
+       250.96,
+       196.08,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       250.96,
+       244.56,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       250.96,
+       268.8,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       250.96,
+       329.52,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       250.96,
+       341.76,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       250.96,
+       438.96,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       250.96,
+       487.44,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       250.96,
+       511.92,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       250.96,
+       560.64,
+       261.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       261.76,
+       196.08,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       261.76,
+       244.56,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       261.76,
+       268.8,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       261.76,
+       329.52,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       261.76,
+       341.76,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       261.76,
+       438.96,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       261.76,
+       487.44,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       261.76,
+       511.92,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       261.76,
+       560.64,
+       272.8
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       272.8,
+       196.08,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       272.8,
+       244.56,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       272.8,
+       268.8,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       272.8,
+       329.52,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       272.8,
+       341.76,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       272.8,
+       438.96,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       272.8,
+       487.44,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       272.8,
+       511.92,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       272.8,
+       560.64,
+       294.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       294.63,
+       196.08,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       294.63,
+       244.56,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       294.63,
+       268.8,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       294.63,
+       329.52,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       294.63,
+       341.76,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       294.63,
+       438.96,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       294.63,
+       487.44,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       294.63,
+       511.92,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       294.63,
+       560.64,
+       316.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       316.46,
+       196.08,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       316.46,
+       244.56,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       316.46,
+       268.8,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       316.46,
+       329.52,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       316.46,
+       341.76,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       316.46,
+       438.96,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       316.46,
+       487.44,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       316.46,
+       511.92,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       316.46,
+       560.64,
+       338.54
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       338.54,
+       196.08,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       338.54,
+       244.56,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       338.54,
+       268.8,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       338.54,
+       329.52,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       338.54,
+       341.76,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       338.54,
+       438.96,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       338.54,
+       487.44,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       338.54,
+       511.92,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       338.54,
+       560.64,
+       360.37
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       360.37,
+       196.08,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       360.37,
+       244.56,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       360.37,
+       268.8,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       360.37,
+       329.52,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       360.37,
+       341.76,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       360.37,
+       438.96,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       360.37,
+       487.44,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       360.37,
+       511.92,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       360.37,
+       560.64,
+       382.2
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       382.2,
+       196.08,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       382.2,
+       244.56,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       382.2,
+       268.8,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       382.2,
+       329.52,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       382.2,
+       341.76,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       382.2,
+       438.96,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       382.2,
+       487.44,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       382.2,
+       511.92,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       382.2,
+       560.64,
+       393.24
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       393.24,
+       196.08,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       393.24,
+       244.56,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       393.24,
+       268.8,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       393.24,
+       329.52,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       393.24,
+       341.76,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       393.24,
+       438.96,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       393.24,
+       487.44,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       393.24,
+       511.92,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       393.24,
+       560.64,
+       415.07
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       415.07,
+       196.08,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       415.07,
+       244.56,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       415.07,
+       268.8,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       415.07,
+       329.52,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       415.07,
+       341.76,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       415.07,
+       438.96,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       415.07,
+       487.44,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       415.07,
+       511.92,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       415.07,
+       560.64,
+       436.91
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       436.91,
+       196.08,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       436.91,
+       244.56,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       436.91,
+       268.8,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       436.91,
+       329.52,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       436.91,
+       341.76,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       436.91,
+       438.96,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       436.91,
+       487.44,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       436.91,
+       511.92,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       436.91,
+       560.64,
+       458.74
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       458.74,
+       196.08,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       458.74,
+       244.56,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       458.74,
+       268.8,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       458.74,
+       329.52,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       458.74,
+       341.76,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       458.74,
+       438.96,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       458.74,
+       487.44,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       458.74,
+       511.92,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       458.74,
+       560.64,
+       480.81
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       480.81,
+       196.08,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       480.81,
+       244.56,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       480.81,
+       268.8,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       480.81,
+       329.52,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       480.81,
+       341.76,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       480.81,
+       438.96,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       480.81,
+       487.44,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       480.81,
+       511.92,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       480.81,
+       560.64,
+       502.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       502.65,
+       196.08,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       502.65,
+       244.56,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       502.65,
+       268.8,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       502.65,
+       329.52,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       502.65,
+       341.76,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       502.65,
+       438.96,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       502.65,
+       487.44,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       502.65,
+       511.92,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       502.65,
+       560.64,
+       513.68
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       513.68,
+       196.08,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       513.68,
+       244.56,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       513.68,
+       268.8,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       513.68,
+       329.52,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       513.68,
+       341.76,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       513.68,
+       438.96,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       513.68,
+       487.44,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       513.68,
+       511.92,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       513.68,
+       560.64,
+       535.52
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       535.52,
+       196.08,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       535.52,
+       244.56,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       535.52,
+       268.8,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       535.52,
+       329.52,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       535.52,
+       341.76,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       535.52,
+       438.96,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       535.52,
+       487.44,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       535.52,
+       511.92,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       535.52,
+       560.64,
+       557.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       557.35,
+       196.08,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       557.35,
+       244.56,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       557.35,
+       268.8,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       557.35,
+       329.52,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       557.35,
+       341.76,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       557.35,
+       438.96,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       557.35,
+       487.44,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       557.35,
+       511.92,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       557.35,
+       560.64,
+       579.18
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       579.18,
+       196.08,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       579.18,
+       244.56,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       579.18,
+       268.8,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       579.18,
+       329.52,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       579.18,
+       341.76,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       579.18,
+       438.96,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       579.18,
+       487.44,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       579.18,
+       511.92,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       579.18,
+       560.64,
+       601.26
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       601.26,
+       196.08,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       601.26,
+       244.56,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       601.26,
+       268.8,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       601.26,
+       329.52,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       601.26,
+       341.76,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       601.26,
+       438.96,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       601.26,
+       487.44,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       601.26,
+       511.92,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       601.26,
+       560.64,
+       612.05
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       612.05,
+       196.08,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       612.05,
+       244.56,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       612.05,
+       268.8,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       612.05,
+       329.52,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       612.05,
+       341.76,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       612.05,
+       438.96,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       612.05,
+       487.44,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       612.05,
+       511.92,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       612.05,
+       560.64,
+       633.89
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       633.89,
+       196.08,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       633.89,
+       244.56,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       633.89,
+       268.8,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       633.89,
+       329.52,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       633.89,
+       341.76,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       633.89,
+       438.96,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       633.89,
+       487.44,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       633.89,
+       511.92,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       633.89,
+       560.64,
+       655.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       655.96,
+       196.08,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       655.96,
+       244.56,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       655.96,
+       268.8,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       655.96,
+       329.52,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       655.96,
+       341.76,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       655.96,
+       438.96,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       655.96,
+       487.44,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       655.96,
+       511.92,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       655.96,
+       560.64,
+       677.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       677.79,
+       196.08,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       677.79,
+       244.56,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       677.79,
+       268.8,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       677.79,
+       329.52,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       677.79,
+       341.76,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       677.79,
+       438.96,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       677.79,
+       487.44,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       677.79,
+       511.92,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       677.79,
+       560.64,
+       699.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       699.63,
+       196.08,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       699.63,
+       244.56,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       699.63,
+       268.8,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       699.63,
+       329.52,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       699.63,
+       341.76,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       699.63,
+       438.96,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       699.63,
+       487.44,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       699.63,
+       511.92,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       699.63,
+       560.64,
+       721.46
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.16,
+       721.46,
+       196.08,
+       732.98
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       196.08,
+       721.46,
+       244.56,
+       732.98
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       244.56,
+       721.46,
+       268.8,
+       732.98
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       268.8,
+       721.46,
+       329.52,
+       732.98
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       329.52,
+       721.46,
+       341.76,
+       732.98
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       341.76,
+       721.46,
+       438.96,
+       732.98
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       438.96,
+       721.46,
+       487.44,
+       732.98
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       487.44,
+       721.46,
+       511.92,
+       732.98
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       511.92,
+       721.46,
+       560.64,
+       732.98
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "什器・備品 小計 1,444,000 作業・運搬 小計 521,400",
+   "bbox": [
+    130.47,
+    730.66,
+    559.8,
+    737.96
+   ],
+   "lines": [
+    {
+     "text": "什器・備品 小計 1,444,000 作業・運搬 小計 521,400",
+     "bbox": [
+      130.47,
+      730.66,
+      559.8,
+      737.96
+     ]
+    }
+   ]
+  }
+ ]
+}

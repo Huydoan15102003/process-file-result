@@ -1,0 +1,898 @@
+{
+ "page": 1,
+ "width": 612,
+ "height": 792,
+ "words": [
+  {
+   "text": "経費精算規程",
+   "x0": 262.348,
+   "x1": 345.802,
+   "top": 63.143792000000076,
+   "doctop": 63.143792000000076,
+   "bottom": 77.05279200000007,
+   "upright": true,
+   "height": 13.908999999999992,
+   "width": 83.45400000000001,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 13.908999999999992
+  },
+  {
+   "text": "この規程は、従業員が業務のために立て替えた経費の精算方法を定める。",
+   "x0": 51.222,
+   "x1": 338.4870000000001,
+   "top": 123.96504000000004,
+   "doctop": 123.96504000000004,
+   "bottom": 132.67003999999997,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 287.2650000000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "出張日当は次の表のとおりとする。日帰り出張は半額とする。",
+   "x0": 51.222,
+   "x1": 294.9620000000001,
+   "top": 280.51604,
+   "doctop": 280.51604,
+   "bottom": 289.22104,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 243.7400000000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "日当（円／日）",
+   "x0": 352.905,
+   "x1": 413.84,
+   "top": 319.01203999999996,
+   "doctop": 319.01203999999996,
+   "bottom": 327.71704,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 60.935,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "役職",
+   "x0": 120.915,
+   "x1": 138.32500000000002,
+   "top": 325.52304,
+   "doctop": 325.52304,
+   "bottom": 334.22804,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 17.41000000000001,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "国内",
+   "x0": 287.429,
+   "x1": 304.83899999999994,
+   "top": 332.05803999999995,
+   "doctop": 332.05803999999995,
+   "bottom": 340.76304,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 17.409999999999968,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "海外",
+   "x0": 461.859,
+   "x1": 479.26899999999995,
+   "top": 332.05803999999995,
+   "doctop": 332.05803999999995,
+   "bottom": 340.76304,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 17.409999999999968,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "部長以上",
+   "x0": 51.222,
+   "x1": 86.042,
+   "top": 345.10404,
+   "doctop": 345.10404,
+   "bottom": 353.80904000000004,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 34.82,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "¥3,000",
+   "x0": 355.914,
+   "x1": 382.490365,
+   "top": 345.10404,
+   "doctop": 345.10404,
+   "bottom": 353.80904000000004,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 26.57636500000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "¥6,000",
+   "x0": 530.344,
+   "x1": 556.9203650000001,
+   "top": 345.10404,
+   "doctop": 345.10404,
+   "bottom": 353.80904000000004,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 26.57636500000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "課長",
+   "x0": 51.222,
+   "x1": 68.632,
+   "top": 358.15004,
+   "doctop": 358.15004,
+   "bottom": 366.85504000000003,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 17.410000000000004,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "¥2,500",
+   "x0": 355.914,
+   "x1": 382.490365,
+   "top": 358.15004,
+   "doctop": 358.15004,
+   "bottom": 366.85504000000003,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 26.57636500000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "¥5,000",
+   "x0": 530.344,
+   "x1": 556.9203650000001,
+   "top": 358.15004,
+   "doctop": 358.15004,
+   "bottom": 366.85504000000003,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 26.57636500000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "一般",
+   "x0": 51.222,
+   "x1": 68.632,
+   "top": 371.19604,
+   "doctop": 371.19604,
+   "bottom": 379.90104,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 17.410000000000004,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "¥2,000",
+   "x0": 355.914,
+   "x1": 382.490365,
+   "top": 371.19604,
+   "doctop": 371.19604,
+   "bottom": 379.90104,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 26.57636500000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "¥4,000",
+   "x0": 530.344,
+   "x1": 556.9203650000001,
+   "top": 371.19604,
+   "doctop": 371.19604,
+   "bottom": 379.90104,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 26.57636500000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "制定",
+   "x0": 482.501,
+   "x1": 499.89358999999996,
+   "top": 84.23504000000003,
+   "doctop": 84.23504000000003,
+   "bottom": 92.94003999999995,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 17.392589999999984,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "2023年4月1日",
+   "x0": 501.86,
+   "x1": 556.9530000000001,
+   "top": 84.23504000000003,
+   "doctop": 84.23504000000003,
+   "bottom": 92.94003999999995,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 55.093000000000075,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "第1条（目的）",
+   "x0": 51.271,
+   "x1": 108.61358999999999,
+   "top": 110.22904000000005,
+   "doctop": 110.22904000000005,
+   "bottom": 118.93403999999998,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 57.34258999999999,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "第2条（申請期限）",
+   "x0": 51.271,
+   "x1": 126.00617999999999,
+   "top": 162.43704000000002,
+   "doctop": 162.43704000000002,
+   "bottom": 171.14203999999995,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 74.73517999999999,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "経費は、発生した月の翌月10日までに精算システムで申請する。期限を過ぎた申請は、上長の理由書がある場合に限り受け付ける",
+   "x0": 51.271,
+   "x1": 556.8809,
+   "top": 176.17304000000001,
+   "doctop": 176.17304000000001,
+   "bottom": 184.87803999999994,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 505.6099,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "。",
+   "x0": 51.271,
+   "x1": 59.976,
+   "top": 188.77504,
+   "doctop": 188.77504,
+   "bottom": 197.48003999999992,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 8.704999999999998,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "第3条（宿泊費）",
+   "x0": 51.271,
+   "x1": 117.30117999999999,
+   "top": 214.64504,
+   "doctop": 214.64504,
+   "bottom": 223.35003999999992,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 66.03017999999999,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "宿泊費は実費とし、1泊あたりの上限は国内12,000円、海外20,000円とする。",
+   "x0": 51.222,
+   "x1": 352.78659,
+   "top": 228.33204,
+   "doctop": 228.33204,
+   "bottom": 237.03703999999993,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 301.56459,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "第4条（日当）",
+   "x0": 51.271,
+   "x1": 108.61358999999999,
+   "top": 266.8290400000001,
+   "doctop": 266.8290400000001,
+   "bottom": 275.53404,
+   "upright": true,
+   "height": 8.704999999999927,
+   "width": 57.34258999999999,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.704999999999927
+  },
+  {
+   "text": "第5条（精算の流れ）",
+   "x0": 51.271,
+   "x1": 134.71117999999998,
+   "top": 397.33704,
+   "doctop": 397.33704,
+   "bottom": 406.04204000000004,
+   "upright": true,
+   "height": 8.705000000000041,
+   "width": 83.44017999999998,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 8.705000000000041
+  },
+  {
+   "text": "【改定のお知らせ】",
+   "x0": 56.499,
+   "x1": 126.674965,
+   "top": 517.3317979999999,
+   "doctop": 517.3317979999999,
+   "bottom": 525.124798,
+   "upright": true,
+   "height": 7.79300000000012,
+   "width": 70.17596499999999,
+   "direction": "ltr",
+   "fontname": "DAAAAA+NotoSerifCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "2026",
+   "x0": 126.858,
+   "x1": 144.18963200000002,
+   "top": 517.347384,
+   "doctop": 517.347384,
+   "bottom": 525.140384,
+   "upright": true,
+   "height": 7.793000000000006,
+   "width": 17.331632000000013,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "年",
+   "x0": 144.269,
+   "x1": 152.062,
+   "top": 517.3317979999999,
+   "doctop": 517.3317979999999,
+   "bottom": 525.124798,
+   "upright": true,
+   "height": 7.79300000000012,
+   "width": 7.793000000000006,
+   "direction": "ltr",
+   "fontname": "DAAAAA+NotoSerifCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "4",
+   "x0": 152.112,
+   "x1": 156.437115,
+   "top": 517.347384,
+   "doctop": 517.347384,
+   "bottom": 525.140384,
+   "upright": true,
+   "height": 7.793000000000006,
+   "width": 4.325115000000011,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "月",
+   "x0": 156.477,
+   "x1": 164.27,
+   "top": 517.3317979999999,
+   "doctop": 517.3317979999999,
+   "bottom": 525.124798,
+   "upright": true,
+   "height": 7.79300000000012,
+   "width": 7.793000000000006,
+   "direction": "ltr",
+   "fontname": "DAAAAA+NotoSerifCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "1",
+   "x0": 164.319,
+   "x1": 168.644115,
+   "top": 517.347384,
+   "doctop": 517.347384,
+   "bottom": 525.140384,
+   "upright": true,
+   "height": 7.793000000000006,
+   "width": 4.325115000000011,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "日より、第",
+   "x0": 168.684,
+   "x1": 207.773688,
+   "top": 517.3317979999999,
+   "doctop": 517.3317979999999,
+   "bottom": 525.124798,
+   "upright": true,
+   "height": 7.79300000000012,
+   "width": 39.089687999999995,
+   "direction": "ltr",
+   "fontname": "DAAAAA+NotoSerifCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "3",
+   "x0": 207.896,
+   "x1": 212.221115,
+   "top": 517.347384,
+   "doctop": 517.347384,
+   "bottom": 525.140384,
+   "upright": true,
+   "height": 7.793000000000006,
+   "width": 4.325115000000011,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "条の国内宿泊費の上限を",
+   "x0": 212.261,
+   "x1": 298.29572,
+   "top": 517.3317979999999,
+   "doctop": 517.3317979999999,
+   "bottom": 525.124798,
+   "upright": true,
+   "height": 7.79300000000012,
+   "width": 86.03472000000002,
+   "direction": "ltr",
+   "fontname": "DAAAAA+NotoSerifCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "12,000",
+   "x0": 298.551,
+   "x1": 322.40537299999994,
+   "top": 517.347384,
+   "doctop": 517.347384,
+   "bottom": 525.140384,
+   "upright": true,
+   "height": 7.793000000000006,
+   "width": 23.854372999999953,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "円から",
+   "x0": 322.497,
+   "x1": 345.93834400000003,
+   "top": 517.3317979999999,
+   "doctop": 517.3317979999999,
+   "bottom": 525.124798,
+   "upright": true,
+   "height": 7.79300000000012,
+   "width": 23.441344000000015,
+   "direction": "ltr",
+   "fontname": "DAAAAA+NotoSerifCJKjp-Regular",
+   "size": 7.793000000000006
+  },
+  {
+   "text": "14,000",
+   "x0": 56.499,
+   "x1": 80.35337299999999,
+   "top": 528.7163840000001,
+   "doctop": 528.7163840000001,
+   "bottom": 536.509384,
+   "upright": true,
+   "height": 7.792999999999893,
+   "width": 23.85437299999999,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 7.792999999999978
+  },
+  {
+   "text": "円に変更します。",
+   "x0": 80.446,
+   "x1": 142.40035,
+   "top": 528.700798,
+   "doctop": 528.700798,
+   "bottom": 536.493798,
+   "upright": true,
+   "height": 7.793000000000006,
+   "width": 61.954350000000005,
+   "direction": "ltr",
+   "fontname": "DAAAAA+NotoSerifCJKjp-Regular",
+   "size": 7.793000000000035
+  }
+ ],
+ "lines": [
+  {
+   "x0": 50.013,
+   "top": 314.852,
+   "x1": 558.088,
+   "bottom": 314.852,
+   "width": 508.075,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 50.334,
+   "top": 314.532,
+   "x1": 50.334,
+   "bottom": 380.402,
+   "width": 0.0,
+   "height": 65.87,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 208.907,
+   "top": 314.532,
+   "x1": 208.907,
+   "bottom": 380.402,
+   "width": 0.0,
+   "height": 65.87,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 557.767,
+   "top": 314.532,
+   "x1": 557.767,
+   "bottom": 380.402,
+   "width": 0.0,
+   "height": 65.87,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 557.767,
+   "top": 314.532,
+   "x1": 557.767,
+   "bottom": 380.402,
+   "width": 0.0,
+   "height": 65.87,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 208.586,
+   "top": 327.898,
+   "x1": 558.088,
+   "bottom": 327.898,
+   "width": 349.50199999999995,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 383.337,
+   "top": 327.578,
+   "x1": 383.337,
+   "bottom": 380.402,
+   "width": 0.0,
+   "height": 52.82400000000001,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 50.013,
+   "top": 340.944,
+   "x1": 558.088,
+   "bottom": 340.944,
+   "width": 508.075,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 50.013,
+   "top": 353.99,
+   "x1": 558.088,
+   "bottom": 353.99,
+   "width": 508.075,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 50.013,
+   "top": 367.036,
+   "x1": 558.088,
+   "bottom": 367.036,
+   "width": 508.075,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  },
+  {
+   "x0": 50.013,
+   "top": 380.082,
+   "x1": 558.088,
+   "bottom": 380.082,
+   "width": 508.075,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.65253
+  }
+ ],
+ "rects": [
+  {
+   "x0": 50.309,
+   "top": 314.853,
+   "x1": 557.792,
+   "bottom": 340.969,
+   "width": 507.48300000000006,
+   "height": 26.115999999999985,
+   "stroking_color": 0,
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.1
+  }
+ ],
+ "tables": [
+  {
+   "bbox": [
+    50.33,
+    314.85,
+    557.78,
+    380.08
+   ],
+   "cells": [
+    [
+     50.33,
+     314.85,
+     208.91,
+     340.96
+    ],
+    [
+     50.33,
+     340.96,
+     208.91,
+     353.99
+    ],
+    [
+     50.33,
+     353.99,
+     208.91,
+     367.04
+    ],
+    [
+     50.33,
+     367.04,
+     208.91,
+     380.08
+    ],
+    [
+     208.91,
+     314.85,
+     557.78,
+     327.9
+    ],
+    [
+     208.91,
+     327.9,
+     383.34,
+     340.96
+    ],
+    [
+     208.91,
+     340.96,
+     383.34,
+     353.99
+    ],
+    [
+     208.91,
+     353.99,
+     383.34,
+     367.04
+    ],
+    [
+     208.91,
+     367.04,
+     383.34,
+     380.08
+    ],
+    [
+     383.34,
+     327.9,
+     557.78,
+     340.96
+    ],
+    [
+     383.34,
+     340.96,
+     557.78,
+     353.99
+    ],
+    [
+     383.34,
+     353.99,
+     557.78,
+     367.04
+    ],
+    [
+     383.34,
+     367.04,
+     557.78,
+     380.08
+    ]
+   ],
+   "rows": [
+    [
+     "役職",
+     "日当（円／日）",
+     null
+    ],
+    [
+     null,
+     "国内",
+     "海外"
+    ],
+    [
+     "部長以上",
+     "¥3,000",
+     "¥6,000"
+    ],
+    [
+     "課長",
+     "¥2,500",
+     "¥5,000"
+    ],
+    [
+     "一般",
+     "¥2,000",
+     "¥4,000"
+    ]
+   ]
+  }
+ ]
+}

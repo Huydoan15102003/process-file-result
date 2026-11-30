@@ -1,0 +1,1566 @@
+{
+ "origin": "bottom-left",
+ "tables": [
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    49.68,
+    524.96,
+    557.04,
+    630.29
+   ],
+   "shape": [
+    7,
+    7
+   ],
+   "parsing_report": {
+    "accuracy": 91.95,
+    "whitespace": 22.45,
+    "order": 1,
+    "page": 1,
+    "confidence": 0.7131
+   },
+   "rows": [
+    [
+     "No",
+     "品名",
+     "規格",
+     "数量",
+     "単位",
+     "金額（円）",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "単価",
+     "金額"
+    ],
+    [
+     "1",
+     "シマトネリコ",
+     "H2.5m",
+     "3",
+     "本",
+     "28,000",
+     "84,000"
+    ],
+    [
+     "2",
+     "ヤマボウシ",
+     "H2.0m",
+     "2",
+     "本",
+     "22,000",
+     "44,000"
+    ],
+    [
+     "3",
+     "タマリュウ",
+     "10ポット",
+     "30",
+     "束",
+     "1,200",
+     "36,000"
+    ],
+    [
+     "4",
+     "既存樹木撤去",
+     "根株含む",
+     "4",
+     "本",
+     "9,500",
+     "38,000"
+    ],
+    [
+     "A.小計",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "202,000"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 50.16,
+      "y1": 614.93,
+      "x2": 81.6,
+      "y2": 629.57,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "No\n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 614.93,
+      "x2": 241.68,
+      "y2": 629.57,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "品名\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 614.93,
+      "x2": 337.44,
+      "y2": 629.57,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "規格\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 614.93,
+      "x2": 379.68,
+      "y2": 629.57,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "数量\n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 614.93,
+      "x2": 416.64,
+      "y2": 629.57,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "単位\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 614.93,
+      "x2": 480.96,
+      "y2": 629.57,
+      "left": true,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": "金額（円）\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 614.93,
+      "x2": 556.68,
+      "y2": 629.57,
+      "left": false,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 600.06,
+      "x2": 81.6,
+      "y2": 614.93,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 81.6,
+      "y1": 600.06,
+      "x2": 241.68,
+      "y2": 614.93,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 241.68,
+      "y1": 600.06,
+      "x2": 337.44,
+      "y2": 614.93,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 337.44,
+      "y1": 600.06,
+      "x2": 379.68,
+      "y2": 614.93,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 379.68,
+      "y1": 600.06,
+      "x2": 416.64,
+      "y2": 614.93,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 416.64,
+      "y1": 600.06,
+      "x2": 480.96,
+      "y2": 614.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "単価\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 600.06,
+      "x2": 556.68,
+      "y2": 614.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "金額\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 585.18,
+      "x2": 81.6,
+      "y2": 600.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1 \n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 585.18,
+      "x2": 241.68,
+      "y2": 600.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " シマトネリコ\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 585.18,
+      "x2": 337.44,
+      "y2": 600.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "H2.5m\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 585.18,
+      "x2": 379.68,
+      "y2": 600.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "3 \n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 585.18,
+      "x2": 416.64,
+      "y2": 600.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 本\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 585.18,
+      "x2": 480.96,
+      "y2": 600.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "28,000\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 585.18,
+      "x2": 556.68,
+      "y2": 600.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "84,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 570.31,
+      "x2": 81.6,
+      "y2": 585.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2 \n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 570.31,
+      "x2": 241.68,
+      "y2": 585.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " ヤマボウシ\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 570.31,
+      "x2": 337.44,
+      "y2": 585.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "H2.0m\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 570.31,
+      "x2": 379.68,
+      "y2": 585.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2 \n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 570.31,
+      "x2": 416.64,
+      "y2": 585.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 本\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 570.31,
+      "x2": 480.96,
+      "y2": 585.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "22,000\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 570.31,
+      "x2": 556.68,
+      "y2": 585.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "44,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 555.43,
+      "x2": 81.6,
+      "y2": 570.31,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "3 \n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 555.43,
+      "x2": 241.68,
+      "y2": 570.31,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " タマリュウ\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 555.43,
+      "x2": 337.44,
+      "y2": 570.31,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "10ポット\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 555.43,
+      "x2": 379.68,
+      "y2": 570.31,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "30 \n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 555.43,
+      "x2": 416.64,
+      "y2": 570.31,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 束\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 555.43,
+      "x2": 480.96,
+      "y2": 570.31,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1,200\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 555.43,
+      "x2": 556.68,
+      "y2": 570.31,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "36,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 540.56,
+      "x2": 81.6,
+      "y2": 555.43,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4 \n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 540.56,
+      "x2": 241.68,
+      "y2": 555.43,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 既存樹木撤去\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 540.56,
+      "x2": 337.44,
+      "y2": 555.43,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "根株含む\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 540.56,
+      "x2": 379.68,
+      "y2": 555.43,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4 \n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 540.56,
+      "x2": 416.64,
+      "y2": 555.43,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 本\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 540.56,
+      "x2": 480.96,
+      "y2": 555.43,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "9,500\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 540.56,
+      "x2": 556.68,
+      "y2": 555.43,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "38,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 525.32,
+      "x2": 81.6,
+      "y2": 540.56,
+      "left": true,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": "A.小計\n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 525.32,
+      "x2": 241.68,
+      "y2": 540.56,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 241.68,
+      "y1": 525.32,
+      "x2": 337.44,
+      "y2": 540.56,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 337.44,
+      "y1": 525.32,
+      "x2": 379.68,
+      "y2": 540.56,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 379.68,
+      "y1": 525.32,
+      "x2": 416.64,
+      "y2": 540.56,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 416.64,
+      "y1": 525.32,
+      "x2": 480.96,
+      "y2": 540.56,
+      "left": false,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 480.96,
+      "y1": 525.32,
+      "x2": 556.68,
+      "y2": 540.56,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "202,000\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    49.68,
+    406.2,
+    557.04,
+    496.65
+   ],
+   "shape": [
+    6,
+    7
+   ],
+   "parsing_report": {
+    "accuracy": 85.83,
+    "whitespace": 26.19,
+    "order": 2,
+    "page": 1,
+    "confidence": 0.6335
+   },
+   "rows": [
+    [
+     "No",
+     "品名",
+     "規格",
+     "数量",
+     "単位",
+     "金額（円）",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     "",
+     "",
+     "単価",
+     "金額"
+    ],
+    [
+     "1",
+     "改良土",
+     "15L袋",
+     "40",
+     "袋",
+     "850",
+     "34,000"
+    ],
+    [
+     "2",
+     "バークチップ",
+     "40L",
+     "12",
+     "袋",
+     "1,600",
+     "19,200"
+    ],
+    [
+     "3",
+     "運搬費",
+     "2tダンプ",
+     "2",
+     "台",
+     "18,000",
+     "36,000"
+    ],
+    [
+     "B.小計",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "89,200"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 50.15,
+      "y1": 481.29,
+      "x2": 81.6,
+      "y2": 496.17,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "No\n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 481.29,
+      "x2": 241.68,
+      "y2": 496.17,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "品名\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 481.29,
+      "x2": 337.44,
+      "y2": 496.17,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "規格\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 481.29,
+      "x2": 379.68,
+      "y2": 496.17,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "数量\n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 481.29,
+      "x2": 416.64,
+      "y2": 496.17,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": false,
+      "hspan": false,
+      "vspan": true,
+      "text": "単位\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 481.29,
+      "x2": 480.96,
+      "y2": 496.17,
+      "left": true,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": "金額（円）\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 481.29,
+      "x2": 556.68,
+      "y2": 496.17,
+      "left": false,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 50.15,
+      "y1": 466.42,
+      "x2": 81.6,
+      "y2": 481.29,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 81.6,
+      "y1": 466.42,
+      "x2": 241.68,
+      "y2": 481.29,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 241.68,
+      "y1": 466.42,
+      "x2": 337.44,
+      "y2": 481.29,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 337.44,
+      "y1": 466.42,
+      "x2": 379.68,
+      "y2": 481.29,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 379.68,
+      "y1": 466.42,
+      "x2": 416.64,
+      "y2": 481.29,
+      "left": true,
+      "right": true,
+      "top": false,
+      "bottom": true,
+      "hspan": false,
+      "vspan": true,
+      "text": ""
+     },
+     {
+      "x1": 416.64,
+      "y1": 466.42,
+      "x2": 480.96,
+      "y2": 481.29,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "単価\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 466.42,
+      "x2": 556.68,
+      "y2": 481.29,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "金額\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.15,
+      "y1": 451.54,
+      "x2": 81.6,
+      "y2": 466.42,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1 \n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 451.54,
+      "x2": 241.68,
+      "y2": 466.42,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 改良土\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 451.54,
+      "x2": 337.44,
+      "y2": 466.42,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "15L袋\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 451.54,
+      "x2": 379.68,
+      "y2": 466.42,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "40 \n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 451.54,
+      "x2": 416.64,
+      "y2": 466.42,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 袋\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 451.54,
+      "x2": 480.96,
+      "y2": 466.42,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "850\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 451.54,
+      "x2": 556.68,
+      "y2": 466.42,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "34,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.15,
+      "y1": 436.67,
+      "x2": 81.6,
+      "y2": 451.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2 \n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 436.67,
+      "x2": 241.68,
+      "y2": 451.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " バークチップ\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 436.67,
+      "x2": 337.44,
+      "y2": 451.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "40L\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 436.67,
+      "x2": 379.68,
+      "y2": 451.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "12 \n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 436.67,
+      "x2": 416.64,
+      "y2": 451.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 袋\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 436.67,
+      "x2": 480.96,
+      "y2": 451.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1,600\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 436.67,
+      "x2": 556.68,
+      "y2": 451.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "19,200\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.15,
+      "y1": 421.79,
+      "x2": 81.6,
+      "y2": 436.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "3 \n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 421.79,
+      "x2": 241.68,
+      "y2": 436.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 運搬費\n"
+     },
+     {
+      "x1": 241.68,
+      "y1": 421.79,
+      "x2": 337.44,
+      "y2": 436.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2tダンプ\n"
+     },
+     {
+      "x1": 337.44,
+      "y1": 421.79,
+      "x2": 379.68,
+      "y2": 436.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2 \n"
+     },
+     {
+      "x1": 379.68,
+      "y1": 421.79,
+      "x2": 416.64,
+      "y2": 436.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": " 台\n"
+     },
+     {
+      "x1": 416.64,
+      "y1": 421.79,
+      "x2": 480.96,
+      "y2": 436.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "18,000\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 421.79,
+      "x2": 556.68,
+      "y2": 436.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "36,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.15,
+      "y1": 406.56,
+      "x2": 81.6,
+      "y2": 421.79,
+      "left": true,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": "B.小計\n"
+     },
+     {
+      "x1": 81.6,
+      "y1": 406.56,
+      "x2": 241.68,
+      "y2": 421.79,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 241.68,
+      "y1": 406.56,
+      "x2": 337.44,
+      "y2": 421.79,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 337.44,
+      "y1": 406.56,
+      "x2": 379.68,
+      "y2": 421.79,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 379.68,
+      "y1": 406.56,
+      "x2": 416.64,
+      "y2": 421.79,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 416.64,
+      "y1": 406.56,
+      "x2": 480.96,
+      "y2": 421.79,
+      "left": false,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 480.96,
+      "y1": 406.56,
+      "x2": 556.68,
+      "y2": 421.79,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "89,200\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    288.96,
+    317.18,
+    557.04,
+    392.76
+   ],
+   "shape": [
+    5,
+    2
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 3,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "工事費計（A+B）",
+     "291,200"
+    ],
+    [
+     "お値引き",
+     "-¥15,000"
+    ],
+    [
+     "税抜合計",
+     "276,200"
+    ],
+    [
+     "消費税（10%）",
+     "27,620"
+    ],
+    [
+     "税込合計",
+     "¥303,820"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 289.43,
+      "y1": 377.41,
+      "x2": 480.96,
+      "y2": 392.13,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "工事費計（A+B）\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 377.41,
+      "x2": 556.68,
+      "y2": 392.13,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "291,200\n"
+     }
+    ],
+    [
+     {
+      "x1": 289.43,
+      "y1": 362.53,
+      "x2": 480.96,
+      "y2": 377.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "お値引き\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 362.53,
+      "x2": 556.68,
+      "y2": 377.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "-¥15,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 289.43,
+      "y1": 347.65,
+      "x2": 480.96,
+      "y2": 362.53,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "税抜合計\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 347.65,
+      "x2": 556.68,
+      "y2": 362.53,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "276,200\n"
+     }
+    ],
+    [
+     {
+      "x1": 289.43,
+      "y1": 332.78,
+      "x2": 480.96,
+      "y2": 347.65,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "消費税（10%）\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 332.78,
+      "x2": 556.68,
+      "y2": 347.65,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "27,620\n"
+     }
+    ],
+    [
+     {
+      "x1": 289.43,
+      "y1": 317.54,
+      "x2": 480.96,
+      "y2": 332.78,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "税込合計\n"
+     },
+     {
+      "x1": 480.96,
+      "y1": 317.54,
+      "x2": 556.68,
+      "y2": 332.78,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥303,820\n"
+     }
+    ]
+   ]
+  }
+ ]
+}

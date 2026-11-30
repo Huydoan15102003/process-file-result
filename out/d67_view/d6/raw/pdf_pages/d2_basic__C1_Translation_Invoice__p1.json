@@ -1,0 +1,639 @@
+{
+ "route": {
+  "page": 1,
+  "route": "text",
+  "why": "trang có lớp chữ"
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "title": null,
+   "text": "INVOICE",
+   "bbox": [
+    51.39,
+    58.83,
+    108.37,
+    72.83
+   ],
+   "lines": [
+    {
+     "text": "INVOICE",
+     "bbox": [
+      51.39,
+      58.83,
+      108.37,
+      72.83
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "Kitsune Lingua Works (fictitious) Invoice No. KLW-25-0417\nBill to: Kestrel Herbal GmbH (fictitious) Invoice date 2025-11-12\nDue date 2025-12-12",
+   "bbox": [
+    51.39,
+    91.07,
+    535.3,
+    131.07
+   ],
+   "lines": [
+    {
+     "text": "Kitsune Lingua Works (fictitious) Invoice No. KLW-25-0417",
+     "bbox": [
+      51.39,
+      91.07,
+      516.59,
+      101.07
+     ]
+    },
+    {
+     "text": "Bill to: Kestrel Herbal GmbH (fictitious) Invoice date 2025-11-12",
+     "bbox": [
+      51.39,
+      106.06,
+      535.3,
+      116.07
+     ]
+    },
+    {
+     "text": "Due date 2025-12-12",
+     "bbox": [
+      385.12,
+      121.06,
+      535.3,
+      131.07
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "Description",
+     "Unit",
+     "Qty",
+     "Rate (USD)",
+     "Amount (USD)"
+    ],
+    [
+     "Translation JA>EN, product leaflet",
+     "word",
+     "12345",
+     "$0.12",
+     "$1,481.40"
+    ],
+    [
+     "Proofreading by second linguist",
+     "hour",
+     "6.5",
+     "$45.00",
+     "$292.50"
+    ],
+    [
+     "DTP layout",
+     "page",
+     "8",
+     "$30.00",
+     "$240.00"
+    ],
+    [
+     "Terminology list update",
+     "item",
+     "1",
+     "$0.00",
+     "$0.00"
+    ]
+   ],
+   "bbox": [
+    49.67,
+    160.55,
+    537.0,
+    237.11
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.14,
+       161.26,
+       276.18,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.18,
+       161.26,
+       324.65,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       324.65,
+       161.26,
+       383.91,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       383.91,
+       161.26,
+       454.46,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       454.46,
+       161.26,
+       536.64,
+       176.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       176.15,
+       276.18,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.18,
+       176.15,
+       324.65,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       324.65,
+       176.15,
+       383.91,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       383.91,
+       176.15,
+       454.46,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       454.46,
+       176.15,
+       536.64,
+       191.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       191.27,
+       276.18,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.18,
+       191.27,
+       324.65,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       324.65,
+       191.27,
+       383.91,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       383.91,
+       191.27,
+       454.46,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       454.46,
+       191.27,
+       536.64,
+       206.15
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       206.15,
+       276.18,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.18,
+       206.15,
+       324.65,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       324.65,
+       206.15,
+       383.91,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       383.91,
+       206.15,
+       454.46,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       454.46,
+       206.15,
+       536.64,
+       221.27
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       221.27,
+       276.18,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.18,
+       221.27,
+       324.65,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       324.65,
+       221.27,
+       383.91,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       383.91,
+       221.27,
+       454.46,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       454.46,
+       221.27,
+       536.64,
+       236.63
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "Subtotal $2,013.90",
+   "bbox": [
+    385.12,
+    256.02,
+    535.28,
+    266.02
+   ],
+   "lines": [
+    {
+     "text": "Subtotal $2,013.90",
+     "bbox": [
+      385.12,
+      256.02,
+      535.28,
+      266.02
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "3.50%Discount ($70.49)\n0.00%Tax $0.00\nTotal (USD) $1,943.41",
+   "bbox": [
+    354.47,
+    271.01,
+    535.3,
+    311.01
+   ],
+   "lines": [
+    {
+     "text": "3.50%Discount ($70.49)",
+     "bbox": [
+      354.47,
+      271.01,
+      535.27,
+      281.02
+     ]
+    },
+    {
+     "text": "0.00%Tax $0.00",
+     "bbox": [
+      354.47,
+      286.01,
+      535.29,
+      296.01
+     ]
+    },
+    {
+     "text": "Total (USD) $1,943.41",
+     "bbox": [
+      385.12,
+      301.0,
+      535.3,
+      311.01
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "For reference only: EUR equivalent at 0.9250 EUR per USD 0.925 €1,797.65",
+   "bbox": [
+    51.39,
+    330.99,
+    535.28,
+    341.0
+   ],
+   "lines": [
+    {
+     "text": "For reference only: EUR equivalent at 0.9250 EUR per USD 0.925 €1,797.65",
+     "bbox": [
+      51.39,
+      330.99,
+      535.28,
+      341.0
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "Payment: bank transfer within 30 days. Bank charges are borne by the payer.",
+   "bbox": [
+    51.39,
+    360.98,
+    407.51,
+    370.99
+   ],
+   "lines": [
+    {
+     "text": "Payment: bank transfer within 30 days. Bank charges are borne by the payer.",
+     "bbox": [
+      51.39,
+      360.98,
+      407.51,
+      370.99
+     ]
+    }
+   ]
+  }
+ ]
+}

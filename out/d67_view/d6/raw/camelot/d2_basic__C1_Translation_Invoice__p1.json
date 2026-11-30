@@ -1,0 +1,400 @@
+{
+ "origin": "bottom-left",
+ "tables": [
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    49.67,
+    604.78,
+    537.0,
+    681.34
+   ],
+   "shape": [
+    5,
+    5
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 1,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "Description",
+     "Unit",
+     "Qty",
+     "Rate (USD)",
+     "Amount (USD)"
+    ],
+    [
+     "Translation JA>EN, product leaflet",
+     "word",
+     "12345",
+     "$0.12",
+     "$1,481.40"
+    ],
+    [
+     "Proofreading by second linguist",
+     "hour",
+     "6.5",
+     "$45.00",
+     "$292.50"
+    ],
+    [
+     "DTP layout",
+     "page",
+     "8",
+     "$30.00",
+     "$240.00"
+    ],
+    [
+     "Terminology list update",
+     "item",
+     "1",
+     "$0.00",
+     "$0.00"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 50.14,
+      "y1": 665.74,
+      "x2": 276.18,
+      "y2": 680.63,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "Description\n"
+     },
+     {
+      "x1": 276.18,
+      "y1": 665.74,
+      "x2": 324.65,
+      "y2": 680.63,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "Unit\n"
+     },
+     {
+      "x1": 324.65,
+      "y1": 665.74,
+      "x2": 383.91,
+      "y2": 680.63,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "Qty\n"
+     },
+     {
+      "x1": 383.91,
+      "y1": 665.74,
+      "x2": 454.46,
+      "y2": 680.63,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "Rate (USD)\n"
+     },
+     {
+      "x1": 454.46,
+      "y1": 665.74,
+      "x2": 536.64,
+      "y2": 680.63,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "Amount (USD)\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 650.62,
+      "x2": 276.18,
+      "y2": 665.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "Translation JA>EN, product leaflet\n"
+     },
+     {
+      "x1": 276.18,
+      "y1": 650.62,
+      "x2": 324.65,
+      "y2": 665.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "word\n"
+     },
+     {
+      "x1": 324.65,
+      "y1": 650.62,
+      "x2": 383.91,
+      "y2": 665.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "12345\n"
+     },
+     {
+      "x1": 383.91,
+      "y1": 650.62,
+      "x2": 454.46,
+      "y2": 665.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "$0.12\n"
+     },
+     {
+      "x1": 454.46,
+      "y1": 650.62,
+      "x2": 536.64,
+      "y2": 665.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "$1,481.40\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 635.74,
+      "x2": 276.18,
+      "y2": 650.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "Proofreading by second linguist\n"
+     },
+     {
+      "x1": 276.18,
+      "y1": 635.74,
+      "x2": 324.65,
+      "y2": 650.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "hour\n"
+     },
+     {
+      "x1": 324.65,
+      "y1": 635.74,
+      "x2": 383.91,
+      "y2": 650.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6.5\n"
+     },
+     {
+      "x1": 383.91,
+      "y1": 635.74,
+      "x2": 454.46,
+      "y2": 650.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "$45.00\n"
+     },
+     {
+      "x1": 454.46,
+      "y1": 635.74,
+      "x2": 536.64,
+      "y2": 650.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "$292.50\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 620.62,
+      "x2": 276.18,
+      "y2": 635.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "DTP layout\n"
+     },
+     {
+      "x1": 276.18,
+      "y1": 620.62,
+      "x2": 324.65,
+      "y2": 635.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "page\n"
+     },
+     {
+      "x1": 324.65,
+      "y1": 620.62,
+      "x2": 383.91,
+      "y2": 635.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "8\n"
+     },
+     {
+      "x1": 383.91,
+      "y1": 620.62,
+      "x2": 454.46,
+      "y2": 635.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "$30.00\n"
+     },
+     {
+      "x1": 454.46,
+      "y1": 620.62,
+      "x2": 536.64,
+      "y2": 635.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "$240.00\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 605.26,
+      "x2": 276.18,
+      "y2": 620.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "Terminology list update\n"
+     },
+     {
+      "x1": 276.18,
+      "y1": 605.26,
+      "x2": 324.65,
+      "y2": 620.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "item\n"
+     },
+     {
+      "x1": 324.65,
+      "y1": 605.26,
+      "x2": 383.91,
+      "y2": 620.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1\n"
+     },
+     {
+      "x1": 383.91,
+      "y1": 605.26,
+      "x2": 454.46,
+      "y2": 620.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "$0.00\n"
+     },
+     {
+      "x1": 454.46,
+      "y1": 605.26,
+      "x2": 536.64,
+      "y2": 620.62,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "$0.00\n"
+     }
+    ]
+   ]
+  }
+ ]
+}

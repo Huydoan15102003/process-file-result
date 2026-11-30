@@ -1,0 +1,1611 @@
+{
+ "origin": "bottom-left",
+ "tables": [
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    304.32,
+    627.89,
+    559.92,
+    651.16
+   ],
+   "shape": [
+    1,
+    2
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 1,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "初期費用合計（税込）",
+     "¥147,400"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 304.68,
+      "y1": 628.25,
+      "x2": 406.56,
+      "y2": 650.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "初期費用合計（税込）\n"
+     },
+     {
+      "x1": 406.56,
+      "y1": 628.25,
+      "x2": 559.56,
+      "y2": 650.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥147,400\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    49.68,
+    627.89,
+    280.08,
+    651.16
+   ],
+   "shape": [
+    1,
+    2
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 2,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "月額合計（税込）",
+     "¥58,080"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 50.04,
+      "y1": 628.25,
+      "x2": 151.92,
+      "y2": 650.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "月額合計（税込）\n"
+     },
+     {
+      "x1": 151.92,
+      "y1": 628.25,
+      "x2": 279.72,
+      "y2": 650.74,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥58,080\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    304.32,
+    441.95,
+    559.92,
+    552.55
+   ],
+   "shape": [
+    10,
+    4
+   ],
+   "parsing_report": {
+    "accuracy": 98.29,
+    "whitespace": 27.5,
+    "order": 3,
+    "page": 1,
+    "confidence": 0.7126
+   },
+   "rows": [
+    [
+     "初期費用",
+     "",
+     "",
+     ""
+    ],
+    [
+     "内容",
+     "数量",
+     "単価",
+     "金額"
+    ],
+    [
+     "現地調査",
+     "1",
+     "15,000",
+     "15,000"
+    ],
+    [
+     "監視センサー取付",
+     "4",
+     "12,000",
+     "48,000"
+    ],
+    [
+     "通信ユニット設置",
+     "1",
+     "28,000",
+     "28,000"
+    ],
+    [
+     "初回点検（無償）",
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "ドレン配管洗浄",
+     "4",
+     "9,500",
+     "38,000"
+    ],
+    [
+     "取扱説明",
+     "1",
+     "5,000",
+     "5,000"
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 304.8,
+      "y1": 541.04,
+      "x2": 432.0,
+      "y2": 552.19,
+      "left": true,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": "初期費用\n"
+     },
+     {
+      "x1": 432.0,
+      "y1": 541.04,
+      "x2": 457.44,
+      "y2": 552.19,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 457.44,
+      "y1": 541.04,
+      "x2": 495.6,
+      "y2": 552.19,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 495.6,
+      "y1": 541.04,
+      "x2": 559.56,
+      "y2": 552.19,
+      "left": false,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 530.24,
+      "x2": 432.0,
+      "y2": 541.04,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "内容\n"
+     },
+     {
+      "x1": 432.0,
+      "y1": 530.24,
+      "x2": 457.44,
+      "y2": 541.04,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "数量\n"
+     },
+     {
+      "x1": 457.44,
+      "y1": 530.24,
+      "x2": 495.6,
+      "y2": 541.04,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "単価\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 530.24,
+      "x2": 559.56,
+      "y2": 541.04,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "金額\n"
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 519.2,
+      "x2": 432.0,
+      "y2": 530.24,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "現地調査\n"
+     },
+     {
+      "x1": 432.0,
+      "y1": 519.2,
+      "x2": 457.44,
+      "y2": 530.24,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1\n"
+     },
+     {
+      "x1": 457.44,
+      "y1": 519.2,
+      "x2": 495.6,
+      "y2": 530.24,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "15,000\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 519.2,
+      "x2": 559.56,
+      "y2": 530.24,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "15,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 508.41,
+      "x2": 432.0,
+      "y2": 519.2,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "監視センサー取付\n"
+     },
+     {
+      "x1": 432.0,
+      "y1": 508.41,
+      "x2": 457.44,
+      "y2": 519.2,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4\n"
+     },
+     {
+      "x1": 457.44,
+      "y1": 508.41,
+      "x2": 495.6,
+      "y2": 519.2,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "12,000\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 508.41,
+      "x2": 559.56,
+      "y2": 519.2,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "48,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 497.37,
+      "x2": 432.0,
+      "y2": 508.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "通信ユニット設置\n"
+     },
+     {
+      "x1": 432.0,
+      "y1": 497.37,
+      "x2": 457.44,
+      "y2": 508.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1\n"
+     },
+     {
+      "x1": 457.44,
+      "y1": 497.37,
+      "x2": 495.6,
+      "y2": 508.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "28,000\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 497.37,
+      "x2": 559.56,
+      "y2": 508.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "28,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 486.33,
+      "x2": 432.0,
+      "y2": 497.37,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "初回点検（無償）\n"
+     },
+     {
+      "x1": 432.0,
+      "y1": 486.33,
+      "x2": 457.44,
+      "y2": 497.37,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1\n"
+     },
+     {
+      "x1": 457.44,
+      "y1": 486.33,
+      "x2": 495.6,
+      "y2": 497.37,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "0\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 486.33,
+      "x2": 559.56,
+      "y2": 497.37,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "0\n"
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 475.54,
+      "x2": 432.0,
+      "y2": 486.33,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "ドレン配管洗浄\n"
+     },
+     {
+      "x1": 432.0,
+      "y1": 475.54,
+      "x2": 457.44,
+      "y2": 486.33,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4\n"
+     },
+     {
+      "x1": 457.44,
+      "y1": 475.54,
+      "x2": 495.6,
+      "y2": 486.33,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "9,500\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 475.54,
+      "x2": 559.56,
+      "y2": 486.33,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "38,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 464.5,
+      "x2": 432.0,
+      "y2": 475.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "取扱説明\n"
+     },
+     {
+      "x1": 432.0,
+      "y1": 464.5,
+      "x2": 457.44,
+      "y2": 475.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1\n"
+     },
+     {
+      "x1": 457.44,
+      "y1": 464.5,
+      "x2": 495.6,
+      "y2": 475.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "5,000\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 464.5,
+      "x2": 559.56,
+      "y2": 475.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "5,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 453.46,
+      "x2": 432.0,
+      "y2": 464.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 432.0,
+      "y1": 453.46,
+      "x2": 457.44,
+      "y2": 464.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 457.44,
+      "y1": 453.46,
+      "x2": 495.6,
+      "y2": 464.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 495.6,
+      "y1": 453.46,
+      "x2": 559.56,
+      "y2": 464.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 304.8,
+      "y1": 442.31,
+      "x2": 432.0,
+      "y2": 453.46,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 432.0,
+      "y1": 442.31,
+      "x2": 457.44,
+      "y2": 453.46,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 457.44,
+      "y1": 442.31,
+      "x2": 495.6,
+      "y2": 453.46,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 495.6,
+      "y1": 442.31,
+      "x2": 559.56,
+      "y2": 453.46,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    49.68,
+    441.95,
+    292.8,
+    552.55
+   ],
+   "shape": [
+    10,
+    4
+   ],
+   "parsing_report": {
+    "accuracy": 97.31,
+    "whitespace": 37.5,
+    "order": 4,
+    "page": 1,
+    "confidence": 0.6082
+   },
+   "rows": [
+    [
+     "月額保守費",
+     "",
+     "",
+     ""
+    ],
+    [
+     "内容",
+     "台数",
+     "単価",
+     "金額"
+    ],
+    [
+     "定期点検（月1回）",
+     "4",
+     "6,500",
+     "26,000"
+    ],
+    [
+     "フィルター清掃",
+     "4",
+     "2,200",
+     "8,800"
+    ],
+    [
+     "遠隔監視サービス",
+     "1",
+     "9,800",
+     "9,800"
+    ],
+    [
+     "緊急出動（基本料）",
+     "1",
+     "5,000",
+     "5,000"
+    ],
+    [
+     "消耗品交換（定額）",
+     "4",
+     "800",
+     "3,200"
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 50.16,
+      "y1": 541.04,
+      "x2": 177.6,
+      "y2": 552.19,
+      "left": true,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": "月額保守費\n"
+     },
+     {
+      "x1": 177.6,
+      "y1": 541.04,
+      "x2": 203.04,
+      "y2": 552.19,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 203.04,
+      "y1": 541.04,
+      "x2": 241.2,
+      "y2": 552.19,
+      "left": false,
+      "right": false,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 241.2,
+      "y1": 541.04,
+      "x2": 292.44,
+      "y2": 552.19,
+      "left": false,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": true,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 530.24,
+      "x2": 177.6,
+      "y2": 541.04,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "内容\n"
+     },
+     {
+      "x1": 177.6,
+      "y1": 530.24,
+      "x2": 203.04,
+      "y2": 541.04,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "台数\n"
+     },
+     {
+      "x1": 203.04,
+      "y1": 530.24,
+      "x2": 241.2,
+      "y2": 541.04,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "単価\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 530.24,
+      "x2": 292.44,
+      "y2": 541.04,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "金額\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 519.2,
+      "x2": 177.6,
+      "y2": 530.24,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "定期点検（月1回）\n"
+     },
+     {
+      "x1": 177.6,
+      "y1": 519.2,
+      "x2": 203.04,
+      "y2": 530.24,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4\n"
+     },
+     {
+      "x1": 203.04,
+      "y1": 519.2,
+      "x2": 241.2,
+      "y2": 530.24,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6,500\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 519.2,
+      "x2": 292.44,
+      "y2": 530.24,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "26,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 508.41,
+      "x2": 177.6,
+      "y2": 519.2,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "フィルター清掃\n"
+     },
+     {
+      "x1": 177.6,
+      "y1": 508.41,
+      "x2": 203.04,
+      "y2": 519.2,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4\n"
+     },
+     {
+      "x1": 203.04,
+      "y1": 508.41,
+      "x2": 241.2,
+      "y2": 519.2,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2,200\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 508.41,
+      "x2": 292.44,
+      "y2": 519.2,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "8,800\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 497.37,
+      "x2": 177.6,
+      "y2": 508.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "遠隔監視サービス\n"
+     },
+     {
+      "x1": 177.6,
+      "y1": 497.37,
+      "x2": 203.04,
+      "y2": 508.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1\n"
+     },
+     {
+      "x1": 203.04,
+      "y1": 497.37,
+      "x2": 241.2,
+      "y2": 508.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "9,800\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 497.37,
+      "x2": 292.44,
+      "y2": 508.41,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "9,800\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 486.33,
+      "x2": 177.6,
+      "y2": 497.37,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "緊急出動（基本料）\n"
+     },
+     {
+      "x1": 177.6,
+      "y1": 486.33,
+      "x2": 203.04,
+      "y2": 497.37,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1\n"
+     },
+     {
+      "x1": 203.04,
+      "y1": 486.33,
+      "x2": 241.2,
+      "y2": 497.37,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "5,000\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 486.33,
+      "x2": 292.44,
+      "y2": 497.37,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "5,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 475.54,
+      "x2": 177.6,
+      "y2": 486.33,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "消耗品交換（定額）\n"
+     },
+     {
+      "x1": 177.6,
+      "y1": 475.54,
+      "x2": 203.04,
+      "y2": 486.33,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4\n"
+     },
+     {
+      "x1": 203.04,
+      "y1": 475.54,
+      "x2": 241.2,
+      "y2": 486.33,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "800\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 475.54,
+      "x2": 292.44,
+      "y2": 486.33,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "3,200\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 464.5,
+      "x2": 177.6,
+      "y2": 475.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 177.6,
+      "y1": 464.5,
+      "x2": 203.04,
+      "y2": 475.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 203.04,
+      "y1": 464.5,
+      "x2": 241.2,
+      "y2": 475.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 241.2,
+      "y1": 464.5,
+      "x2": 292.44,
+      "y2": 475.54,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 453.46,
+      "x2": 177.6,
+      "y2": 464.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 177.6,
+      "y1": 453.46,
+      "x2": 203.04,
+      "y2": 464.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 203.04,
+      "y1": 453.46,
+      "x2": 241.2,
+      "y2": 464.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 241.2,
+      "y1": 453.46,
+      "x2": 292.44,
+      "y2": 464.5,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     }
+    ],
+    [
+     {
+      "x1": 50.16,
+      "y1": 442.31,
+      "x2": 177.6,
+      "y2": 453.46,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 177.6,
+      "y1": 442.31,
+      "x2": 203.04,
+      "y2": 453.46,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 203.04,
+      "y1": 442.31,
+      "x2": 241.2,
+      "y2": 453.46,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 241.2,
+      "y1": 442.31,
+      "x2": 292.44,
+      "y2": 453.46,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    431.52,
+    398.04,
+    559.92,
+    432.11
+   ],
+   "shape": [
+    3,
+    2
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 5,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "小計",
+     "¥134,000"
+    ],
+    [
+     "消費税（10%）",
+     "¥13,400"
+    ],
+    [
+     "合計（税込）",
+     "¥147,400"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 431.97,
+      "y1": 420.83,
+      "x2": 495.6,
+      "y2": 431.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "小計\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 420.83,
+      "x2": 559.56,
+      "y2": 431.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥134,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 431.97,
+      "y1": 409.8,
+      "x2": 495.6,
+      "y2": 420.83,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "消費税（10%）\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 409.8,
+      "x2": 559.56,
+      "y2": 420.83,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥13,400\n"
+     }
+    ],
+    [
+     {
+      "x1": 431.97,
+      "y1": 398.4,
+      "x2": 495.6,
+      "y2": 409.8,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "合計（税込）\n"
+     },
+     {
+      "x1": 495.6,
+      "y1": 398.4,
+      "x2": 559.56,
+      "y2": 409.8,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥147,400\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    176.88,
+    398.04,
+    292.8,
+    432.11
+   ],
+   "shape": [
+    3,
+    2
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 6,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "小計",
+     "¥52,800"
+    ],
+    [
+     "消費税（10%）",
+     "¥5,280"
+    ],
+    [
+     "合計（税込）",
+     "¥58,080"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 177.56,
+      "y1": 420.83,
+      "x2": 241.2,
+      "y2": 431.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "小計\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 420.83,
+      "x2": 292.44,
+      "y2": 431.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥52,800\n"
+     }
+    ],
+    [
+     {
+      "x1": 177.56,
+      "y1": 409.8,
+      "x2": 241.2,
+      "y2": 420.83,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "消費税（10%）\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 409.8,
+      "x2": 292.44,
+      "y2": 420.83,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥5,280\n"
+     }
+    ],
+    [
+     {
+      "x1": 177.56,
+      "y1": 398.4,
+      "x2": 241.2,
+      "y2": 409.8,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "合計（税込）\n"
+     },
+     {
+      "x1": 241.2,
+      "y1": 398.4,
+      "x2": 292.44,
+      "y2": 409.8,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "¥58,080\n"
+     }
+    ]
+   ]
+  }
+ ]
+}

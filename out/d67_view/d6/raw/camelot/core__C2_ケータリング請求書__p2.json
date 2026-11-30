@@ -1,0 +1,777 @@
+{
+ "origin": "bottom-left",
+ "tables": [
+  {
+   "page": 2,
+   "flavor": "network",
+   "bbox": [
+    67.66,
+    728.14,
+    517.01,
+    783.16
+   ],
+   "shape": [
+    4,
+    6
+   ],
+   "parsing_report": {
+    "accuracy": 97.87,
+    "whitespace": 4.17,
+    "order": 1,
+    "page": 2,
+    "confidence": 0.9379
+   },
+   "rows": [
+    [
+     "日付",
+     "内容",
+     "数量",
+     "単価",
+     "金額",
+     "税率"
+    ],
+    [
+     "2025/10/03 幕の内弁当",
+     "",
+     "40",
+     "1,200",
+     "48,000",
+     "8%"
+    ],
+    [
+     "2025/10/03",
+     "お茶 500ml",
+     "40",
+     "150",
+     "6,000",
+     "8%"
+    ],
+    [
+     "2025/10/03",
+     "配膳スタッフ（2名×3時間）",
+     "6",
+     "3,500",
+     "21,000",
+     "10%"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 67.66,
+      "y1": 770.66,
+      "x2": 120.91,
+      "y2": 783.16,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "日付\n"
+     },
+     {
+      "x1": 120.91,
+      "y1": 770.66,
+      "x2": 290.29,
+      "y2": 783.16,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "内容\n"
+     },
+     {
+      "x1": 290.29,
+      "y1": 770.66,
+      "x2": 355.92,
+      "y2": 783.16,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "数量\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 770.66,
+      "x2": 418.14,
+      "y2": 783.16,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "単価\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 770.66,
+      "x2": 482.68,
+      "y2": 783.16,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "金額\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 770.66,
+      "x2": 517.01,
+      "y2": 783.16,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "税率\n"
+     }
+    ],
+    [
+     {
+      "x1": 67.66,
+      "y1": 755.67,
+      "x2": 120.91,
+      "y2": 770.66,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2025/10/03 幕の内弁当\n"
+     },
+     {
+      "x1": 120.91,
+      "y1": 755.67,
+      "x2": 290.29,
+      "y2": 770.66,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 290.29,
+      "y1": 755.67,
+      "x2": 355.92,
+      "y2": 770.66,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "40\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 755.67,
+      "x2": 418.14,
+      "y2": 770.66,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1,200\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 755.67,
+      "x2": 482.68,
+      "y2": 770.66,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "48,000\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 755.67,
+      "x2": 517.01,
+      "y2": 770.66,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "8%\n"
+     }
+    ],
+    [
+     {
+      "x1": 67.66,
+      "y1": 740.67,
+      "x2": 120.91,
+      "y2": 755.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2025/10/03\n"
+     },
+     {
+      "x1": 120.91,
+      "y1": 740.67,
+      "x2": 290.29,
+      "y2": 755.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "お茶 500ml\n"
+     },
+     {
+      "x1": 290.29,
+      "y1": 740.67,
+      "x2": 355.92,
+      "y2": 755.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "40\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 740.67,
+      "x2": 418.14,
+      "y2": 755.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "150\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 740.67,
+      "x2": 482.68,
+      "y2": 755.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6,000\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 740.67,
+      "x2": 517.01,
+      "y2": 755.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "8%\n"
+     }
+    ],
+    [
+     {
+      "x1": 67.66,
+      "y1": 728.14,
+      "x2": 120.91,
+      "y2": 740.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2025/10/03\n"
+     },
+     {
+      "x1": 120.91,
+      "y1": 728.14,
+      "x2": 290.29,
+      "y2": 740.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "配膳スタッフ（2名×3時間）\n"
+     },
+     {
+      "x1": 290.29,
+      "y1": 728.14,
+      "x2": 355.92,
+      "y2": 740.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 728.14,
+      "x2": 418.14,
+      "y2": 740.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "3,500\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 728.14,
+      "x2": 482.68,
+      "y2": 740.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "21,000\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 728.14,
+      "x2": 517.01,
+      "y2": 740.67,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "10%\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 2,
+   "flavor": "network",
+   "bbox": [
+    67.66,
+    653.2,
+    517.01,
+    723.18
+   ],
+   "shape": [
+    5,
+    5
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 2,
+    "page": 2,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "2025/10/10 オードブル盛合せ",
+     "5",
+     "8,000",
+     "40,000",
+     "8%"
+    ],
+    [
+     "2025/10/10 保温ポット貸出",
+     "4",
+     "1,500",
+     "6,000",
+     "10%"
+    ],
+    [
+     "2025/10/24 サンドイッチセット",
+     "30",
+     "900",
+     "27,000",
+     "8%"
+    ],
+    [
+     "2025/10/24 テーブルクロス貸出",
+     "6",
+     "800",
+     "4,800",
+     "10%"
+    ],
+    [
+     "2025/10/24 配送料",
+     "1",
+     "2,000",
+     "2,000",
+     "10%"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 67.66,
+      "y1": 710.68,
+      "x2": 269.77,
+      "y2": 723.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2025/10/10 オードブル盛合せ\n"
+     },
+     {
+      "x1": 269.77,
+      "y1": 710.68,
+      "x2": 355.92,
+      "y2": 723.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "5\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 710.68,
+      "x2": 418.14,
+      "y2": 723.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "8,000\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 710.68,
+      "x2": 482.68,
+      "y2": 723.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "40,000\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 710.68,
+      "x2": 517.01,
+      "y2": 723.18,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "8%\n"
+     }
+    ],
+    [
+     {
+      "x1": 67.66,
+      "y1": 695.69,
+      "x2": 269.77,
+      "y2": 710.68,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2025/10/10 保温ポット貸出\n"
+     },
+     {
+      "x1": 269.77,
+      "y1": 695.69,
+      "x2": 355.92,
+      "y2": 710.68,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 695.69,
+      "x2": 418.14,
+      "y2": 710.68,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1,500\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 695.69,
+      "x2": 482.68,
+      "y2": 710.68,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6,000\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 695.69,
+      "x2": 517.01,
+      "y2": 710.68,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "10%\n"
+     }
+    ],
+    [
+     {
+      "x1": 67.66,
+      "y1": 680.69,
+      "x2": 269.77,
+      "y2": 695.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2025/10/24 サンドイッチセット\n"
+     },
+     {
+      "x1": 269.77,
+      "y1": 680.69,
+      "x2": 355.92,
+      "y2": 695.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "30\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 680.69,
+      "x2": 418.14,
+      "y2": 695.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "900\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 680.69,
+      "x2": 482.68,
+      "y2": 695.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "27,000\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 680.69,
+      "x2": 517.01,
+      "y2": 695.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "8%\n"
+     }
+    ],
+    [
+     {
+      "x1": 67.66,
+      "y1": 665.7,
+      "x2": 269.77,
+      "y2": 680.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2025/10/24 テーブルクロス貸出\n"
+     },
+     {
+      "x1": 269.77,
+      "y1": 665.7,
+      "x2": 355.92,
+      "y2": 680.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 665.7,
+      "x2": 418.14,
+      "y2": 680.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "800\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 665.7,
+      "x2": 482.68,
+      "y2": 680.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "4,800\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 665.7,
+      "x2": 517.01,
+      "y2": 680.69,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "10%\n"
+     }
+    ],
+    [
+     {
+      "x1": 67.66,
+      "y1": 653.2,
+      "x2": 269.77,
+      "y2": 665.7,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2025/10/24 配送料\n"
+     },
+     {
+      "x1": 269.77,
+      "y1": 653.2,
+      "x2": 355.92,
+      "y2": 665.7,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "1\n"
+     },
+     {
+      "x1": 355.92,
+      "y1": 653.2,
+      "x2": 418.14,
+      "y2": 665.7,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2,000\n"
+     },
+     {
+      "x1": 418.14,
+      "y1": 653.2,
+      "x2": 482.68,
+      "y2": 665.7,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2,000\n"
+     },
+     {
+      "x1": 482.68,
+      "y1": 653.2,
+      "x2": 517.01,
+      "y2": 665.7,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "10%\n"
+     }
+    ]
+   ]
+  }
+ ]
+}

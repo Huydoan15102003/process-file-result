@@ -1,0 +1,655 @@
+{
+ "origin": "bottom-left",
+ "tables": [
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    49.67,
+    665.98,
+    485.41,
+    742.53
+   ],
+   "shape": [
+    5,
+    6
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 3.33,
+    "order": 1,
+    "page": 1,
+    "confidence": 0.9667
+   },
+   "rows": [
+    [
+     "工種",
+     "参照シート",
+     "実行予算",
+     "原価実績",
+     "差異",
+     "消化率"
+    ],
+    [
+     "土工事",
+     "土工事",
+     "6,100,000",
+     "5,143,800",
+     "956,200",
+     "84.3%"
+    ],
+    [
+     "躯体工事",
+     "躯体工事",
+     "26,400,000",
+     "28,897,000",
+     "-2,497,000",
+     "109.5%"
+    ],
+    [
+     "仕上工事",
+     "仕上工事",
+     "13,200,000",
+     "12,570,000",
+     "630,000",
+     "95.2%"
+    ],
+    [
+     "工事原価計",
+     "",
+     "45,700,000",
+     "46,610,800",
+     "-910,800",
+     "102.0%"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 50.14,
+      "y1": 726.93,
+      "x2": 131.97,
+      "y2": 741.82,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "工種\n"
+     },
+     {
+      "x1": 131.97,
+      "y1": 726.93,
+      "x2": 202.51,
+      "y2": 741.82,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "参照シート\n"
+     },
+     {
+      "x1": 202.51,
+      "y1": 726.93,
+      "x2": 278.58,
+      "y2": 741.82,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "実行予算\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 726.93,
+      "x2": 354.64,
+      "y2": 741.82,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "原価実績\n"
+     },
+     {
+      "x1": 354.64,
+      "y1": 726.93,
+      "x2": 430.7,
+      "y2": 741.82,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "差異\n"
+     },
+     {
+      "x1": 430.7,
+      "y1": 726.93,
+      "x2": 485.05,
+      "y2": 741.82,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "消化率\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 711.81,
+      "x2": 131.97,
+      "y2": 726.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "土工事\n"
+     },
+     {
+      "x1": 131.97,
+      "y1": 711.81,
+      "x2": 202.51,
+      "y2": 726.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "土工事\n"
+     },
+     {
+      "x1": 202.51,
+      "y1": 711.81,
+      "x2": 278.58,
+      "y2": 726.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "6,100,000\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 711.81,
+      "x2": 354.64,
+      "y2": 726.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "5,143,800\n"
+     },
+     {
+      "x1": 354.64,
+      "y1": 711.81,
+      "x2": 430.7,
+      "y2": 726.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "956,200\n"
+     },
+     {
+      "x1": 430.7,
+      "y1": 711.81,
+      "x2": 485.05,
+      "y2": 726.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "84.3%\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 696.93,
+      "x2": 131.97,
+      "y2": 711.81,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "躯体工事\n"
+     },
+     {
+      "x1": 131.97,
+      "y1": 696.93,
+      "x2": 202.51,
+      "y2": 711.81,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "躯体工事\n"
+     },
+     {
+      "x1": 202.51,
+      "y1": 696.93,
+      "x2": 278.58,
+      "y2": 711.81,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "26,400,000\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 696.93,
+      "x2": 354.64,
+      "y2": 711.81,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "28,897,000\n"
+     },
+     {
+      "x1": 354.64,
+      "y1": 696.93,
+      "x2": 430.7,
+      "y2": 711.81,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "-2,497,000\n"
+     },
+     {
+      "x1": 430.7,
+      "y1": 696.93,
+      "x2": 485.05,
+      "y2": 711.81,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "109.5%\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 682.06,
+      "x2": 131.97,
+      "y2": 696.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "仕上工事\n"
+     },
+     {
+      "x1": 131.97,
+      "y1": 682.06,
+      "x2": 202.51,
+      "y2": 696.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "仕上工事\n"
+     },
+     {
+      "x1": 202.51,
+      "y1": 682.06,
+      "x2": 278.58,
+      "y2": 696.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "13,200,000\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 682.06,
+      "x2": 354.64,
+      "y2": 696.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "12,570,000\n"
+     },
+     {
+      "x1": 354.64,
+      "y1": 682.06,
+      "x2": 430.7,
+      "y2": 696.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "630,000\n"
+     },
+     {
+      "x1": 430.7,
+      "y1": 682.06,
+      "x2": 485.05,
+      "y2": 696.93,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "95.2%\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 666.46,
+      "x2": 131.97,
+      "y2": 682.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "工事原価計\n"
+     },
+     {
+      "x1": 131.97,
+      "y1": 666.46,
+      "x2": 202.51,
+      "y2": 682.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": ""
+     },
+     {
+      "x1": 202.51,
+      "y1": 666.46,
+      "x2": 278.58,
+      "y2": 682.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "45,700,000\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 666.46,
+      "x2": 354.64,
+      "y2": 682.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "46,610,800\n"
+     },
+     {
+      "x1": 354.64,
+      "y1": 666.46,
+      "x2": 430.7,
+      "y2": 682.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "-910,800\n"
+     },
+     {
+      "x1": 430.7,
+      "y1": 666.46,
+      "x2": 485.05,
+      "y2": 682.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "102.0%\n"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 1,
+   "flavor": "lattice",
+   "bbox": [
+    49.67,
+    576.22,
+    355.36,
+    652.54
+   ],
+   "shape": [
+    5,
+    2
+   ],
+   "parsing_report": {
+    "accuracy": 100.0,
+    "whitespace": 0.0,
+    "order": 2,
+    "page": 1,
+    "confidence": 1.0
+   },
+   "rows": [
+    [
+     "予備費（5%）",
+     "2,453,200"
+    ],
+    [
+     "原価合計",
+     "49,064,000"
+    ],
+    [
+     "請負金額",
+     "52,800,000"
+    ],
+    [
+     "粗利",
+     "3,736,000"
+    ],
+    [
+     "粗利率",
+     "7.1%"
+    ]
+   ],
+   "cells": [
+    [
+     {
+      "x1": 50.14,
+      "y1": 636.94,
+      "x2": 278.58,
+      "y2": 652.0,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "予備費（5%）\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 636.94,
+      "x2": 355.0,
+      "y2": 652.0,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "2,453,200\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 622.06,
+      "x2": 278.58,
+      "y2": 636.94,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "原価合計\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 622.06,
+      "x2": 355.0,
+      "y2": 636.94,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "49,064,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 606.94,
+      "x2": 278.58,
+      "y2": 622.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "請負金額\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 606.94,
+      "x2": 355.0,
+      "y2": 622.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "52,800,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 592.06,
+      "x2": 278.58,
+      "y2": 606.94,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "粗利\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 592.06,
+      "x2": 355.0,
+      "y2": 606.94,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "3,736,000\n"
+     }
+    ],
+    [
+     {
+      "x1": 50.14,
+      "y1": 576.58,
+      "x2": 278.58,
+      "y2": 592.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "粗利率\n"
+     },
+     {
+      "x1": 278.58,
+      "y1": 576.58,
+      "x2": 355.0,
+      "y2": 592.06,
+      "left": true,
+      "right": true,
+      "top": true,
+      "bottom": true,
+      "hspan": false,
+      "vspan": false,
+      "text": "7.1%\n"
+     }
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,582 @@
+{
+ "route": {
+  "page": 2,
+  "route": "text",
+  "why": "trang có lớp chữ"
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "title": null,
+   "text": "土工事 原価明細",
+   "bbox": [
+    51.39,
+    58.73,
+    123.71,
+    68.73
+   ],
+   "lines": [
+    {
+     "text": "土工事 原価明細",
+     "bbox": [
+      51.39,
+      58.73,
+      123.71,
+      68.73
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "項目",
+     "数量",
+     "単位",
+     "単価",
+     "金額"
+    ],
+    [
+     "掘削",
+     "420",
+     "m3",
+     "3,800",
+     "1,596,000"
+    ],
+    [
+     "残土処分",
+     "380",
+     "m3",
+     "6,200",
+     "2,356,000"
+    ],
+    [
+     "埋戻し",
+     "162",
+     "m3",
+     "2,900",
+     "469,800"
+    ],
+    [
+     "砕石敷き",
+     "95",
+     "m3",
+     "7,600",
+     "722,000"
+    ],
+    [
+     "合計",
+     "",
+     "",
+     "",
+     "5,143,800"
+    ]
+   ],
+   "bbox": [
+    49.67,
+    83.28,
+    348.4,
+    174.71
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       50.14,
+       83.75,
+       131.97,
+       98.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       131.97,
+       83.75,
+       180.2,
+       98.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       180.2,
+       83.75,
+       217.39,
+       98.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       217.39,
+       83.75,
+       276.9,
+       98.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.9,
+       83.75,
+       347.92,
+       98.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       98.88,
+       131.97,
+       113.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       131.97,
+       98.88,
+       180.2,
+       113.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       180.2,
+       98.88,
+       217.39,
+       113.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       217.39,
+       98.88,
+       276.9,
+       113.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.9,
+       98.88,
+       347.92,
+       113.76
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       113.76,
+       131.97,
+       128.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       131.97,
+       113.76,
+       180.2,
+       128.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       180.2,
+       113.76,
+       217.39,
+       128.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       217.39,
+       113.76,
+       276.9,
+       128.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.9,
+       113.76,
+       347.92,
+       128.88
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       128.88,
+       131.97,
+       143.75
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       131.97,
+       128.88,
+       180.2,
+       143.75
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       180.2,
+       128.88,
+       217.39,
+       143.75
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       217.39,
+       128.88,
+       276.9,
+       143.75
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.9,
+       128.88,
+       347.92,
+       143.75
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       143.75,
+       131.97,
+       158.87
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       131.97,
+       143.75,
+       180.2,
+       158.87
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       180.2,
+       143.75,
+       217.39,
+       158.87
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       217.39,
+       143.75,
+       276.9,
+       158.87
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.9,
+       143.75,
+       347.92,
+       158.87
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       50.14,
+       158.87,
+       131.97,
+       174.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       131.97,
+       158.87,
+       180.2,
+       174.35
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       180.2,
+       158.87,
+       217.39,
+       174.35
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       217.39,
+       158.87,
+       276.9,
+       174.35
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       276.9,
+       158.87,
+       347.92,
+       174.35
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  }
+ ]
+}

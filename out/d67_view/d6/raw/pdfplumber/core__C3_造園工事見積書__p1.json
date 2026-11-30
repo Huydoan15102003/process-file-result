@@ -1,0 +1,2843 @@
+{
+ "page": 1,
+ "width": 612,
+ "height": 792,
+ "words": [
+  {
+   "text": "御",
+   "x0": 248.049,
+   "x1": 263.848,
+   "top": 59.27311200000008,
+   "doctop": 59.27311200000008,
+   "bottom": 75.07211200000006,
+   "upright": true,
+   "height": 15.798999999999978,
+   "width": 15.799000000000007,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 15.798999999999978
+  },
+  {
+   "text": "見",
+   "x0": 279.647,
+   "x1": 295.44599999999997,
+   "top": 59.27311200000008,
+   "doctop": 59.27311200000008,
+   "bottom": 75.07211200000006,
+   "upright": true,
+   "height": 15.798999999999978,
+   "width": 15.798999999999978,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 15.798999999999978
+  },
+  {
+   "text": "積",
+   "x0": 311.245,
+   "x1": 327.044,
+   "top": 59.27311200000008,
+   "doctop": 59.27311200000008,
+   "bottom": 75.07211200000006,
+   "upright": true,
+   "height": 15.798999999999978,
+   "width": 15.798999999999978,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 15.798999999999978
+  },
+  {
+   "text": "書",
+   "x0": 342.843,
+   "x1": 358.642,
+   "top": 59.27311200000008,
+   "doctop": 59.27311200000008,
+   "bottom": 75.07211200000006,
+   "upright": true,
+   "height": 15.798999999999978,
+   "width": 15.798999999999978,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 15.798999999999978
+  },
+  {
+   "text": "グリーンヒルズ管理組合",
+   "x0": 51.355,
+   "x1": 160.32100000000003,
+   "top": 92.93492800000001,
+   "doctop": 92.93492800000001,
+   "bottom": 102.84092800000008,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 108.96600000000004,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "御中",
+   "x0": 170.22700000000003,
+   "x1": 190.03900000000002,
+   "top": 92.93492800000001,
+   "doctop": 92.93492800000001,
+   "bottom": 102.84092800000008,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 19.811999999999983,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "見積番号",
+   "x0": 338.468,
+   "x1": 378.09200000000004,
+   "top": 92.93492800000001,
+   "doctop": 92.93492800000001,
+   "bottom": 102.84092800000008,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 39.624000000000024,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "L-2025-078",
+   "x0": 417.69,
+   "x1": 468.428532,
+   "top": 92.93492800000001,
+   "doctop": 92.93492800000001,
+   "bottom": 102.84092800000008,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 50.73853200000002,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "発行日",
+   "x0": 338.468,
+   "x1": 368.18600000000004,
+   "top": 107.7809279999999,
+   "doctop": 107.7809279999999,
+   "bottom": 117.68692799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 29.718000000000018,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "2025/11/05",
+   "x0": 503.647,
+   "x1": 555.395944,
+   "top": 107.7809279999999,
+   "doctop": 107.7809279999999,
+   "bottom": 117.68692799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 51.748943999999995,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "工事名",
+   "x0": 51.355,
+   "x1": 81.07300000000001,
+   "top": 122.62592799999993,
+   "doctop": 122.62592799999993,
+   "bottom": 132.531928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 29.71800000000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "エントランス植栽改修工事",
+   "x0": 136.077,
+   "x1": 254.949,
+   "top": 122.62592799999993,
+   "doctop": 122.62592799999993,
+   "bottom": 132.531928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 118.87200000000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "金額（円）",
+   "x0": 461.777,
+   "x1": 511.307,
+   "top": 167.161928,
+   "doctop": 167.161928,
+   "bottom": 177.06792800000005,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 49.53000000000003,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "No",
+   "x0": 59.241,
+   "x1": 72.86175,
+   "top": 174.57092799999998,
+   "doctop": 174.57092799999998,
+   "bottom": 184.47692800000004,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 13.620750000000001,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "品名",
+   "x0": 151.849,
+   "x1": 171.661,
+   "top": 174.57092799999998,
+   "doctop": 174.57092799999998,
+   "bottom": 184.47692800000004,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "規格",
+   "x0": 279.704,
+   "x1": 299.516,
+   "top": 174.57092799999998,
+   "doctop": 174.57092799999998,
+   "bottom": 184.47692800000004,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "数量",
+   "x0": 348.739,
+   "x1": 368.551,
+   "top": 174.57092799999998,
+   "doctop": 174.57092799999998,
+   "bottom": 184.47692800000004,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "単位",
+   "x0": 388.336,
+   "x1": 408.148,
+   "top": 174.57092799999998,
+   "doctop": 174.57092799999998,
+   "bottom": 184.47692800000004,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "単価",
+   "x0": 438.961,
+   "x1": 458.773,
+   "top": 182.0069279999999,
+   "doctop": 182.0069279999999,
+   "bottom": 191.91292799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "金額",
+   "x0": 508.782,
+   "x1": 528.5939999999999,
+   "top": 182.0069279999999,
+   "doctop": 182.0069279999999,
+   "bottom": 191.91292799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 19.811999999999955,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "1シマトネリコ",
+   "x0": 75.237,
+   "x1": 142.166,
+   "top": 196.8529279999999,
+   "doctop": 196.8529279999999,
+   "bottom": 206.75892799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 66.929,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "H2.5m",
+   "x0": 242.773,
+   "x1": 272.907052,
+   "top": 196.8529279999999,
+   "doctop": 196.8529279999999,
+   "bottom": 206.75892799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 30.134052000000025,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "3本",
+   "x0": 373.322,
+   "x1": 390.721,
+   "top": 196.8529279999999,
+   "doctop": 196.8529279999999,
+   "bottom": 206.75892799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 17.399,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "28,000",
+   "x0": 449.822,
+   "x1": 480.065018,
+   "top": 196.8529279999999,
+   "doctop": 196.8529279999999,
+   "bottom": 206.75892799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "84,000",
+   "x0": 525.143,
+   "x1": 555.386018,
+   "top": 196.8529279999999,
+   "doctop": 196.8529279999999,
+   "bottom": 206.75892799999997,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "2ヤマボウシ",
+   "x0": 75.237,
+   "x1": 132.26000000000002,
+   "top": 211.69792799999993,
+   "doctop": 211.69792799999993,
+   "bottom": 221.603928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 57.023000000000025,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "H2.0m",
+   "x0": 242.773,
+   "x1": 272.907052,
+   "top": 211.69792799999993,
+   "doctop": 211.69792799999993,
+   "bottom": 221.603928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 30.134052000000025,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "2本",
+   "x0": 373.322,
+   "x1": 390.721,
+   "top": 211.69792799999993,
+   "doctop": 211.69792799999993,
+   "bottom": 221.603928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 17.399,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "22,000",
+   "x0": 449.822,
+   "x1": 480.065018,
+   "top": 211.69792799999993,
+   "doctop": 211.69792799999993,
+   "bottom": 221.603928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "44,000",
+   "x0": 525.143,
+   "x1": 555.386018,
+   "top": 211.69792799999993,
+   "doctop": 211.69792799999993,
+   "bottom": 221.603928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "3タマリュウ",
+   "x0": 75.237,
+   "x1": 132.26000000000002,
+   "top": 226.54292799999996,
+   "doctop": 226.54292799999996,
+   "bottom": 236.44892800000002,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 57.023000000000025,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "30束",
+   "x0": 367.822,
+   "x1": 390.721,
+   "top": 226.54292799999996,
+   "doctop": 226.54292799999996,
+   "bottom": 236.44892800000002,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 22.899,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "1,200",
+   "x0": 455.322,
+   "x1": 480.06718800000004,
+   "top": 226.54292799999996,
+   "doctop": 226.54292799999996,
+   "bottom": 236.44892800000002,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 24.74518800000004,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "36,000",
+   "x0": 525.143,
+   "x1": 555.386018,
+   "top": 226.54292799999996,
+   "doctop": 226.54292799999996,
+   "bottom": 236.44892800000002,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "4既存樹木撤去",
+   "x0": 75.237,
+   "x1": 142.166,
+   "top": 241.38892799999996,
+   "doctop": 241.38892799999996,
+   "bottom": 251.29492800000003,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 66.929,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "根株含む",
+   "x0": 242.773,
+   "x1": 282.397,
+   "top": 241.38892799999996,
+   "doctop": 241.38892799999996,
+   "bottom": 251.29492800000003,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 39.623999999999995,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "4本",
+   "x0": 373.322,
+   "x1": 390.721,
+   "top": 241.38892799999996,
+   "doctop": 241.38892799999996,
+   "bottom": 251.29492800000003,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 17.399,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "9,500",
+   "x0": 455.322,
+   "x1": 480.06718800000004,
+   "top": 241.38892799999996,
+   "doctop": 241.38892799999996,
+   "bottom": 251.29492800000003,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 24.74518800000004,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "38,000",
+   "x0": 525.143,
+   "x1": 555.386018,
+   "top": 241.38892799999996,
+   "doctop": 241.38892799999996,
+   "bottom": 251.29492800000003,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "202,000",
+   "x0": 517.117,
+   "x1": 555.40369,
+   "top": 256.233928,
+   "doctop": 256.233928,
+   "bottom": 266.13992800000005,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 38.28669000000002,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "金額（円）",
+   "x0": 461.777,
+   "x1": 511.307,
+   "top": 300.769928,
+   "doctop": 300.769928,
+   "bottom": 310.675928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 49.53000000000003,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "No",
+   "x0": 59.241,
+   "x1": 72.86175,
+   "top": 308.17892800000004,
+   "doctop": 308.17892800000004,
+   "bottom": 318.08492800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 13.620750000000001,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "品名",
+   "x0": 151.849,
+   "x1": 171.661,
+   "top": 308.17892800000004,
+   "doctop": 308.17892800000004,
+   "bottom": 318.08492800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "規格",
+   "x0": 279.704,
+   "x1": 299.516,
+   "top": 308.17892800000004,
+   "doctop": 308.17892800000004,
+   "bottom": 318.08492800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "数量",
+   "x0": 348.739,
+   "x1": 368.551,
+   "top": 308.17892800000004,
+   "doctop": 308.17892800000004,
+   "bottom": 318.08492800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "単位",
+   "x0": 388.336,
+   "x1": 408.148,
+   "top": 308.17892800000004,
+   "doctop": 308.17892800000004,
+   "bottom": 318.08492800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "単価",
+   "x0": 438.961,
+   "x1": 458.773,
+   "top": 315.614928,
+   "doctop": 315.614928,
+   "bottom": 325.520928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 19.812000000000012,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "金額",
+   "x0": 508.782,
+   "x1": 528.5939999999999,
+   "top": 315.614928,
+   "doctop": 315.614928,
+   "bottom": 325.520928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 19.811999999999955,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "1改良土",
+   "x0": 75.237,
+   "x1": 112.44800000000001,
+   "top": 330.460928,
+   "doctop": 330.460928,
+   "bottom": 340.36692800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 37.21100000000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "40袋",
+   "x0": 367.822,
+   "x1": 390.721,
+   "top": 330.460928,
+   "doctop": 330.460928,
+   "bottom": 340.36692800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 22.899,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "850",
+   "x0": 463.573,
+   "x1": 480.06649,
+   "top": 330.460928,
+   "doctop": 330.460928,
+   "bottom": 340.36692800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 16.49349000000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "34,000",
+   "x0": 525.143,
+   "x1": 555.386018,
+   "top": 330.460928,
+   "doctop": 330.460928,
+   "bottom": 340.36692800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "2バークチップ",
+   "x0": 75.237,
+   "x1": 142.166,
+   "top": 345.305928,
+   "doctop": 345.305928,
+   "bottom": 355.211928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 66.929,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "40L",
+   "x0": 242.773,
+   "x1": 259.147618,
+   "top": 345.305928,
+   "doctop": 345.305928,
+   "bottom": 355.211928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 16.374618000000027,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "12袋",
+   "x0": 367.822,
+   "x1": 390.721,
+   "top": 345.305928,
+   "doctop": 345.305928,
+   "bottom": 355.211928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 22.899,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "1,600",
+   "x0": 455.322,
+   "x1": 480.06718800000004,
+   "top": 345.305928,
+   "doctop": 345.305928,
+   "bottom": 355.211928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 24.74518800000004,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "19,200",
+   "x0": 525.143,
+   "x1": 555.386018,
+   "top": 345.305928,
+   "doctop": 345.305928,
+   "bottom": 355.211928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "3運搬費",
+   "x0": 75.237,
+   "x1": 112.44800000000001,
+   "top": 360.150928,
+   "doctop": 360.150928,
+   "bottom": 370.056928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 37.21100000000001,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "2台",
+   "x0": 373.322,
+   "x1": 390.721,
+   "top": 360.150928,
+   "doctop": 360.150928,
+   "bottom": 370.056928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 17.399,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "18,000",
+   "x0": 449.822,
+   "x1": 480.065018,
+   "top": 360.150928,
+   "doctop": 360.150928,
+   "bottom": 370.056928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "36,000",
+   "x0": 525.143,
+   "x1": 555.386018,
+   "top": 360.150928,
+   "doctop": 360.150928,
+   "bottom": 370.056928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "89,200",
+   "x0": 522.954,
+   "x1": 555.39615,
+   "top": 374.996928,
+   "doctop": 374.996928,
+   "bottom": 384.90292800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 32.44215000000008,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "291,200",
+   "x0": 519.642,
+   "x1": 555.3828480000001,
+   "top": 404.686928,
+   "doctop": 404.686928,
+   "bottom": 414.59292800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 35.74084800000003,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "お値引き",
+   "x0": 290.62,
+   "x1": 330.244,
+   "top": 419.532928,
+   "doctop": 419.532928,
+   "bottom": 429.43892800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 39.624000000000024,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "-¥15,000",
+   "x0": 516.219,
+   "x1": 555.39723,
+   "top": 419.532928,
+   "doctop": 419.532928,
+   "bottom": 429.43892800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 39.178229999999985,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "税抜合計",
+   "x0": 290.62,
+   "x1": 330.244,
+   "top": 434.377928,
+   "doctop": 434.377928,
+   "bottom": 444.283928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 39.624000000000024,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "276,200",
+   "x0": 519.642,
+   "x1": 555.3828480000001,
+   "top": 434.377928,
+   "doctop": 434.377928,
+   "bottom": 444.283928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 35.74084800000003,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "27,620",
+   "x0": 525.143,
+   "x1": 555.386018,
+   "top": 449.222928,
+   "doctop": 449.222928,
+   "bottom": 459.12892800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 30.243018000000006,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "税込合計",
+   "x0": 290.62,
+   "x1": 330.244,
+   "top": 464.068928,
+   "doctop": 464.068928,
+   "bottom": 473.97492800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 39.624000000000024,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "¥303,820",
+   "x0": 511.252,
+   "x1": 555.38323,
+   "top": 464.068928,
+   "doctop": 464.068928,
+   "bottom": 473.97492800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 44.131230000000016,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "A.",
+   "x0": 51.383,
+   "x1": 60.95219600000001,
+   "top": 152.28892799999994,
+   "doctop": 152.28892799999994,
+   "bottom": 162.194928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 9.569196000000005,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "植栽工事",
+   "x0": 63.198,
+   "x1": 102.802188,
+   "top": 152.28892799999994,
+   "doctop": 152.28892799999994,
+   "bottom": 162.194928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 39.604188,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "10ポット",
+   "x0": 242.773,
+   "x1": 283.472188,
+   "top": 226.57092799999998,
+   "doctop": 226.57092799999998,
+   "bottom": 236.47692800000004,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 40.69918800000002,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "A.小計",
+   "x0": 450.692,
+   "x1": 480.05318800000003,
+   "top": 256.2899279999999,
+   "doctop": 256.2899279999999,
+   "bottom": 266.195928,
+   "upright": true,
+   "height": 9.906000000000063,
+   "width": 29.361188000000027,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000063
+  },
+  {
+   "text": "B.",
+   "x0": 51.383,
+   "x1": 61.338530000000006,
+   "top": 285.86892800000004,
+   "doctop": 285.86892800000004,
+   "bottom": 295.77492800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 9.955530000000003,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "資材・運搬費",
+   "x0": 63.591,
+   "x1": 122.98737600000001,
+   "top": 285.86892800000004,
+   "doctop": 285.86892800000004,
+   "bottom": 295.77492800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 59.39637600000001,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "15L袋",
+   "x0": 242.773,
+   "x1": 269.04,
+   "top": 330.488928,
+   "doctop": 330.488928,
+   "bottom": 340.394928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 26.267000000000024,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "2tダンプ",
+   "x0": 242.773,
+   "x1": 281.704188,
+   "top": 360.17892800000004,
+   "doctop": 360.17892800000004,
+   "bottom": 370.08492800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 38.93118799999999,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "B.小計",
+   "x0": 450.299,
+   "x1": 480.05318800000003,
+   "top": 374.968928,
+   "doctop": 374.968928,
+   "bottom": 384.874928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 29.754188000000056,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "工事費計（A+B）",
+   "x0": 290.592,
+   "x1": 368.944,
+   "top": 404.686928,
+   "doctop": 404.686928,
+   "bottom": 414.59292800000003,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 78.35200000000003,
+   "direction": "ltr",
+   "fontname": "BAAAAA+NotoSansCJKjp-Bold",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "消費税（10%）",
+   "x0": 290.592,
+   "x1": 360.188,
+   "top": 449.16692800000004,
+   "doctop": 449.16692800000004,
+   "bottom": 459.07292800000005,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 69.596,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "備考：本見積の有効期限は発行日より30日間です。植栽後の枯れ保証は引渡し後6か月とし、台",
+   "x0": 51.355,
+   "x1": 473.746376,
+   "top": 494.516928,
+   "doctop": 494.516928,
+   "bottom": 504.422928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 422.391376,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  },
+  {
+   "text": "風等の自然災害による損傷は対象外とします。",
+   "x0": 51.355,
+   "x1": 259.28194,
+   "top": 508.912928,
+   "doctop": 508.912928,
+   "bottom": 518.818928,
+   "upright": true,
+   "height": 9.906000000000006,
+   "width": 207.92694000000003,
+   "direction": "ltr",
+   "fontname": "CAAAAA+NotoSansCJKjp-Regular",
+   "size": 9.906000000000006
+  }
+ ],
+ "lines": [
+  {
+   "x0": 50.345,
+   "top": 103.07500000000005,
+   "x1": 289.61,
+   "bottom": 103.07500000000005,
+   "width": 239.26500000000001,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 162.457,
+   "x1": 556.714,
+   "bottom": 162.457,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 50.345,
+   "top": 162.09199999999998,
+   "x1": 50.345,
+   "bottom": 266.73900000000003,
+   "width": 0.0,
+   "height": 104.64700000000005,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 81.719,
+   "top": 162.09199999999998,
+   "x1": 81.719,
+   "bottom": 251.89300000000003,
+   "width": 0.0,
+   "height": 89.80100000000004,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 241.763,
+   "top": 162.09199999999998,
+   "x1": 241.763,
+   "bottom": 251.89300000000003,
+   "width": 0.0,
+   "height": 89.80100000000004,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 337.457,
+   "top": 162.09199999999998,
+   "x1": 337.457,
+   "bottom": 251.89300000000003,
+   "width": 0.0,
+   "height": 89.80100000000004,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 379.805,
+   "top": 162.09199999999998,
+   "x1": 379.805,
+   "bottom": 251.89300000000003,
+   "width": 0.0,
+   "height": 89.80100000000004,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 416.679,
+   "top": 162.09199999999998,
+   "x1": 416.679,
+   "bottom": 251.89300000000003,
+   "width": 0.0,
+   "height": 89.80100000000004,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 556.349,
+   "top": 162.09199999999998,
+   "x1": 556.349,
+   "bottom": 266.73900000000003,
+   "width": 0.0,
+   "height": 104.64700000000005,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 556.349,
+   "top": 162.09199999999998,
+   "x1": 556.349,
+   "bottom": 266.73900000000003,
+   "width": 0.0,
+   "height": 104.64700000000005,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 416.314,
+   "top": 177.30200000000002,
+   "x1": 556.714,
+   "bottom": 177.30200000000002,
+   "width": 140.40000000000003,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 481.028,
+   "top": 176.937,
+   "x1": 481.028,
+   "bottom": 266.73900000000003,
+   "width": 0.0,
+   "height": 89.80200000000002,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 192.14700000000005,
+   "x1": 556.714,
+   "bottom": 192.14700000000005,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 206.99300000000005,
+   "x1": 556.714,
+   "bottom": 206.99300000000005,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 221.83799999999997,
+   "x1": 556.714,
+   "bottom": 221.83799999999997,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 236.683,
+   "x1": 556.714,
+   "bottom": 236.683,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 251.529,
+   "x1": 556.714,
+   "bottom": 251.529,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 266.374,
+   "x1": 556.714,
+   "bottom": 266.374,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 296.065,
+   "x1": 556.714,
+   "bottom": 296.065,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 50.345,
+   "top": 295.7,
+   "x1": 50.345,
+   "bottom": 385.501,
+   "width": 0.0,
+   "height": 89.80099999999999,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 81.719,
+   "top": 295.7,
+   "x1": 81.719,
+   "bottom": 370.656,
+   "width": 0.0,
+   "height": 74.95600000000002,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 241.763,
+   "top": 295.7,
+   "x1": 241.763,
+   "bottom": 370.656,
+   "width": 0.0,
+   "height": 74.95600000000002,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 337.457,
+   "top": 295.7,
+   "x1": 337.457,
+   "bottom": 370.656,
+   "width": 0.0,
+   "height": 74.95600000000002,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 379.805,
+   "top": 295.7,
+   "x1": 379.805,
+   "bottom": 370.656,
+   "width": 0.0,
+   "height": 74.95600000000002,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 416.679,
+   "top": 295.7,
+   "x1": 416.679,
+   "bottom": 370.656,
+   "width": 0.0,
+   "height": 74.95600000000002,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 556.349,
+   "top": 295.7,
+   "x1": 556.349,
+   "bottom": 385.501,
+   "width": 0.0,
+   "height": 89.80099999999999,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 556.349,
+   "top": 295.7,
+   "x1": 556.349,
+   "bottom": 385.501,
+   "width": 0.0,
+   "height": 89.80099999999999,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 416.314,
+   "top": 310.91,
+   "x1": 556.714,
+   "bottom": 310.91,
+   "width": 140.40000000000003,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 481.028,
+   "top": 310.545,
+   "x1": 481.028,
+   "bottom": 385.501,
+   "width": 0.0,
+   "height": 74.95599999999996,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 325.755,
+   "x1": 556.714,
+   "bottom": 325.755,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 340.601,
+   "x1": 556.714,
+   "bottom": 340.601,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 355.446,
+   "x1": 556.714,
+   "bottom": 355.446,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 370.291,
+   "x1": 556.714,
+   "bottom": 370.291,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 385.137,
+   "x1": 556.714,
+   "bottom": 385.137,
+   "width": 506.73400000000004,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 289.245,
+   "top": 399.982,
+   "x1": 556.714,
+   "bottom": 399.982,
+   "width": 267.46900000000005,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 289.61,
+   "top": 399.617,
+   "x1": 289.61,
+   "bottom": 474.573,
+   "width": 0.0,
+   "height": 74.95599999999996,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 481.028,
+   "top": 399.617,
+   "x1": 481.028,
+   "bottom": 474.573,
+   "width": 0.0,
+   "height": 74.95599999999996,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 556.349,
+   "top": 399.617,
+   "x1": 556.349,
+   "bottom": 474.573,
+   "width": 0.0,
+   "height": 74.95599999999996,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 556.349,
+   "top": 399.617,
+   "x1": 556.349,
+   "bottom": 474.573,
+   "width": 0.0,
+   "height": 74.95599999999996,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 289.245,
+   "top": 414.827,
+   "x1": 556.714,
+   "bottom": 414.827,
+   "width": 267.46900000000005,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 289.245,
+   "top": 429.672,
+   "x1": 556.714,
+   "bottom": 429.672,
+   "width": 267.46900000000005,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 289.245,
+   "top": 444.518,
+   "x1": 556.714,
+   "bottom": 444.518,
+   "width": 267.46900000000005,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 289.245,
+   "top": 459.363,
+   "x1": 556.714,
+   "bottom": 459.363,
+   "width": 267.46900000000005,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 289.245,
+   "top": 474.208,
+   "x1": 556.714,
+   "bottom": 474.208,
+   "width": 267.46900000000005,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 489.054,
+   "x1": 481.393,
+   "bottom": 489.054,
+   "width": 431.41299999999995,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 50.345,
+   "top": 488.689,
+   "x1": 50.345,
+   "bottom": 533.9549999999999,
+   "width": 0.0,
+   "height": 45.26599999999996,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 481.028,
+   "top": 488.689,
+   "x1": 481.028,
+   "bottom": 533.9549999999999,
+   "width": 0.0,
+   "height": 45.26599999999996,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 533.5899999999999,
+   "x1": 481.393,
+   "bottom": 533.5899999999999,
+   "width": 431.41299999999995,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  },
+  {
+   "x0": 49.98,
+   "top": 533.5899999999999,
+   "x1": 481.393,
+   "bottom": 533.5899999999999,
+   "width": 431.41299999999995,
+   "height": 0.0,
+   "stroking_color": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.74255
+  }
+ ],
+ "rects": [
+  {
+   "x0": 50.317,
+   "top": 147.61199999999997,
+   "x1": 556.377,
+   "bottom": 162.485,
+   "width": 506.05999999999995,
+   "height": 14.873000000000047,
+   "stroking_color": 0,
+   "non_stroking_color": [
+    0.8862745098,
+    0.937254902,
+    0.8549019608
+   ],
+   "linewidth": 0.1
+  },
+  {
+   "x0": 50.317,
+   "top": 162.4559999999999,
+   "x1": 556.377,
+   "bottom": 192.17499999999995,
+   "width": 506.05999999999995,
+   "height": 29.71900000000005,
+   "stroking_color": 0,
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.1
+  },
+  {
+   "x0": 50.317,
+   "top": 281.22,
+   "x1": 556.377,
+   "bottom": 296.093,
+   "width": 506.05999999999995,
+   "height": 14.87299999999999,
+   "stroking_color": 0,
+   "non_stroking_color": [
+    0.8862745098,
+    0.937254902,
+    0.8549019608
+   ],
+   "linewidth": 0.1
+  },
+  {
+   "x0": 50.317,
+   "top": 296.064,
+   "x1": 556.377,
+   "bottom": 325.783,
+   "width": 506.05999999999995,
+   "height": 29.718999999999994,
+   "stroking_color": 0,
+   "non_stroking_color": [
+    0.8666666667,
+    0.9215686275,
+    0.968627451
+   ],
+   "linewidth": 0.1
+  }
+ ],
+ "tables": [
+  {
+   "bbox": [
+    50.33,
+    147.61,
+    556.36,
+    266.37
+   ],
+   "cells": [
+    [
+     50.33,
+     147.61,
+     556.36,
+     162.47
+    ],
+    [
+     50.33,
+     162.47,
+     81.72,
+     192.16
+    ],
+    [
+     50.33,
+     192.16,
+     81.72,
+     206.99
+    ],
+    [
+     50.33,
+     206.99,
+     81.72,
+     221.84
+    ],
+    [
+     50.33,
+     221.84,
+     81.72,
+     236.68
+    ],
+    [
+     50.33,
+     236.68,
+     81.72,
+     251.53
+    ],
+    [
+     50.33,
+     251.53,
+     481.03,
+     266.37
+    ],
+    [
+     81.72,
+     162.47,
+     241.76,
+     192.16
+    ],
+    [
+     81.72,
+     192.16,
+     241.76,
+     206.99
+    ],
+    [
+     81.72,
+     206.99,
+     241.76,
+     221.84
+    ],
+    [
+     81.72,
+     221.84,
+     241.76,
+     236.68
+    ],
+    [
+     81.72,
+     236.68,
+     241.76,
+     251.53
+    ],
+    [
+     241.76,
+     162.47,
+     337.46,
+     192.16
+    ],
+    [
+     241.76,
+     192.16,
+     337.46,
+     206.99
+    ],
+    [
+     241.76,
+     206.99,
+     337.46,
+     221.84
+    ],
+    [
+     241.76,
+     221.84,
+     337.46,
+     236.68
+    ],
+    [
+     241.76,
+     236.68,
+     337.46,
+     251.53
+    ],
+    [
+     337.46,
+     162.47,
+     379.81,
+     192.16
+    ],
+    [
+     337.46,
+     192.16,
+     379.81,
+     206.99
+    ],
+    [
+     337.46,
+     206.99,
+     379.81,
+     221.84
+    ],
+    [
+     337.46,
+     221.84,
+     379.81,
+     236.68
+    ],
+    [
+     337.46,
+     236.68,
+     379.81,
+     251.53
+    ],
+    [
+     379.81,
+     162.47,
+     416.68,
+     192.16
+    ],
+    [
+     379.81,
+     192.16,
+     416.68,
+     206.99
+    ],
+    [
+     379.81,
+     206.99,
+     416.68,
+     221.84
+    ],
+    [
+     379.81,
+     221.84,
+     416.68,
+     236.68
+    ],
+    [
+     379.81,
+     236.68,
+     416.68,
+     251.53
+    ],
+    [
+     416.68,
+     162.47,
+     556.36,
+     177.3
+    ],
+    [
+     416.68,
+     177.3,
+     481.03,
+     192.16
+    ],
+    [
+     416.68,
+     192.16,
+     481.03,
+     206.99
+    ],
+    [
+     416.68,
+     206.99,
+     481.03,
+     221.84
+    ],
+    [
+     416.68,
+     221.84,
+     481.03,
+     236.68
+    ],
+    [
+     416.68,
+     236.68,
+     481.03,
+     251.53
+    ],
+    [
+     481.03,
+     177.3,
+     556.36,
+     192.16
+    ],
+    [
+     481.03,
+     192.16,
+     556.36,
+     206.99
+    ],
+    [
+     481.03,
+     206.99,
+     556.36,
+     221.84
+    ],
+    [
+     481.03,
+     221.84,
+     556.36,
+     236.68
+    ],
+    [
+     481.03,
+     236.68,
+     556.36,
+     251.53
+    ],
+    [
+     481.03,
+     251.53,
+     556.36,
+     266.37
+    ]
+   ],
+   "rows": [
+    [
+     "A. 植栽工事",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "No",
+     "品名",
+     "規格",
+     "数量",
+     "単位",
+     "金額（円）",
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "単価",
+     "金額"
+    ],
+    [
+     "1",
+     "シマトネリコ",
+     "H2.5m",
+     "3",
+     "本",
+     "28,000",
+     "84,000"
+    ],
+    [
+     "2",
+     "ヤマボウシ",
+     "H2.0m",
+     "2",
+     "本",
+     "22,000",
+     "44,000"
+    ],
+    [
+     "3",
+     "タマリュウ",
+     "10ポット",
+     "30",
+     "束",
+     "1,200",
+     "36,000"
+    ],
+    [
+     "4",
+     "既存樹木撤去",
+     "根株含む",
+     "4",
+     "本",
+     "9,500",
+     "38,000"
+    ],
+    [
+     "A.小計",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "202,000"
+    ]
+   ]
+  },
+  {
+   "bbox": [
+    50.33,
+    281.22,
+    556.36,
+    385.14
+   ],
+   "cells": [
+    [
+     50.33,
+     281.22,
+     556.36,
+     296.07
+    ],
+    [
+     50.33,
+     296.07,
+     81.72,
+     325.77
+    ],
+    [
+     50.33,
+     325.77,
+     81.72,
+     340.6
+    ],
+    [
+     50.33,
+     340.6,
+     81.72,
+     355.45
+    ],
+    [
+     50.33,
+     355.45,
+     81.72,
+     370.29
+    ],
+    [
+     50.33,
+     370.29,
+     481.03,
+     385.14
+    ],
+    [
+     81.72,
+     296.07,
+     241.76,
+     325.77
+    ],
+    [
+     81.72,
+     325.77,
+     241.76,
+     340.6
+    ],
+    [
+     81.72,
+     340.6,
+     241.76,
+     355.45
+    ],
+    [
+     81.72,
+     355.45,
+     241.76,
+     370.29
+    ],
+    [
+     241.76,
+     296.07,
+     337.46,
+     325.77
+    ],
+    [
+     241.76,
+     325.77,
+     337.46,
+     340.6
+    ],
+    [
+     241.76,
+     340.6,
+     337.46,
+     355.45
+    ],
+    [
+     241.76,
+     355.45,
+     337.46,
+     370.29
+    ],
+    [
+     337.46,
+     296.07,
+     379.81,
+     325.77
+    ],
+    [
+     337.46,
+     325.77,
+     379.81,
+     340.6
+    ],
+    [
+     337.46,
+     340.6,
+     379.81,
+     355.45
+    ],
+    [
+     337.46,
+     355.45,
+     379.81,
+     370.29
+    ],
+    [
+     379.81,
+     296.07,
+     416.68,
+     325.77
+    ],
+    [
+     379.81,
+     325.77,
+     416.68,
+     340.6
+    ],
+    [
+     379.81,
+     340.6,
+     416.68,
+     355.45
+    ],
+    [
+     379.81,
+     355.45,
+     416.68,
+     370.29
+    ],
+    [
+     416.68,
+     296.07,
+     556.36,
+     310.91
+    ],
+    [
+     416.68,
+     310.91,
+     481.03,
+     325.77
+    ],
+    [
+     416.68,
+     325.77,
+     481.03,
+     340.6
+    ],
+    [
+     416.68,
+     340.6,
+     481.03,
+     355.45
+    ],
+    [
+     416.68,
+     355.45,
+     481.03,
+     370.29
+    ],
+    [
+     481.03,
+     310.91,
+     556.36,
+     325.77
+    ],
+    [
+     481.03,
+     325.77,
+     556.36,
+     340.6
+    ],
+    [
+     481.03,
+     340.6,
+     556.36,
+     355.45
+    ],
+    [
+     481.03,
+     355.45,
+     556.36,
+     370.29
+    ],
+    [
+     481.03,
+     370.29,
+     556.36,
+     385.14
+    ]
+   ],
+   "rows": [
+    [
+     "B. 資材・運搬費",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "No",
+     "品名",
+     "規格",
+     "数量",
+     "単位",
+     "金額（円）",
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "単価",
+     "金額"
+    ],
+    [
+     "1",
+     "改良土",
+     "15L袋",
+     "40",
+     "袋",
+     "850",
+     "34,000"
+    ],
+    [
+     "2",
+     "バークチップ",
+     "40L",
+     "12",
+     "袋",
+     "1,600",
+     "19,200"
+    ],
+    [
+     "3",
+     "運搬費",
+     "2tダンプ",
+     "2",
+     "台",
+     "18,000",
+     "36,000"
+    ],
+    [
+     "B.小計",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "89,200"
+    ]
+   ]
+  },
+  {
+   "bbox": [
+    289.61,
+    399.98,
+    556.36,
+    474.21
+   ],
+   "cells": [
+    [
+     289.61,
+     399.98,
+     481.03,
+     414.83
+    ],
+    [
+     289.61,
+     414.83,
+     481.03,
+     429.67
+    ],
+    [
+     289.61,
+     429.67,
+     481.03,
+     444.52
+    ],
+    [
+     289.61,
+     444.52,
+     481.03,
+     459.36
+    ],
+    [
+     289.61,
+     459.36,
+     481.03,
+     474.21
+    ],
+    [
+     481.03,
+     399.98,
+     556.36,
+     414.83
+    ],
+    [
+     481.03,
+     414.83,
+     556.36,
+     429.67
+    ],
+    [
+     481.03,
+     429.67,
+     556.36,
+     444.52
+    ],
+    [
+     481.03,
+     444.52,
+     556.36,
+     459.36
+    ],
+    [
+     481.03,
+     459.36,
+     556.36,
+     474.21
+    ]
+   ],
+   "rows": [
+    [
+     "工事費計（A+B）",
+     "291,200"
+    ],
+    [
+     "お値引き",
+     "-¥15,000"
+    ],
+    [
+     "税抜合計",
+     "276,200"
+    ],
+    [
+     "消費税（10%）",
+     "27,620"
+    ],
+    [
+     "税込合計",
+     "¥303,820"
+    ]
+   ]
+  }
+ ]
+}

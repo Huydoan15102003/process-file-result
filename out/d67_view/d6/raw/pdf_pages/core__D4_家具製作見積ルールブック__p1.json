@@ -1,0 +1,1336 @@
+{
+ "route": {
+  "page": 1,
+  "route": "both",
+  "why": "trang có lớp chữ và 1 hình (ô tích, con dấu, logo...): nội dung trong hình không có trong lớp chữ, nên đọc thêm ảnh rồi so"
+ },
+ "blocks": [
+  {
+   "type": "text",
+   "title": null,
+   "text": "家具製作 見積ルールブック（2025年版）\nこのシートは、オーダー家具の見積を作成する際の単価と計算方法をまとめたものです。単価は板1㎡あたり（税抜）\nで、数量による掛率を乗じて算出します。",
+   "bbox": [
+    51.33,
+    60.52,
+    550.61,
+    102.83
+   ],
+   "lines": [
+    {
+     "text": "家具製作 見積ルールブック（2025年版）",
+     "bbox": [
+      51.35,
+      60.52,
+      298.56,
+      73.82
+     ]
+    },
+    {
+     "text": "このシートは、オーダー家具の見積を作成する際の単価と計算方法をまとめたものです。単価は板1㎡あたり（税抜）",
+     "bbox": [
+      51.33,
+      79.62,
+      550.61,
+      89.13
+     ]
+    },
+    {
+     "text": "で、数量による掛率を乗じて算出します。",
+     "bbox": [
+      51.33,
+      93.33,
+      231.86,
+      102.83
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "数量",
+     "掛率"
+    ],
+    [
+     "1〜4台",
+     "100%"
+    ],
+    [
+     "5〜9台",
+     "95%"
+    ],
+    [
+     "10台以上",
+     "90%"
+    ]
+   ],
+   "bbox": [
+    444.96,
+    131.0,
+    559.2,
+    203.22
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       445.42,
+       131.21,
+       501.84,
+       145.64
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       501.84,
+       131.21,
+       558.84,
+       145.64
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       445.42,
+       145.64,
+       501.84,
+       159.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       501.84,
+       145.64,
+       558.84,
+       159.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       445.42,
+       159.79,
+       501.84,
+       188.1
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       501.84,
+       159.79,
+       558.84,
+       188.1
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       445.42,
+       188.1,
+       501.84,
+       202.86
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       501.84,
+       188.1,
+       558.84,
+       202.86
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "部材",
+     "単価（円／㎡）",
+     "",
+     ""
+    ],
+    [
+     "",
+     "オーク",
+     "ウォールナット",
+     "パイン"
+    ],
+    [
+     "天板",
+     "18,000",
+     "26,000",
+     "9,000"
+    ],
+    [
+     "棚板",
+     "12,000",
+     "17,500",
+     "6,000"
+    ],
+    [
+     "扉",
+     "15,000",
+     "22,000",
+     "7,500"
+    ],
+    [
+     "側板",
+     "13,000",
+     "19,000",
+     "6,500"
+    ]
+   ],
+   "bbox": [
+    74.4,
+    131.0,
+    354.48,
+    231.77
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       75.11,
+       131.21,
+       152.64,
+       145.64
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       true,
+       false
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       131.21,
+       219.6,
+       145.64
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       131.21,
+       286.56,
+       145.64
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       131.21,
+       354.0,
+       145.64
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.11,
+       145.64,
+       152.64,
+       159.79
+      ],
+      "hspan": false,
+      "vspan": true,
+      "edges": [
+       true,
+       true,
+       false,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       145.64,
+       219.6,
+       159.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       145.64,
+       286.56,
+       159.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       145.64,
+       354.0,
+       159.79
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.11,
+       159.79,
+       152.64,
+       188.1
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       159.79,
+       219.6,
+       188.1
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       159.79,
+       286.56,
+       188.1
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       159.79,
+       354.0,
+       188.1
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.11,
+       188.1,
+       152.64,
+       202.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       188.1,
+       219.6,
+       202.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       188.1,
+       286.56,
+       202.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       188.1,
+       354.0,
+       202.5
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.11,
+       202.5,
+       152.64,
+       216.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       202.5,
+       219.6,
+       216.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       202.5,
+       286.56,
+       216.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       202.5,
+       354.0,
+       216.65
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.11,
+       216.65,
+       152.64,
+       231.29
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       216.65,
+       219.6,
+       231.29
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       216.65,
+       286.56,
+       231.29
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       216.65,
+       354.0,
+       231.29
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "単価（円／㎡） 数量 掛率",
+   "bbox": [
+    220.01,
+    135.93,
+    539.79,
+    145.43
+   ],
+   "lines": [
+    {
+     "text": "単価（円／㎡） 数量 掛率",
+     "bbox": [
+      220.01,
+      135.93,
+      539.79,
+      145.43
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "オーク ウォールナット パイン 1〜4台 100%",
+   "bbox": [
+    172.0,
+    150.17,
+    557.59,
+    159.68
+   ],
+   "lines": [
+    {
+     "text": "オーク ウォールナット パイン 1〜4台 100%",
+     "bbox": [
+      172.0,
+      150.17,
+      557.59,
+      159.68
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "天板 18,000 26,000 9,000 5〜9台 95%",
+   "bbox": [
+    76.16,
+    171.48,
+    557.59,
+    180.98
+   ],
+   "lines": [
+    {
+     "text": "天板 18,000 26,000 9,000 5〜9台 95%",
+     "bbox": [
+      76.16,
+      171.48,
+      557.59,
+      180.98
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "棚板 12,000 17,500 6,000 10台以上 90%",
+   "bbox": [
+    76.16,
+    192.78,
+    557.59,
+    202.28
+   ],
+   "lines": [
+    {
+     "text": "棚板 12,000 17,500 6,000 10台以上 90%",
+     "bbox": [
+      76.16,
+      192.78,
+      557.59,
+      202.28
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "計算例",
+   "bbox": [
+    51.33,
+    264.0,
+    79.84,
+    273.51
+   ],
+   "lines": [
+    {
+     "text": "計算例",
+     "bbox": [
+      51.33,
+      264.0,
+      79.84,
+      273.51
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "顧客 サンプル書店\n台数 6",
+   "bbox": [
+    76.16,
+    292.49,
+    218.8,
+    316.25
+   ],
+   "lines": [
+    {
+     "text": "顧客 サンプル書店",
+     "bbox": [
+      76.16,
+      292.49,
+      210.75,
+      302.0
+     ]
+    },
+    {
+     "text": "台数 6",
+     "bbox": [
+      76.16,
+      306.74,
+      218.8,
+      316.25
+     ]
+    }
+   ]
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "材質",
+     "ウォールナット",
+     "",
+     ""
+    ],
+    [
+     "部材",
+     "面積(㎡)",
+     "単価",
+     "金額"
+    ],
+    [
+     "天板",
+     "0.6",
+     "26,000",
+     "15,600"
+    ],
+    [
+     "棚板",
+     "1.8",
+     "17,500",
+     "31,500"
+    ],
+    [
+     "側板",
+     "1.2",
+     "19,000",
+     "22,800"
+    ]
+   ],
+   "bbox": [
+    74.4,
+    315.74,
+    354.48,
+    388.44
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       75.1,
+       316.28,
+       152.64,
+       330.62
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       316.28,
+       219.6,
+       330.62
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       316.28,
+       286.56,
+       330.62
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       true,
+       false,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       316.28,
+       354.0,
+       330.62
+      ],
+      "hspan": true,
+      "vspan": false,
+      "edges": [
+       false,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.1,
+       330.62,
+       152.64,
+       344.78
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       330.62,
+       219.6,
+       344.78
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       330.62,
+       286.56,
+       344.78
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       330.62,
+       354.0,
+       344.78
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.1,
+       344.78,
+       152.64,
+       359.17
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       344.78,
+       219.6,
+       359.17
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       344.78,
+       286.56,
+       359.17
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       344.78,
+       354.0,
+       359.17
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.1,
+       359.17,
+       152.64,
+       373.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       359.17,
+       219.6,
+       373.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       359.17,
+       286.56,
+       373.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       359.17,
+       354.0,
+       373.33
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       75.1,
+       373.33,
+       152.64,
+       387.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       152.64,
+       373.33,
+       219.6,
+       387.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       219.6,
+       373.33,
+       286.56,
+       387.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     },
+     {
+      "bbox": [
+       286.56,
+       373.33,
+       354.0,
+       387.96
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "table",
+   "title": null,
+   "header": [],
+   "rows": [
+    [
+     "69,900"
+    ],
+    [
+     "95%"
+    ],
+    [
+     "¥398,430"
+    ]
+   ],
+   "bbox": [
+    286.32,
+    401.16,
+    354.48,
+    445.31
+   ],
+   "cells": [
+    [
+     {
+      "bbox": [
+       286.54,
+       401.7,
+       354.0,
+       416.03
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       286.54,
+       416.03,
+       354.0,
+       430.43
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ],
+    [
+     {
+      "bbox": [
+       286.54,
+       430.43,
+       354.0,
+       444.95
+      ],
+      "hspan": false,
+      "vspan": false,
+      "edges": [
+       true,
+       true,
+       true,
+       true
+      ]
+     }
+    ]
+   ],
+   "source": "camelot lattice",
+   "diffs": []
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "1台あたり 69,900\n掛率 95%\n合計（税抜） ¥398,430",
+   "bbox": [
+    76.16,
+    406.46,
+    352.82,
+    444.46
+   ],
+   "lines": [
+    {
+     "text": "1台あたり 69,900",
+     "bbox": [
+      76.16,
+      406.46,
+      352.82,
+      415.99
+     ]
+    },
+    {
+     "text": "掛率 95%",
+     "bbox": [
+      76.16,
+      420.7,
+      352.82,
+      430.21
+     ]
+    },
+    {
+     "text": "合計（税抜） ¥398,430",
+     "bbox": [
+      76.16,
+      434.95,
+      352.82,
+      444.46
+     ]
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "title": null,
+   "text": "【例外】幅2,400mmを超える特注サイズは個別見積とし、上記計算額に20%の特注加\n算を行う。",
+   "bbox": [
+    57.12,
+    466.2,
+    385.2,
+    487.13
+   ],
+   "lines": [
+    {
+     "text": "【例外】幅2,400mmを超える特注サイズは個別見積とし、上記計算額に20%の特注加",
+     "bbox": [
+      57.12,
+      466.2,
+      385.2,
+      474.81
+     ]
+    },
+    {
+     "text": "算を行う。",
+     "bbox": [
+      57.12,
+      478.54,
+      99.93,
+      487.13
+     ]
+    }
+   ]
+  }
+ ]
+}

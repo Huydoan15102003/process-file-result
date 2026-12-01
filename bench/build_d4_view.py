@@ -4,6 +4,8 @@ Reads what bench.run_d4_tools wrote under out/d4_probe/<tool>/<file>.json, what 
 out/d4_d3method/ (the D3 method on the same workbooks) and the answer file next to each workbook
 in data/excel_fake/d4_formula/. Writes out/d4_view/<file>.json (the sheet as drawn, every formula cell with each
 tool's value, each tool's raw output) and out/d4_view/summary.json (counts per tool, per kind of formula, seconds).
+The flags are shown with the D5 graph put on them (ingest.relations.annotate, as `--all` writes them): role of each
+sum, cells an INDIRECT / OFFSET reads, cells after a flagged cell, the cells to review and the totals.
 
 A tool "agrees" with a cell when its value equals the answer's value after recalculation (`value_if_recalculated`
 when the answer has one, else `value`). Cells whose result depends on the day it is run (TODAY / NOW) have no fixed
@@ -20,6 +22,8 @@ from pathlib import Path
 
 import openpyxl
 from openpyxl.utils import column_index_from_string, coordinate_to_tuple
+
+from ingest import relations
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "excel_fake" / "d4_formula"
@@ -219,7 +223,8 @@ def main() -> None:
         q = ROOT / "out" / "d4_flags" / "d4_formula" / f"{stem}.json"
         flags = json.loads(q.read_text(encoding="utf-8")) if q.exists() else None
         if flags:
-            raw["flags"] = q.read_text(encoding="utf-8")
+            relations.annotate(flags, relations.analyse(x, resolve=True))
+            raw["flags"] = json.dumps(flags, ensure_ascii=False, indent=1, default=str)
         entry = {"file": ans["file"], "stem": stem, "title": ans["title"], "description": ans["description"],
                  "features": ans.get("features", []), "meta": op["meta"] if op else {}, "errors": errors,
                  "stale": nstale, "volatile": nvol, "cells": rows, "sheets": sheets, "lo_all": lo_all, "raw": raw, "d3m": d3m, "flags": flags}

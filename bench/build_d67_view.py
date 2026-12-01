@@ -229,6 +229,41 @@ def ocr_blocks(text: str) -> list[dict]:
     return out
 
 
+# Measured on top of the 26 pages: scans of workbooks where two tables sit side by side, joined by bordered merged
+# cells (the joined tables of D3 / D6), read by both models through LocalAI at the medium scan level
+# (out/localai_hy/d7_*_medium) and scored by bench.eval_d7_ocr (out/d7/scores.json)
+D7_EXTRA = ["d3_complex__C5_オフィス移転_御見積書__p1", "d3_complex__C6_厨房機器リース_御見積書__p1", "d3_complex__B4_生徒名簿_部活動__p1"]
+D7_EXTRA_NAME = "bảng có đường nối"
+
+
+def build_d7_extra(out: Path) -> list[dict]:
+    sc = json.loads((ROOT / "out" / "d7" / "scores.json").read_text(encoding="utf-8"))
+    files = []
+    for key in D7_EXTRA:
+        models = {}
+        for m in D7_RUNS:
+            d = ROOT / "out" / "localai_hy" / f"d7_{m}_medium" / "rag" / key
+            text = (d / "final.txt").read_text(encoding="utf-8")
+            calls = json.loads((d / "calls.json").read_text(encoding="utf-8"))
+            r = sc[f"{m}_medium"]["pages"][key]
+            # the same keys as the 26 pages; this scorer does not sort the misses by kind, so they are one count
+            c = {"text": r["text"], "text_miss": r["text"] - r["text_ok"], "num": r["num"], "num_miss": r["num"] - r["num_ok"],
+                 **{k: v for k, v in r.items() if k.startswith("tb_")}}
+            models[m] = {"text": text, "blocks": ocr_blocks(text), "counts": c, "examples": {"num_miss": r.get("missed_numbers", [])},
+                         "sec": calls.get("sec"), "cut": sum(x.get("finish") not in (None, "stop") for x in calls.get("calls", []) if "finish" in x),
+                         "wrong": c["text_miss"] + c["num_miss"]}
+        render(ROOT / "out" / "d7" / "in" / "medium" / f"{key}.pdf", 1, out / "pages" / f"{key}.png")
+        name, pg = key.split("__")[1], int(key.rsplit("__p", 1)[1])
+        page = {"key": key, "file": name, "page": pg, "group": name[0], "group_name": GROUPS.get(name[0], ""), "main": False,
+                "extra": D7_EXTRA_NAME, "img": f"d7/pages/{key}.png", "models": models}
+        (out / f"{key}.json").write_text(json.dumps(page, ensure_ascii=False), encoding="utf-8")
+        files.append({"key": key, "file": name, "page": pg, "group": name[0], "main": False, "extra": D7_EXTRA_NAME,
+                      "merged": {m: v["counts"].get("tb_merged", 0) for m, v in models.items()},
+                      "wrong": {m: v["wrong"] for m, v in models.items()}})
+        print(key, flush=True)
+    return files
+
+
 def build_d7() -> None:
     """D7 on the unopened scan set: each page read by HunyuanOCR and OvisOCR3 through LocalAI (out/localai_hy/d7h_*),
     with the counts and missed cells the separate scorer wrote (out/d7h/scores.json). The answer is not read here."""
@@ -261,6 +296,7 @@ def build_d7() -> None:
         files.append({"key": key, "file": name, "page": pg, "group": name[0], "main": main,
                       "wrong": {m: v["wrong"] for m, v in models.items()}})
         print(key, flush=True)
+    files += build_d7_extra(out)
     tot = {m: {"main": sc[m]["total"], "main_eval": sc[m].get("eval_total", {}),
                "left": sc[m].get("left_out_pages", {}).get("total", {}),
                "left_eval": sc[m].get("left_out_pages", {}).get("eval_total", {})} for m in D7_RUNS}

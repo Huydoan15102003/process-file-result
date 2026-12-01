@@ -161,6 +161,46 @@ dialog textarea { height: 55vh; font-family: var(--mono); font-size: 13px; }
 #viewer .modes { display: flex; gap: 4px; flex-wrap: wrap; }
 #viewer .modes button { border: 1.5px solid var(--rule); background: var(--paper); border-radius: 8px; padding: 3px 12px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--soft-ink); }
 #viewer .modes button.on { border-color: var(--blue); color: var(--blue); background: var(--blue-tint); }
+#viewer table.grid td.shift, #viewer .legend span.shift { background: var(--bad-tint); box-shadow: inset 0 0 0 1px #e8a3a3; }
+#viewer .legend span.shift { padding: 0 6px; border-radius: 3px; }
+#viewer table.grid .truth { color: var(--bad); font-size: 11px; font-weight: 700; }
+#viewer table.sh td.d5hit { outline: 3px solid #e8780c; outline-offset: -3px; position: relative; padding-top: 15px; }
+#viewer table.sh td.d5hit::after { content: "D5"; position: absolute; top: 1px; right: 2px; font-size: 12px; font-weight: 800; line-height: 1.2; color: #fff; background: #e8780c; padding: 0 4px; border-radius: 3px; }
+#viewer table.sh td.d5plain::after { content: none; }
+#viewer table.sh td.d5plain { padding-top: 4px; }
+#viewer table.sh td.d5plain .nf { color: #7a3a00; font-weight: 600; }
+#viewer table.sh td.d5flash { outline: 4px solid #c2410c; box-shadow: 0 0 0 4px #fdba74; }
+#viewer .d5ex ol { list-style: none; margin: 6px 0 0; padding: 0; }
+#viewer .d5ex li { display: flex; gap: 8px; padding: 5px 6px; border-radius: 6px; cursor: pointer; line-height: 1.5; }
+#viewer .d5ex li:hover { background: #fde4c4; }
+#viewer .d5ex li ul { margin: 2px 0 0; padding-left: 18px; }
+#viewer .d5ex li li { display: list-item; padding: 0; cursor: inherit; }
+#viewer .d5ex li li:hover { background: none; }
+#viewer .d5ex li .n { flex: none; font-size: 15px; font-weight: 800; color: #fff; background: #e8780c; border-radius: 4px; padding: 0 5px; height: 1.5em; }
+#viewer .chip.d5key { background: #fff; outline: 2px solid #e8780c; outline-offset: -2px; }
+#viewer .d4tabs .d5tag, .d5tag { display: inline-block; font-size: 11px; font-weight: 700; background: #fde4c4; color: #7a3a00; border-radius: 4px; padding: 0 5px; margin-left: 5px; vertical-align: 1px; }
+#viewer.showcase .showex { margin: 0 0 16px; }
+#viewer.showcase .showex h3 { margin: 0 0 6px; font-size: 17px; display: flex; gap: 8px; align-items: baseline; }
+#viewer.showcase .showex h3 small { font-weight: 400; color: var(--soft-ink); font-size: 13px; }
+#viewer.showcase .showex h3 .n { color: #fff; background: #e8780c; border-radius: 4px; padding: 0 6px; font-size: 15px; }
+#viewer.showcase .steps { margin: 0 0 10px; padding-left: 22px; line-height: 1.6; }
+#viewer.showcase .pair h3 { font-size: 14px; display: block; }
+#viewer.showcase .cap { font-size: 12px; color: var(--soft-ink); margin: 6px 0 2px; }
+#viewer.showcase .pair .scroll { max-height: none; }
+#viewer .d4guide { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; background: var(--paper); }
+#viewer .d4guide .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; border: 1px solid #0002; vertical-align: -1px; margin: 0 2px 0 4px; }
+#viewer .d4only { margin: 6px 0 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#viewer .dtag { font-size: 11px; font-weight: 700; color: var(--soft-ink); margin-left: 4px; }
+#viewer .d4tot { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; background: var(--tint); font-size: 14px; }
+#viewer .d4tot ul { margin: 6px 0 0; padding-left: 20px; }
+.filelist .fnote { display: block; font-size: 12px; font-weight: 400; line-height: 1.4; margin-top: 3px; text-align: left; }
+.filelist .fnote > * { display: block; font-size: 12px; }
+.filelist .fnote .bad { color: var(--bad); font-weight: 600; }
+.filelist .fnote .ok { color: var(--ok); font-weight: 600; }
+.filelist .fnote > span { color: var(--soft-ink); }
+.filelist .fnote > span.dim { opacity: .75; }
+.filelist .fnote > span.d5l { color: #9a4a00; }
+.filelist .d5tag { display: inline-block; font-size: 11px; font-weight: 700; background: #fde4c4; color: #7a3a00; border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; }
 #viewer .d2cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 4px 0 18px; }
 #viewer .d2card { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; background: var(--tint); }
 #viewer .d2card b { display: block; font-size: 13px; color: var(--soft-ink); font-weight: 600; }
@@ -422,6 +462,43 @@ dialog textarea { height: 55vh; font-family: var(--mono); font-size: 13px; }
 #viewer.d5 ul.d5rel li { padding: 5px 0; border-bottom: 1px solid #eef0f3; }
 #viewer.d5 .d5tech { margin-top: 22px; }
 #viewer.d5 .d5top { margin: 22px 0 14px; }
+#viewer.d5 h4.d5oh { margin: 4px 0 6px; font-size: 14px; }
+#viewer.d5 .d5crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0 14px; }
+#viewer.d5 .d5crumb button { border: 1px solid var(--rule); background: var(--tint); border-radius: 6px; padding: 4px 12px; font-size: 14px; cursor: pointer; }
+#viewer.d5 .d5crumb button.on { background: #fff; font-weight: 600; box-shadow: inset 0 -3px 0 #1d7a45; }
+#viewer.d5 .d5crumb .sep { color: var(--soft-ink); }
+#viewer.d5 svg.d5msvg { display: block; margin: 0 0 12px; font-family: inherit; }
+#viewer.d5 svg.d5msvg .d5mb rect { fill: #eef4ff; stroke: #2a6ed8; stroke-width: 1.5; }
+#viewer.d5 svg.d5msvg .d5mb.sheet rect { fill: #e9f6ee; stroke: #1d7a45; }
+#viewer.d5 svg.d5msvg .d5mb.other rect { fill: #f4f5f7; stroke: #8a8f98; }
+#viewer.d5 svg.d5msvg .d5mb.ext rect { fill: #fff8e6; stroke: #b7791f; stroke-dasharray: 5 3; }
+#viewer.d5 svg.d5msvg .d5mb.txt rect { fill: #fafafa; stroke: #c9c9c9; stroke-dasharray: 3 2; }
+#viewer.d5 svg.d5msvg .d5mb[role=button] { cursor: pointer; }
+#viewer.d5 svg.d5msvg .d5mb[role=button]:hover rect { stroke-width: 3; }
+#viewer.d5 svg.d5msvg .d5mb .t { font-size: 13px; font-weight: 600; fill: #1b1b1b; }
+#viewer.d5 svg.d5msvg .d5mb .s { font-size: 11.5px; fill: #5b6270; }
+#viewer.d5 svg.d5msvg .d5ma path { stroke: #4b5563; stroke-width: 1.6; fill: none; }
+#viewer.d5 svg.d5msvg marker path { fill: #4b5563; }
+#viewer.d5 svg.d5msvg .d5ma rect { fill: #fff; stroke: #4b5563; }
+#viewer.d5 svg.d5msvg .d5ma text { font-size: 11.5px; fill: #1b1b1b; }
+#viewer.d5 svg.d5msvg .d5ma[role=button] { cursor: pointer; }
+#viewer.d5 svg.d5msvg .d5ma[role=button]:hover rect { fill: #fff3c4; }
+#viewer.d5 svg.d5msvg .d5msheet { fill: none; stroke: #c9ced6; stroke-dasharray: 4 3; }
+#viewer.d5 svg.d5msvg .d5mcap { font-size: 12px; fill: #5b6270; }
+#viewer.d5 ul.d5mlines { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+#viewer.d5 ul.d5mlines li { padding: 7px 0; border-bottom: 1px solid var(--rule); line-height: 1.9; }
+#viewer.d5 ul.d5mlines .pt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#viewer.d5 ul.d5mlines .pt.k b { font-size: 15px; }
+#viewer.d5 ul.d5mlines .ok { color: var(--ok); font-weight: 600; }
+#viewer.d5 ul.d5mlines .bad { color: var(--bad); font-weight: 600; }
+#viewer.d5 h4.d5oh small { font-weight: 400; color: var(--soft-ink); margin-left: 6px; }
+#viewer.d5 table.d5o { border-collapse: collapse; font-size: 12.5px; margin: 0 0 18px; width: 100%; }
+#viewer.d5 table.d5o th { text-align: left; font-size: 12px; color: var(--soft-ink); border-bottom: 2px solid var(--rule); padding: 4px 6px; white-space: nowrap; }
+#viewer.d5 table.d5o td { border-bottom: 1px solid var(--rule); padding: 4px 6px; vertical-align: top; }
+#viewer.d5 table.d5o td code { font-size: 11.5px; word-break: break-all; }
+#viewer.d5 table.d5o td small { display: block; color: var(--soft-ink); }
+#viewer.d5 table.d5o .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#viewer.d5 table.d5o .chip { white-space: nowrap; }
 #viewer.d5 .d5top button { font-size: 15px; padding: 8px 16px; }
 #viewer.d5 h3.d5case-g { font-size: 16px; margin: 22px 0 10px; }
 #viewer.d5 article.d5case { background: var(--paper, #fff); border: 1px solid #d9dde5; border-radius: 10px; padding: 14px 16px; margin: 0 0 14px; }
@@ -526,6 +603,9 @@ const TOOLS = [
   { id: "calamine", name: "python-calamine", sub: "Rust · MIT",
     about: "<code>CalamineWorkbook</code>: giá trị từng ô (giữ vùng trống đầu sheet để địa chỉ đúng), ô gộp, sheet ẩn/hiện. Không có công thức, định dạng, vùng in.",
     modes: [["grid:calamine.json", "Lưới"], ["raw:calamine.json", "JSON thô"]] },
+  { id: "calamine_default", name: "python-calamine", sub: "mặc định · bỏ vùng trống",
+    about: "<code>to_python()</code> gọi như mặc định (<code>skip_empty_area=True</code>): calamine bỏ các dòng / cột trống ở đầu sheet, nên hàng đầu tiên trả về là dòng đầu có chữ, cột đầu tiên là cột đầu có chữ. Lưới dưới đây đánh số đúng như calamine trả về; sheet có vùng trống ở đầu thì mọi ô bị lệch địa chỉ so với file.",
+    modes: [["grid:calamine_default.json", "Lưới"], ["raw:calamine_default.json", "JSON thô"]] },
   { id: "exstruct_light", name: "ExStruct", sub: "chế độ light · BSD-3",
     about: "JSON gom ô theo dòng, kèm text box, vùng in và công thức (formulas_map, bật qua API). Tìm bảng (table_candidates) bằng đường kẻ và vùng ô liền nhau; đây chỉ là gợi ý phụ, vì ExStruct được làm để LLM đọc JSON này rồi tự dựng bảng. Chế độ này không ghi ô gộp.",
     modes: [["rows:exstruct_light.json", "Theo dòng"], ["raw:exstruct_light.json", "JSON thô"]] },
@@ -565,7 +645,7 @@ const D3 = "__d3", D2 = "__d2";
 const isD2 = f => !!(d2Data && f && f !== D3 && f !== D2 && d2Data.files.some(x => x.file === f.file));
 const isD3 = f => !!(f && f !== D3 && f !== D2 && !isD2(f));  // the 13 D3 workbooks and the 9 Estimate workbooks
 const D3_TABS = ["sheet", "exstruct_lo", "docling", "xml_shapes", "ocr_render", "llm_tables"];  // the methods the D3 report keeps
-const tabsFor = f => isD3(f) ? TOOLS.filter(x => D3_TABS.includes(x.id) && !!(f.tools || {})[x.id]) : TOOLS.filter(x => x.id === "d2" ? isD2(f) : x.id === "d3" ? isD3(f) : x.id === "combined" ? isD2(f) : !isD2(f) || !!(f.tools || {})[x.id]);  // a D2 file shows only the tools that ran on it
+const tabsFor = f => isD3(f) ? TOOLS.filter(x => D3_TABS.includes(x.id) && !!(f.tools || {})[x.id]) : TOOLS.filter(x => x.id === "d2" ? isD2(f) : x.id === "d3" ? isD3(f) : x.id === "combined" ? isD2(f) : x.id === "calamine_default" ? !!(f.tools || {})[x.id]?.counts?.shifted?.length : !isD2(f) || !!(f.tools || {})[x.id]);  // a D2 file shows only the tools that ran on it; default calamine only where it shifted addresses
 const D2_READERS = () => d2Data.tools;
 const CAUSE = { date_as_serial: "ra số seri", address_shift: "lệch địa chỉ", error_lost: "mất ô lỗi", pandas_default_na: "NaN do danh sách NA",
   text_to_number: "chữ thành số", number_to_text: "số thành chữ", bool_as_number: "bool thành số", number_mismatch: "số khác",
@@ -587,7 +667,7 @@ async function fetchText(stem, name) {
 }
 
 function renderFiles() {
-  const btn = f => `<li><button data-f="${esc(f.stem)}" class="${cur && cur !== D3 && cur !== D2 && f.stem === cur.stem ? "on" : ""}">${esc(f.file)}</button></li>`;
+  const btn = f => `<li><button data-f="${esc(f.stem)}" class="${cur && cur !== D3 && cur !== D2 && f.stem === cur.stem ? "on" : ""}">${esc(f.file)}${scope === "D3" ? fnote("d3", f.stem) : fnote("d2", f.file)}</button></li>`;
   const d2f = files.filter(isD2), d3f = files.filter(isD3);
   $v("#vfiles").innerHTML = scope === "D3" ? `<li class="head">D3: ${d3f.length} file</li>` + d3f.map(btn).join("") :
     (d2Data ? `<li><button data-f="${D2}" class="${cur === D2 ? "on" : ""}"><b>Đánh giá D2</b> (tổng hợp)</button></li>` +
@@ -608,6 +688,7 @@ function chips(t, info) {
   if (t.id === "unstructured") out.push(...Object.entries(c).map(([k, v]) => `${k}: ${v}`));
   if (t.id === "markitdown") out.push(`${c.tables} bảng Markdown`);
   if (t.id.startsWith("pandas")) out.push(`DataFrame ${(c.shape || []).map(s => s.join(" × ")).join(", ")}`, `${c.cells} ô có giá trị`, `${c.numbers} số`, `${c.dates} ngày`);
+  if (t.id === "calamine_default") out.push(`${c.cells} ô có giá trị`, c.shifted?.length ? `lệch địa chỉ: sheet ${c.shifted.join(", ")}` : "không sheet nào lệch");
   if (t.id === "calamine") out.push(`${c.cells} ô có giá trị`, `${c.merged} ô gộp`, `${c.dates} ngày`);
   if (t.id === "crosscheck") out.push(`${c.ok || 0} ô khớp`, `${c.differs || 0} ô lệch`, `calamine lệch ${c.calamine_differs || 0}`, `LibreOffice lệch ${c.libreoffice_differs || 0}`,
     `PDF: có ${c.pdf_found || 0}, không thấy ${c.pdf_missing || 0}, ngoài vùng in ${c.pdf_not_printed || 0}, bằng 0 ${c.pdf_zero || 0}`, `PDF dùng: ${c.pdf || "không có"}`);
@@ -640,7 +721,7 @@ const colName = n => { let t = ""; for (; n > 0; n = Math.floor((n - 1) / 26)) t
 const rbox = r => { const m = /^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/.exec(r); return m ? { c1: colNum(m[1]), r1: +m[2], c2: colNum(m[3] || m[1]), r2: +(m[4] || m[2]) } : null; };
 function sheetGrid(sh, b, rulers) {  // cells b of a sheet; merged cells, fills, bold and strike-through kept
   const at = new Map(), skip = new Set(), span = new Map();
-  for (const [r, c, v, fill, bold, strike, f, nf] of sh.cells) at.set(r + "," + c, { v, fill, bold, strike, f, nf });
+  for (const [r, c, v, fill, bold, strike, f, nf, cls] of sh.cells) at.set(r + "," + c, { v, fill, bold, strike, f, nf, cls });
   for (const m of sh.merged) {
     const k = rbox(m); if (!k || k.c1 > b.c2 || k.c2 < b.c1 || k.r1 > b.r2 || k.r2 < b.r1) continue;
     const r1 = Math.max(k.r1, b.r1), c1 = Math.max(k.c1, b.c1), r2 = Math.min(k.r2, b.r2), c2 = Math.min(k.c2, b.c2);
@@ -658,7 +739,7 @@ function sheetGrid(sh, b, rulers) {  // cells b of a sheet; merged cells, fills,
     for (let c = b.c1; c <= b.c2; c++) {
       const k = r + "," + c; if (skip.has(k)) continue;
       const o = at.get(k) || {}, sp = span.get(k) || [1, 1];
-      h += `<td data-rc="${k}"${sp[0] > 1 ? ` rowspan=${sp[0]}` : ""}${sp[1] > 1 ? ` colspan=${sp[1]}` : ""} class="${o.strike ? "st" : ""}" style="${o.fill ? `background:${o.fill};` : ""}${o.bold ? "font-weight:700;" : ""}">${esc(o.v)}${o.f ? `<div class="fx">${esc(o.f)}</div>` : ""}${o.nf ? `<div class="nf">${esc(o.nf)}</div>` : ""}</td>`;
+      h += `<td data-rc="${k}"${sp[0] > 1 ? ` rowspan=${sp[0]}` : ""}${sp[1] > 1 ? ` colspan=${sp[1]}` : ""} class="${o.strike ? "st" : ""} ${o.cls || ""}" style="${o.fill ? `background:${o.fill};` : ""}${o.bold ? "font-weight:700;" : ""}">${esc(o.v)}${o.f ? `<div class="fx">${esc(o.f)}</div>` : ""}${o.nf ? `<div class="nf">${esc(o.nf)}</div>` : ""}</td>`;
     }
     h += "</tr>";
   }
@@ -1066,11 +1147,14 @@ function gridView(j, id) {
     let width = 0; for (const r of rows) for (let c = r.length - 1; c >= 0; c--) if (r[c] !== null) { width = Math.max(width, c + 1); break; }
     const cut = rows.length - last;
     rows = rows.slice(0, last);
-    const cellHtml = v => v === null ? "<td></td>" : typeof v === "number" ? `<td class="num" style="text-align:right;color:var(--blue)">${v}</td>`
-      : String(v).startsWith("date:") ? `<td style="color:var(--ok);font-weight:600" title="kiểu ngày">${esc(String(v).slice(5, 15))}</td>` : `<td>${esc(v)}</td>`;
-    return `<div class="legend">Sheet <b>${esc(s.sheet)}</b>${s.shape ? `: DataFrame ${s.shape.join(" × ")}` : ""}${s.visible ? ` (${esc(s.visible)})` : ""}. Số màu xanh dương, <b style="color:var(--ok)">ngày</b> màu xanh lá (rê chuột: kiểu ngày), ô trống để trống.${cut ? ` ${cut} dòng trống cuối không vẽ.` : ""}</div>
-      <div class="box"><table class="grid"><thead><tr><th class="addr"></th>${Array.from({ length: width }, (_, c) => `<th class="addr">${colLetter(c)}</th>`).join("")}</tr></thead><tbody>
-      ${rows.map((r, i) => r.slice(0, width).every(v => v === null) ? "" : `<tr><td class="addr">${i + 1}</td>${Array.from({ length: width }, (_, c) => cellHtml(r[c] ?? null)).join("")}</tr>`).join("")}
+    const [dr, dc] = s.start || [0, 0], shift = !!(dr || dc);  // default calamine: rows[0][0] is file cell (dr, dc), not A1
+    const lie = (i, c) => shift ? ` class="shift" title="calamine trả ở ô ${colLetter(c)}${i + 1}, trong file là ô ${colLetter(c + dc)}${i + 1 + dr}"` : "";
+    const cellHtml = (v, i, c) => v === null ? "<td></td>" : typeof v === "number" ? `<td${lie(i, c)} style="text-align:right;color:var(--blue)">${v}</td>`
+      : String(v).startsWith("date:") ? `<td${lie(i, c)} style="color:var(--ok);font-weight:600" title="kiểu ngày">${esc(String(v).slice(5, 15))}</td>` : `<td${lie(i, c)}>${esc(v)}</td>`;
+    return `<div class="legend">Sheet <b>${esc(s.sheet)}</b>${s.shape ? `: DataFrame ${s.shape.join(" × ")}` : ""}${s.visible ? ` (${esc(s.visible)})` : ""}. Số màu xanh dương, <b style="color:var(--ok)">ngày</b> màu xanh lá (rê chuột: kiểu ngày), ô trống để trống.${cut ? ` ${cut} dòng trống cuối không vẽ.` : ""}${s.start ? (s.start[0] || s.start[1] ? ` <b style="color:var(--bad)">calamine bỏ ${[s.start[0] ? `${s.start[0]} dòng` : "", s.start[1] ? `${s.start[1]} cột` : ""].filter(Boolean).join(" và ")} trống ở đầu sheet: ô A1 dưới đây là ô ${colLetter(s.start[1])}${s.start[0] + 1} trong file, mọi ô lệch theo.</b>` : " Sheet không có vùng trống ở đầu: địa chỉ khớp file.") : ""}</div>
+      ${shift ? `<div class="legend shiftkey"><span class="shift">ô tô đỏ</span> = calamine trả sai địa chỉ. Dòng tiêu đề cột: chữ trên là cột calamine trả, <b>chữ đỏ dưới</b> là cột thật trong file${dr ? "; số dòng cũng vậy" : ""}. Rê chuột vào ô để xem địa chỉ đúng.</div>` : ""}
+      <div class="box"><table class="grid"><thead><tr><th class="addr"></th>${Array.from({ length: width }, (_, c) => `<th class="addr">${colLetter(c)}${dc ? `<br><b class="truth">→ ${colLetter(c + dc)}</b>` : ""}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map((r, i) => r.slice(0, width).every(v => v === null) ? "" : `<tr><td class="addr">${i + 1}${dr ? ` <b class="truth">→ ${i + 1 + dr}</b>` : ""}</td>${Array.from({ length: width }, (_, c) => cellHtml(r[c] ?? null, i, c)).join("")}</tr>`).join("")}
       </tbody></table></div>
       ${s.merged ? `<div class="extra"><h3>Ô gộp (${s.merged.length})</h3><div class="chips">${s.merged.map(m => `<span class="chip">${m}</span>`).join("")}</div></div>` : ""}`;
   }).join("");
@@ -1168,12 +1252,27 @@ async function mount(day, sub, preloadedD2) {
       : h === D2 ? D2 : files.find(f => f.stem === h && isD2(f)) || D2;
   if (ht) tool = ht; else if (cur !== D2 && cur !== D3 && isD2(cur)) tool = "d2";
   if (scope === "D3" && cur !== D3 && !tabsFor(cur).some(x => x.id === tool)) tool = "sheet";
-  renderFiles(); renderMain();
+  await fnotesLoad(scope.toLowerCase()); renderFiles(); renderMain();
 }
 window.Viewer = { mount, sheetGrid, colName, threeBlocks };
 })();
 </script>
 <script>
+// Notes under each file name in the file lists: where the chosen method went wrong (red), else what it got right
+// (green), then flags / other tools (grey). Data: /api/file-notes/<day>, built from the bench results.
+const FNOTES = {};
+async function fnotesLoad(day) {
+  if (!FNOTES[day]) { try { const r = await fetch("/api/file-notes/" + day); FNOTES[day] = r.ok ? await r.json() : {}; } catch { FNOTES[day] = {}; } }
+  return FNOTES[day];
+}
+function fnote(day, key) {
+  const n = (FNOTES[day] || {})[key], e = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  if (!n) return "";
+  return `<span class="fnote">${n.bad.map(b => `<b class="bad">✗ ${e(b)}</b>`).join("") || (n.ok ? `<b class="ok">✓ ${e(n.ok)}</b>` : "")}`
+    + n.info.map(x => `<span>${e(x)}</span>`).join("")
+    + (n.d5 ? (n.d5.length ? n.d5.map(x => `<span class="d5l">D5: ${e(x)}</span>`).join("") : `<span class="dim">D5: không đổi gì ở file này</span>`) : "")
+    + n.muted.map(x => `<span class="dim">${e(x)}</span>`).join("") + `</span>`;
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const FLAGS = { ok: "✓", warn: "!", bad: "✗", star: "★" }, FLAG_ORDER = ["ok", "warn", "bad", "star"];
@@ -1240,20 +1339,44 @@ function matrix() {
 
 function render() {
   const d = day();
-  $("#days").innerHTML = data.days.map(x => `<button role="tab" class="${x.id === cur ? "on" : ""}" data-day="${x.id}" aria-selected="${x.id === cur}"><b><span class="dot ${x.status}"></span>${x.id}</b><small>${esc(x.title)}</small></button>`).join("");
+  $("#days").innerHTML = data.days.filter(x => !x.hidden).map(x => `<button role="tab" class="${x.id === cur ? "on" : ""}" data-day="${x.id}" aria-selected="${x.id === cur}"><b><span class="dot ${x.status}"></span>${esc(x.label || x.id)}</b><small>${esc(x.title)}</small></button>`).join("");
   $("#main").innerHTML = `
-    <div class="card dayhead"><h2>${esc(d.id)}: ${esc(d.title)}</h2><p class="goal">${esc(d.goal)}</p>
+    <div class="card dayhead"><h2>${esc(d.label || d.id)}: ${esc(d.title)}</h2><p class="goal">${esc(d.goal)}</p>
       <div class="row"><label>Trạng thái <select data-d="status">${["chưa", "đang", "xong"].map(v => `<option ${v === d.status ? "selected" : ""}>${v}</option>`).join("")}</select></label>
         <label>Ngày làm <input type="date" data-d="date" value="${esc(d.date)}"></label>
         <button class="btn" data-act="report">Xuất báo cáo ngày</button></div></div>
     <div class="card hero"><label class="lab" style="margin-top:0">Kết luận của ngày</label>
       <textarea rows="3" data-d="summary" placeholder="Viết 1–2 câu: kết quả chính và công cụ nên dùng">${esc(d.summary)}</textarea></div>
+    ${d.showcase ? `<div id="viewer" class="showcase"><h2 class="sec">${esc(d.showcase.title)}<small>${esc(d.showcase.sub)}</small></h2><div id="showcase"><p class="muted">Đang tải…</p></div></div>` : ""}
     ${d.view === "d5" ? "" : ranking(d)}
     ${d.ranking || d.view === "d5" ? "" : `<h2 class="sec">Nhận xét từng công cụ<small>viết nhận xét, bấm ô vuông để đánh dấu tốt / lưu ý / lỗi / quan trọng</small></h2>
     ${d.items.length ? `<div class="tools">${d.items.map(toolCard).join("")}</div>` : `<div class="card muted">Chưa có công cụ nào cho ngày này. Bấm “+ công cụ” để thêm thẻ kết quả.</div>`}
     <div class="row" style="margin:14px 0"><button class="btn" data-act="add-item">+ công cụ / mục</button></div>`}`;
+  showcase(d);
 }
 
+// "D5 thêm gì" on the day page: each example is the compare view of a few rows of one workbook (live from /api/d4-view,
+// so it always matches the output), with the three sentences to say over it
+const SHOW = {};
+async function showcase(d) {
+  const box = document.getElementById("showcase"); if (!box || !d.showcase) return;
+  for (const ex of d.showcase.items) if (!SHOW[ex.stem]) { try { SHOW[ex.stem] = await (await fetch("/api/d4-view/" + encodeURIComponent(ex.stem))).json(); } catch { SHOW[ex.stem] = null; } }
+  if (!document.getElementById("showcase")) return;
+  const rng = a => { const m = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(a), n = x => [...x].reduce((v, ch) => v * 26 + ch.charCodeAt(0) - 64, 0); return { c1: n(m[1]), r1: +m[2], c2: n(m[3]), r2: +m[4] }; };
+  const keep = d4data;  // the compare view reads the workbook in d4data: lend it each example, then give the viewer's back
+  try {
+    box.innerHTML = d.showcase.items.map((ex, i) => {
+      const data = SHOW[ex.stem]; if (!data) return `<p class="err">Không tải được ${esc(ex.stem)}</p>`;
+      d4data = data;
+      const grids = side => ex.parts.map(pt => { const sh = data.sheets.find(x => x.name === pt.sheet);
+        return sh ? `<div class="cap">Sheet ${esc(pt.sheet)}</div>${d4grid(sh, d4cmp(sh, side), true, rng(pt.box))}` : ""; }).join("");
+      return `<div class="card showex"><h3><span class="n">${d4circ(i + 1)}</span>${esc(ex.title)} <small>${esc(ex.file)}</small></h3>
+        <ol class="steps">${ex.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+        <div class="pair"><section><h3>Chỉ D4 · tính lại + phép kiểm</h3><div class="scroll">${grids(false)}</div></section>
+        <section><h3>D4+5 · thêm lần theo công thức</h3><div class="scroll">${grids(true)}</div></section></div></div>`;
+    }).join("");
+  } finally { d4data = keep; }
+}
 function ranking(d) {
   if (!d.ranking) return takeaways(d) + trafficLight(d) + stories(d);
   const cls = { "Tốt": "ok", "Khá": "mid", "Kém": "bad", "Đáp ứng": "ok", "Đáp ứng một phần": "mid", "Không đáp ứng": "bad" };
@@ -1309,21 +1432,26 @@ function stories(d) {
   if (!(d.stories || []).length) return "";
   return `<h2 class="sec">Các lỗi cụ thể<small>ví dụ cụ thể từ từng file</small></h2><div class="stories">${d.stories.map(x => `<div class="story"><h3>${esc(x.title)}</h3><div class="by">${esc(x.tools)}</div>
     <dl><dt>Trong file</dt><dd>${esc(x.excel)}</dd><dt>Đúng là</dt><dd class="exp">${esc(x.expected)}</dd><dt>Công cụ trả</dt><dd class="got">${esc(x.got)}</dd></dl>
-    <p><b>Vì sao:</b> ${esc(x.why)}</p><p class="fix"><b>Cách xử lý:</b> ${esc(x.fix)}</p>${x.link ? `<p><a href="${esc(x.link)}">Xem từng ô</a></p>` : ""}</div>`).join("")}</div>`;
+    <p><b>Vì sao:</b> ${esc(x.why)}</p><p class="fix"><b>Cách xử lý:</b> ${esc(x.fix)}</p>${x.link ? `<p><a href="${esc(x.link)}">Xem từng ô</a>${x.out_link ? ` · <a href="${esc(x.out_link)}">Xem output calamine mặc định (bị lệch)</a>` : ""}</p>` : ""}</div>`).join("")}</div>`;
 }
 
 // ---- D4: the sheet as saved on the left, the same sheet as each tool returns it on the right (data: bench.build_d4_view -> /api/d4-view) ----
-let d4sum = null, d4cur = null, d4data = null, d4sheet = 0, d4tool = "lo_recalc", d4raw = false;
+let d4sum = null, d4cur = null, d4data = null, d4sheet = 0, d4tool = "compare", d4raw = false, d4only = false;  // d4only: the flags tab without the D5 graph
 const D4TOOLS = [
-  { id: "lo_recalc", name: "LibreOffice tính lại", raw: "lo_recalc", note: "LibreOffice mở file, tính lại mọi công thức, lưu ra xlsx; đọc lại bằng calamine. Liên kết ngoài được tính bằng bản sao lưu trong file, không mở file nguồn." },
-  { id: "xlcalculator", name: "xlcalculator", raw: "xlcalculator", note: "xlcalculator 0.5.0 tính từng ô công thức. Ô không có công thức để nguyên số của file (màu xám)." },
-  { id: "formulas", name: "formulas", raw: "formulas", note: "formulas 1.3.4 tính cả file. Ô không có công thức để nguyên số của file (màu xám)." },
-  { id: "d3method", name: "Cách D3 (ks + calamine + openpyxl)", raw: "d3method", note: "Phương án của D3: ks-xlsx-parser chia sheet thành khối; trong mỗi khối, giá trị từng ô lấy từ calamine (số đã lưu), chữ công thức (xanh) và định dạng số (xám) lấy từ openpyxl; ghép theo địa chỉ ô, không tính lại. Dưới các khối: mỗi bảng của đáp án có khối nào chứa gọn hay không (cùng quy tắc chấm của D3)." },
-  { id: "flags", name: "Cờ đối soát (đề xuất)", raw: "flags", note: "Phương án đề xuất (ingest/formula_layers.py): số đã lưu (calamine), công thức (openpyxl), tính lại (LibreOffice), rồi các phép kiểm tất định gắn cờ cho người kiểm. Không sửa số, không chọn bên đúng. Dòng nhỏ dưới ô: tên cờ; ô số cũ ghi thêm số tính lại; ô số gõ đè ghi công thức của cột." },
-  { id: "final", name: "Output cuối (4 công cụ)", raw: "flags", note: "Đầu ra của phương án đề xuất, đúng như lệnh .venv/bin/python -m ingest.formula_layers file.xlsx --blocks trả về: khối của ks-xlsx-parser (khung xanh); trong mỗi ô có số đã lưu (calamine), chữ công thức (openpyxl, màu xanh) và cờ (dòng nhỏ; ô số cũ ghi thêm số LibreOffice tính lại). Dưới mỗi khối: công thức đọc ô nằm ngoài khối." },
-  { id: "answer", name: "Đáp án", raw: null, note: "Kết quả đúng khi tính lại, ghi cùng lúc với file. Ô vàng: TODAY / NOW, kết quả theo ngày chạy nên không có đáp án cố định." },
+  { id: "compare", name: "So sánh D4 / D4+5", raw: null, note: "Cùng một sheet, hai lần. Trái: D4 đứng riêng (tính lại + phép kiểm). Phải: thêm D5 (lần theo công thức). Ô nào D5 làm thay đổi có khung cam và một câu ngắn ghi ngay trong ô; các ô khác giữ nguyên." },
+  { id: "lo_recalc", name: "Tính lại (LibreOffice)", raw: "lo_recalc", note: "LibreOffice mở file và tính lại mọi công thức. Ô xanh: khớp số đúng; ô đỏ: khác (dòng nhỏ: số đúng). Liên kết ngoài được tính bằng bản sao lưu trong file, không mở file nguồn." },
+  { id: "saved", name: "Số đang lưu", raw: "calamine", note: "Số Excel lưu lần cuối trong file, không tính lại. Ô đỏ: số cũ, khác số tính lại (dòng nhỏ: số tính lại)." },
+  { id: "flags", name: "Phép kiểm và cờ", raw: "flags", note: "So số đang lưu với số tính lại và gắn cờ cho người kiểm: số cũ, số gõ đè, ô lỗi, lỗi bị IFERROR che, số theo ngày, liên kết ngoài. Không sửa số, không chọn bên đúng. Dòng nhỏ dưới ô: tên cờ; ô là Tổng hay Tiểu kế và cộng từ bao nhiêu ô; INDIRECT đang lấy ô nào; ô có cờ kéo theo những ô nào. Nút \"Chỉ D4\" ẩn phần lần theo công thức để so trước và sau khi gộp." },
+  { id: "formula", name: "Công thức", raw: null, note: "Chữ công thức của từng ô, như trong file." },
+  { id: "answer", name: "Đáp án", raw: null, note: "Số đúng khi tính lại, ghi cùng lúc với file. Ô vàng: TODAY / NOW, kết quả theo ngày mở file nên không có đáp án cố định." },
 ];
-const D4C = { ok: "#dff3e4", bad: "#fbdcdc", day: "#fff3c4", in: "#f4f5f7" };
+// the files the page shows, each for what it lets a person check; the other workbooks are measured too but hold
+// cases rare in real files (LAMBDA, 3-D references, dynamic arrays, pasted values)
+const D4SHOW = [["C4_工事原価管理表_東町公民館", "Số cũ: file để chế độ tính tay"], ["B2_給与計算一覧_2026年6月", "Số gõ đè; lỗi bị IFERROR che"],
+  ["C2_電気料金請求書_2026年4月分", "Liên kết ngoài; số theo ngày"], ["A2_低圧電力需給約款_料金編", "Số theo ngày (TODAY); liên kết ngoài"], ["A1_団体傷害保険_保険料のご案内", "Lỗi bị IFERROR che; sheet ẩn"],
+  ["C3_団体所得補償保険_見積書", "Báo giá: tên định nghĩa"], ["B1_送風機_部品構成表", "Công thức chép xuống cả cột"], ["C1_工事出来高請求書_第3回", "Hoá đơn: SUMIF, tiểu kế"]];
+const d4shown = () => D4SHOW.map(([stem, label]) => ({ ...d4sum.files.find(f => f.stem === stem), label })).filter(f => f.stem);
+const D4C = { ok: "#dff3e4", bad: "#fbdcdc", day: "#fff3c4", in: "#f4f5f7", aff: "#fde4c4" };
 function d4fmt(v, nf) {  // a value as Excel shows it with the cell's number format: grouping, decimals, %; dates and text as they are
   if (v === "True" || v === "False") v = v === "True";
   if (typeof v === "boolean") return v ? "TRUE" : "FALSE";
@@ -1337,47 +1465,90 @@ function d4fmt(v, nf) {  // a value as Excel shows it with the cell's number for
 const d4nf = (sh, r, c) => (sh.formats || {})[r + "," + c];
 const d4addr = a => { const m = /^(.*)!([A-Z]+)(\d+)$/.exec(a); if (!m) return null; let c = 0; for (const ch of m[2]) c = c * 26 + ch.charCodeAt(0) - 64; return [m[1], +m[3], c]; };
 async function showD4(box, sub) {
-  box.innerHTML = `<details class="tech" ${sub ? "open" : ""}><summary>Chi tiết kỹ thuật <small>từng file: sheet gốc bên trái, cùng sheet theo từng công cụ bên phải</small></summary><h3 style="margin:18px 0 10px">Kết quả từng file</h3>
+  box.innerHTML = `<details class="tech" ${sub ? "open" : ""}><summary>Xem từng file <small>sheet gốc bên trái; số tính lại, số đang lưu, cờ bên phải</small></summary><h3 style="margin:18px 0 10px">Kết quả từng file</h3>
     <div id="viewer"><div class="layout"><ul class="filelist paper" id="d4files"><li class="muted">Đang tải…</li></ul><section class="paper" id="d4main"><p class="muted">Chọn một file.</p></section></div>
-    <p class="muted">Kết quả do <code>.venv/bin/python -m bench.run_d4_tools</code> (chạy công cụ) và <code>.venv/bin/python -m bench.build_d4_view</code> (ghép, so với đáp án) tạo ra, lưu ở <code>out/d4_probe/</code> và <code>out/d4_view/</code>. Trang này chỉ đọc. Mỗi công cụ chạy 1 lần.</p></div></details>`;
+    </div></details>`;
   try {
     if (!d4sum) { const r = await fetch("/api/d4-view"); if (!r.ok) throw new Error("Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.build_d4_view"); d4sum = await r.json(); }
     const want = decodeURIComponent(sub || "");
-    d4cur = d4sum.files.some(f => f.stem === want) ? want : d4cur || d4sum.files[0].stem;
-    d4files(); await d4load();
+    d4cur = d4shown().some(f => f.stem === want) ? want : d4cur || d4shown()[0].stem;
+    await fnotesLoad("d4"); d4files(); await d4load();
   } catch (e) { $("#d4main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 function d4files() {
-  $("#d4files").innerHTML = `<li class="head">D4: ${d4sum.files.length} file</li>` + d4sum.files.map(f => `<li><button data-d4f="${esc(f.stem)}" class="${f.stem === d4cur ? "on" : ""}">${esc(f.file)}</button></li>`).join("");
+  const fs = d4shown();
+  const d5 = st => ((FNOTES.d4 || {})[st] || {}).d5 || [];
+  $("#d4files").innerHTML = `<li class="head">${fs.length} file tiêu biểu</li><li class="muted" style="font-size:12px;padding:0 8px 6px">Dòng <b>D4</b>: cờ của phép kiểm. Dòng <b style="color:#9a4a00">D5</b>: thứ lần theo công thức thêm vào (gom về ô gốc, tổng bị ảnh hưởng, ô đích của INDIRECT).</li>`
+    + fs.map(f => `<li><button data-d4f="${esc(f.stem)}" class="${f.stem === d4cur ? "on" : ""}">${esc(f.label)}${d5(f.stem).length ? `<span class="d5tag">D5 có tác dụng</span>` : ""}<small style="display:block;color:var(--soft-ink)">${esc(f.file)}</small>${fnote("d4", f.stem)}</button></li>`).join("");
 }
 async function d4load() {
   $("#d4main").innerHTML = `<p class="muted">Đang tải…</p>`;
   const stem = d4cur, r = await fetch("/api/d4-view/" + encodeURIComponent(stem));
   if (!r.ok) { $("#d4main").innerHTML = `<p class="err">Không tải được ${esc(stem)}</p>`; return; }
   const data = await r.json(); if (d4cur !== stem) return;
-  if (!d4data || d4data.stem !== stem) d4sheet = 0;
-  d4data = data; d4main();
+  const fresh = !d4data || d4data.stem !== stem;
+  d4data = data;
+  if (fresh) {  // open the sheet where D5 changes the most, else the one with the most flags
+    const nflag = name => ((data.flags || {}).cells || []).filter(c => c.sheet === name && c.flags.length).length;
+    const score = sh => d4d5count(sh.name) * 1000 + nflag(sh.name);
+    d4sheet = data.sheets.reduce((b, sh, i) => score(sh) > score(data.sheets[b]) ? i : b, 0);
+  }
+  d4main();
 }
 function d4main() {
   const f = d4data, m = f.meta || {}, cnt = k => { const cs = f.cells.filter(c => c[k + "_ok"] != null); return cs.length ? `${cs.filter(c => c[k + "_ok"]).length}/${cs.length}` : "không chạy được"; };
   const chips = [`${f.cells.length} ô công thức`, `${f.stale} ô số cũ`, `${f.volatile} ô theo ngày`,
-    `LibreOffice ${cnt("lo_recalc")}`, `xlcalculator ${cnt("xlcalculator")}`, `formulas ${cnt("formulas")}`,
-    ...(f.d3m ? [`cách D3: ${f.d3m.ks.length} khối, công thức trỏ ra ngoài khối ${f.d3m.result.formulas_leaving}/${f.d3m.result.formulas_in_block}`] : []),
+    `tính lại khớp ${cnt("lo_recalc")}`,
     ...(m.calc && m.calc.calcMode ? [`calcMode: ${m.calc.calcMode}`] : []), ...(m.calc && m.calc.iterate ? ["tính lặp bật"] : []),
     ...Object.entries(m.defined_names || {}).map(([k, v]) => `tên ${k} = ${v}`), ...(m.external_links || []).map(x => `liên kết ngoài: ${x}`),
     ...Object.entries(m.sheet_state || {}).filter(([, v]) => v !== "visible").map(([k, v]) => `sheet ${k}: ${v === "hidden" ? "ẩn" : v}`)];
-  const warn = c => { const t = /^(?:LibreOffice|xlcalculator|formulas) (.*)$/.exec(c), q = t && /^(\d+)\/(\d+)$/.exec(t[1]); return !!t && (!q || q[1] !== q[2]); };
+  const warn = c => { const t = /^tính lại khớp (.*)$/.exec(c), q = t && /^(\d+)\/(\d+)$/.exec(t[1]); return !!t && (!q || q[1] !== q[2]) || /^[1-9]\d* ô số cũ/.test(c); };
   $("#d4main").innerHTML = `<div class="head-row"><h2>${esc(f.file)}</h2></div><p class="about">${esc(f.description)}</p>
     <div class="chips">${chips.map(c => `<span class="chip ${warn(c) ? "warn" : ""}">${esc(c)}</span>`).join("")}</div><div id="d4body">${d4body()}</div>`;
 }
 function d4grid(sh, over, rulers, box) {  // sh drawn with Viewer.sheetGrid; `over` replaces value / fill / sub-line of some cells
   const fm = (v, r, c) => d4fmt(v, d4nf(sh, r, c));
-  const cells = sh.cells.map(c => { const o = over.get(c[0] + "," + c[1]); return o ? [c[0], c[1], fm(o.v, c[0], c[1]), o.fill ?? c[3], c[4], c[5], o.f, o.sub] : [c[0], c[1], fm(c[2], c[0], c[1]), c[3], c[4], c[5]]; });
+  const cells = sh.cells.map(c => { const o = over.get(c[0] + "," + c[1]); return o ? [c[0], c[1], fm(o.v, c[0], c[1]), o.fill ?? c[3], c[4], c[5], o.f, o.sub, o.cls] : [c[0], c[1], fm(c[2], c[0], c[1]), c[3], c[4], c[5]]; });
   const have = new Set(sh.cells.map(c => c[0] + "," + c[1]));
-  for (const [k, o] of over) if (!have.has(k)) { const [r, c] = k.split(",").map(Number); cells.push([r, c, fm(o.v, r, c), o.fill, 0, 0, o.f, o.sub]); }
+  for (const [k, o] of over) if (!have.has(k)) { const [r, c] = k.split(",").map(Number); cells.push([r, c, fm(o.v, r, c), o.fill, 0, 0, o.f, o.sub, o.cls]); }
   const widths = { ...sh.widths };  // widen a column to fit the numbers in it, so they are not wrapped (text keeps the file's width)
   for (const c of cells) if (/^[-¥$]?[\d,.]+%?$|^(TRUE|FALSE)$/.test(c[2])) widths[c[1]] = Math.max(widths[c[1]] || 8.43, c[2].length * 1.45 + 1.5);
   return Viewer.sheetGrid({ ...sh, cells, widths }, box || { c1: 1, r1: 1, c2: Math.max(sh.cols, 1), r2: Math.max(sh.rows, 1) }, rulers);
+}
+// "So sánh D4 / D4+5": the same sheet twice. Left: D4 alone, its flags in a word or two. Right: D4+5, where every cell
+// the D5 graph changes says so in plain words (where a wrong number starts, what it makes wrong, the target of an
+// INDIRECT); other cells say nothing.
+const D4SAY = { override: "số gõ tay", masked_error: "lỗi tra cứu", stale: "số cũ", external: "giá từ file khác", error: "ô lỗi", recalc_failed: "không tính được" };
+function d4cmp(sh, withD5) {
+  const F = d4data.flags || {}, over = new Map(), key = c => c.sheet + "!" + c.cell;
+  const WORD = { ...D4NAME, volatile: "theo ngày", indirect: "INDIRECT", circular: "tham chiếu vòng", uncached: "không có số lưu" };
+  const short = k => k.slice(0, k.lastIndexOf("!")) === sh.name ? k.slice(k.lastIndexOf("!") + 1) : k;  // an address the grid shows; another sheet named
+  const roots = new Map((F.review || []).filter(r => r.feeds.length).map(r => [r.cell, r]));
+  const rootOf = new Map(); for (const r of roots.values()) for (const k of r.feeds) if (!rootOf.has(k)) rootOf.set(k, r.cell);
+  const all = new Map([...(F.cells || []), ...(F.overrides || []), ...(F.spilled || [])].map(c => [key(c), c]));
+  const totals = new Map((F.totals || []).filter(t => t.affected_by.length && !t.flags.length).map(t => [t.cell, t]));
+  const put = (c, v, flags, d5) => {
+    const p = d4addr(key(c)); if (!p || p[0] !== sh.name) return;
+    const d4 = flags.filter(f => !(withD5 && f === "indirect" && c.reads_resolved)).map(f => WORD[f] || f).join(" · ")
+      + (flags.includes("stale") && !(withD5 && d5) ? ` · tính lại ${d4fmt(c.recalculated, d4nf(sh, p[1], p[2]))}` : "");
+    const fill = flags.length ? (flags.some(f => ["stale", "override", "error", "recalc_failed", "masked_error"].includes(f)) ? D4C.bad : flags.includes("volatile") ? D4C.day : "#e6e9ff")
+      : withD5 && d5 ? D4C.aff : D4C.ok;
+    over.set(p[1] + "," + p[2], { v, fill, sub: [d4, withD5 ? d5 : ""].filter(Boolean).join(" · ") || undefined, cls: withD5 && d5 ? "d5hit d5plain" : undefined });
+  };
+  for (const [k, c] of all) {
+    const flags = c.flags || [], d5 = [];
+    if (withD5) {
+      const r = roots.get(k), t = totals.get(k), from = rootOf.get(k);
+      if (r) { const others = r.flags.includes("stale") ? r.feeds.filter(x => ((all.get(x) || {}).flags || []).includes("stale")).length : 0;
+        d5.push(others ? `GỐC của ${others} số cũ khác` : `GỐC: làm sai ${r.feeds.length} ô sau`); }
+      if (t) { const by = {}; for (const a of t.affected_by) (by[a.flags.map(f => D4SAY[f] || f).join("/")] ||= []).push(short(a.cell));
+        d5.push("⚠ dùng " + Object.entries(by).map(([w, cs]) => `${w} ở ${cs.join(", ")}`).join("; ")); }
+      else if (from && !r) d5.push(`sai theo ${short(from)}`);
+      if (c.reads_resolved) d5.push(`lấy số từ ${c.reads_resolved.map(short).join(", ")}`);
+    }
+    put(c, c.saved ?? c.value, flags, d5.join(" · "));
+  }
+  return over;
 }
 function d4over(sh) {
   const f = d4data, mine = f.cells.filter(c => c.sheet === sh.name), over = new Map(), t = d4tool;
@@ -1393,13 +1564,25 @@ function d4over(sh) {
     const NAME = { stale: "số cũ", volatile: "theo ngày", external: "liên kết ngoài", circular: "tham chiếu vòng", indirect: "INDIRECT / OFFSET",
       recalc_failed: "LibreOffice không tính được", error: "ô lỗi", masked_error: "lỗi bị IFERROR che", uncached: "không có số lưu", override: "số gõ đè" };
     const COL = fl => fl.some(x => ["stale", "override", "error", "recalc_failed", "masked_error"].includes(x)) ? D4C.bad : fl.includes("volatile") ? D4C.day : fl.length ? "#e6e9ff" : D4C.ok;
+    // D5 on the D4 output (ingest.relations.annotate): role of a sum, where an INDIRECT reads, cells after a flagged
+    // cell (affected_by), and what each cell to review feeds
+    const short = k => k.startsWith(sh.name + "!") ? k.slice(sh.name.length + 1) : k, key = c => c.sheet + "!" + c.cell;
+    const FEEDS = Object.fromEntries((F.review || []).map(r => [r.cell, r.feeds]));
+    const more = c => { if (d4only) return []; const k = key(c), fd = FEEDS[k] || [];
+      return [c.role && c.role !== "line" ? `${c.role === "total" ? "Tổng" : "Tiểu kế"} ← ${(c.parts || []).length} ô` : "",
+        c.reads_resolved ? `INDIRECT → ${c.reads_resolved.map(short).join(", ")}` : "",
+        fd.length ? `kéo theo ${fd.length} ô: ${fd.slice(0, 4).map(short).join(", ")}${fd.length > 4 ? "…" : ""}` : "",
+        (c.affected_by || []).length ? `bị ảnh hưởng từ ${c.affected_by.map(a => `${a.flags.map(x => NAME[x] || x).join("/")} ${short(a.cell)}`).join(", ")}` : ""].filter(Boolean); };
+    const join = (...xs) => xs.flat().filter(Boolean).join(" · ") || undefined;
+    const fill = c => { const f = COL(c.flags); return !d4only && f === D4C.ok && (c.affected_by || []).length ? D4C.aff : f; };
+    const D5 = d4d5cells(), hit = k => !d4only && D5.has(k) ? `d5hit d5n${D5.get(k)}` : undefined;
     for (const c of F.cells.filter(c => c.sheet === sh.name)) {
       const p = d4addr(c.sheet + "!" + c.cell), fl = c.flags;
-      const sub = fl.map(x => NAME[x] || x).join(" · ") + (fl.includes("stale") ? ` · tính lại: ${d4fmt(c.recalculated, d4nf(sh, p[1], p[2]))}` : "");
-      over.set(p[1] + "," + p[2], { v: c.saved, fill: COL(fl), sub: sub || undefined, f: t === "final" ? c.formula : undefined });
+      const sub = join(fl.filter(x => d4only || !(x === "indirect" && c.reads_resolved)).map(x => NAME[x] || x), fl.includes("stale") ? `tính lại: ${d4fmt(c.recalculated, d4nf(sh, p[1], p[2]))}` : "", more(c));
+      over.set(p[1] + "," + p[2], { v: c.saved, fill: fill(c), sub, f: t === "final" ? c.formula : undefined, cls: hit(key(c)) });
     }
-    for (const c of (F.spilled || []).filter(c => c.sheet === sh.name)) { const p = d4addr(c.sheet + "!" + c.cell); over.set(p[1] + "," + p[2], { v: c.saved, fill: D4C.bad, sub: "số cũ (ô vùng tràn của mảng động) · tính lại: " + d4fmt(c.recalculated, d4nf(sh, p[1], p[2])) }); }
-    for (const o of F.overrides.filter(o => o.sheet === sh.name)) { const p = d4addr(o.sheet + "!" + o.cell); over.set(p[1] + "," + p[2], { v: o.value, fill: D4C.bad, sub: "số gõ đè · công thức cột: " + o.column_formula }); }
+    for (const c of (F.spilled || []).filter(c => c.sheet === sh.name)) { const p = d4addr(c.sheet + "!" + c.cell); over.set(p[1] + "," + p[2], { v: c.saved, fill: D4C.bad, sub: join("số cũ (ô vùng tràn của mảng động)", "tính lại: " + d4fmt(c.recalculated, d4nf(sh, p[1], p[2])), more(c)), cls: hit(key(c)) }); }
+    for (const o of F.overrides.filter(o => o.sheet === sh.name)) { const p = d4addr(o.sheet + "!" + o.cell); over.set(p[1] + "," + p[2], { v: o.value, fill: D4C.bad, sub: join("số gõ đè", "công thức cột: " + o.column_formula, more(o)), cls: hit(key(o)) }); }
   }
   else if (t === "answer") for (const c of mine) over.set(c.r + "," + c.c, c.volatile ? { v: "theo ngày", fill: D4C.day } : { v: c.answer, fill: D4C.ok });
   else if (t === "saved") {
@@ -1434,29 +1617,118 @@ function d4d3m(sh) {  // the D3 method's blocks for one sheet, and whether each 
   const chk = ts.length ? `<h4>Bảng trong đáp án (${ts.length})</h4><ul>${ts.map(t => `<li>${t.clean ? "✓" : "✗"} <code>${esc(t.range)}</code> ${esc(t.title)}: ${t.clean ? "có một khối chứa gọn" : "không có khối chứa gọn"}; khối ks chạm bảng: <code>${esc(t.ks_blocks.join(", ") || "không có")}</code></li>`).join("")}</ul>` : "";
   return (t3.n ? t3.h : `<p class="muted">ks không trả khối nào cho sheet này.</p>`) + chk;
 }
+// D5 explained in sentences, one per thing the graph changes in this workbook: what D4 says about the cell, what D5
+// adds, why it matters. Each sentence has a number; the cells it is about carry the same number on the grid.
+const D4NAME = { stale: "số cũ", override: "số gõ đè", error: "ô lỗi", masked_error: "lỗi bị IFERROR che", external: "liên kết ngoài", recalc_failed: "LibreOffice không tính được" };
+const D4CIRC = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
+const d4circ = n => D4CIRC[n - 1] || String(n);
+function d4where(k) {
+  const s = k.slice(0, k.lastIndexOf("!")), a = k.slice(k.lastIndexOf("!") + 1), m = /^([A-Z]+)(\d+)$/.exec(a);
+  return { sh: d4data.sheets.find(x => x.name === s), s, a, r: m ? +m[2] : 0, c: m ? [...m[1]].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) : 0 };
+}
+function d4label(k) {  // the row's first text and the nearest text above in the column, then the address
+  const { sh, a, r, c } = d4where(k); if (!sh) return k;
+  const text = v => typeof v === "string" && v.trim() && !/^[-\d.,%¥$\s]+$/.test(v);
+  const row = sh.cells.filter(x => x[0] === r && x[1] < c && text(x[2])).sort((x, y) => x[1] - y[1])[0];
+  const col = sh.cells.filter(x => x[1] === c && x[0] < r && text(x[2])).sort((x, y) => y[0] - x[0])[0];
+  return [row && row[2], col && col[2]].filter(Boolean).join(" · ") + ` (${d4data.sheets.length > 1 ? k : a})`;
+}
+const d4val = (k, v) => { const { sh, r, c } = d4where(k); return sh ? d4fmt(v, d4nf(sh, r, c)) : d4fmt(v); };
+function d4items() {  // one sentence per kind of flagged cell that feeds others, one for the totals they reach, one for INDIRECT
+  const F = (d4data && d4data.flags) || {}; if (!F.cells) return { items: [], mark: new Map() };
+  const key = c => c.sheet + "!" + c.cell, all = new Map([...F.cells, ...(F.overrides || []), ...(F.spilled || [])].map(c => [key(c), c]));
+  const sheetOf = k => k.slice(0, k.lastIndexOf("!"));
+  const name = (k, base) => { const l = d4label(k).replace(/ \([^)]*\)$/, "") || k.slice(k.lastIndexOf("!") + 1);  // the sheet only when it is another one
+    return base && sheetOf(k) !== base ? `${l} [sheet ${sheetOf(k)}]` : l; };
+  const list = (ks, base) => ks.slice(0, 4).map(k => name(k, base)).join(", ") + (ks.length > 4 ? ` và ${ks.length - 4} ô nữa` : "");
+  const items = [], mark = new Map(), put = (k, n) => { if (!mark.has(k)) mark.set(k, n); };
+  const groups = new Map();  // flagged cells that feed others, by their flags
+  for (const r of F.review || []) if (r.feeds.length) { const g = r.flags.join("+"); groups.set(g, [...(groups.get(g) || []), r]); }
+  for (const rs of groups.values()) {
+    const n = items.length + 1, fl = rs[0].flags, base = sheetOf(rs[0].cell), one = rs.length === 1, c = all.get(rs[0].cell) || {};
+    const feeds = [...new Set(rs.flatMap(r => r.feeds))];
+    const who = one ? `<b>${esc(d4label(rs[0].cell))}</b>` : `<b>${rs.length} ô: ${esc(list(rs.map(r => r.cell), base))}</b>`;
+    const what = fl.includes("override") ? (one ? `là số gõ tay ${d4val(rs[0].cell, c.value)} nằm giữa một cột công thức (${c.column_formula})` : "là số gõ tay nằm giữa một cột công thức")
+      : fl.includes("stale") ? (one ? `lưu ${d4val(rs[0].cell, c.saved)} nhưng tính lại ra ${d4val(rs[0].cell, c.recalculated)}` : "có số lưu khác số tính lại")
+      : fl.includes("masked_error") ? `ra ${one ? d4val(rs[0].cell, c.recalculated ?? c.saved) : "giá trị thay thế"} vì phép tra cứu bị lỗi và IFERROR thay bằng giá trị này`
+      : fl.includes("external") ? "lấy số từ một file khác" : "là ô lỗi";
+    const others = fl.includes("stale") ? feeds.filter(k => ((all.get(k) || {}).flags || []).includes("stale")).length : 0;
+    items.push({ n, go: rs[0].cell, html: `${who} ${esc(what)}. D4 gắn cờ ${esc(fl.map(f => D4NAME[f] || f).join(", "))} ở riêng ${one ? "ô này" : "các ô này"}.
+      <b>D5:</b> ${one ? "số này" : "các số này"} đi vào ${feeds.length} ô: ${esc(list(feeds, base))}.${others ? ` ${others} ô số cũ còn lại đều bắt nguồn từ đây, nên người kiểm chỉ cần xem ô này.` : ` Số ở đây sai thì các ô đó sai theo.`}` });
+    for (const r of rs) put(r.cell, n);
+  }
+  const hit = (F.totals || []).filter(t => t.affected_by.length && !t.flags.length);
+  if (hit.length) {
+    const n = items.length + 1, base = sheetOf(hit[0].cell);
+    const why = t => { const by = {}; for (const a of t.affected_by) (by[a.flags.map(f => D4NAME[f] || f).join("/")] ||= []).push(name(a.cell, base));
+      return Object.entries(by).map(([r, cs]) => `${r} ở ${cs.join(", ")}`).join("; "); };
+    items.push({ n, go: hit[hit.length - 1].cell, html: `${hit.length === 1 ? "Ô tổng" : `${hit.length} ô tổng`} dưới đây được D4 để xanh, vì tính lại khớp với số đang lưu.
+      <b>D5:</b> ${hit.length === 1 ? "tổng này cộng" : "các tổng này cộng"} từ ô có vấn đề, nên cần xem lại trước khi dùng:
+      <ul>${hit.map(t => `<li><b>${esc(d4label(t.cell))}</b> = ${esc(d4val(t.cell, t.value))}: ${esc(why(t))}</li>`).join("")}</ul>` });
+    for (const t of hit) put(t.cell, n);
+  }
+  const ind = F.cells.filter(c => c.reads_resolved);
+  if (ind.length) {
+    const n = items.length + 1;
+    items.push({ n, go: key(ind[0]), html: `${ind.length === 1 ? "Ô dùng" : `${ind.length} ô dùng`} INDIRECT (ô cần đọc được ghép từ chữ trong ô khác). D4 chỉ biết là INDIRECT, không biết số lấy từ đâu.
+      <b>D5:</b> biết ô đích của từng ô${ind.some(c => (c.affected_by || []).length) ? ", nhờ vậy lần được lỗi ở sheet đó sang đây" : ""}:
+      <ul>${ind.map(c => `<li><b>${esc(d4label(key(c)))}</b> → ${esc(c.reads_resolved.map(k => d4label(k)).join(", "))}</li>`).join("")}</ul>` });
+    for (const c of ind) put(key(c), n);
+  }
+  for (const r of F.review || []) for (const k of r.feeds) put(k, mark.get(r.cell));  // cells a wrong number goes into: the number of where it starts
+  return { items, mark };
+}
+function d4d5cells() { return d4items().mark; }
+const d4d5count = name => [...d4d5cells().keys()].filter(k => k.slice(0, k.lastIndexOf("!")) === name).length;
+function d4explain() {
+  const F = d4data.flags; if (!F) return "";
+  const { items } = d4items(), tot = F.totals || [], bad = tot.filter(t => t.flags.length || t.affected_by.length);
+  return `<div class="d4tot d5ex"><b>D5 thay đổi gì ở file này</b> <span class="muted">· số tròn khớp với góc ô trên lưới, bấm một dòng để tới ô đó</span>
+    ${items.length ? `<ol>${items.map(i => `<li data-d5go="${esc(i.go)}"><span class="n">${d4circ(i.n)}</span><span>${i.html}</span></li>`).join("")}</ol>` : `<p class="muted" style="margin:4px 0 0">D5 không đổi gì ở file này: không có ô nào lấy số từ ô có cờ, không có INDIRECT.</p>`}
+    ${tot.length ? `<p class="muted" style="margin:6px 0 0">Ô tổng và ô kết quả cuối: ${tot.length - bad.length}/${tot.length} không có gì cần xem.</p>` : ""}</div>`;
+}
 function d4body() {
   const f = d4data, shs = d4sheet < 0 ? f.sheets : [f.sheets[d4sheet]], t = D4TOOLS.find(x => x.id === d4tool), err = f.errors[d4tool];
   const many = (draw) => shs.map(sh => d4sheet < 0 ? `<div class="blk"><div class="cap">Sheet ${esc(sh.name)}${sh.state !== "visible" ? " (ẩn)" : ""}</div>${draw(sh)}</div>` : draw(sh)).join("");
-  const legend = d4tool === "flags" || d4tool === "final" ? `<p class="muted" style="margin:0 0 10px"><span class="chip" style="background:${D4C.bad}">cờ cần người kiểm: số cũ, số gõ đè, ô lỗi, lỗi bị che, LibreOffice không tính được</span> <span class="chip" style="background:${D4C.day}">theo ngày</span> <span class="chip" style="background:#e6e9ff">liên kết ngoài, INDIRECT, tham chiếu vòng</span> <span class="chip" style="background:${D4C.ok}">công thức không có cờ</span></p>`
-    : ["formula", "exstruct", "d3method"].includes(d4tool) ? "" : `<p class="muted" style="margin:0 0 10px"><span class="chip" style="background:${D4C.ok}">khớp đáp án</span> <span class="chip" style="background:${D4C.bad}">khác đáp án (dòng nhỏ: số đúng)</span> <span class="chip" style="background:${D4C.day}">TODAY / NOW: theo ngày chạy</span>${d4tool === "xlcalculator" || d4tool === "formulas" ? ` <span class="chip" style="background:${D4C.in}">ô không có công thức (số của file)</span>` : ""}</p>`;
-  const raw = t.raw ? (d4data.raw || {})[t.raw] : null;
+  const legend = d4tool === "compare" ? `<p class="muted" style="margin:0 0 10px"><span class="chip" style="background:${D4C.bad}">D4: ô có cờ (số gõ tay, số cũ, lỗi tra cứu…)</span> <span class="chip" style="background:${D4C.ok}">D4: không có cờ</span> <span class="chip" style="background:${D4C.aff}">D5: tính đúng nhưng dùng số có vấn đề</span> <span class="chip d5key">khung cam: ô D5 ghi thêm (đọc câu trong ô)</span></p>`
+    : d4tool === "flags" || d4tool === "final" ? `<p class="muted" style="margin:0 0 10px"><span class="chip" style="background:${D4C.bad}">cờ cần người kiểm: số cũ, số gõ đè, ô lỗi, lỗi bị che, LibreOffice không tính được</span> <span class="chip" style="background:${D4C.day}">theo ngày</span> <span class="chip" style="background:#e6e9ff">liên kết ngoài, INDIRECT, tham chiếu vòng</span> ${d4only ? "" : `<span class="chip" style="background:${D4C.aff}">tính đúng nhưng lấy số từ ô có cờ</span> <span class="chip d5key">khung cam đậm, số ở góc: ô D5 làm thay đổi (xem câu cùng số)</span> `}<span class="chip" style="background:${D4C.ok}">công thức không có cờ</span></p>${d4only ? "" : d4explain()}${d4only ? "" : `<style>${[...new Set(d4d5cells().values())].map(n => `#viewer table.sh td.d5n${n}::after{content:"${d4circ(n)}"}`).join("")}</style>`}`
+    : ["formula", "exstruct", "d3method"].includes(d4tool) ? "" : `<p class="muted" style="margin:0 0 10px">${d4tool === "saved" ? `<span class="chip" style="background:${D4C.ok}">số đang lưu đúng</span> <span class="chip" style="background:${D4C.bad}">số cũ (dòng nhỏ: số tính lại)</span>` : `<span class="chip" style="background:${D4C.ok}">khớp đáp án</span> <span class="chip" style="background:${D4C.bad}">khác đáp án (dòng nhỏ: số đúng)</span>`} <span class="chip" style="background:${D4C.day}">TODAY / NOW: theo ngày chạy</span>${d4tool === "xlcalculator" || d4tool === "formulas" ? ` <span class="chip" style="background:${D4C.in}">ô không có công thức (số của file)</span>` : ""}</p>`;
+  let raw = t.raw ? (d4data.raw || {})[t.raw] : null;
+  if (raw && d4only && t.raw === "flags") {  // what the D4 method alone writes: the same JSON without the graph's fields
+    const j = JSON.parse(raw); delete j.review; delete j.totals;
+    for (const c of j.cells || []) for (const k of ["role", "parts", "reads_resolved", "affected_by"]) delete c[k];
+    raw = JSON.stringify(j, null, 1);
+  }
   const right = d4raw ? (raw == null ? `<p class="muted">Không có đầu ra thô.</p>` : `<pre class="rawj">${esc(raw)}</pre>`)
-    : err ? `<p class="err">Công cụ không chạy được file này: ${esc(err)}</p>` : d4tool === "d3method" ? many(d4d3m) : d4tool === "final" ? many(d4final) : many(sh => d4grid(sh, d4over(sh), true));
-  return `<div class="pick"><div class="modes">${D4TOOLS.map(x => `<button data-d4t="${x.id}" class="${x.id === d4tool ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div></div>
+    : err ? `<p class="err">Công cụ không chạy được file này: ${esc(err)}</p>` : d4tool === "d3method" ? many(d4d3m) : d4tool === "final" ? many(d4final) : d4tool === "compare" ? many(sh => d4grid(sh, d4cmp(sh, true), true)) : many(sh => d4grid(sh, d4over(sh), true));
+  const left = d4tool === "compare" ? many(sh => d4grid(sh, d4cmp(sh, false), true)) : many(sh => d4grid(sh, new Map(), true));
+  const DAY = { compare: "D4 / D4+5", lo_recalc: "D4", saved: "D4", flags: d4only ? "D4" : "D4+5", formula: "D4" };
+  const guide = `<div class="d4guide"><div><b>D4</b> (tính lại + phép kiểm): số tính lại, số đang lưu, công thức, và cờ <span class="sw" style="background:${D4C.bad}"></span>đỏ <span class="sw" style="background:${D4C.day}"></span>vàng <span class="sw" style="background:#e6e9ff"></span>tím nhạt ở tab Phép kiểm và cờ.</div>
+    <div><b>D5</b> (lần theo công thức), chỉ ở tab Phép kiểm và cờ: ô <span class="sw" style="background:${D4C.aff}"></span>cam, khung "Ô tổng và ô kết quả cuối", và các dòng nhỏ "Tổng ← …", "INDIRECT → …", "kéo theo …", "bị ảnh hưởng từ …".</div>
+    <div class="modes d4only">So sánh: <button data-d4only="0" class="${d4only ? "" : "on"}">D4+5: có lần theo công thức</button><button data-d4only="1" class="${d4only ? "on" : ""}">Chỉ D4: tắt phần của D5</button></div></div>`;
+  return guide + `<div class="pick"><div class="modes">${D4TOOLS.map(x => `<button data-d4t="${x.id}" class="${x.id === d4tool ? "on" : ""}">${esc(x.name)}${DAY[x.id] ? ` <small class="dtag">${DAY[x.id]}</small>` : ""}</button>`).join("")}</div></div>
     <p class="about">${esc(t.note)}</p>${legend}
-    <div class="d4tabs"><b>File có ${f.sheets.length} sheet${f.sheets.some(s => s.state !== "visible") ? ` (${f.sheets.filter(s => s.state !== "visible").length} ẩn)` : ""}</b>${f.sheets.map((s, i) => `<button data-d4s="${i}" class="${i === d4sheet ? "on" : ""} ${s.state !== "visible" ? "hid" : ""}">${esc(s.name)}${s.state !== "visible" ? " (ẩn)" : ""}</button>`).join("")}${f.sheets.length > 1 ? `<button data-d4s="-1" class="all ${d4sheet < 0 ? "on" : ""}">Tất cả sheet</button>` : ""}</div>
-    <div class="pair"><section><h3>File gốc · số lưu trong file${d4sheet >= 0 ? " · sheet " + esc(shs[0].name) : ""}</h3><div class="scroll">${many(sh => d4grid(sh, new Map(), true))}</div></section>
-    <section><h3>${d4raw ? "JSON thô" : "Đầu ra dựng thành file"} · ${esc(t.name)}
+    <div class="d4tabs"><b>File có ${f.sheets.length} sheet${f.sheets.some(s => s.state !== "visible") ? ` (${f.sheets.filter(s => s.state !== "visible").length} ẩn)` : ""}</b>${f.sheets.map((s, i) => `<button data-d4s="${i}" class="${i === d4sheet ? "on" : ""} ${s.state !== "visible" ? "hid" : ""}">${esc(s.name)}${s.state !== "visible" ? " (ẩn)" : ""}${d4d5count(s.name) ? `<span class="d5tag">D5 · ${d4d5count(s.name)} ô</span>` : ""}</button>`).join("")}${f.sheets.length > 1 ? `<button data-d4s="-1" class="all ${d4sheet < 0 ? "on" : ""}">Tất cả sheet</button>` : ""}</div>
+    <div class="pair"><section><h3>${d4tool === "compare" ? "Chỉ D4 · tính lại + phép kiểm" : "File gốc · số lưu trong file"}${d4sheet >= 0 ? " · sheet " + esc(shs[0].name) : ""}</h3><div class="scroll">${left}</div></section>
+    <section><h3>${d4tool === "compare" ? "D4+5 · thêm lần theo công thức" : `${d4raw ? "JSON thô" : "Đầu ra dựng thành file"} · ${esc(t.name)}`}
       ${t.raw ? `<span class="modes" style="float:right"><button data-d4r="0" class="${d4raw ? "" : "on"}">Dựng lại</button><button data-d4r="1" class="${d4raw ? "on" : ""}">JSON thô</button></span>` : ""}</h3>
       <div class="scroll">${right}</div></section></div>`;
 }
 document.addEventListener("click", e => {
-  const f = e.target.closest("[data-d4f]"), t = e.target.closest("[data-d4t]"), s = e.target.closest("[data-d4s]"), r = e.target.closest("[data-d4r]");
+  const f = e.target.closest("[data-d4f]"), t = e.target.closest("[data-d4t]"), s = e.target.closest("[data-d4s]"), r = e.target.closest("[data-d4r]"), o = e.target.closest("[data-d4only]");
+  if (o) { d4only = o.dataset.d4only === "1"; d4tool = "flags"; $("#d4body").innerHTML = d4body(); return; }  // the toggle opens the tab it changes
+  const g = e.target.closest("[data-d5go]");
+  if (g) {  // a sentence of the D5 box: its sheet, then the cell on the output grid
+    const w = d4where(g.dataset.d5go); d4tool = "flags"; d4sheet = d4data.sheets.findIndex(x => x.name === w.s); $("#d4body").innerHTML = d4body();
+    const td = document.querySelector(`#d4body .pair section:last-child td[data-rc="${w.r},${w.c}"]`);
+    if (td) { td.scrollIntoView({ block: "center" }); td.classList.add("d5flash"); setTimeout(() => td.classList.remove("d5flash"), 1600); }
+    return;
+  }
   if (f) { d4cur = f.dataset.d4f; history.replaceState(null, "", "#D4/" + d4cur); d4files(); d4load(); }
   else if (t || s || r) { if (t) d4tool = t.dataset.d4t; if (s) d4sheet = +s.dataset.d4s; if (r) d4raw = r.dataset.d4r === "1"; if (t && !D4TOOLS.find(x => x.id === d4tool).raw) d4raw = false; $("#d4body").innerHTML = d4body(); }
 });
 // ---- D5: the relationship graph of each workbook (data: bench.d5_expected -> bench.build_d5_view -> /api/d5-view) ----
-let d5top = "cases", d5sum = null, d5cur = null, d5data = null, d5sheet = 0, d5mode = "cell", d5sel = null, d5ix = null, d5tool = "answer", d5focus = null;
+let d5top = "cases", d5sum = null, d5cur = null, d5data = null, d5out = null, d5sheet = 0, d5mode = "cell", d5sel = null, d5ix = null, d5tool = "answer", d5focus = null;
 const D5TOOLS = [
   { id: "answer", name: "Đáp án", note: "Quan hệ đúng, ghi cùng lúc với file." },
   { id: "proposed_resolve", name: "openpyxl + calamine + LibreOffice + ks-xlsx-parser", note: "Dòng ★: cùng 4 công cụ của D3 và D4, chạy chung một lần với D3, D4." },
@@ -1469,6 +1741,7 @@ const D5MODES = [
   { id: "table", name: "Bảng → Bảng", note: "Mỗi dòng: bảng nào lấy số của bảng nào. Bấm một dòng để xem ô." },
   { id: "sheet", name: "Sheet → Sheet", note: "Mỗi hộp là một sheet. Mũi tên đi từ sheet có số tới sheet lấy số đó; chữ trên mũi tên là cách lấy và số ô lấy. Bấm một hộp để xem sheet đó." },
   { id: "tree", name: "Cây Tổng → Tiểu kế → Dòng", note: "Ô tổng cộng từ những phần nào, mỗi phần lại cộng từ đâu. Dòng ✓ cho biết cộng lại có khớp." },
+  { id: "json", name: "JSON output", note: "Đầu ra của phương án cho file này, đúng như phương án ghi ra, không so với đáp án. cells: mỗi công thức đọc ô nào (resolved: ô đích của INDIRECT do LibreOffice tính) · sheet_edges: sheet → sheet · blocks, table_edges: bảng → bảng · tree_edges, roles: cây Tổng → Tiểu kế → Dòng." },
 ];
 const D5OLD = { trace: "tree", map: "sheet" };  // links written while the views were merged
 const D5SC = ["#cfe0ff", "#cdeedb", "#fff0a8", "#cbeef4", "#fcd9c2", "#e2efc2", "#dfe3ea", "#d6ecf5"];  // one colour per sheet; red and purple are kept for missing / extra
@@ -1482,17 +1755,19 @@ const d5parse = k => {  // Sheet!A1(:B5) -> {s, r1, c1, r2, c2}; another workboo
 const d5a = (s, r, c) => `${s}!${Viewer.colName(c)}${r}`;
 async function showD5(box, sub) {
   box.innerHTML = `<div id="viewer" class="d5"><h3 class="d5h" id="d5n">Kết quả</h3><div id="d5score"></div>
-    <div class="modes d5top" role="tablist"><button role="tab" data-d5top="cases" class="${d5top === "cases" ? "on" : ""}">Trường hợp tiêu biểu</button><button role="tab" data-d5top="files" class="${d5top === "files" ? "on" : ""}">Xem từng file</button></div>
+    <div class="modes d5top" role="tablist"><button role="tab" data-d5top="cases" class="${d5top === "cases" ? "on" : ""}">Trường hợp tiêu biểu</button><button role="tab" data-d5top="map" class="${d5top === "map" ? "on" : ""}">Sơ đồ</button><button role="tab" data-d5top="pair" class="${d5top === "pair" ? "on" : ""}">File gốc và output</button><button role="tab" data-d5top="files" class="${d5top === "files" ? "on" : ""}">Xem từng file</button></div>
     <div id="d5cases" ${d5top === "cases" ? "" : "hidden"}></div>
+    <div id="d5mapbox" ${d5top === "map" ? "" : "hidden"}><div class="layout"><ul class="filelist paper" id="d5mfiles"></ul><section class="paper" id="d5mmain"><p class="muted">Chọn một file.</p></section></div></div>
+    <div id="d5pairbox" ${d5top === "pair" ? "" : "hidden"}><div class="layout"><ul class="filelist paper" id="d5pfiles"></ul><section class="paper" id="d5pmain"><p class="muted">Chọn một file.</p></section></div></div>
     <div id="d5filebox" ${d5top === "files" ? "" : "hidden"}><div class="layout"><ul class="filelist paper" id="d5files"><li class="muted">Đang tải…</li></ul><section class="paper" id="d5main"><p class="muted">Chọn một file.</p></section></div></div></div>`;
   try {
     if (!d5sum) { const r = await fetch("/api/d5-view"); if (!r.ok) throw new Error("Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.build_d5_view"); d5sum = await r.json(); }
     const [want, mode, tool, focus] = decodeURIComponent(sub || "").split("|");
     const md = D5OLD[mode] || mode; if (D5MODES.some(x => x.id === md)) d5mode = md;
     if (D5TOOLS.some(x => x.id === tool)) d5tool = tool;
-    if (want) { d5top = "files"; $("#d5cases").hidden = true; $("#d5filebox").hidden = false; document.querySelectorAll("[data-d5top]").forEach(x => x.classList.toggle("on", x.dataset.d5top === "files")); }
+    if (want) { d5top = "files"; $("#d5cases").hidden = true; $("#d5pairbox").hidden = true; $("#d5mapbox").hidden = true; $("#d5filebox").hidden = false; document.querySelectorAll("[data-d5top]").forEach(x => x.classList.toggle("on", x.dataset.d5top === "files")); }
     d5cur = d5sum.files.some(f => f.stem === want) ? want : d5sum.files.some(f => f.stem === d5cur) ? d5cur : d5sum.files[0].stem;
-    d5files(); $("#d5score").innerHTML = d5score(); $("#d5n").textContent = `Kết quả trên ${d5sum.files.filter(f => f.formulas).length} file có công thức (${d5sum.files.length} file trong bộ)`; await d5load(); d5cases();
+    await fnotesLoad("d5"); d5files(); $("#d5score").innerHTML = d5score(); $("#d5n").textContent = `Kết quả trên ${d5sum.files.filter(f => f.formulas).length} file có công thức (${d5sum.files.length} file trong bộ)`; await d5load(); d5cases();
     if (focus && d5parse(focus)) { d5look(focus); d5render(); }
   } catch (e) { $("#d5main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
@@ -1501,16 +1776,16 @@ function d5files() {
   let h = "", last = "";
   for (const f of d5sum.files) {
     if (f.set !== last) { last = f.set; h += `<li class="head"${h ? ' style="margin-top:14px"' : ""}>${esc(SET[f.set] || f.set)}</li>`; }
-    h += `<li><button data-d5f="${esc(f.stem)}" class="${f.stem === d5cur ? "on" : ""}" title="${esc(f.title)}">${esc(f.file.split("_")[0])} · ${esc(f.title_vi || f.title)}<small style="display:block;color:var(--soft-ink)">${esc(f.file.replace(/\.xlsx$/, ""))}</small></button></li>`;
+    h += `<li><button data-d5f="${esc(f.stem)}" class="${f.stem === d5cur ? "on" : ""}" title="${esc(f.title)}">${esc(f.file.split("_")[0])} · ${esc(f.title_vi || f.title)}<small style="display:block;color:var(--soft-ink)">${esc(f.file.replace(/\.xlsx$/, ""))}</small>${fnote("d5", f.stem)}</button></li>`;
   }
   $("#d5files").innerHTML = h;
 }
 async function d5load() {
   $("#d5main").innerHTML = `<p class="muted">Đang tải…</p>`;
-  const stem = d5cur, r = await fetch("/api/d5-view/" + encodeURIComponent(stem));
+  const stem = d5cur, [r, o] = await Promise.all([fetch("/api/d5-view/" + encodeURIComponent(stem)), fetch("/api/d5-output/" + encodeURIComponent(stem))]);
   if (!r.ok) { $("#d5main").innerHTML = `<p class="err">Không tải được ${esc(stem)}</p>`; return; }
-  const data = await r.json(); if (d5cur !== stem) return;
-  d5data = data; d5sheet = 0; d5focus = null; d5index();
+  const data = await r.json(), out = o.ok ? await o.json() : null; if (d5cur !== stem) return;
+  d5data = data; d5out = out; d5sheet = 0; d5focus = null; d5index();
   d5sel = d5root(null);
   if (d5sel) { const i = data.sheets.findIndex(s => s.name === d5sel.split("!")[0]); if (i >= 0) d5sheet = i; }
   d5main();
@@ -1932,18 +2207,239 @@ async function d5cases() {
 }
 function d5body() {
   const f = d5data;
+  if (d5mode === "json") return d5out ? `<pre class="rawj" style="max-height:640px">${esc(JSON.stringify(d5out, null, 1))}</pre>` : `<p class="muted">Phương án không có đầu ra cho file này.</p>`;
   const body = d5mode === "sheet" || d5mode === "table" ? d5mapMode(d5mode) : d5traceMode();
   const wf = f.without_formula.length ? `<details class="d5more"><summary>Quan hệ không nằm trong công thức (${f.without_formula.length}), chỉ gắn cờ cho người kiểm</summary><ul class="d5list">${f.without_formula.map(w => `<li><button class="addr" data-d5go="${esc(w.target)}">${d5addr(w.target)}</button> <span class="muted">${esc(w.holds === false || w.difference ? "số không khớp" : w.kind === "manual_adjustment" ? "số gõ tay" : "khớp")}</span></li>`).join("")}</ul></details>` : "";
   const raw = `<details class="d5more"><summary>Dữ liệu thô (JSON)</summary><pre class="rawj">${esc(JSON.stringify(d5tool === "answer" || !d5T() ? { cell_edges: f.cell_edges, resolved: f.resolved, table_edges: f.table_edges, sheet_edges: f.sheet_edges, tree_edges: f.tree_edges, roles: f.roles } : d5T(), null, 1))}</pre></details>`;
   return body;
+}
+// D5 "File gốc và output", as D4: the sheet as stored on the left; on the right what the proposed method wrote for the
+// file (/api/d5-output), as tables (one row per cell, block, link), drawn on the sheet (ks blocks framed) or as raw JSON
+const d5p = { cur: null, view: null, out: null, text: null, sheet: 0, mode: "table" };  // mode: table | sheet | raw
+const D5PR = { total: "#f8cfa6", subtotal: "#fde9ad", line: "#e3f4e8" };  // fill per role; a formula cell with no role: D5PF
+const D5PF = "#e6e9ff";
+function d5pfiles() {
+  $("#d5pfiles").innerHTML = d5sum.files.map(f => `<li><button data-d5pf="${esc(f.stem)}" class="${f.stem === d5p.cur ? "on" : ""}" title="${esc(f.title)}">${esc(f.file.split("_")[0])} · ${esc(f.title_vi || f.title)}<small style="display:block;color:var(--soft-ink)">${esc(f.file.replace(/\.xlsx$/, ""))}</small>${fnote("d5", f.stem)}</button></li>`).join("");
+}
+async function d5pload() {
+  const stem = d5p.cur; $("#d5pmain").innerHTML = `<p class="muted">Đang tải…</p>`;
+  const [a, b] = await Promise.all([fetch("/api/d5-view/" + encodeURIComponent(stem)), fetch("/api/d5-output/" + encodeURIComponent(stem))]);
+  if (d5p.cur !== stem) return;
+  if (!a.ok) { $("#d5pmain").innerHTML = `<p class="err">Không tải được ${esc(stem)}</p>`; return; }
+  d5p.view = await a.json(); d5p.text = b.ok ? await b.text() : null; d5p.out = d5p.text ? JSON.parse(d5p.text) : null; d5p.sheet = 0;
+  if (d5p.cur === stem) d5pmain();
+}
+const d5pin = (k, sh) => k.startsWith(sh + "!") ? k.slice(sh.length + 1) : k;  // an address written short on its own sheet
+function d5pover(sh) {  // the output on one sheet: role and reads of each cell, as d4grid overrides
+  const O = d5p.out, over = new Map(), val = new Map(sh.cells.map(c => [c[0] + "," + c[1], c[2]]));
+  const at = k => { const p = d4addr(k); return p && p[0] === sh.name ? p[1] + "," + p[2] : null; };
+  for (const [k, role] of Object.entries(O.roles || {})) { const rc = at(k); if (rc) over.set(rc, { v: val.get(rc), fill: D5PR[role], sub: D5ROLE[role] }); }
+  for (const [k, c] of Object.entries(O.cells || {})) {
+    const rc = at(k); if (!rc) continue;
+    const role = (O.roles || {})[k], sub = [role && D5ROLE[role], "← " + c.reads.map(x => d5pin(x, sh.name)).join(", "),
+      c.resolved.length && "ô thật: " + c.resolved.map(x => d5pin(x, sh.name)).join(", "), c.external.length && "file khác: " + c.external.join(", ")].filter(Boolean).join(" · ");
+    over.set(rc, { v: val.get(rc), fill: role ? D5PR[role] : D5PF, f: c.formula, sub });
+  }
+  return over;
+}
+function d5pdraw(sh) {  // the blocks of ks-xlsx-parser on this sheet, each drawn with the output
+  const over = d5pover(sh), bl = (d5p.out.blocks || []).filter(b => b.sheet === sh.name); let n = 0;
+  if (!bl.length) return d4grid(sh, over, true);
+  return bl.map(b => { const k = d5parse(b.sheet + "!" + b.range); if (!k) return ""; const t = b.kind === "chữ"; if (!t) n++;
+    return `<div class="blk ${t ? "txt" : ""}"><div class="cap">${t ? "Chữ" : "Bảng " + n}<span>${esc(b.range)}</span></div><div class="frame">${d4grid(sh, over, false, k)}</div></div>`; }).join("");
+}
+function d5ptables(sh) {  // the output as tables: formula cells and blocks of this sheet; sums on this sheet; table and sheet links of the file
+  const O = d5p.out, val = new Map(), roles = O.roles || {};
+  for (const x of d5p.view.sheets) for (const c of x.cells) val.set(d5a(x.name, c[0], c[1]), d4fmt(c[2], d4nf(x, c[0], c[1])));
+  const pos = k => { const p = d4addr(k) || [k, 0, 0]; return p; }, byPos = (a, b) => { const p = pos(a), q = pos(b); return p[1] - q[1] || p[2] - q[2]; };
+  const mine = k => k.startsWith(sh.name + "!"), short = k => esc(d5pin(k, sh.name)), list = ks => ks.map(short).join(", ");
+  const tab = (title, note, head, rows) => `<h4 class="d5oh">${title} <small>${rows.length}${note ? " · " + note : ""}</small></h4>` + (rows.length
+    ? `<table class="d5o"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>` : `<p class="muted">Không có.</p>`);
+  const role = k => roles[k] ? `<span class="chip" style="background:${D5PR[roles[k]]}">${D5ROLE[roles[k]]}</span>` : "";
+  const cells = Object.keys(O.cells || {}).filter(mine).sort(byPos).map(k => { const c = O.cells[k];
+    const extra = [c.resolved.length && "ô thật: " + list(c.resolved), c.external.length && "file khác: " + c.external.map(esc).join(", ")].filter(Boolean);
+    return [`<b>${short(k)}</b>`, `<span class="num">${esc(val.get(k) ?? "")}</span>`, `<code>${esc(c.formula)}</code>`, list(c.reads) + extra.map(x => `<small>${x}</small>`).join(""), role(k)]; });
+  const kids = new Map(); for (const [a, b] of O.tree_edges || []) { if (!kids.has(a)) kids.set(a, []); kids.get(a).push(b); }
+  const sums = [...kids.keys()].filter(mine).sort(byPos).map(k => [`<b>${short(k)}</b>`, `<span class="num">${esc(val.get(k) ?? "")}</span>`, role(k),
+    kids.get(k).sort(byPos).map(x => `${short(x)} <span class="num">${esc(val.get(x) ?? "")}</span>`).join("<br>")]);
+  const blocks = (O.blocks || []).filter(b => b.sheet === sh.name).map(b => [`<code>${esc(b.range)}</code>`, esc(b.kind)]);
+  const link = ([a, b]) => [`<code>${esc(b)}</code>`, `<code>${esc(a)}</code>`];
+  return tab("Ô → Ô", "sheet này", ["Ô", "Giá trị", "Công thức", "Lấy số từ", "Vai trò"], cells)
+    + tab("Cây Tổng → Tiểu kế → Dòng", "ô cộng trên sheet này", ["Ô cộng", "Giá trị", "Vai trò", "Cộng từ"], sums)
+    + tab("Bảng → Bảng", "cả file, bảng do ks-xlsx-parser chia", ["Bảng nhận số", "Lấy số từ"], (O.table_edges || []).map(link))
+    + tab("Sheet → Sheet", "cả file", ["Sheet nhận số", "Lấy số từ"], (O.sheet_edges || []).map(link))
+    + tab("Bảng do ks-xlsx-parser chia", "sheet này", ["Vùng", "Loại"], blocks);
+}
+function d5pmain() {
+  const f = d5p.view, O = d5p.out, sh = f.sheets[d5p.sheet];
+  const legend = d5p.mode !== "sheet" ? "" : `<p class="muted" style="margin:0 0 10px">${Object.entries(D5PR).map(([r, c]) => `<span class="chip" style="background:${c}">${D5ROLE[r]}</span>`).join(" ")} <span class="chip" style="background:${D5PF}">công thức không thuộc cây tổng</span> · khung xanh: bảng do ks-xlsx-parser chia · dòng nhỏ trong ô: vai trò, ← các ô nó lấy số</p>`;
+  const right = !O ? `<p class="muted">Không có output của phương án cho file này.</p>` : d5p.mode === "raw" ? `<pre class="rawj">${esc(JSON.stringify(O, null, 1))}</pre>` : d5p.mode === "sheet" ? d5pdraw(sh) : d5ptables(sh);
+  const MODES = [["table", "Bảng output"], ["sheet", "Dựng trên sheet"], ["raw", "JSON thô"]];
+  $("#d5pmain").innerHTML = `<h2 class="d5file">${esc(f.file)}</h2><p class="d5about">${esc(f.title)}</p>
+    <p class="about">Bên trái: sheet đúng như trong file. Bên phải: đầu ra của phương án (openpyxl + calamine + LibreOffice + ks-xlsx-parser), đúng như phương án ghi ra, không so với đáp án.</p>${legend}
+    <div class="d4tabs"><b>File có ${f.sheets.length} sheet</b>${f.sheets.map((s, i) => `<button data-d5ps="${i}" class="${i === d5p.sheet ? "on" : ""} ${s.state !== "visible" ? "hid" : ""}">${esc(s.name)}${s.state !== "visible" ? " (ẩn)" : ""}</button>`).join("")}</div>
+    <div class="pair"><section><h3>File gốc · sheet ${esc(sh.name)}</h3><div class="scroll">${d4grid(sh, new Map(), true)}</div></section>
+    <section><h3>Output · ${d5p.mode === "raw" ? "JSON thô (cả file)" : "sheet " + esc(sh.name)}<span class="modes" style="float:right">${MODES.map(([m, t]) => `<button data-d5pr="${m}" class="${d5p.mode === m ? "on" : ""}">${t}</button>`).join("")}</span></h3>
+      <div class="scroll">${right}</div></section></div>`;
+}
+// D5 "Sơ đồ": the method's output (/api/d5-output) as one map seen at three distances. Level 1: the sheets (and other
+// files) with an arrow per sheet -> sheet link; a click on a sheet opens level 2: its blocks (ks-xlsx-parser) drawn where
+// they lie on the sheet, blocks of other sheets that feed or read them beside; a click on a block or an arrow opens
+// level 3: the block's cells, each formula cell as one line (a sum written out with its parts and whether they add up).
+const d5m = { cur: null, view: null, out: null, sheet: null, block: null, src: null };
+function d5mfiles() {
+  $("#d5mfiles").innerHTML = d5sum.files.map(f => `<li><button data-d5mf="${esc(f.stem)}" class="${f.stem === d5m.cur ? "on" : ""}" title="${esc(f.title)}">${esc(f.file.split("_")[0])} · ${esc(f.title_vi || f.title)}<small style="display:block;color:var(--soft-ink)">${esc(f.file.replace(/\.xlsx$/, ""))}</small>${fnote("d5", f.stem)}</button></li>`).join("");
+}
+async function d5mload() {
+  const stem = d5m.cur; $("#d5mmain").innerHTML = `<p class="muted">Đang tải…</p>`;
+  const [a, b] = await Promise.all([fetch("/api/d5-view/" + encodeURIComponent(stem)), fetch("/api/d5-output/" + encodeURIComponent(stem))]);
+  if (d5m.cur !== stem) return;
+  if (!a.ok || !b.ok) { $("#d5mmain").innerHTML = `<p class="err">Không có output của phương án cho file này.</p>`; return; }
+  const view = await a.json(), out = await b.json(); if (d5m.cur !== stem) return;
+  const one = view.sheets.length === 1 && !(out.sheet_edges || []).length;  // one sheet, nothing from elsewhere: open on its blocks
+  Object.assign(d5m, { view, out, sheet: one ? view.sheets[0].name : null, block: null, src: null }); d5mindex(); d5mmain();
+}
+function d5mindex() {  // values of every cell; blocks and other-file nodes with a name taken from the file's own header text
+  const V = d5m.view, O = d5m.out, val = new Map(), num = new Map();
+  for (const sh of V.sheets) for (const c of sh.cells) { const k = d5a(sh.name, c[0], c[1]); val.set(k, d4fmt(c[2], d4nf(sh, c[0], c[1])));
+    const n = typeof c[2] === "number" ? c[2] : typeof c[2] === "string" && /^-?\d+(\.\d+)?(e[-+]?\d+)?$/i.test(c[2]) ? +c[2] : null; if (n != null) num.set(k, n); }
+  const text = (s, r, c) => { const v = val.get(d5a(s, r, c)); return v && !num.has(d5a(s, r, c)) ? v : ""; };
+  const name = (s, R) => { for (const r of [R.r1, R.r1 - 1]) { const t = []; for (let c = R.c1; c <= R.c2; c++) { const x = text(s, r, c); if (x) t.push(x); }
+    if (t.length) { const j = t.length >= 3 ? "cột " + t.join(", ") : t.join(" · "); return j.length > 34 ? j.slice(0, 33) + "…" : j; } } return "(không có tiêu đề)"; };
+  const nodes = new Map();
+  for (const b of O.blocks || []) { const id = b.sheet + "!" + b.range, R = d5parse(id); if (R) nodes.set(id, { id, sheet: b.sheet, R, text: b.kind === "chữ", name: b.kind === "chữ" ? "Chữ" : name(b.sheet, R) }); }
+  for (const e of [...(O.table_edges || []), ...(O.sheet_edges || [])]) for (const id of e) if (!nodes.has(id) && !V.sheets.some(s => s.name === id)) {
+    const ext = /^\[([^\]]*)\]/.exec(id), R = d5parse(id);
+    nodes.set(id, ext ? { id, ext: ext[1], name: "File " + ext[1] } : { id, sheet: R ? R.s : id, R, name: R ? "vùng " + id.split("!")[1] : id });
+  }
+  d5m.val = val; d5m.num = num; d5m.nodes = nodes;
+}
+const d5mhit = (read, n) => {  // does a reference (a cell, a range, another workbook's cell) fall in node n (a block, a sheet name, another file)?
+  const p = d5parse(read); if (!p) return false;
+  if (n.ext) return p.ext === n.ext;
+  if (p.ext) return false;
+  if (!n.R) return p.s === n.sheet;
+  return p.s === n.sheet && p.r1 <= n.R.r2 && p.r2 >= n.R.r1 && p.c1 <= n.R.c2 && p.c2 >= n.R.c1;
+};
+const d5min = (k, n) => { const p = d5parse(k); return p && !n.ext && p.s === n.sheet && (!n.R || (p.r1 >= n.R.r1 && p.r1 <= n.R.r2 && p.c1 >= n.R.c1 && p.c1 <= n.R.c2)); };
+const d5mnode = id => d5m.nodes.get(id) || (d5m.view.sheets.some(s => s.name === id) ? { id, sheet: id, name: id } : /^\[([^\]]*)\]/.test(id) ? { id, ext: /^\[([^\]]*)\]/.exec(id)[1], name: "File " + /^\[([^\]]*)\]/.exec(id)[1] } : { id, name: id });
+function d5mcells(src, dst) {  // formula cells in dst that read from src (or every formula cell of dst)
+  return Object.entries(d5m.out.cells || {}).filter(([k, c]) => d5min(k, dst) && (!src || c.reads.concat(c.resolved).some(r => d5mhit(r, src)))).map(([k]) => k);
+}
+function d5mverb(cells) {  // the words on an arrow: how the numbers are taken, from the formulas' own functions
+  const O = d5m.out, sums = new Set((O.tree_edges || []).map(e => e[0])), n = new Map();
+  for (const k of cells) { const c = O.cells[k], v = c.indirect ? "gián tiếp" : sums.has(k) ? "cộng" : /LOOKUP|INDEX|MATCH/i.test(c.formula) ? "tra" : /^=(('[^']+'|[^!(*+\/-]+)!)?\$?[A-Z]+\$?\d+$/i.test(c.formula.trim()) ? "chép" : "tính"; n.set(v, (n.get(v) || 0) + 1); }
+  return [...n].map(([v, k]) => `${v} ${k} ô`).join(" · ");
+}
+function d5mbox(n, x, y, w, h, z, kind) {  // one box; z = what a click opens
+  const t = n.name.length > Math.max(6, w / 8) ? n.name.slice(0, Math.max(5, Math.floor(w / 8) - 1)) + "…" : n.name;
+  return `<g class="d5mb ${kind || ""}${n.text ? " txt" : ""}${n.ext ? " ext" : ""}" ${z != null ? `data-d5mz="${esc(z)}" role="button" tabindex="0"` : ""}><title>${esc(n.name + (n.R && n.sheet ? " · " + n.id : ""))}</title>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x + 8}" y="${y + 18}" class="t">${esc(t)}</text>${h > 34 && n.sub !== "" ? `<text x="${x + 8}" y="${y + 34}" class="s">${esc(n.sub ?? (n.R && n.sheet ? n.id.split("!")[1] : ""))}</text>` : ""}</g>`;
+}
+function d5marrow(a, b, label, z, fa = .5, fb = .5) {  // an arrow between two boxes {x,y,w,h} with a clickable label; fa / fb: where on the box edge it leaves / ends (0 top, 1 bottom)
+  const lw = label.length * 6.6 + 12, tag = (mx, my) => `<rect x="${mx - lw / 2}" y="${my - 10}" width="${lw}" height="20" rx="10"/><text x="${mx}" y="${my + 4}" text-anchor="middle">${esc(label)}</text>`;
+  const at = z ? `data-d5mz="${esc(z)}" role="button" tabindex="0"` : "";
+  if (b.x >= a.x + a.w + 40) {  // left to right: a curve from the right edge of a to the left edge of b
+    const x1 = a.x + a.w, y1 = a.y + a.h * fa, x2 = b.x, y2 = b.y + b.h * fb, h = (x2 - x1) / 2;
+    const t = .28, B = (p0, c1, c2, p3) => (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * c1 + 3 * (1 - t) * t * t * c2 + t ** 3 * p3;  // label near the start: arrows from different boxes start apart, so their labels do too
+    return `<g class="d5ma" ${at}><path d="M${x1},${y1} C${x1 + h},${y1} ${x2 - h},${y2} ${x2},${y2}" marker-end="url(#d5mhead)"/>${tag(Math.max(B(x1, x1 + h, x2 - h, x2), x1 + lw / 2 + 4), B(y1, y1, y2, y2))}</g>`;
+  }
+  const c = r => [r.x + r.w / 2, r.y + r.h / 2], [x1, y1] = c(a), [x2, y2] = c(b), dx = x2 - x1, dy = y2 - y1;
+  const cut = (r, sx, sy) => { const t = Math.min(Math.abs(r.w / 2 / (sx || 1e-9)), Math.abs(r.h / 2 / (sy || 1e-9))); return [r.x + r.w / 2 + sx * t, r.y + r.h / 2 + sy * t]; };
+  const [p1x, p1y] = cut(a, dx, dy), [p2x, p2y] = cut(b, -dx, -dy);
+  return `<g class="d5ma" ${at}><path d="M${p1x},${p1y} L${p2x},${p2y}" marker-end="url(#d5mhead)"/>${tag((p1x + p2x) / 2, (p1y + p2y) / 2)}</g>`;
+}
+const d5msvg = (w, h, body) => `<svg class="d5msvg" viewBox="0 0 ${w} ${h}" width="${w}" style="max-width:100%"><defs><marker id="d5mhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>${body}</svg>`;
+function d5mlevel1() {  // sheets and other files, left to right in the order numbers flow
+  const V = d5m.view, O = d5m.out, ids = V.sheets.map(s => s.name);
+  for (const [a, b] of O.sheet_edges || []) for (const x of [a, b]) if (!ids.includes(x)) ids.unshift(x);
+  const depth = new Map(ids.map(i => [i, 0]));
+  for (let k = 0; k < ids.length; k++) for (const [a, b] of O.sheet_edges || []) depth.set(b, Math.max(depth.get(b), depth.get(a) + 1));
+  const W = 220, H = 58, col = new Map(), pos = new Map();
+  for (const i of ids) { const d = depth.get(i), n = col.get(d) || 0; col.set(d, n + 1); pos.set(i, { x: 20 + d * (W + 150), y: 20 + n * (H + 40), w: W, h: H }); }
+  const most = Math.max(...col.values());  // a column with fewer sheets is centred against the tallest one
+  for (const i of ids) pos.get(i).y += (most - col.get(depth.get(i))) * (H + 40) / 2;
+  const w = Math.max(...[...pos.values()].map(r => r.x + r.w)) + 20, h = Math.max(...[...pos.values()].map(r => r.y + r.h)) + 20;
+  let body = "";
+  for (const [a, b] of O.sheet_edges || []) body += d5marrow(pos.get(a), pos.get(b), d5mverb(d5mcells(d5mnode(a), d5mnode(b))), `${b}`);
+  for (const i of ids) { const n = d5mnode(i), nb = (O.blocks || []).filter(x => x.sheet === i && x.kind !== "chữ").length;
+    body += d5mbox({ ...n, name: n.ext ? n.name : "Sheet " + i, sub: n.ext ? "file khác" : `${nb} bảng` }, pos.get(i).x, pos.get(i).y, W, H, n.ext ? null : i, "sheet"); }
+  const none = !(O.sheet_edges || []).length ? `<p class="muted">File có ${V.sheets.length} sheet, không sheet nào lấy số từ sheet hay file khác. Bấm vào sheet để xem các bảng.</p>` : `<p class="muted">Mỗi hộp là một sheet. Mũi tên đi từ chỗ có số tới chỗ lấy số đó. Bấm vào một sheet để xem các bảng bên trong.</p>`;
+  return none + d5msvg(w, h, body);
+}
+function d5mlevel2(sheet) {  // the blocks of one sheet where they lie, and the blocks elsewhere they take numbers from or give numbers to
+  const O = d5m.out, mine = [...d5m.nodes.values()].filter(n => n.sheet === sheet && n.R && !n.ext && (O.blocks || []).some(b => b.sheet + "!" + b.range === n.id));
+  const edges = (O.table_edges || []).filter(([a, b]) => mine.some(n => n.id === a || n.id === b));
+  const left = [...new Set(edges.filter(([a, b]) => !mine.some(n => n.id === a)).map(e => e[0]))], right = [...new Set(edges.filter(([a, b]) => !mine.some(n => n.id === b) && mine.some(n => n.id === a)).map(e => e[1]))];
+  const maxC = Math.max(1, ...mine.map(n => n.R.c2)), maxR = Math.max(1, ...mine.map(n => n.R.r2));
+  const sc = Math.min(1, 520 / (maxC * 72)), cw = 72 * sc, rh = 22 * sc, x0 = left.length ? 420 : 30, pos = new Map();
+  for (const n of mine) pos.set(n.id, { x: x0 + (n.R.c1 - 1) * cw, y: 24 + (n.R.r1 - 1) * rh, w: Math.max(n.text ? 120 : 210, (n.R.c2 - n.R.c1 + 1) * cw - 6), h: Math.max(n.text ? 26 : 44, (n.R.r2 - n.R.r1 + 1) * rh - 6) });
+  // boxes may grow past their real size: push down any box that would cover one above it
+  const ord = mine.slice().sort((a, b) => pos.get(a.id).y - pos.get(b.id).y);
+  for (let i = 0; i < ord.length; i++) for (let j = 0; j < i; j++) { const p = pos.get(ord[i].id), q = pos.get(ord[j].id);
+    if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h + 30) p.y = q.y + q.h + 30; }
+  const mapR = Math.max(...[...pos.values()].map(r => r.x + r.w), x0 + 200), mapB = Math.max(...[...pos.values()].map(r => r.y + r.h), 80);
+  left.forEach((id, i) => pos.set(id, { x: 20, y: 20 + i * 76, w: 190, h: 52 }));
+  right.forEach((id, i) => pos.set(id, { x: mapR + 200, y: 20 + i * 76, w: 190, h: 52 }));
+  const w = Math.max(...[...pos.values()].map(r => r.x + r.w)) + 20, h = Math.max(mapB + 40, ...[...pos.values()].map(r => r.y + r.h + 20));
+  let body = `<rect class="d5msheet" x="${x0 - 14}" y="8" width="${mapR - x0 + 28}" height="${mapB + 4}" rx="8"/><text class="d5mcap" x="${x0 - 6}" y="${mapB + 30}">Sheet ${esc(sheet)}</text>`;
+  const ins = new Map(), outs = new Map();  // spread the arrows that meet one box along its edge, so their labels do not sit on each other
+  for (const [a, b] of edges) { (ins.get(b) || ins.set(b, []).get(b)).push(a); (outs.get(a) || outs.set(a, []).get(a)).push(b); }
+  const frac = (m, k, x) => { const l = m.get(k); return (l.indexOf(x) + 1) / (l.length + 1); };
+  for (const [a, b] of edges) body += d5marrow(pos.get(a), pos.get(b), d5mverb(d5mcells(d5mnode(a), d5mnode(b))), `${sheet}|${b}|${a}`, frac(outs, a, b), frac(ins, b, a));
+  for (const n of mine) { const r = pos.get(n.id); body += d5mbox(n, r.x, r.y, r.w, r.h, n.text ? null : `${sheet}|${n.id}`, "blk"); }
+  for (const id of [...left, ...right]) { const n = d5mnode(id), r = pos.get(id); body += d5mbox({ ...n, sub: n.ext ? "file khác" : "sheet " + n.sheet }, r.x, r.y, r.w, r.h, n.ext ? null : `${n.sheet}`, "other"); }
+  const note = !edges.length ? `<p class="muted">Không có bảng nào lấy số của bảng khác trên sheet này${mine.filter(n => !n.text).length === 1 ? " (máy chia cả sheet thành 1 bảng)" : ""}. Bấm vào bảng để xem từng ô.</p>`
+    : `<p class="muted">Mỗi hộp là một bảng, đặt đúng chỗ nó nằm trên sheet; hộp ngoài khung là bảng ở sheet hoặc file khác. Bấm vào bảng hoặc chữ trên mũi tên để xem từng ô.</p>`;
+  return note + d5msvg(w, h, body);
+}
+function d5mlevel3(sheet, blockId, srcId) {  // the block's cells; each formula cell (reading from src, if given) written out as one line
+  const O = d5m.out, n = d5mnode(blockId), src = srcId ? d5mnode(srcId) : null, sh = d5m.view.sheets.find(s => s.name === sheet), val = d5m.val, num = d5m.num;
+  const cells = d5mcells(src, n).sort((a, b) => { const p = d5parse(a), q = d5parse(b); return p.r1 - q.r1 || p.c1 - q.c1; });
+  const kids = new Map(); for (const [a, b] of O.tree_edges || []) { if (!kids.has(a)) kids.set(a, []); kids.get(a).push(b); }
+  const over = new Map(), own = new Map(sh.cells.map(c => [c[0] + "," + c[1], c[2]])), mark = (k, fill) => { const p = d5parse(k); if (p && !p.ext && p.s === sheet) for (let r = p.r1; r <= p.r2; r++) for (let c = p.c1; c <= p.c2; c++) if (!over.has(r + "," + c) || fill === "#fde2c4") over.set(r + "," + c, { v: own.get(r + "," + c), fill }); };
+  for (const k of cells) for (const r of O.cells[k].reads.concat(O.cells[k].resolved)) mark(r, "#dbeafe");
+  for (const k of cells) mark(k, "#fde2c4");
+  const short = k => d5pin(k, sheet), cellsOf = r => { const p = d5parse(r); if (!p || p.ext || (p.r2 - p.r1 + 1) * (p.c2 - p.c1 + 1) > 12) return [r]; const o = []; for (let y = p.r1; y <= p.r2; y++) for (let x = p.c1; x <= p.c2; x++) o.push(d5a(p.s, y, x)); return o; };
+  const part = k => `<span class="pt">${esc(short(k))} <b>${esc(val.get(k) ?? "")}</b></span>`;
+  const line = k => { const c = O.cells[k], ch = kids.get(k), v = num.get(k);
+    let rhs, chk = "";
+    if (ch) { const tot = ch.reduce((s, x) => s + (num.get(x) ?? NaN), 0); rhs = ch.map(part).join(" + ");
+      chk = Number.isNaN(tot) || v == null ? "" : Math.abs(tot - v) < 0.5 ? `<span class="ok">✓ khớp</span>` : `<span class="bad">≠ cộng ra ${esc(d4fmt(tot))}</span>`; }
+    else rhs = `<code>${esc(c.formula.replace(/^=/, ""))}</code> <span class="muted">(${c.reads.concat(c.resolved.filter(r => !c.reads.includes(r))).flatMap(cellsOf).map(part).join(", ")})</span>`;
+    const tags = [c.indirect && `<span class="chip">ô thật tính bằng LibreOffice${c.resolved.length ? ": " + esc(c.resolved.map(short).join(", ")) : ""}</span>`, c.external.length && `<span class="chip">file khác: ${esc(c.external.join(", "))}</span>`].filter(Boolean).join(" ");
+    const role = O.roles && O.roles[k] ? `<span class="chip" style="background:${D5PR[O.roles[k]]}">${D5ROLE[O.roles[k]]}</span>` : "";
+    return `<li><span class="pt k">${esc(short(k))} <b>${esc(val.get(k) ?? "")}</b></span> ${role} = ${rhs} ${chk} ${tags}</li>`; };
+  const head = src ? `${cells.length} ô lấy số từ <b>${esc(src.name)}</b>${src.ext ? "" : ` <span class="muted">(${esc(src.id)})</span>`}` : `${cells.length} ô có công thức`;
+  return `<p class="muted"><span class="chip" style="background:#fde2c4">ô kết quả</span> <span class="chip" style="background:#dbeafe">ô nó lấy số (trên sheet này)</span></p>
+    <div class="blk"><div class="cap">${esc(n.name)}<span>${esc(n.id)}</span></div><div class="frame">${d4grid(sh, over, true, n.R)}</div></div>
+    <h4 class="d5oh">${head}</h4>${cells.length ? `<ul class="d5mlines">${cells.map(line).join("")}</ul>` : `<p class="muted">Không có.</p>`}`;
+}
+function d5mmain() {
+  const f = d5m.view, z = (a, b, c) => [a || "", b || "", c || ""].join("|");
+  const crumbs = [`<button data-d5mz="${z()}" class="${!d5m.sheet ? "on" : ""}">Cả file</button>`];
+  if (d5m.sheet) crumbs.push(`<button data-d5mz="${esc(z(d5m.sheet))}" class="${!d5m.block ? "on" : ""}">Sheet ${esc(d5m.sheet)}</button>`);
+  if (d5m.block) crumbs.push(`<button class="on">${esc(d5mnode(d5m.block).name)}${d5m.src ? " ← " + esc(d5mnode(d5m.src).name) : ""}</button>`);
+  const body = d5m.block ? d5mlevel3(d5m.sheet, d5m.block, d5m.src) : d5m.sheet ? d5mlevel2(d5m.sheet) : d5mlevel1();
+  $("#d5mmain").innerHTML = `<h2 class="d5file">${esc(f.file)}</h2><p class="d5about">${esc(f.title)}</p>
+    <p class="about">Vẽ từ đầu ra của phương án, không phải từ đáp án. Cả file → sheet → bảng → ô: bấm để đi sâu, bấm thanh dưới đây để quay lại.</p>
+    <div class="d5crumb">${crumbs.join('<span class="sep">›</span>')}</div><div class="d5mbody">${body}</div>`;
 }
 const d5hash = () => history.replaceState(null, "", "#D5/" + d5cur + "|" + d5mode + "|" + d5tool + (d5sel ? "|" + d5sel : ""));
 document.addEventListener("click", e => {
   const f = e.target.closest("[data-d5f]"), m = e.target.closest("[data-d5m]"), s = e.target.closest("[data-d5s]"), go = e.target.closest("[data-d5go]");
   const pick = e.target.closest("[data-d5sel]"), sb = e.target.closest("[data-d5sheet]"), all = e.target.closest("[data-d5all]"), td = e.target.closest("#d5body td[data-rc]");
   const top = e.target.closest("[data-d5top]"), open = e.target.closest("[data-d5open]");
-  if (top) { d5top = top.dataset.d5top; document.querySelectorAll("[data-d5top]").forEach(b => b.classList.toggle("on", b === top)); $("#d5cases").hidden = d5top !== "cases"; $("#d5filebox").hidden = d5top !== "files"; return; }
-  if (open) { const [stem, mode, cell] = open.dataset.d5open.split("|"); d5top = "files"; document.querySelectorAll("[data-d5top]").forEach(b => b.classList.toggle("on", b.dataset.d5top === "files")); $("#d5cases").hidden = true; $("#d5filebox").hidden = false;
+  if (top) { d5top = top.dataset.d5top; document.querySelectorAll("[data-d5top]").forEach(b => b.classList.toggle("on", b === top)); $("#d5cases").hidden = d5top !== "cases"; $("#d5filebox").hidden = d5top !== "files"; $("#d5pairbox").hidden = d5top !== "pair"; $("#d5mapbox").hidden = d5top !== "map";
+    if (d5top === "pair" && !d5p.cur) { d5p.cur = d5cur; d5pfiles(); d5pload(); }
+    if (d5top === "map" && !d5m.cur) { d5m.cur = d5cur; d5mfiles(); d5mload(); } return; }
+  const mf = e.target.closest("[data-d5mf]"), mz = e.target.closest("[data-d5mz]");
+  if (mf) { d5m.cur = mf.dataset.d5mf; d5mfiles(); d5mload(); return; }
+  if (mz) { const [sheet, block, src] = mz.dataset.d5mz.split("|"); Object.assign(d5m, { sheet: sheet || null, block: block || null, src: src || null }); d5mmain(); return; }
+  const pf = e.target.closest("[data-d5pf]"), ps = e.target.closest("[data-d5ps]"), pr = e.target.closest("[data-d5pr]");
+  if (pf) { d5p.cur = pf.dataset.d5pf; d5pfiles(); d5pload(); return; }
+  if (ps || pr) { if (ps) d5p.sheet = +ps.dataset.d5ps; if (pr) d5p.mode = pr.dataset.d5pr; d5pmain(); return; }
+  if (open) { const [stem, mode, cell] = open.dataset.d5open.split("|"); d5top = "files"; document.querySelectorAll("[data-d5top]").forEach(b => b.classList.toggle("on", b.dataset.d5top === "files")); $("#d5cases").hidden = true; $("#d5pairbox").hidden = true; $("#d5mapbox").hidden = true; $("#d5filebox").hidden = false;
     d5cur = stem; d5mode = mode; d5tool = "answer"; d5files(); d5load().then(() => { if (cell) { d5look(cell); d5mode = mode; } d5hash(); d5main(); $("#d5filebox").scrollIntoView({ block: "start" }); }); return; }
   if (f) { d5cur = f.dataset.d5f; d5files(); d5load().then(d5hash); return; }
   if (m) { d5mode = m.dataset.d5m; d5hash(); d5main(); return; }
@@ -1958,7 +2454,7 @@ document.addEventListener("click", e => {
     if (d5data.formulas[k] || d5num(d5ix.raw.get(k))) { d5sel = k; d5focus = null; d5hash(); d5render(); } }
 });
 document.addEventListener("keydown", e => {
-  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g.d5node[role=button]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("g.d5node[role=button], g.d5mb[role=button], g.d5ma[role=button]")) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
 });
 document.addEventListener("change", e => {
   if (e.target.id !== "d5tool") return;
@@ -1971,7 +2467,7 @@ const D6T = { pypdfium2: "pypdfium2 (thay PyMuPDF)", pdfplumber: "pdfplumber", c
 const D7M = { hy: "HunyuanOCR (LocalAI)", ovis: "OvisOCR3 (thay vào LocalAI)", cmp: "So hai model" };
 const D7K = { num_format: "số sai định dạng", num_digit_swap: "nhầm chữ số", num_digit_count: "thiếu / thừa chữ số", num_not_read: "số không đọc ra",
   text_chinese: "đổi sang chữ Trung", text_kanji_swap: "nhầm chữ Hán", text_char_swap: "nhầm ký tự", text_part_read: "chữ đọc một phần", text_not_read: "chữ không đọc ra",
-  false_alarm: "phép kiểm báo nhầm", not_caught: "số sai phép kiểm không bắt" };
+  false_alarm: "phép kiểm báo nhầm", not_caught: "số sai phép kiểm không bắt", num_miss: "số chưa đọc đúng", text_miss: "chữ chưa đọc đúng" };
 const d7ok = (c, kind) => (c[kind] || 0) - Object.keys(c).filter(k => k.startsWith(kind + "_")).reduce((a, k) => a + c[k], 0);
 const ERRK = { missing: "không đọc được", digits: "sai chữ số", sign: "mất / thêm dấu, ký hiệu", char_sub: "sai ký tự", char_indel: "thiếu / thừa ký tự" };
 const LV = { light: "nhẹ", medium: "trung bình", heavy: "nặng" };
@@ -1981,13 +2477,13 @@ async function showD67(box, sub, v) {
   const S = D67[v];
   box.innerHTML = `<details class="tech" ${sub ? "open" : ""}><summary>Chi tiết kỹ thuật <small>từng trang: ảnh trang bên trái, đầu ra của từng ${v === "d6" ? "công cụ" : "model"} bên phải</small></summary><div id="g67tot"></div><h3 style="margin:18px 0 10px">Kết quả từng trang</h3>
     <div id="viewer" class="d67"><div class="layout"><ul class="filelist paper" id="g67files"><li class="muted">Đang tải…</li></ul><section class="paper" id="g67main"><p class="muted">Chọn một trang.</p></section></div>
-    <p class="muted">${v === "d6" ? "Mỗi công cụ chạy 1 lần trên mọi PDF; trang này chỉ hiện các trang đại diện." : "26 trang scan của 12 file, chọn theo tên file trước khi chạy. Mỗi model đọc 1 lần qua đúng luồng của LocalAI (LocalAI tự chuyển PDF thành ảnh rồi gọi OCR). Số đúng / sai do người chấm riêng tính."} Trang này chỉ đọc.</p></div></details>`;
+    <p class="muted">${v === "d6" ? "Mỗi công cụ chạy 1 lần trên mọi PDF; trang này chỉ hiện các trang đại diện." : "26 trang scan của 12 file, chọn theo tên file trước khi chạy; thêm 3 trang có hai bảng nối nhau, đo riêng (nhóm cuối danh sách). Mỗi model đọc 1 lần qua đúng luồng của LocalAI (LocalAI tự chuyển PDF thành ảnh rồi gọi OCR). Số đúng / sai do người chấm riêng tính."} Trang này chỉ đọc.</p></div></details>`;
   box.dataset.v = v;
   try {
     if (!S.sum) { const r = await fetch(`/api/d67/${v}/summary.json`); if (!r.ok) throw new Error("Chưa có dữ liệu. Chạy: .venv/bin/python -m bench.build_d67_view"); S.sum = await r.json(); }
     const want = decodeURIComponent(sub || "");
     S.cur = S.sum.files.some(f => f.key === want) ? want : S.cur || (S.sum.files.find(f => f.main !== false) || S.sum.files[0]).key;
-    g67tot(v); g67files(v); await g67load(v);
+    await fnotesLoad(v); g67tot(v); g67files(v); await g67load(v);
   } catch (e) { $("#g67main").innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 function g67tot7() {  // D7: the separate scorer's totals (out/d7h/scores.json via bench.build_d67_view d7)
@@ -2027,11 +2523,13 @@ function g67tot(v) {  // totals of bench.eval_d6_tools over every file measured 
 function g67files(v) {
   const S = D67[v];
   if (v === "d6") {
-    $("#g67files").innerHTML = `<li class="head">${S.sum.files.length} trang đại diện</li>` + S.sum.files.map(f => `<li><button data-g67="${esc(f.key)}" class="${f.key === S.cur ? "on" : ""}">${esc(f.case || f.id.split("/").pop())} <small>${esc(f.id.split("/").pop())} · tr.${f.page} · sheet ${esc((f.sheets || []).join(", ") || "–")}</small></button></li>`).join("");
+    $("#g67files").innerHTML = `<li class="head">${S.sum.files.length} trang đại diện</li>` + S.sum.files.map(f => `<li><button data-g67="${esc(f.key)}" class="${f.key === S.cur ? "on" : ""}">${esc(f.case || f.id.split("/").pop())} <small>${esc(f.id.split("/").pop())} · tr.${f.page} · sheet ${esc((f.sheets || []).join(", ") || "–")}</small>${fnote("d6", f.key)}</button></li>`).join("");
   } else {
-    const li = f => `<li><button data-g67="${esc(f.key)}" class="${f.key === S.cur ? "on" : ""}">${esc(f.file)} <small>tr.${f.page} · ô sai: Hunyuan ${f.wrong.hy} · Ovis ${f.wrong.ovis}</small></button></li>`;
-    const main = S.sum.files.filter(f => f.main), ref = S.sum.files.filter(f => !f.main);
-    $("#g67files").innerHTML = `<li class="head">Tính điểm chính (${main.length} trang)</li>` + main.map(li).join("") + `<li class="head">Tham khảo: sheet rộng (${ref.length} trang)</li>` + ref.map(li).join("");
+    const li = f => `<li><button data-g67="${esc(f.key)}" class="${f.key === S.cur ? "on" : ""}">${esc(f.file)} <small>tr.${f.page} · ô sai: Hunyuan ${f.wrong.hy} · Ovis ${f.wrong.ovis}</small>${fnote("d7", f.key)}</button></li>`;
+    const main = S.sum.files.filter(f => f.main), ref = S.sum.files.filter(f => !f.main && !f.extra), extra = S.sum.files.filter(f => f.extra);
+    const lx = f => `<li><button data-g67="${esc(f.key)}" class="${f.key === S.cur ? "on" : ""}">${esc(f.file)} <small>tr.${f.page} · bảng bị gộp: Hunyuan ${f.merged.hy} · Ovis ${f.merged.ovis}</small>${fnote("d7", f.key)}</button></li>`;
+    $("#g67files").innerHTML = `<li class="head">Tính điểm chính (${main.length} trang)</li>` + main.map(li).join("") + `<li class="head">Tham khảo: sheet rộng (${ref.length} trang)</li>` + ref.map(li).join("")
+      + (extra.length ? `<li class="head">Đo thêm: ${esc(extra[0].extra)} (${extra.length} trang)</li>` + extra.map(lx).join("") : "");
   }
 }
 async function g67load(v) {
@@ -2075,16 +2573,17 @@ function g67main(v) {
     const tools = Object.keys(D6T).map(k => [k, D6T[k]]);
     return g67render(v, f, `${f.id.split("/").pop()} · trang ${f.page}/${f.pages}`, chips, tools, S.tool, modes, S.mode, right, `/api/d67/d6/${f.img.slice(3)}`, "PDF gốc (có lớp chữ)");
   }
-  const tools = Object.entries(D7M), title = `${f.file} · trang ${f.page} · nhóm ${f.group} (${f.group_name})${f.main ? "" : " · tham khảo"}`, img = `/api/d67/d7/${f.img.slice(3)}`;
+  const tools = Object.entries(D7M), title = `${f.file} · trang ${f.page} · nhóm ${f.group} (${f.group_name})${f.extra ? ` · đo thêm: ${f.extra}` : f.main ? "" : " · tham khảo"}`, img = `/api/d67/d7/${f.img.slice(3)}`;
   const stat = m => { const c = f.models[m].counts; return { text: pc(d7ok(c, "text"), c.text), num: pc(d7ok(c, "num"), c.num), cells: pc(c.tb_cells_ok, c.tb_cells), wrong: f.models[m].wrong, sec: f.models[m].sec }; };
   const miss = m => Object.entries(f.models[m].examples || {}).flatMap(([k, xs]) => xs.map(x => [D7K[k] || k, typeof x === "string" ? x : x.want, typeof x === "string" ? "" : (x.read || (k.endsWith("not_read") ? "(không có)" : ""))]));
   if (S.tool === "cmp") {
     const a = stat("hy"), b = stat("ovis");
-    right = t67([["", "HunyuanOCR", "OvisOCR3"], ["Chữ đúng", a.text, b.text], ["Số đúng", a.num, b.num], ["Ô bảng khớp", a.cells, b.cells], ["Ô sai", a.wrong, b.wrong], ["Giây", a.sec, b.sec]]);
+    const mg = k => `${f.models[k].counts.tb_merged || 0}/${f.models[k].counts.tb_tables || 0}`;
+    right = t67([["", "HunyuanOCR", "OvisOCR3"], ["Chữ đúng", a.text, b.text], ["Số đúng", a.num, b.num], ["Ô bảng khớp", a.cells, b.cells], ["Bảng bị gộp", mg("hy"), mg("ovis")], ["Ô sai", a.wrong, b.wrong], ["Giây", a.sec, b.sec]]);
     return g67render(v, f, title, [], tools, S.tool, [], "", right, img, "Ảnh scan (LocalAI tự chuyển PDF thành ảnh)");
   }
   const m = f.models[S.tool], st = stat(S.tool), ms = miss(S.tool);
-  chips = [`chữ đúng ${st.text}`, `số đúng ${st.num}`, `ô bảng khớp ${st.cells}`, `bảng HTML ${m.counts.html_tables || 0}`, ...(m.cut ? ["bị cắt (hết token)"] : []), `${m.sec} giây`];
+  chips = [`chữ đúng ${st.text}`, `số đúng ${st.num}`, `ô bảng khớp ${st.cells}`, ...(m.counts.tb_tables != null ? [`bảng bị gộp ${m.counts.tb_merged || 0}/${m.counts.tb_tables}`] : []), `bảng HTML ${m.counts.html_tables || 0}`, ...(m.cut ? ["bị cắt (hết token)"] : []), `${m.sec} giây`];
   modes = [["out", "Đầu ra"], ["miss", `Ô đọc sai (${ms.length})`], ["text", "Chữ OCR trả về"]];
   if (S.mode === "miss") right = ms.length ? `<table class="t67 miss"><tr><td>Loại lỗi</td><td>Trên trang</td><td>Model đọc</td></tr>${ms.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</table>` : `<p class="muted">Không có ô đọc sai.</p>`;
   else if (S.mode === "text") right = `<pre class="raw">${esc(m.text)}</pre>`;
@@ -2253,7 +2752,8 @@ $("#copy").onclick = async () => { const t = $("#md"); t.select();
   try { const r = await fetch("/api/xlsx-tools-d2"); if (r.ok) d2 = await r.json(); } catch {}
   const go = () => {
     const [h, sub] = decodeURIComponent(location.hash.slice(1)).split(/\/(.*)/s);
-    cur = data.days.some(x => x.id === h) ? h : (data.days.find(x => x.status !== "chưa") || data.days[0] || {}).id;
+    const merged = (data.days.find(x => x.id === h && x.hidden) || {}).merged_into;  // a day folded into another opens that one
+    cur = merged || (data.days.some(x => x.id === h && !x.hidden) ? h : (data.days.find(x => x.status !== "chưa" && !x.hidden) || data.days[0] || {}).id);
     render(); showViewer(sub); if (sub) $("#vsection").scrollIntoView();
   };
   window.addEventListener("hashchange", go); go();

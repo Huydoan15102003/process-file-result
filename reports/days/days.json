@@ -149,7 +149,7 @@
             {
               "flag": "bad",
               "text": "82 ô lệch địa chỉ ở 1 file (B2_試薬マスタ: cột A trống, dữ liệu bắt đầu ở cột B)",
-              "link": "#D2/B2_試薬マスタ~d2"
+              "link": "#D2/B2_試薬マスタ~d2", "out_link": "#D2/B2_試薬マスタ~calamine_default"
             },
             {
               "flag": "warn",
@@ -215,7 +215,7 @@
           "got": "B4 = 管理ID(数値) (giá trị của ô C4)",
           "why": "Bảng này bắt đầu ở cột B (cột A trống). Mặc định calamine bỏ phần trống ở đầu sheet nên mọi toạ độ lùi một cột: giá trị vẫn đúng nhưng nằm ở ô khác. Ai tra theo toạ độ sẽ lấy nhầm.",
           "fix": "Đặt skip_empty_area=False để giữ toạ độ.",
-          "link": "#D2/B2_試薬マスタ~d2"
+          "link": "#D2/B2_試薬マスタ~d2", "out_link": "#D2/B2_試薬マスタ~calamine_default"
         }
       ],
       "ranking": [
@@ -420,998 +420,270 @@
     },
     {
       "id": "D4",
-      "title": "Công thức: công thức gốc, giá trị lưu, tính lại",
-      "goal": "Đo việc lấy công thức, giá trị lưu và kết quả tính lại.",
+      "label": "D4+5",
+      "title": "Công thức: số đã đúng chưa, lấy từ đâu",
+      "goal": "Kiểm từng công thức trong file Excel: tính lại có ra đúng số đang lưu không; số nào cũ, gõ đè, lỗi nào bị che; và số sai kéo theo những ô nào.",
       "status": "đang",
       "date": "2026-11-26",
-      "summary": "Công thức Excel (14 file, 368 ô công thức). Đề xuất: cách đọc của D3 (ks-xlsx-parser + calamine + openpyxl) cho công thức 368/368 ô và số đã lưu 367/368 ô; thêm LibreOffice tính lại (khớp đáp án 362/363 ô); các phép kiểm so hai bên và gắn cờ cho người kiểm: số cũ 16/16 (gồm 1 ô vùng tràn của mảng động), theo ngày 5/5, liên kết ngoài 11/11, tham chiếu vòng 1/1, INDIRECT 8/8, lỗi bị IFERROR che 12/12, số gõ đè 1/1, ô lỗi 8/8; 6 cờ thừa (2 ở nhãn 総計 của bảng pivot D3, do LibreOffice làm mới pivot). Cách D3 một mình không tính lại nên trả số cũ ở cả 16 ô. xlcalculator khớp 121/353 ô, formulas 188/221 ô. Mở bằng Google Sheets, C4 và D3 hiện #REF!.",
+      "summary": "Kiểm công thức trong 14 file Excel (368 ô công thức): tính lại từng công thức, so với số đang lưu, rồi lần theo công thức để biết số sai kéo theo những tổng nào.\nKết quả: chọn LibreOffice tính lại + phép kiểm + lần theo công thức. Công thức hay gặp tính lại đúng 333/333 ô; bắt đủ số cũ 16/16, số gõ đè 1/1, lỗi bị IFERROR che 12/12; chỉ ra 6 ô tổng tính đúng nhưng lấy số từ ô có cờ.\nCòn yếu: số gõ tay ở ô đầu một cột công thức bị gắn nhầm cờ gõ đè; liên kết ngoài chỉ được báo, không biết file nguồn đã đổi giá.",
       "view": "d4",
       "items": [],
-      "best": "Cách D3 (ks + calamine + openpyxl) + LibreOffice tính lại + phép kiểm gắn cờ (ingest/formula_layers.py)",
-      "note": "Mỗi công cụ chạy 1 lần trên 14 file xlsx; đáp án ghi cùng lúc với file. Cờ đo thêm trên bộ bẫy D2 (10 file, có ô lỗi thật) và 13 file D3 (không cài số cũ, số gõ đè). xlcalculator không chạy được B4 (hết bộ nhớ), formulas không đọc được B3 và D3 (tham chiếu 3-D). Ô theo ngày (5 ô) không có đáp án cố định nên không tính vào số khớp. Thang chấm cờ lần đầu sai 3 chỗ và đã sửa: ghi chú 'bị IFERROR che' không được nhận là lỗi bị che; cột IFERROR bọc ô lỗi của bộ bẫy D2 chưa được tính là lỗi bị che; CHOOSE bị tính là INDIRECT dù mọi ô nguồn đã viết trong công thức. Phép kiểm số cũ lần đầu chỉ xét ô có công thức và sót ô B4 I12 (vùng tràn của mảng động); đã bổ sung: ô không có công thức mà số đổi khi tính lại cũng được so, nên số cũ 16/16 và thêm 2 cờ thừa ở nhãn pivot của D3.",
+      "best": "Tính lại bằng LibreOffice, rồi so số tính lại với số đang lưu và gắn cờ cho người kiểm",
       "ranking": [
         {
-          "name": "Đề xuất: cách D3 + LibreOffice + phép kiểm",
-          "sub": "3 lớp và cờ cho người kiểm (ingest/formula_layers.py); cờ trúng 63/63, cờ thừa 6",
-          "score": 100,
+          "name": "Đề xuất: tính lại + phép kiểm + lần theo công thức",
+          "sub": "LibreOffice tính lại; so với số đang lưu",
+          "score": 99.7,
           "level": "Tốt",
           "best": true,
-          "what": "Cách đọc của D3 (ks-xlsx-parser chia khối, calamine cho số đã lưu, openpyxl cho công thức) thêm LibreOffice tính lại, rồi các phép kiểm tất định so số đã lưu với số tính lại và gắn cờ. Không sửa số, không chọn bên đúng. Mỗi công thức có kèm danh sách ô nó đọc.",
-          "does": "Số cũ 16/16 (gồm 1 ô vùng tràn của mảng động, B4 I12), theo ngày 5/5 (kể cả ô phụ thuộc TODAY), liên kết ngoài 11/11, tham chiếu vòng 1/1, INDIRECT / OFFSET 8/8, LibreOffice không tính được 1/1, ô lỗi 8/8, lỗi bị IFERROR che 12/12, số gõ đè 1/1; 13 file D3 (319 công thức): 2 cờ thừa; 0,8 s/file cho phần đối soát.",
-          "not": "6 cờ thừa: C2 B9 (số gõ đè: số đầu cột ngay trên hai công thức chép xuống), D4 D15 (ô lỗi: LibreOffice ra #VALUE! với LAMBDA, đã có cờ không tính được), bộ bẫy D2 B7 B4 và B6 (số cũ: LibreOffice đổi #REF! thành #NAME?, #NUM! thành #VALUE!), D3 bảng pivot A8 và E4 (số cũ: LibreOffice làm mới pivot và đổi nhãn 総計 thành Total Result); liên kết ngoài: biết có liên kết, không biết file nguồn đã đổi; chia bảng nhỏ như cách D3."
+          "what": "Đọc số đang lưu và công thức của từng ô, cho LibreOffice tính lại cả file, rồi so hai bên. Chỗ lệch hoặc đáng ngờ được gắn cờ cho người kiểm; không tự sửa số.",
+          "does": "Công thức hay gặp tính lại đúng 333/333 ô. Bắt đủ số cũ 16/16, số gõ đè 1/1, ô lỗi 8/8, lỗi bị IFERROR che 12/12; số đổi theo ngày 5/5 tách riêng. Lần theo công thức: 6 ô tổng tính đúng nhưng lấy số từ ô có cờ được ghi rõ cần xem vì đâu; danh sách cần xem chỉ gồm ô gốc (24 ô thay vì 35 ô có cờ). Kiểm bằng cách đổi thử từng ô gốc rồi tính lại: 50/52 ô bị kéo theo khớp, không ô nào bị sót. Vai trò Tổng / Tiểu kế đúng 101/101 trên 9 file báo giá, hoá đơn.",
+          "not": "Số gõ tay ở ô đầu cột công thức bị gắn nhầm cờ gõ đè (1 ô). Liên kết ngoài tính theo bản sao lưu trong file, không biết file nguồn đã đổi giá. Cả bộ có 6 cờ thừa trên 37 file; 5 cờ còn lại ở trường hợp hiếm (hàm LAMBDA, bảng pivot, mã lỗi Excel khác LibreOffice)."
         },
         {
-          "name": "Cách D3: ks-xlsx-parser + calamine + openpyxl",
-          "sub": "lớp 1 (số đã lưu), lớp 2 (công thức gốc), chia khối",
-          "score": 99.7,
-          "level": "Tốt",
-          "best": false,
-          "what": "Phương án đã chọn ở D3, chạy nguyên như D3: ks-xlsx-parser chia sheet thành khối; python-calamine cho số đã lưu; openpyxl cho chữ công thức, tên định nghĩa, liên kết ngoài, trạng thái sheet và chế độ tính của file; ghép theo địa chỉ ô.",
-          "does": "Công thức 368/368 ô nằm trong khối, kèm chữ công thức (B1: ô con của công thức dùng chung được dịch đủ 40 ô); số đã lưu 367/368; không ô nào nằm ngoài mọi khối; tên A2 改定日 → 設定!$B$1, C3 団体割引率 = 0.05; tên file ngoài của A2 và C2; sheet ẩn; calcMode manual và tính lặp của C4.",
-          "not": "Không tính lại: trả số cũ ở cả 16 ô số cũ (C4, B4), nên phải thêm LibreOffice cho lớp 3; 166/368 công thức trỏ ra ngoài khối của nó (sheet khác, tên, liên kết ngoài, INDIRECT), nên một khối đứng riêng không đủ để biết số lấy từ đâu; bảng nhỏ một sheet bị gộp cả dòng tiêu đề và dòng tổng vào khối (B3, C4, D3)."
-        },
-        {
-          "name": "LibreOffice (headless, ép tính lại)",
-          "sub": "lớp 3 (tính lại): 362/363 ô khớp, 14/14 file",
-          "score": 99.7,
-          "level": "Tốt",
-          "best": false,
-          "what": "Mở file, tính lại mọi công thức, lưu ra xlsx rồi đọc số bằng calamine. Chương trình bảng tính có sẵn, chạy dòng lệnh, không cần Excel.",
-          "does": "Phát hiện đủ 15/15 ô số đã lưu bị cũ (C4 D6: lưu 27.757.000, tính lại 28.897.000; B4 B5: lưu 170.800, tính lại 172.200); tính đúng INDIRECT, OFFSET, tham chiếu 3-D, tên định nghĩa, FILTER / SORT / UNIQUE / LET; 0,9 giây mỗi file.",
-          "not": "LAMBDA lỗi Err:509 (D4 原価計算!D15, 1 ô không khớp); không mở file ngoài mà dùng bản sao lưu trong file nên không thấy file nguồn đã đổi giá (C2 D10)."
-        },
-        {
-          "name": "formulas (EUPL 1.1+)",
-          "sub": "12/14 file chạy; 188/221 ô khớp",
-          "score": 85.1,
+          "name": "Chỉ đọc số đang lưu",
+          "sub": "calamine + openpyxl, như Ngày 2 và 3",
+          "score": 96.4,
           "level": "Khá",
-          "what": "Thư viện Python tính công thức Excel, có đọc file ngoài khi file nguồn có mặt.",
-          "does": "Đọc file nguồn của liên kết ngoài: C2 D10 ra 32,05, đúng với file nguồn hiện tại; FILTER, LET và các hàm thường tính đúng.",
-          "not": "Không đọc được tham chiếu 3-D (B3, D3 lỗi cả file); COUNTA(OFFSET) ra 1 thay vì 12 (B4 B3); SORT và một số ô FILTER trả trống; liên kết ngoài mà file nguồn vắng ra #REF!; trả sai hoặc trống mà không báo.",
-          "best": false
+          "best": false,
+          "what": "Lấy số Excel đã lưu và chữ công thức của từng ô, không tính lại.",
+          "does": "Đủ công thức 368/368 ô kèm số đang lưu; nhanh.",
+          "not": "Không biết số nào cũ: file để chế độ tính tay trả số cũ ở cả 16 ô (công thức hay gặp đúng 321/333). Không thấy số gõ đè; lỗi bị IFERROR che chỉ hiện chữ thay thế."
         },
         {
-          "name": "xlcalculator (MIT)",
-          "sub": "13/14 file chạy; 121/353 ô khớp",
-          "score": 34.3,
+          "name": "Thư viện tính công thức bằng Python",
+          "sub": "xlcalculator, formulas · bị loại",
+          "score": null,
           "level": "Kém",
-          "what": "Thư viện Python đổi công thức Excel sang Python rồi tính.",
-          "does": "Phép tính cơ bản trong cùng sheet: B1 khớp 40/40 ô; MONTH 15/15, SUM 31/75, ROUND 27/40.",
-          "not": "VLOOKUP chỉ khớp 15/63 ô, SUMIFS 0/12, INDIRECT 0/5, FILTER và SORT báo lỗi (171 ô báo lỗi); liên kết ngoài trả 0,0 mà không báo (A2 D18: 0,0, đáp án 60.500); tham chiếu 3-D ra 0 (D3); B4 hết bộ nhớ.",
-          "best": false
+          "best": false,
+          "what": "Thư viện Python tự tính công thức Excel, không cần LibreOffice.",
+          "does": "Tính đúng phép tính cơ bản trong một sheet.",
+          "not": "xlcalculator khớp 121/353 ô, formulas 188/221 ô; tra cứu, tham chiếu sheet khác và liên kết ngoài hay ra sai hoặc 0 mà không báo; mỗi thư viện không chạy được 1–2 file."
+        }
+      ],
+      "matrix_cols": [
+        "Chỉ đọc số đang lưu",
+        "Đề xuất: tính lại + phép kiểm"
+      ],
+      "matrix": [
+        {
+          "label": "Công thức hay gặp ra đúng số",
+          "hint": "333 ô: trong sheet, sang sheet khác, tên định nghĩa, liên kết ngoài",
+          "cells": [
+            [
+              "bad",
+              "321/333",
+              "12 ô là số cũ"
+            ],
+            [
+              "ok",
+              "333/333"
+            ]
+          ]
+        },
+        {
+          "label": "Phát hiện số cũ",
+          "hint": "16 ô: số đang lưu khác số tính lại",
+          "cells": [
+            [
+              "bad",
+              "0/16",
+              "trả số cũ"
+            ],
+            [
+              "ok",
+              "16/16"
+            ]
+          ]
+        },
+        {
+          "label": "Phát hiện số gõ đè lên công thức",
+          "hint": "1 ô: số gõ tay giữa cột công thức",
+          "cells": [
+            [
+              "bad",
+              "không thấy"
+            ],
+            [
+              "ok",
+              "1/1",
+              "1 cờ thừa ở ô đầu cột"
+            ]
+          ]
+        },
+        {
+          "label": "Ô lỗi và lỗi bị IFERROR che",
+          "hint": "20 ô: 8 ô lỗi, 12 lỗi bị đổi thành chữ / số thay thế",
+          "cells": [
+            [
+              "bad",
+              "8/20",
+              "chỉ thấy ô lỗi"
+            ],
+            [
+              "ok",
+              "20/20"
+            ]
+          ]
+        },
+        {
+          "label": "Số đổi theo ngày mở file",
+          "hint": "5 ô dùng TODAY / NOW",
+          "cells": [
+            [
+              "bad",
+              "không biết"
+            ],
+            [
+              "ok",
+              "5/5",
+              "tách riêng, không coi là sai"
+            ]
+          ]
+        },
+        {
+          "label": "Ô tổng lấy số từ ô có cờ",
+          "hint": "tổng tính đúng, nhưng phía trước có số gõ đè, lỗi bị che, liên kết ngoài",
+          "cells": [
+            [
+              "bad",
+              "không biết",
+              "trông như sạch"
+            ],
+            [
+              "ok",
+              "6 ô",
+              "đổi thử rồi tính lại: 50/52 ô khớp, 0 ô sót"
+            ]
+          ]
         }
       ],
       "takeaways": {
         "use": [
-          "Dùng ingest/formula_layers.py: số đã lưu (calamine, lỗi Excel lấy từ openpyxl), công thức (openpyxl), số tính lại (LibreOffice), cờ cho người kiểm và danh sách ô nguồn của từng công thức.",
-          "Khi cần chia bảng, dùng tuỳ chọn --blocks: ks-xlsx-parser chia khối, mỗi ô công thức ghi khối chứa nó và các ô nguồn nằm ngoài khối (368/368 ô có khối; 147 công thức đọc ô ngoài khối).",
-          "Tính lại bằng LibreOffice rồi so với số đã lưu: bắt đủ 16/16 ô số cũ (15 ô công thức và 1 ô vùng tràn của mảng động); ô theo ngày tách riêng (5/5), không coi là số cũ."
+          "Tính lại bằng LibreOffice rồi so với số đang lưu: lệch thì gắn cờ số cũ kèm số tính lại.",
+          "Phép kiểm cột: số gõ tay giữa các ô cùng công thức thì gắn cờ số gõ đè.",
+          "Phép kiểm IFERROR / IFNA: kết quả bằng giá trị thay thế thì gắn cờ lỗi bị che."
         ],
         "care": [
-          "LibreOffice không tính được LAMBDA (D4 D15): ô có cờ 'không tính được', và cả cờ 'ô lỗi' vì LibreOffice ra #VALUE!.",
-          "Liên kết ngoài: LibreOffice dùng bản sao lưu trong file. C2 D10 lưu 31,2, file nguồn hiện 32,05; cờ chỉ báo ô có liên kết.",
-          "Cờ số gõ đè có 1 cờ thừa: C2 B9 là số đầu cột, ngay trên hai công thức chép xuống.",
-          "Cờ lỗi bị IFERROR che dựa vào kết quả bằng giá trị thay thế viết trong công thức; nếu kết quả thật trùng giá trị đó (vd 0) thì cũng bị gắn cờ.",
-          "LibreOffice ghi một số mã lỗi khác Excel (#REF! thành #NAME?, #NUM! thành #VALUE!), nên ô lỗi có thể thêm cờ số cũ.",
-          "Tính lại bằng LibreOffice làm mới bảng pivot và ghi nhãn theo ngôn ngữ của LibreOffice (総計 thành Total Result): 2 cờ số cũ thừa ở D3.",
-          "Cách D3 một mình không tính lại: ở C4 và B4 trả số cũ (15/15 ô).",
-          "Mở bằng Google Sheets: C4 hiện #REF! ở D10 (tham chiếu vòng) và 3 ô phụ thuộc; D3 hiện #REF! ở 四半期集計 dòng 4–8 (tham chiếu 3-D)."
+          "Ô đầu cột là số gõ tay, ngay trên các ô công thức, có thể bị gắn nhầm cờ gõ đè.",
+          "Liên kết ngoài: số tính theo bản sao lưu trong file; cờ chỉ báo ô có liên kết."
         ],
         "next": []
       },
       "stories": [
         {
-          "title": "Cách D3: khối đúng nhưng số lấy từ khối khác",
-          "tools": "ks-xlsx-parser + calamine + openpyxl",
-          "excel": "C4 原価管理!D6 = INDIRECT(\"'\"&B6&\"'!E8\"); B2 給与計算!B4 = IFERROR(VLOOKUP($A4,社員マスタ!$A$2:$D$9,2,FALSE),…)",
-          "expected": "biết số lấy từ 躯体工事!E8, 社員マスタ",
-          "got": "khối 原価管理!A4:F8 có công thức và số đã lưu 27,757,000; nguồn nằm ở sheet khác",
-          "why": "ks chia khối trong từng sheet; công thức trỏ sang sheet khác, tên hoặc file khác thì nguồn nằm ngoài khối. Với INDIRECT, đích chỉ biết khi tính.",
-          "fix": "Giữ danh sách tham chiếu của công thức (openpyxl) đi kèm khối; dùng LibreOffice để có số tính lại."
+          "title": "Số cũ: file để chế độ tính tay",
+          "tools": "Chỉ đọc số đang lưu trả số cũ; đề xuất gắn cờ",
+          "excel": "C4 原価管理!D8: tổng giá thành",
+          "expected": "46.610.800 (tính lại)",
+          "got": "45.470.800 (số đang lưu)",
+          "why": "File để chế độ tính tay; số lượng ở sheet 躯体工事 được sửa nhưng chưa tính lại, nên các tổng phía trên đều cũ (12 ô trong file).",
+          "fix": "So số đang lưu với số LibreOffice tính lại; lệch thì gắn cờ số cũ kèm số tính lại."
         },
         {
-          "title": "Cách D3: bảng nhỏ gộp cả tiêu đề sheet và dòng tổng",
-          "tools": "ks-xlsx-parser",
-          "excel": "C4 土工事: bảng A3:E7, tiêu đề ở A1, dòng tổng ở dòng 8; B3 và D3: các sheet tháng cùng bố cục",
-          "expected": "một khối A3:E7",
-          "got": "một khối A1:E8",
-          "why": "Sheet chỉ có một bảng nhỏ; tiêu đề và dòng tổng nằm sát bảng nên ks gom làm một khối. Theo quy tắc chấm của D3, khối rộng hơn bảng quá 25% thì không tính là chứa gọn.",
-          "fix": "Không thêm luật tách riêng; khối vẫn đủ ô và đủ công thức, người duyệt xem dòng tổng."
+          "title": "Số cũ lan theo công thức",
+          "tools": "Đề xuất: lần theo công thức từ ô có cờ",
+          "excel": "C4: 12 ô số cũ ở sheet 躯体工事 và 原価管理",
+          "expected": "biết số cũ bắt đầu từ đâu",
+          "got": "bắt nguồn từ 躯体工事!E5 (thành tiền của dòng có số lượng bị sửa), kéo theo 11 ô: 躯体工事!E8 → 原価管理!D6 … D14",
+          "why": "File để chế độ tính tay; chỉ một số lượng bị sửa, các tổng phía sau đều cũ theo.",
+          "fix": "Người kiểm chỉ cần xem ô gốc; các ô kéo theo được ghi kèm ở từng ô."
         },
         {
-          "title": "Số đã lưu cũ (file đặt chế độ tính tay)",
-          "tools": "LibreOffice phát hiện; calamine, openpyxl trả số cũ",
-          "excel": "C4 原価管理!D6 = INDIRECT(\"'\"&B6&\"'!E8\")",
-          "expected": "28.897.000",
-          "got": "27.757.000 (số đã lưu)",
-          "why": "File đặt calcMode manual; số lượng ở 躯体工事 được sửa mà không tính lại, nên số lưu cũ. Tổng D8 cũng cũ: lưu 45.470.800, tính lại 46.610.800.",
-          "fix": "So số đã lưu với kết quả LibreOffice tính lại; lệch thì gắn cờ cho người kiểm."
-        },
-        {
-          "title": "Kết quả đổi theo ngày chạy",
-          "tools": "LibreOffice, xlcalculator, formulas",
-          "excel": "A2 料金編!B3 = IF(TODAY()>=改定日,…)",
-          "expected": "không có đáp án cố định",
-          "got": "lưu 「2025年度料金」; tính lại hôm nay 「2026年4月改定料金」",
-          "why": "Lưu ngày 2026-03-15 (trước ngày 改定日 2026-04-01). File không sai, chỉ phụ thuộc ngày.",
-          "fix": "Tách riêng nhóm ô theo ngày (TODAY, NOW), không gắn cờ số cũ."
-        },
-        {
-          "title": "Liên kết ngoài trả 0 mà không báo",
-          "tools": "xlcalculator",
-          "excel": "A2 料金編!D18 = 50*'[1]単価'!C2",
-          "expected": "60.500",
-          "got": "0,0",
-          "why": "Công thức chỉ ghi [1]; file nguồn không có trong bộ. xlcalculator trả 0,0; formulas ra #REF!; LibreOffice dùng bản sao lưu nên ra 60.500.",
-          "fix": "Phát hiện liên kết ngoài từ wb._external_links; không dùng số của công cụ không đọc được file nguồn."
-        },
-        {
-          "title": "Tham chiếu 3-D",
-          "tools": "formulas, Google Sheets",
-          "excel": "B3 上期集計!B4 = SUM('4月:9月'!B3); D3 四半期集計!B4 = SUM('4月:6月'!C4)",
-          "expected": "288.060 (B3); 390.000 (D3)",
-          "got": "formulas: lỗi đọc công thức; Google Sheets: #REF!",
-          "why": "Công thức cộng cùng một ô của nhiều sheet liên tiếp. LibreOffice và số đã lưu cho kết quả đúng. Ở D3 lỗi lan sang các ô tính từ đó.",
-          "fix": "Lấy số bằng LibreOffice hoặc số đã lưu, không bằng Google Sheets hay formulas."
-        },
-        {
-          "title": "Tham chiếu vòng",
-          "tools": "Google Sheets",
-          "excel": "C4 原価管理!D10 = 0.05*(D8+D10)",
-          "expected": "2.393.200 (số đã lưu)",
-          "got": "#REF! ở D10, D11, D13, D14",
-          "why": "Ô tự trỏ vào chính nó. File ghi tính lặp bật; Excel và LibreOffice tính lặp, Google Sheets mặc định tắt nên báo lỗi.",
-          "fix": "Gắn cờ tham chiếu vòng (wb.calculation.iterate) cho người kiểm; không chọn bên đúng bằng luật riêng."
+          "title": "Tổng tính đúng nhưng không tin được",
+          "tools": "Đề xuất: lan cờ xuống các tổng",
+          "excel": "B2 合計 · 支給額 = 3.051.438 (=SUM(H4:H12))",
+          "expected": "biết tổng này có vấn đề",
+          "got": "cần xem vì số gõ đè ở 残業代 của E005 và lỗi tra cứu bị IFERROR che ở dòng E099",
+          "why": "Tổng tính lại khớp với số đang lưu nên phép so sánh không thấy gì; vấn đề nằm ở các ô phía trước.",
+          "fix": "Lần theo công thức từ ô có cờ: mọi ô phía sau ghi \"bị ảnh hưởng từ\", và mỗi file có danh sách ô tổng kèm lý do."
         },
         {
           "title": "Số gõ đè lên cột công thức",
-          "tools": "openpyxl, calamine, LibreOffice; phép kiểm cột của đề xuất",
-          "excel": "B2 給与計算!G8 = 70000 (cả cột là =ROUND(D/160*1.25*F,0))",
-          "expected": "71.484 theo công thức cột",
-          "got": "các công cụ: 70000, như một số thường; phép kiểm cột: cờ số gõ đè kèm công thức cột =ROUND(D8/160*1.25*F8,0)",
-          "why": "Ô không có công thức nên mọi công cụ coi là số. Chỉ khi so với công thức của các ô cùng cột mới thấy.",
-          "fix": "Phép kiểm cột: số nằm giữa hai ô có cùng công thức chép xuống thì gắn cờ, kèm công thức của cột. Bắt 1/1; 1 cờ thừa ở C2 B9."
+          "tools": "Chỉ đọc số đang lưu: coi là số thường; đề xuất gắn cờ",
+          "excel": "B2 給与計算!G8 = 70000, cả cột là =ROUND(D/160*1.25*F,0)",
+          "expected": "71.484 theo công thức của cột",
+          "got": "70.000",
+          "why": "Ô không có công thức nên mọi công cụ coi là số. Chỉ khi so với các ô cùng cột mới thấy.",
+          "fix": "Số nằm giữa các ô có cùng công thức thì gắn cờ, kèm công thức của cột."
         },
         {
           "title": "Lỗi bị IFERROR che",
-          "tools": "các công cụ đọc; phép kiểm IFERROR của đề xuất",
+          "tools": "Chỉ đọc số đang lưu: thấy chữ thay thế; đề xuất gắn cờ",
           "excel": "A1 ご案内!C14 = IFERROR(ROUND(…VLOOKUP…),\"要確認\")",
           "expected": "báo có lỗi #N/A bên dưới",
-          "got": "các công cụ: chữ 「要確認」; phép kiểm: cờ lỗi bị IFERROR che",
-          "why": "VLOOKUP không thấy hạng E nên #N/A; IFERROR đổi thành chữ, và chữ luôn lớn hơn số khi so sánh.",
-          "fix": "Phép kiểm: kết quả bằng giá trị thay thế viết trong IFERROR / IFNA thì gắn cờ. Bắt 12/12 ô (5 ở D4, 7 ở bộ bẫy D2)."
+          "got": "chữ 「要確認」",
+          "why": "VLOOKUP không thấy mã cần tra nên ra #N/A; IFERROR đổi thành chữ, người đọc không biết có lỗi.",
+          "fix": "Kết quả bằng giá trị thay thế viết trong IFERROR / IFNA thì gắn cờ."
+        },
+        {
+          "title": "Kết quả đổi theo ngày mở file",
+          "tools": "LibreOffice",
+          "excel": "A2 料金編!B3 = IF(TODAY()>=改定日,…)",
+          "expected": "không có đáp án cố định",
+          "got": "lưu 「2025年度料金」; tính lại hôm nay 「2026年4月改定料金」",
+          "why": "File lưu trước ngày 改定日; tính lại sau ngày đó thì ra kết quả khác. File không sai.",
+          "fix": "Tách riêng ô dùng TODAY / NOW và ô phụ thuộc chúng; không coi là số cũ."
+        },
+        {
+          "title": "Còn yếu: số đầu cột bị coi là gõ đè",
+          "tools": "Phép kiểm cột của đề xuất",
+          "excel": "C2 請求書!B9 = 30 (kW hợp đồng); B10:B13 là công thức =使用量明細!$B2…",
+          "expected": "số thường, không phải gõ đè",
+          "got": "cờ số gõ đè",
+          "why": "Ô đầu cột chỉ có công thức ở phía dưới, nên trông giống một số gõ đè lên cột công thức.",
+          "fix": "Giữ cờ cho người kiểm xem; người kiểm bỏ qua được ngay."
+        },
+        {
+          "title": "Còn yếu: liên kết ngoài",
+          "tools": "LibreOffice",
+          "excel": "C2 請求書!D10 lấy đơn giá từ file C2s_電力料金単価表",
+          "expected": "32,05 (giá trong file nguồn hiện tại)",
+          "got": "31,2 (bản sao lưu trong file), kèm cờ liên kết ngoài",
+          "why": "LibreOffice không mở file nguồn mà dùng bản sao Excel lưu kèm, nên không thấy file nguồn đã đổi giá.",
+          "fix": "Gắn cờ mọi ô đọc file khác để người kiểm đối chiếu file nguồn."
         }
       ],
-      "matrix": [
-        {
-          "label": "Lấy công thức gốc",
-          "hint": "368 ô công thức",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "368/368"
-            ],
-            [
-              "ok",
-              "368/368"
-            ]
-          ]
-        },
-        {
-          "label": "Lấy số đã lưu",
-          "hint": "368 ô công thức",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "367/368"
-            ],
-            [
-              "ok",
-              "367/368"
-            ]
-          ]
-        },
-        {
-          "label": "Tính lại khớp đáp án",
-          "hint": "363 ô có đáp án cố định (không tính 5 ô TODAY / NOW)",
-          "cells": [
-            [
-              "ok",
-              "362/363",
-              "1 ô LAMBDA lỗi"
-            ],
-            [
-              "bad",
-              "121/353",
-              "B4 hết bộ nhớ"
-            ],
-            [
-              "bad",
-              "188/221",
-              "B3, D3 lỗi cả file"
-            ],
-            [
-              "bad",
-              "không tính lại"
-            ],
-            [
-              "ok",
-              "362/363",
-              "LibreOffice; ô LAMBDA có cờ"
-            ]
-          ]
-        },
-        {
-          "label": "Phát hiện số đã lưu bị cũ",
-          "hint": "15 ô công thức (C4, B4: file đặt tính tay); đề xuất xét thêm 1 ô vùng tràn của mảng động (B4 I12)",
-          "cells": [
-            [
-              "ok",
-              "15/15"
-            ],
-            [
-              "bad",
-              "1/12"
-            ],
-            [
-              "bad",
-              "5/15"
-            ],
-            [
-              "bad",
-              "0/15",
-              "trả số cũ"
-            ],
-            [
-              "ok",
-              "16/16",
-              "gồm 1 ô vùng tràn (B4 I12); 0 cờ thừa ở 14 file D4; 2 ở ô lỗi bộ bẫy D2, 2 ở nhãn pivot D3"
-            ]
-          ]
-        },
-        {
-          "label": "Chia sheet thành khối, mỗi bảng một khối",
-          "hint": "34 bảng trong đáp án; quy tắc chấm của D3",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "bad",
-              "đáp ứng một phần",
-              "bảng nhỏ một sheet: khối gồm cả dòng tiêu đề sheet và dòng tổng (B3, C4, D3); A2, C2 bị cắt hoặc gộp"
-            ],
-            [
-              "bad",
-              "đáp ứng một phần",
-              "như cách D3"
-            ]
-          ]
-        },
-        {
-          "label": "Ô có giá trị nằm ngoài mọi khối",
-          "hint": "mọi ô có giá trị của 14 file",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "0"
-            ],
-            [
-              "ok",
-              "0"
-            ]
-          ]
-        },
-        {
-          "label": "Công thức trỏ ra ngoài khối của nó",
-          "hint": "368 công thức",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              "166/368",
-              "sheet khác, tên định nghĩa, liên kết ngoài, INDIRECT: nguồn nằm ở khối khác"
-            ],
-            [
-              "ok",
-              "có danh sách ô nguồn",
-              "mỗi công thức ghi các ô nó đọc (tên, 3-D đã giải; đích của INDIRECT thì không)"
-            ]
-          ]
-        },
-        {
-          "label": "Công thức thường trong cùng sheet",
-          "hint": "205 ô; công thức không trỏ ra ngoài sheet",
-          "cells": [
-            [
-              "ok",
-              "205/205"
-            ],
-            [
-              "bad",
-              "87/205"
-            ],
-            [
-              "bad",
-              "130/147"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "205/205"
-            ]
-          ]
-        },
-        {
-          "label": "Tham chiếu sheet khác",
-          "hint": "102 ô; vd 使用量明細!$B2",
-          "cells": [
-            [
-              "ok",
-              "102/102"
-            ],
-            [
-              "bad",
-              "19/93"
-            ],
-            [
-              "bad",
-              "49/52"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "102/102"
-            ]
-          ]
-        },
-        {
-          "label": "Tên định nghĩa",
-          "hint": "27 ô; vd 団体割引率, 電力単価",
-          "cells": [
-            [
-              "ok",
-              "27/27"
-            ],
-            [
-              "bad",
-              "15/26"
-            ],
-            [
-              "bad",
-              "8/9"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "27/27"
-            ]
-          ]
-        },
-        {
-          "label": "INDIRECT / OFFSET",
-          "hint": "7 ô; vd INDIRECT(\"'\"&B6&\"'!E8\")",
-          "cells": [
-            [
-              "ok",
-              "7/7"
-            ],
-            [
-              "bad",
-              "0/7"
-            ],
-            [
-              "bad",
-              "0/3"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "7/7"
-            ]
-          ]
-        },
-        {
-          "label": "Tham chiếu 3-D",
-          "hint": "14 ô; vd SUM('4月:9月'!B3)",
-          "cells": [
-            [
-              "ok",
-              "14/14"
-            ],
-            [
-              "bad",
-              "0/14"
-            ],
-            [
-              "bad",
-              "lỗi cả file",
-              "B3, D3 không đọc được công thức"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "14/14"
-            ]
-          ]
-        },
-        {
-          "label": "Mảng động, LET",
-          "hint": "7 ô; FILTER, SORT, UNIQUE, LET",
-          "cells": [
-            [
-              "ok",
-              "7/7"
-            ],
-            [
-              "bad",
-              "0/3"
-            ],
-            [
-              "bad",
-              "4/7"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "7/7"
-            ]
-          ]
-        },
-        {
-          "label": "LAMBDA",
-          "hint": "1 ô; D4 原価計算!D15",
-          "cells": [
-            [
-              "bad",
-              "0/1",
-              "Err:509"
-            ],
-            [
-              "bad",
-              "0/1"
-            ],
-            [
-              "bad",
-              "0/1"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "bad",
-              "0/1",
-              "Err:509"
-            ]
-          ]
-        },
-        {
-          "label": "Liên kết ngoài",
-          "hint": "11 ô; vd '[1]単価'!C2; tính theo số lưu trong file",
-          "cells": [
-            [
-              "ok",
-              "11/11"
-            ],
-            [
-              "bad",
-              "0/11"
-            ],
-            [
-              "bad",
-              "4/11"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "11/11"
-            ]
-          ]
-        },
-        {
-          "label": "Tham chiếu vòng",
-          "hint": "1 ô; C4 D10 = 0.05*(D8+D10)",
-          "cells": [
-            [
-              "ok",
-              "1/1"
-            ],
-            [
-              "bad",
-              "0/1"
-            ],
-            [
-              "bad",
-              "0/1"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "1/1"
-            ]
-          ]
-        },
-        {
-          "label": "Cờ theo ngày",
-          "hint": "TODAY / NOW và ô phụ thuộc vào chúng; 5 ô",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "5/5"
-            ]
-          ]
-        },
-        {
-          "label": "Cờ liên kết ngoài",
-          "hint": "11 ô đọc file khác",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "11/11"
-            ]
-          ]
-        },
-        {
-          "label": "Cờ tham chiếu vòng",
-          "hint": "1 ô (C4 D10)",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "1/1"
-            ]
-          ]
-        },
-        {
-          "label": "Cờ INDIRECT / OFFSET",
-          "hint": "8 ô; ô đích chỉ biết khi tính",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "8/8"
-            ]
-          ]
-        },
-        {
-          "label": "Cờ LibreOffice không tính được",
-          "hint": "1 ô (LAMBDA)",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "1/1"
-            ]
-          ]
-        },
-        {
-          "label": "Cờ ô lỗi",
-          "hint": "8 ô lỗi trong bộ bẫy D2 (7 loại)",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "8/8",
-              "1 cờ thừa: D4 D15, LibreOffice ra #VALUE! với LAMBDA"
-            ]
-          ]
-        },
-        {
-          "label": "Cờ lỗi bị IFERROR che",
-          "hint": "12 ô: 5 ở D4, 7 ở bộ bẫy D2",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "ok",
-              "12/12"
-            ]
-          ]
-        },
-        {
-          "label": "Cờ thừa ở file không cài gì",
-          "hint": "13 file D3, 319 công thức",
-          "cells": [
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "bad",
-              "2",
-              "nhãn 総計 của bảng pivot: LibreOffice làm mới pivot, ghi Total Result"
-            ]
-          ]
-        },
-        {
-          "label": "Đánh dấu số gõ đè lên cột công thức",
-          "hint": "B2 給与計算!G8 = 70000",
-          "cells": [
-            [
-              "bad",
-              "không đánh dấu"
-            ],
-            [
-              "bad",
-              "không đánh dấu"
-            ],
-            [
-              "bad",
-              "không đánh dấu"
-            ],
-            [
-              "bad",
-              "không đánh dấu"
-            ],
-            [
-              "ok",
-              "1/1",
-              "1 cờ thừa: C2 B9"
-            ]
-          ]
-        },
-        {
-          "label": "Tốc độ",
-          "hint": "trung bình / file",
-          "cells": [
-            [
-              "na",
-              "0,81 s"
-            ],
-            [
-              "na",
-              "0,49 s"
-            ],
-            [
-              "na",
-              "0,49 s"
-            ],
-            [
-              "na",
-              ""
-            ],
-            [
-              "na",
-              "0,8 s + ks",
-              "đối soát 0,8 s/file; ks 0,4–1 s/file báo giá"
-            ]
-          ]
-        }
-      ],
-      "matrix_cols": [
-        "LibreOffice",
-        "xlcalculator",
-        "formulas",
-        "Cách D3 (ks + calamine + openpyxl)",
-        "Đề xuất (cách D3 + LibreOffice + phép kiểm)"
-      ],
-      "pipeline": {
-        "title": "4 công cụ trong phương án đề xuất",
-        "sub": "mỗi công cụ một việc, ghép theo địa chỉ ô; phép kiểm chạy trên kết quả ghép (cờ trúng 63/63, thừa 6). Đo mỗi công cụ 1 lần.",
-        "cols": [
-          "python-calamine",
-          "openpyxl",
-          "LibreOffice headless",
-          "ks-xlsx-parser"
-        ],
-        "rows": [
+      "showcase": {
+        "title": "D5 thêm gì",
+        "sub": "cùng một sheet: trái là D4 đứng riêng, phải là D4+5; ô khung cam ghi điều D5 thêm vào",
+        "items": [
           {
-            "label": "Việc trong phương án",
-            "hint": "",
-            "cells": [
-              [
-                "na",
-                "Số đã lưu"
-              ],
-              [
-                "na",
-                "Công thức, tên định nghĩa, liên kết ngoài, chế độ tính, giá trị lỗi"
-              ],
-              [
-                "na",
-                "Tính lại mọi công thức"
-              ],
-              [
-                "na",
-                "Chia sheet thành khối (tuỳ chọn --blocks)"
-              ]
+            "title": "Tổng tính đúng nhưng không tin được",
+            "file": "bảng lương B2",
+            "stem": "B2_給与計算一覧_2026年6月",
+            "parts": [
+              {
+                "sheet": "給与計算",
+                "box": "A3:H13"
+              }
+            ],
+            "steps": [
+              "D4 bắt được ô sai: 残業代 của E005 là số gõ tay 70.000 giữa cột công thức (ô đỏ bên trái).",
+              "Nhưng các ô tổng ở dòng 合計, như tổng lương 3.051.438, vẫn xanh: tính lại khớp nên trông như đúng.",
+              "D5 lần theo công thức: các tổng này dùng đúng số gõ tay đó và các ô tra cứu lỗi của dòng E099, nên không tin được (ô cam bên phải)."
             ]
           },
           {
-            "label": "Kết quả trên 14 file D4",
-            "hint": "368 ô công thức",
-            "cells": [
-              [
-                "ok",
-                "367/368 ô",
-                "1 ô chỉ khác cách ghi ngày giờ"
-              ],
-              [
-                "ok",
-                "368/368 công thức"
-              ],
-              [
-                "ok",
-                "362/363 ô",
-                "1 ô LAMBDA không tính được, có cờ"
-              ],
-              [
-                "ok",
-                "368/368 ô có khối",
-                "147 công thức đọc ô ngoài khối, có danh sách; bảng nhỏ một sheet bị gộp dòng tiêu đề và dòng tổng"
-              ]
-            ]
-          },
-          {
-            "label": "Tốc độ, bộ nhớ",
-            "hint": "file báo giá 44 KB",
-            "cells": [
-              [
-                "na",
-                "0,16 s · 50 MB"
-              ],
-              [
-                "na",
-                "0,55 s · 55 MB"
-              ],
-              [
-                "na",
-                "1,11 s · 310 MB"
-              ],
-              [
-                "na",
-                "0,97 s · 85 MB"
-              ]
-            ]
-          },
-          {
-            "label": "Tốc độ, bộ nhớ",
-            "hint": "file 2,9 MB, 50.000 dòng",
-            "cells": [
-              [
-                "na",
-                "0,48 s · 107 MB"
-              ],
-              [
-                "na",
-                "4,9 s · 521 MB"
-              ],
-              [
-                "na",
-                "3,6 s · 396 MB"
-              ],
-              [
-                "bad",
-                "20,2 s · 2,2 GB"
-              ]
-            ]
-          },
-          {
-            "label": "Giấy phép",
-            "hint": "",
-            "cells": [
-              [
-                "ok",
-                "MIT"
-              ],
-              [
-                "ok",
-                "MIT"
-              ],
-              [
-                "ok",
-                "MPL-2.0",
-                "chạy như chương trình riêng"
-              ],
-              [
-                "ok",
-                "MIT"
-              ]
+            "title": "12 số cũ, chỉ cần xem 1 ô",
+            "file": "bảng giá thành C4",
+            "stem": "C4_工事原価管理表_東町公民館",
+            "parts": [
+              {
+                "sheet": "躯体工事",
+                "box": "A3:E8"
+              },
+              {
+                "sheet": "原価管理",
+                "box": "A4:F14"
+              }
+            ],
+            "steps": [
+              "D4 bắt được 12 ô số cũ vì file để chế độ tính tay: ô nào cũng đỏ, người kiểm phải xem từng ô.",
+              "D5 lần theo công thức: mọi số cũ đều bắt nguồn từ một ô, thành tiền 鉄筋 (躯体工事!E5), nơi số lượng bị sửa.",
+              "Bên phải, ô đó ghi \"GỐC\", 11 ô còn lại ghi \"sai theo 躯体工事!E5\". Đường lan đi qua ô INDIRECT, nên phải biết ô đích của INDIRECT mới nối được sang sheet tổng hợp."
             ]
           }
-        ],
-        "notes": [
-          "Một lệnh: .venv/bin/python -m ingest.formula_layers file.xlsx [out.json] [--blocks]. Không có --blocks thì không gọi ks-xlsx-parser.",
-          "Cả bốn công cụ chạy bằng CPU, không cần GPU."
         ]
       }
     },
@@ -1457,7 +729,9 @@
           "does": "Đúng 191/196 chỗ lấy số; 0,007 giây mỗi file.",
           "not": "Bỏ qua 4 chỗ lấy giá từ file khác (S4); lấy nhầm tỉ lệ chiết khấu 5% thay vì 12% ở sheet đại lý (S6); thừa 1; không dựng cây tổng."
         }
-      ]
+      ],
+      "hidden": true,
+      "merged_into": "D4"
     },
     {
       "id": "D6",
@@ -1526,12 +800,184 @@
     {
       "id": "D7",
       "title": "PDF scan",
-      "goal": "Đo OCR trên bản scan.",
+      "goal": "Đọc bản scan bằng OCR trong luồng của LocalAI: chữ, số, bảng có đủ và đúng không.",
       "status": "đang",
       "date": "2026-11-30",
-      "summary": "D7 làm gì: OCR bản scan bằng HunyuanOCR (LocalAI đang dùng) và OvisOCR3 đặt vào đúng chỗ đó trong luồng của LocalAI; áp phép kiểm số lượng × đơn giá = thành tiền, cộng dòng = tiểu kế.\nKết quả (6 trang tính điểm chính của 3 file, mỗi model 1 lần): OvisOCR3 đọc đúng 425/440 chữ, 228/229 số, 217/228 ô bảng; HunyuanOCR 346/440, 155/229, 113/228. HunyuanOCR bỏ cả phần trang (bảng thứ hai, cột số tiền, khối tổng) mà không báo lỗi.\nPhép kiểm tính tiền không bắt được lỗi nào vì không dòng nào bị đọc sai số; lỗi chính là bỏ sót.",
+      "summary": "Đọc 26 trang scan của 12 file bằng OCR, đặt model vào đúng chỗ đọc ảnh trong luồng của LocalAI.\nKết quả: chọn OvisOCR3. Trên 6 trang bảng chính, OvisOCR3 đúng 228/229 số và 217/228 ô bảng; HunyuanOCR (model LocalAI đang dùng) đúng 155/229 số và 113/228 ô bảng.\nCòn yếu: HunyuanOCR bỏ cả phần trang (bảng thứ hai, cột số tiền, khối tổng) mà không báo lỗi; OvisOCR3 còn nhầm vài chữ và ghi ㎡ thành công thức.",
       "view": "d7",
-      "items": []
+      "items": [],
+      "best": "OvisOCR3 thay HunyuanOCR ở bước đọc ảnh trong luồng LocalAI",
+      "ranking": [
+        {
+          "name": "OvisOCR3",
+          "sub": "% = số đọc đúng (228/229); đặt vào chỗ gọi HunyuanOCR",
+          "score": 99.6,
+          "level": "Tốt",
+          "best": true,
+          "what": "Model OCR 0,8 tỷ tham số; LocalAI chuyển trang thành ảnh, OvisOCR3 đọc ra chữ và bảng.",
+          "does": "6 trang bảng chính: chữ 425/440, số 228/229, ô bảng 217/228, tìm thấy 7/8 bảng; đọc đủ cột số và khối tổng; giữ đúng số âm ▲.",
+          "not": "Nhầm vài ký tự (ロックウール thành ロッタウール, 丼 thành 并); ㎡ ghi thành công thức; một bảng 2 cột ghi thành chữ thường. 17,6 giây mỗi trang. Như HunyuanOCR, gộp hai bảng có đường nối thành một (3/3 trang đo thêm)."
+        },
+        {
+          "name": "HunyuanOCR",
+          "sub": "% = số đọc đúng (155/229); model LocalAI đang dùng",
+          "score": 67.7,
+          "level": "Kém",
+          "best": false,
+          "what": "Model OCR LocalAI đang dùng, cùng luồng.",
+          "does": "Nhanh hơn khoảng 3 giây mỗi trang (14,8 giây); đọc đủ dòng hàng ở báo giá cải tạo nhà.",
+          "not": "Bỏ cả phần trang mà không báo: cột số của hoá đơn, bảng thứ hai của bảng giá, khối tổng của báo giá. 6 trang bảng chính: chữ 346/440, số 155/229, ô bảng 113/228."
+        }
+      ],
+      "stories": [
+        {
+          "title": "Hoá đơn: bỏ hết các cột số",
+          "tools": "HunyuanOCR",
+          "excel": "Hoá đơn thực phẩm, 18 dòng hàng; dòng đầu: 10/2 · D-4411 · 鶏もも肉 2kg※ · 6 · 袋 · 2,380 · 14,280 · 8%",
+          "expected": "đủ ngày, số lượng, đơn giá, thành tiền",
+          "got": "chỉ 「鶏もも肉 2kg※」; thêm câu tiếng Trung 「以下是整理好的文字信息。」 ở đầu",
+          "why": "Model tự bỏ phần trang và vẫn kết thúc bình thường, không báo lỗi.",
+          "fix": "Dùng OvisOCR3: đọc đủ 18 dòng, mọi dòng qua phép số lượng × đơn giá."
+        },
+        {
+          "title": "Bảng giá: bỏ bảng thứ hai",
+          "tools": "HunyuanOCR",
+          "excel": "Bảng giá vật liệu: hai bảng ■ 合板・ボード類 và ■ 断熱材",
+          "expected": "cả hai bảng",
+          "got": "chỉ bảng đầu, dừng sau dòng CB-1210; 30 chữ, 35 số không đọc ra",
+          "why": "Như trên, model dừng bình thường mà không báo thiếu.",
+          "fix": "Dùng OvisOCR3: đọc đủ cả hai bảng, kể cả 3 hàng tiêu đề cột lồng nhau."
+        },
+        {
+          "title": "Báo giá: bỏ khối tổng",
+          "tools": "HunyuanOCR",
+          "excel": "Báo giá cải tạo nhà, trang 2: 小計 1,062,900 / 消費税(10%) 106,290 / 合計 1,169,190",
+          "expected": "đủ 3 dòng tổng",
+          "got": "không có khối tổng; khối người gửi bị chép lặp sang 7 cột",
+          "why": "Model bỏ phần cuối trang.",
+          "fix": "Dùng OvisOCR3: khối tổng ra thành một bảng riêng, đủ 3 dòng."
+        },
+        {
+          "title": "Bảng có đường nối: cả hai model gộp làm một",
+          "tools": "HunyuanOCR, OvisOCR3 (3 trang đo thêm)",
+          "excel": "Báo giá chuyển văn phòng: hai bảng 什器・備品 và 作業・運搬 đặt cạnh nhau, dòng nhóm A–D trải ngang qua cả hai",
+          "expected": "hai bảng riêng",
+          "got": "một bảng 8 cột 「品名 | 単価 | 数量 | 金額 | 作業内容 | 単価 | 数量 | 金額」; dòng nhóm chép sang cả 8 cột",
+          "why": "Ô gộp có viền in thành đường kẻ liền nối hai bảng, trên ảnh trông như một lưới chung; cả 3 trang loại này đều bị gộp ở cả hai model.",
+          "fix": "Để người rà soát, như Ngày 3 và Ngày 6; chữ và số trong ô vẫn đọc gần đủ (Ovis 45/46, 39/41, 49/49 ô)."
+        },
+        {
+          "title": "Lỗi ký tự của OvisOCR3",
+          "tools": "OvisOCR3",
+          "excel": "ロックウール; 使い捨て容器 丼用; đơn vị ㎡",
+          "expected": "như trên scan",
+          "got": "ロッタウール; 并用; $m^{2}$ (10 ô)",
+          "why": "Nhầm chữ gần giống; đơn vị viết tắt bị ghi theo kiểu công thức.",
+          "fix": "Người kiểm xem các ô chữ; số không bị ảnh hưởng."
+        },
+        {
+          "title": "Phép kiểm báo nhầm ở bảng thuế",
+          "tools": "Phép kiểm tính tiền",
+          "excel": "Hoá đơn: 8%対象 小計 139,280 · 10%対象 小計 45,860 · 合計（税込）200,868",
+          "expected": "không báo",
+          "got": "báo nhầm 2 dòng tổng",
+          "why": "Dòng tổng của bảng thuế không phải tổng các dòng phía trên; bảng đọc đúng. Trên các trang này không dòng nào đọc sai số, nên phép kiểm không bắt được lỗi nào.",
+          "fix": "Để người kiểm xem; không sửa số."
+        }
+      ],
+      "matrix_cols": [
+        "HunyuanOCR",
+        "OvisOCR3"
+      ],
+      "matrix": [
+        {
+          "label": "Số không đọc ra",
+          "hint": "229 số từ 3 chữ số, 6 trang bảng chính",
+          "cells": [
+            [
+              "bad",
+              "65"
+            ],
+            [
+              "ok",
+              "1"
+            ]
+          ]
+        },
+        {
+          "label": "Chữ không đọc ra / đọc một phần",
+          "hint": "369 ô chữ từ 2 ký tự",
+          "cells": [
+            [
+              "bad",
+              "71 / 13"
+            ],
+            [
+              "ok",
+              "11 / 2"
+            ]
+          ]
+        },
+        {
+          "label": "Nhầm chữ Hán, nhầm ký tự, chữ Trung",
+          "hint": "ký tự đọc ra khác trên trang",
+          "cells": [
+            [
+              "ok",
+              "0"
+            ],
+            [
+              "ok",
+              "2",
+              "丼→并, ク→タ"
+            ]
+          ]
+        },
+        {
+          "label": "Bảng tìm thấy",
+          "hint": "8 bảng",
+          "cells": [
+            [
+              "bad",
+              "5/8"
+            ],
+            [
+              "ok",
+              "7/8"
+            ]
+          ]
+        },
+        {
+          "label": "Phép kiểm: dòng kiểm được",
+          "hint": "số lượng × đơn giá / dòng tổng",
+          "cells": [
+            [
+              "bad",
+              "6 / 6",
+              "bỏ cả cột số"
+            ],
+            [
+              "ok",
+              "32 / 14"
+            ]
+          ]
+        },
+        {
+          "label": "Phép kiểm: báo nhầm",
+          "hint": "không dòng nào bị đọc sai số",
+          "cells": [
+            [
+              "ok",
+              "0"
+            ],
+            [
+              "bad",
+              "2",
+              "bảng thuế theo thuế suất"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "D8",

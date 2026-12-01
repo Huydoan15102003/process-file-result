@@ -54,7 +54,9 @@ D2_DOC_KS = ROOT / "out" / "d2_docling_ks" / "result.json"  # bench.eval_d2_docl
 XLSX_VIEW = ROOT / "out" / "d3_view"  # bench.build_d3_view: each D3 workbook's cells and what the tools drew as tables
 DAYS_FILE = ROOT / "reports" / "days" / "days.json"  # the daily research log: edited on /days, kept in git
 D4_VIEW = ROOT / "out" / "d4_view"  # bench.build_d4_view: each D4 workbook's formula cells, three layers side by side
+D4_FLAGS = ROOT / "out" / "d4_flags" / "result.json"  # bench.eval_d4_flags: cells flagged that the answer does not mark, and the reverse
 D5_VIEW = ROOT / "out" / "d5_view"  # bench.build_d5_view: each dev workbook with its relationship graph
+D5_OUT = ROOT / "out" / "d5_probe" / "proposed_resolve"  # bench.run_d5_tools: what the proposed method (ingest.relations) wrote for each workbook
 D67_VIEW = ROOT / "out" / "d67_view"  # bench.build_d67_view: D6 / D7 pages, image beside each reader's output
 XLSX_D2 = ROOT / "out" / "d2_excel_readers" / "ui.json"  # bench.eval_excel_basic: every scored cell, answer next to each reader
 XLSX_TOOL_FILE = re.compile(r"[a-z_]+\.(json|md|html|png)")
@@ -66,6 +68,218 @@ EXCEL = {".xlsx", ".xlsm"}
 
 jobs: queue.Queue[tuple[str, str]] = queue.Queue()  # (kind, run id), kind = run | translate | pdf
 lock = threading.Lock()
+
+
+# ---- file notes: under each file name in the /days file lists, where the chosen method went wrong and what it
+# flagged. Each note is {"bad": [...], "ok": text shown when bad is empty (None: nothing scored), "info": [...],
+# "muted": [...]}, built from results the bench scripts already wrote; nothing is recomputed here.
+D3_PIPE = ROOT / "out" / "d3_pipeline" / "result.json"  # bench.eval_d3_pipeline: answer tables no block holds cleanly
+D3_COMBO = ROOT / "out" / "d3_combo" / "result.json"  # bench.eval_d3_combo_vs_ks: content the combined reader missed
+D3_EST = ROOT / "out" / "d3_estimate" / "result.json"  # bench.eval_d3_estimate: ks blocks on the Estimate workbooks
+D5_EVAL = ROOT / "out" / "d5_eval" / "proposed_resolve.json"  # bench.eval_d5: the proposed method against the answers
+D2_CAUSE = {"date_as_serial": "ngày ra số seri", "address_shift": "lệch địa chỉ", "error_lost": "mất ô lỗi",
+            "pandas_default_na": "chữ thành NaN", "text_to_number": "chữ thành số", "number_to_text": "số thành chữ",
+            "bool_as_number": "bool thành số", "number_mismatch": "số khác", "time_or_duration_other": "giờ / thời lượng khác",
+            "value_missing_other": "thiếu", "date_serial_zero_as_time": "serial 0 thành giờ"}
+D4_FLAG = {"stale": "số cũ", "volatile": "theo ngày", "external": "liên kết ngoài", "circular": "tham chiếu vòng",
+           "indirect": "INDIRECT / OFFSET", "recalc_failed": "LibreOffice không tính được", "error": "ô lỗi",
+           "masked_error": "lỗi bị IFERROR che", "uncached": "không có số lưu", "override": "số gõ đè"}
+D7_KIND = {"num_format": "số sai định dạng", "num_digit_swap": "nhầm chữ số", "num_digit_count": "thiếu / thừa chữ số",
+           "num_not_read": "số không đọc ra", "text_chinese": "đổi sang chữ Trung", "text_kanji_swap": "nhầm chữ Hán",
+           "text_char_swap": "nhầm ký tự", "text_part_read": "chữ đọc một phần", "text_not_read": "chữ không đọc ra",
+           "not_caught": "số sai phép kiểm không bắt", "num_miss": "số chưa đọc đúng", "text_miss": "chữ chưa đọc đúng"}
+
+
+def _load(p: Path):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+
+def _counts(pairs) -> str:
+    return " · ".join(f"{k} {n}" for k, n in sorted(pairs.items(), key=lambda kv: -kv[1]))
+
+
+def notes_d2() -> dict:
+    d = _load(XLSX_D2)
+    if not d:
+        return {}
+    best, out = d["tools"][0], {}  # the first reader is the combination the day chose
+    for f in d["files"]:
+        bad: dict[str, dict[str, int]] = {}
+        n = 0
+        for cells in f["sheets"].values():
+            for c in cells:
+                n += 1
+                for r, v in c["readers"].items():
+                    if v[1] != "ok":
+                        k = D2_CAUSE.get(v[2], v[2] or v[1])
+                        bad.setdefault(r, {})[k] = bad.setdefault(r, {}).get(k, 0) + 1
+        out[f["file"]] = {"bad": [f"{best} sai: {_counts(bad[best])}"] if best in bad else [],
+                          "ok": f"{best} đúng {n}/{n} ô", "info": [f"{r}: {_counts(v)}" for r, v in bad.items() if r != best], "muted": []}
+    return out
+
+
+def notes_d3() -> dict:
+    pipe, combo, est = _load(D3_PIPE) or {}, _load(D3_COMBO) or {}, _load(D3_EST) or {}
+    out = {}
+    KIND = {"cell": "chữ trong ô", "shape": "chữ trong hình vẽ", "comment": "comment", "image": "chữ trong ảnh", "merged": "ô gộp"}
+    for stem, miss in (combo.get("per_file") or {}).items():
+        groups: dict[str, list] = {}
+        for f in pipe.get("fails", []):  # [stem[:12], table, range, kind, blocks touching it]
+            if stem.startswith(f[0]):
+                groups.setdefault(", ".join(f[4]), []).append(f)
+        bad = [f"bảng {', '.join(f'{x[1]} ({x[2]})' for x in fs)} bị gộp vào một khối {blk}"
+               + (" — các bảng đặt cạnh nhau" if all(x[3] == "cạnh nhau ngang" for x in fs) else " — ô gộp nối sang vùng bên cạnh")
+               for blk, fs in groups.items()]
+        bad += [f"{KIND.get(k, k)}: đọc được {v[1]}/{v[2]}" for k, v in miss.items() if v[1] < v[2]]
+        out[stem] = {"bad": bad, "ok": "mọi bảng có một khối chứa gọn; đủ chữ, ô gộp", "info": [], "muted": []}
+    for stem, r in est.items():  # no answer tables for these: what ks did, for a person to look at
+        k = (r.get("blocks") or {}).get("ks") or {}
+        if k:
+            out[stem] = {"bad": [], "ok": None, "muted": [],
+                         "info": [f"ks chia {k['blocks']} khối; {k['formulas_in_a_block'] - k['formulas_closed']}/{k['formulas_in_a_block']} công thức đọc ô ở khối khác"]}
+    return out
+
+
+def notes_d4() -> dict:
+    """the D4 method's flag counts per workbook, and where it went wrong: recalculation that differs from the answer,
+    extra / missed flags."""
+    wrong: dict[str, dict[str, list]] = {}
+    fl_res = _load(D4_FLAGS)
+    if fl_res:  # entries look like '<stem[:24]> <sheet>!<cell>'
+        for fl, v in fl_res.get("d4_formula", {}).get("flags", {}).items():
+            for k in ("extra", "miss"):
+                for e in v[k]:
+                    stem24, addr = e.split(" ", 1)
+                    wrong.setdefault(stem24, {"extra": [], "miss": []})[k].append([fl, addr])
+    out = {}
+    for p in sorted(D4_VIEW.glob("*.json")):
+        if p.name == "summary.json":
+            continue
+        f = json.loads(p.read_text(encoding="utf-8"))
+        fl = f.get("flags") or {}
+        cnt: dict[str, int] = {}
+        for c in fl.get("cells", []):
+            for x in c["flags"]:
+                cnt[D4_FLAG.get(x, x)] = cnt.get(D4_FLAG.get(x, x), 0) + 1
+        for k, n in (("override", len(fl.get("overrides", []))), ("stale", len(fl.get("spilled", [])))):
+            if n:
+                cnt[D4_FLAG[k]] = cnt.get(D4_FLAG[k], 0) + n
+        w = wrong.get(f["stem"][:24], {"extra": [], "miss": []})
+        bad = [f"LibreOffice tính sai {c['cell']}" for c in f["cells"] if c.get("lo_recalc_ok") is False]
+        bad += [f'cờ thừa "{D4_FLAG.get(x, x)}" ở {a}' for x, a in w["extra"]] + [f'sót cờ "{D4_FLAG.get(x, x)}" ở {a}' for x, a in w["miss"]]
+        # D5 on the D4 output (ingest.relations.annotate): what the graph changes in this workbook, each in one line
+        review, totals = fl.get("review") or [], fl.get("totals") or []
+        nflag = sum(1 for c in fl.get("cells", []) if set(c["flags"]) & {"stale", "error", "override", "masked_error", "external", "recalc_failed"}) \
+            + len(fl.get("overrides", [])) + len(fl.get("spilled", []))
+        info = ["D4: cờ " + _counts(cnt) if cnt else "D4: không có cờ nào"]
+        label = _cell_label(f)
+        d5 = []
+        if review and nflag > len(review):
+            d5.append(f"{nflag} ô có cờ gom về {len(review)} ô gốc cần xem ({', '.join(label(r['cell']) for r in review[:2])}{'…' if len(review) > 2 else ''})")
+        hit = [t["cell"] for t in sorted(totals, key=lambda t: -len(t["affected_by"])) if t["affected_by"] and not t["flags"]]
+        if hit:
+            d5.append(f"{len(hit)} ô tổng tính đúng nhưng lấy số từ ô có cờ: {', '.join(label(k) for k in hit[:3])}{'…' if len(hit) > 3 else ''}")
+        ind = [c for c in fl.get("cells", []) if c.get("reads_resolved")]
+        if ind:
+            d5.append(f"{len(ind)} ô INDIRECT biết ô đích, vd. {label(ind[0]['sheet'] + '!' + ind[0]['cell'])} → {ind[0]['reads_resolved'][0]}")
+        out[f["stem"]] = {"bad": bad, "ok": "không sai ô nào", "info": info, "muted": [], "d5": d5}
+    return out
+
+
+def _cell_label(view: dict):
+    """'Sheet!H13' -> 'H13 合計 · 支給額': the first text of the row left of the cell and the nearest text above it."""
+    sheets = {sh["name"]: sh["cells"] for sh in view.get("sheets", [])}
+    def is_text(v):
+        return isinstance(v, str) and v.strip() and not re.fullmatch(r"[-\d.,%¥$\s]+", v)
+    def label(k: str) -> str:
+        s, a = k.rsplit("!", 1)
+        m = re.fullmatch(r"([A-Z]+)(\d+)", a)
+        cells = sheets.get(s)
+        if not m or cells is None:
+            return a
+        r, c = int(m[2]), sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(m[1])))
+        row = sorted((x for x in cells if x[0] == r and x[1] < c and is_text(x[2])), key=lambda x: x[1])
+        col = sorted((x for x in cells if x[1] == c and x[0] < r and is_text(x[2])), key=lambda x: -x[0])
+        name = " · ".join(x[2] for x in (row[:1] + col[:1]))
+        return f"{k if len(sheets) > 1 else a} {name}".strip()
+    return label
+
+
+def notes_d5() -> dict:
+    ev, summ = _load(D5_EVAL), _load(D5_VIEW / "summary.json")
+    if not ev or not summ:
+        return {}
+    LEVEL = {"a1": "Ô → Ô", "b1": "Bảng → Bảng (ranh giới đúng)", "b2": "Bảng → Bảng khi máy tự chia bảng", "c": "Sheet → Sheet", "d1": "Cây tổng"}
+    # [source, consumer]: the consumer takes numbers from the source
+    short = lambda a, b: f"{a.replace('!', ' ')} → {b.split('!')[-1]}" if a.split("!")[0] == b.split("!")[0] else f"{a} → {b}"
+    out = {}
+    for f in summ["files"]:
+        e = ev["files"].get(f["file"].rsplit(".", 1)[0])
+        if not e:
+            continue
+        if e.get("error"):
+            out[f["stem"]] = {"bad": [f"phương án không chạy được: {e['error']}"], "ok": None, "info": [], "muted": []}
+            continue
+        bad = []
+        for lv, name in LEVEL.items():
+            miss = e.get("missing" if lv == "a1" else f"{lv}_missing") or []
+            extra = e.get("extra" if lv == "a1" else f"{lv}_extra") or []
+            if miss or extra:
+                ex = [short(*x) for x in (miss + extra)[:2] if isinstance(x, list) and len(x) == 2]
+                bad.append(f"{name}: " + " · ".join(p for p in (f"thiếu {len(miss)}" if miss else "", f"thừa {len(extra)}" if extra else "") if p)
+                           + (f" (vd. {'; '.join(ex)})" if ex else ""))
+        info = [f"{f['formulas']} công thức · {f['refs']} chỗ lấy số · {f['sheet_edges']} quan hệ sheet"] if f.get("formulas") else []
+        out[f["stem"]] = {"bad": bad, "ok": "đúng mọi quan hệ", "info": info, "muted": []}
+    return out
+
+
+def notes_d67(v: str) -> dict:
+    out = {}
+    for p in sorted((D67_VIEW / v).glob("*.json")):
+        if p.name == "summary.json":
+            continue
+        f = json.loads(p.read_text(encoding="utf-8"))
+        if v == "d6":
+            t = (f.get("tools") or {}).get("pdf_pages")  # the combined method (Camelot + pdfplumber)
+            if not t:
+                continue
+            if t.get("error"):
+                out[f["key"]] = {"bad": [f"phương án lỗi: {t['error']}"], "ok": None, "info": [], "muted": []}
+                continue
+            cells = {c["addr"]: c for c in f["cells"]}
+            tc = sum(1 for c in f["cells"] if c["type"] != "number")
+            bad = []
+            if t["missing"]:
+                bad.append(f"thiếu {len(t['missing'])} ô: " + ", ".join(f"{a.split('!')[-1]} {cells.get(a, {}).get('text', '')}" for a in t["missing"][:3]) + (" …" if len(t["missing"]) > 3 else ""))
+            for s in t.get("struct") or []:
+                why = [w for w, on in (("bị tách", s.get("split")), ("bị gộp với bảng khác", s.get("merged"))) if on]
+                if s["cells_ok"] < s["cells"]:
+                    why.insert(0, f"{s['cells_ok']}/{s['cells']} ô đúng vị trí")
+                if why:
+                    bad.append(f"bảng {s['table'].split('!')[-1]}: {', '.join(why)}")
+            info = [x for x in (f"cờ: {len(t['flags'])} ô Camelot và pdfplumber đọc khác nhau" if t.get("flags") else "",
+                                f"cờ: {len(t['checks'])} phép kiểm tính tiền không khớp" if t.get("checks") else "",
+                                f"cờ: {len(t['excel_flags'])} ô không gán chắc được vào ô Excel" if t.get("excel_flags") else "") if x]
+            out[f["key"]] = {"bad": bad, "ok": f"đủ {tc} ô chữ và {len(f['cells']) - tc} ô số, bảng đúng vị trí", "info": info, "muted": []}
+        else:
+            NAME = {"hy": "HunyuanOCR", "ovis": "OvisOCR3"}
+            bad = []
+            for m, r in f["models"].items():
+                c = r["counts"]
+                k = {D7_KIND[x]: n for x, n in c.items() if x in D7_KIND and n}
+                if c.get("false_row_math", 0) + c.get("false_total", 0):
+                    k["phép kiểm báo nhầm"] = c.get("false_row_math", 0) + c.get("false_total", 0)
+                if r.get("cut"):
+                    k["trang bị cắt"] = 1
+                if c.get("tb_merged"):
+                    k["bảng bị gộp"] = c["tb_merged"]
+                if k:
+                    bad.append(f"{NAME.get(m, m)}: {_counts(k)}" if not r["wrong"] else f"{NAME.get(m, m)} sai {r['wrong']} ô: {_counts(k)}")
+            out[f["key"]] = {"bad": bad, "ok": "cả hai model đọc đúng", "info": [], "muted": []}
+    return out
+
+
+NOTES = {"d2": notes_d2, "d3": notes_d3, "d4": notes_d4, "d5": notes_d5, "d6": lambda: notes_d67("d6"), "d7": lambda: notes_d67("d7")}
 
 
 def meta_path(rid: str) -> Path:
@@ -387,6 +601,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, (XLSX_VIEW / (urllib.parse.unquote(m[1]) + ".json")).read_bytes(), "application/json; charset=utf-8")
         if path == "/api/d4-view" and (D4_VIEW / "summary.json").exists():
             return self.send(200, (D4_VIEW / "summary.json").read_bytes(), "application/json; charset=utf-8")
+        m = re.fullmatch(r"/api/file-notes/(d[2-7])", path)
+        if m:
+            return self.json(NOTES[m[1]]())
         m = re.fullmatch(r"/api/d4-view/([^/]+)", path)
         if m and (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).parent == D4_VIEW and (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).exists():
             return self.send(200, (D4_VIEW / (urllib.parse.unquote(m[1]) + ".json")).read_bytes(), "application/json; charset=utf-8")
@@ -395,6 +612,9 @@ class Handler(BaseHTTPRequestHandler):
         m = re.fullmatch(r"/api/d5-view/([^/]+)", path)
         if m and (D5_VIEW / (urllib.parse.unquote(m[1]) + ".json")).parent == D5_VIEW and (D5_VIEW / (urllib.parse.unquote(m[1]) + ".json")).exists():
             return self.send(200, (D5_VIEW / (urllib.parse.unquote(m[1]) + ".json")).read_bytes(), "application/json; charset=utf-8")
+        m = re.fullmatch(r"/api/d5-output/([^/]+)", path)  # view stem '<set>__<file>' -> the method's output for <file>
+        if m and (D5_OUT / (urllib.parse.unquote(m[1]).split("__", 1)[-1] + ".json")).parent == D5_OUT and (D5_OUT / (urllib.parse.unquote(m[1]).split("__", 1)[-1] + ".json")).exists():
+            return self.send(200, (D5_OUT / (urllib.parse.unquote(m[1]).split("__", 1)[-1] + ".json")).read_bytes(), "application/json; charset=utf-8")
         m = re.fullmatch(r"/api/d67/(d6|d7)/(.+)", path)
         if m:
             f = (D67_VIEW / m[1] / urllib.parse.unquote(m[2])).resolve()

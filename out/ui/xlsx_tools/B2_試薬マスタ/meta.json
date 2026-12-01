@@ -69,6 +69,18 @@
    },
    "version": "0.9.1",
    "ran": "2026-11-20T11:38:21"
+  },
+  "calamine_default": {
+   "seconds": 0.0,
+   "counts": {
+    "sheets": 2,
+    "cells": 118,
+    "shifted": [
+     "試薬一覧"
+    ]
+   },
+   "version": "0.9.1",
+   "ran": "2026-12-01T13:09:36"
   }
  },
  "source": "data/excel_fake/d2_basic/B2_試薬マスタ.xlsx"

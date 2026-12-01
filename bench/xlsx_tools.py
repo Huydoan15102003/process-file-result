@@ -51,6 +51,7 @@ TOOLS = {
     "pandas_openpyxl": (None, ["pandas_openpyxl.json"]),
     "pandas_calamine": ("calamine", ["pandas_calamine.json"]),
     "calamine": ("calamine", ["calamine.json"]),
+    "calamine_default": ("calamine", ["calamine_default.json"]),  # to_python() as called by default: empty top / left area dropped
     "exstruct_light": ("exstruct", ["exstruct_light.json"]),
     "exstruct_lo": ("exstruct", ["exstruct_lo.json"]),
     "docling": ("docling", ["docling.md", "docling.html"]),
@@ -60,7 +61,7 @@ TOOLS = {
     "crosscheck": ("calamine", ["crosscheck.json"]),
 }
 VERSIONS = {"sheet": "xlsx2html", "openpyxl": "openpyxl", "pandas_openpyxl": "pandas", "pandas_calamine": "pandas",
-            "calamine": "python-calamine", "exstruct_light": "exstruct", "exstruct_lo": "exstruct",
+            "calamine": "python-calamine", "calamine_default": "python-calamine", "exstruct_light": "exstruct", "exstruct_lo": "exstruct",
             "docling": "docling", "docling_tuned": "docling", "unstructured": "unstructured", "markitdown": "markitdown",
             "crosscheck": "python-calamine"}
 DEFAULT_PDFS = Path.home() / "Downloads" / "estimate10_src"
@@ -149,6 +150,15 @@ def work(tool: str, src: str, out: Path) -> dict:
         vals = [v for sh in sheets for row in sh["rows"] for v in row if v is not None]
         return {"sheets": len(sheets), "cells": len(vals), "merged": sum(len(sh["merged"]) for sh in sheets),
                 "dates": sum(1 for v in vals if isinstance(v, str) and v.startswith("date:"))}
+    if tool == "calamine_default":
+        from python_calamine import CalamineWorkbook
+        wb = CalamineWorkbook.from_path(src)
+        # start: (row, col) of the first cell calamine keeps, 0-based; rows[0][0] is that cell, not A1
+        sheets = [{"sheet": name, "start": list(sh.start), "rows": [[_plain(v) for v in row] for row in sh.to_python()]}
+                  for name in wb.sheet_names for sh in [wb.get_sheet_by_name(name)]]
+        (out / "calamine_default.json").write_text(json.dumps({"sheets": sheets}, ensure_ascii=False, default=str), encoding="utf-8")
+        vals = [v for sh in sheets for row in sh["rows"] for v in row if v is not None]
+        return {"sheets": len(sheets), "cells": len(vals), "shifted": [sh["sheet"] for sh in sheets if any(sh["start"])]}
     if tool in ("exstruct_light", "exstruct_lo"):
         # the engine rather than the CLI, to also ask for formulas_map (the CLI turns it on only in verbose mode,
         # which needs Excel on Windows)

@@ -29,7 +29,14 @@ Values (to know which cells hold numbers) are the values saved in the file (pyth
 With --all, the days before are kept in the same run (`workbook_all`): ks-xlsx-parser splits the sheets once (D3),
 ingest.formula_layers gives the three layers and flags of every formula cell placed in those blocks (D4), and this
 module the graph over the same blocks (D5, with --resolve). Tools: openpyxl, python-calamine, LibreOffice,
-ks-xlsx-parser, as in D4.
+ks-xlsx-parser, as in D4. The graph is then put on the D4 cells (`annotate`):
+    role, parts      the cell's place in the tree of sums and the cells it adds up
+    reads_resolved   the cells an INDIRECT / OFFSET of the cell finally reads
+    affected_by      for a cell after a flagged one: [{cell, flags}] of the cells it takes a wrong or unsure number from
+    review           the flagged cells a person has to look at, each with the cells it feeds: a cell flagged stale or
+                     error only because a flagged cell before it is, is not listed again (it is in that cell's feeds)
+    totals           every total of the tree, and every formula cell with a number that no formula reads (an end
+                     result such as a margin rate), with the flagged cells upstream of it (none: nothing found to doubt)
 
 Usage: .venv/bin/python -m ingest.relations book.xlsx [out.json] [--resolve] [--blocks] [--all]
 """
@@ -372,6 +379,70 @@ def analyse(path: str | Path, resolve: bool = False, blocks: bool | list = False
     return out
 
 
+# A stale or error value makes the cells computed from it stale or an error too: in such a cell the flag can come from
+# the cell before. The other flags belong to the cell itself.
+SPREADS = ("stale", "error")
+OWN = ("override", "masked_error", "external", "recalc_failed")
+
+
+def feeds_of(rel: dict):
+    """A function: cell key -> the formula cells that read it, directly or through other formulas (reading order)."""
+    reads = {}
+    for t, ks in rel["refs"].items():
+        reads[t] = [(s, q) for s, q in ((k.rsplit("!", 1)[0], rect(k.rsplit("!", 1)[1])) for k in ks
+                                         if "!" in k and not k.startswith(("[", "#"))) if q]
+    def readers(c: str) -> list[str]:
+        s, a = c.rsplit("!", 1)
+        r1, c1, _, _ = rect(a)
+        return [t for t, qs in reads.items() if any(s2 == s and q[0] <= r1 <= q[2] and q[1] <= c1 <= q[3] for s2, q in qs)]
+    def feeds(c: str) -> list[str]:
+        seen, todo = [], readers(c)
+        while todo:
+            t = todo.pop(0)
+            if t not in seen and t != c:
+                seen.append(t)
+                todo += readers(t)
+        return seen
+    return feeds
+
+
+def annotate(layers: dict, rel: dict) -> dict:
+    """The D5 graph put on the D4 output (fields in the module docstring); `layers` is changed and returned."""
+    feeds = feeds_of(rel)
+    key = lambda c: f"{c['sheet']}!{c['cell']}"  # noqa: E731
+    cells = {key(c): c for c in layers["cells"]}
+    parts = {}
+    for p, ch in rel["tree_edges"]:
+        parts.setdefault(p, []).append(ch)
+    for k, c in cells.items():
+        if k in rel["roles"]:
+            c["role"] = rel["roles"][k]
+            if k in parts:
+                c["parts"] = parts[k]
+        if rel["cells"].get(k, {}).get("resolved"):
+            c["reads_resolved"] = rel["cells"][k]["resolved"]
+    # flagged cells: formula cells, typed-over numbers, spilled cells
+    flagged = {key(c): [f for f in c["flags"] if f in SPREADS + OWN] for c in layers["cells"]}
+    for c in layers.get("overrides", []) + layers.get("spilled", []):
+        flagged.setdefault(key(c), []).extend(f for f in c["flags"] if f in SPREADS + OWN)
+    flagged = {k: f for k, f in flagged.items() if f}
+    fed = {k: feeds(k) for k in flagged}
+    later = {x for k, fs in fed.items() for x in fs}
+    roots = [k for k, f in flagged.items() if any(x in OWN for x in f) or k not in later]
+    for r in roots:
+        for x in fed[r]:
+            if x in cells:
+                cells[x].setdefault("affected_by", []).append({"cell": r, "flags": flagged[r]})
+    layers["review"] = [{"cell": r, "flags": flagged[r], "feeds": fed[r]} for r in roots]
+    def value(c):
+        return c["recalculated"] if c["recalculated"] is not None else c["saved"]
+    layers["totals"] = [{"cell": k, "kind": "total" if c.get("role") == "total" else "end", "value": value(c),
+                         "flags": [f for f in c["flags"] if f in SPREADS + OWN], "affected_by": c.get("affected_by", [])}
+                        for k, c in cells.items()
+                        if c.get("role") == "total" or (is_number(value(c)) and not feeds(k))]
+    return layers
+
+
 def workbook_all(path: str | Path) -> dict:
     """D3 blocks, D4 layers and flags, D5 graph of one workbook; ks-xlsx-parser runs once for all three."""
     from ingest.formula_layers import _place, analyse as layers_of
@@ -381,6 +452,7 @@ def workbook_all(path: str | Path) -> dict:
     layers = layers_of(path)
     _place(layers, blocks)
     relations = analyse(path, resolve=True, blocks=blocks)
+    annotate(layers, relations)
     return {"file": path.name, "blocks": blocks, "layers": layers, "relations": relations,
             "_seconds": round(time.time() - t0, 3)}
 
